@@ -34,12 +34,12 @@ DI_CTA_URL = "https://dub.sh/cta-insider"
 
 DI_URLS = {
     "HOME": ("TechCraft Dev Insider (Free P01–P05 previews)", DI_CTA_URL),
-    "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", DI_CTA_URL),
-    "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", DI_CTA_URL),
-    "PDD":  ("Production Database Design (Dev Insider · P1–P35)", DI_CTA_URL),
-    "DBO":  ("Database Optimization (Dev Insider · Free P01–P05)", DI_CTA_URL),
-    "ES":   ("Event Sourcing & CQRS (Dev Insider · P1–P30)", DI_CTA_URL),
-    "DA":   ("Data Architecture (Dev Insider · P1–P20)", DI_CTA_URL),
+    "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2114789"),
+    "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2115129"),
+    "PDD":  ("Production Database Design (Dev Insider · P1–P35)", "https://www.patreon.com/collection/2489303"),
+    "DBO":  ("Database Optimization (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2555584"),
+    "ES":   ("Event Sourcing & CQRS (Dev Insider · P1–P30)", "https://www.patreon.com/collection/2388709"),
+    "DA":   ("Data Architecture (Dev Insider · P1–P20)", "https://www.patreon.com/collection/2451327"),
 }
 
 UD_URLS = {
@@ -524,7 +524,7 @@ def build_readme(payload: dict) -> str:
         "### Structured Deep-Dive Series & Video Courses",
         "",
         f"- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [{DI_URLS['HOME'][0]}]({DI_URLS['HOME'][1]}) · [Backend Internals]({DI_URLS['BE'][1]}) · [Database Internals]({DI_URLS['DBI'][1]}) · [Database Optimization]({DI_URLS['DBO'][1]})",
-        f"- **Video Courses on Udemy (Vietnamese):** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]})",
+        f"- **Video Courses on Udemy (Vietnamese · special offer available on all 3 courses):** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]})",
         "",
         "### Community & Contributions",
         "",
@@ -720,6 +720,9 @@ def build_html(payload: dict) -> str:
     }}
     .label-pill-planned {{
       border-color: var(--udemy-hl-border); color: var(--pill-planned-fg); background: var(--udemy-hl-bg);
+    }}
+    .label-pill-offer {{
+      border-color: rgba(63, 185, 80, 0.5); color: var(--path-dir-fg); background: rgba(46, 160, 67, 0.14); font-weight: 600;
     }}
     .gh-header-right {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
     .seg-control {{
@@ -1141,6 +1144,7 @@ def build_html(payload: dict) -> str:
       display: flex; flex-direction: column; gap: 9px;
     }}
     .sb-cta-box .sb-title {{ margin: 0; font-size: 13.5px; }}
+    .sb-ud-head {{ display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; color: var(--fg-muted); margin-top: 2px; }}
     .sb-ud-list {{ display: flex; flex-direction: column; gap: 6px; }}
     .sb-ud-link {{
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -1240,6 +1244,11 @@ def build_html(payload: dict) -> str:
       <a class="gh-tab" href="{DI_URLS['HOME'][1]}" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
         <span id="tab-di-lbl">Dev Insider ↗</span>
+      </a>
+      <a class="gh-tab" id="tab-udemy" href="{hub_url}#udemy">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
+        <span id="tab-udemy-lbl">Udemy Courses</span>
+        <span class="counter">3</span>
       </a>
     </div>
   </nav>
@@ -1343,6 +1352,7 @@ def build_html(payload: dict) -> str:
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
           <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">Special Offer</span></div>
           <div class="sb-ud-list" id="sb-ud-links"></div>
           <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
         </div>
@@ -1374,6 +1384,7 @@ def build_html(payload: dict) -> str:
       <a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="{DI_URLS['HOME'][1]}" target="_blank" rel="noopener noreferrer">Dev Insider</a>
+      <a href="{hub_url}#udemy" id="ft-udemy">Udemy Courses</a>
     </div>
   </footer>
 
@@ -1515,16 +1526,16 @@ def build_html(payload: dict) -> str:
 
       const UD_LABELS = {{
         "https://dub.sh/backend-udemy": {{
-          en: "Udemy Course: Backend Engineering (VI)",
-          vi: "Khóa Udemy: Backend Engineering chuẩn Production",
+          en: "Udemy: Backend Engineering (VI · Special Offer)",
+          vi: "Khóa Udemy: Backend Engineering chuẩn Production · Đang có ưu đãi",
         }},
         "https://dub.sh/database-udemy": {{
-          en: "Udemy Course: Database Internals (VI · Free P01–P02)",
-          vi: "Khóa Udemy: Database Internals (Xem trước P01–P02)",
+          en: "Udemy: Database Internals (VI · Special Offer)",
+          vi: "Khóa Udemy: Database Internals (Xem trước P01–P02) · Đang có ưu đãi",
         }},
         "https://dub.sh/db-design-udemy": {{
-          en: "Udemy Course: Production DB Design (VI · Free P01–P02)",
-          vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02)",
+          en: "Udemy: Production DB Design (VI · Special Offer)",
+          vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02) · Đang có ưu đãi",
         }},
       }};
 
@@ -1570,6 +1581,7 @@ def build_html(payload: dict) -> str:
           tabPil: "Pillars",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
+          tabUdemy: "Udemy Courses",
           heroTitle: `{total} High-Signal Repos for Production Engineers`,
           heroDesc: `Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.`,
           p1: "Curated, not dumped",
@@ -1622,10 +1634,13 @@ def build_html(payload: dict) -> str:
           sbRepos: "TechCraft Core Repos",
           sbEco: "Deep-Dive Ecosystem",
           sbDiCta: "Preview Dev Insider (P01–P05) ↗",
+          sbUdH: "Udemy Courses",
+          sbUdOffer: "Special Offer",
           sbOpenOverview: "TechCraft · 8 Official Channels →",
           ftOverview: "Overview",
           ftDir: "Directory",
           ftPillars: "Pillars",
+          ftUdemy: "Udemy Courses",
         }},
         vi: {{
           docTitleDefault: `techcraft-official/awesome-engineering: {total} Repo Đáng Đọc Cho Production Engineer`,
@@ -1637,6 +1652,7 @@ def build_html(payload: dict) -> str:
           tabPil: "Trụ cột",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
+          tabUdemy: "Khóa học Udemy",
           heroTitle: `{total} Repo Đáng Đọc Cho Production Engineer`,
           heroDesc: `Thay vì lưu hàng chục repo rồi không biết mở tab nào, mỗi mục đều chỉ sẵn <strong>mục nên đọc trước</strong>, góc nhìn thực chiến và tình huống Production của TechCraft.`,
           p1: "Tuyển chọn, không nhồi link",
@@ -1689,10 +1705,13 @@ def build_html(payload: dict) -> str:
           sbRepos: "6 Repo gốc của TechCraft",
           sbEco: "Hệ sinh thái đào sâu",
           sbDiCta: "Đọc thử Dev Insider (P01–P05) ↗",
+          sbUdH: "Khóa học Udemy",
+          sbUdOffer: "Đang có ưu đãi",
           sbOpenOverview: "TechCraft · 8 kênh chính thức →",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
           ftPillars: "Trụ cột",
+          ftUdemy: "Khóa học Udemy",
         }},
       }};
 
@@ -1703,6 +1722,7 @@ def build_html(payload: dict) -> str:
       const udText = (url, fallback) => (UD_LABELS[url] && UD_LABELS[url][lang]) || fallback;
       const hubUrl = () => (lang === "vi" ? `${{HUB_URL}}?lang=vi` : HUB_URL);
       const hubChannelsUrl = () => `${{hubUrl()}}#channels`;
+      const hubUdemyUrl = () => `${{hubUrl()}}#udemy`;
       const siteUrl = (extra = "") => {{
         const parts = [];
         if (extra) parts.push(extra);
@@ -1779,9 +1799,11 @@ def build_html(payload: dict) -> str:
         el("brand-home").href = hubUrl();
         el("tab-overview").href = hubUrl();
         el("sb-open-about").href = hubChannelsUrl();
+        el("tab-udemy").href = hubUdemyUrl();
         el("ft-overview").href = hubUrl();
         el("ft-dir").href = siteUrl();
         el("ft-pillars").href = siteUrl("tab=pillars");
+        el("ft-udemy").href = hubUdemyUrl();
       }}
 
       function updateDocTitle() {{
@@ -2206,6 +2228,7 @@ def build_html(payload: dict) -> str:
         el("tab-pil-lbl").textContent = t.tabPil;
         el("tab-org-lbl").textContent = t.tabOrg;
         el("tab-di-lbl").textContent = t.tabDi;
+        el("tab-udemy-lbl").textContent = t.tabUdemy;
         el("hero-title").textContent = t.heroTitle;
         el("hero-desc").innerHTML = t.heroDesc;
         el("p1").textContent = t.p1;
@@ -2229,10 +2252,13 @@ def build_html(payload: dict) -> str:
         el("sb-repos-h").textContent = t.sbRepos;
         el("sb-eco-h").textContent = t.sbEco;
         el("sb-di-cta").textContent = t.sbDiCta;
+        el("sb-ud-h").textContent = t.sbUdH;
+        el("sb-ud-offer").textContent = t.sbUdOffer;
         el("sb-open-about").textContent = t.sbOpenOverview;
         el("ft-overview").textContent = t.ftOverview;
         el("ft-dir").textContent = t.ftDir;
         el("ft-pillars").textContent = t.ftPillars;
+        el("ft-udemy").textContent = t.ftUdemy;
         syncCrossSiteLinks();
         renderChipsAndSidebar();
         renderList();
