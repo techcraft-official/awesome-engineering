@@ -150,6 +150,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+    a, button { touch-action: manipulation; }
     a { color: var(--accent-fg); text-decoration: none; }
     a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 2px; border-radius: 4px; }
@@ -255,16 +256,18 @@
       .gh-header-inner, .gh-tabs-inner { padding-left: 16px; padding-right: 16px; }
     }
     @media (max-width: 640px) {
-      .gh-header-inner { padding: 8px 14px; min-height: 0; gap: 8px; }
-      .gh-header-right { width: 100%; justify-content: space-between; gap: 6px; }
-      .gh-theme-btn { width: 30px; height: 30px; }
-      .gh-star-btn { padding: 0 9px; font-size: 11.5px; height: 30px; }
-      .seg-control { height: 30px; }
-      .seg-control button { padding: 0 8px; font-size: 11.5px; }
-      .gh-crumb { font-size: 13px; gap: 6px; }
+      .gh-header-inner { padding: 8px 12px; min-height: 0; gap: 6px; flex-wrap: nowrap; }
+      .gh-crumb { flex: 1; min-width: 0; flex-wrap: nowrap; font-size: 13px; gap: 6px; }
+      #hub-pill { display: none; }
+      .gh-header-right { width: auto; justify-content: flex-end; flex-shrink: 0; gap: 6px; flex-wrap: nowrap; }
+      #star-label { display: none; }
+      .gh-theme-btn { width: 36px; height: 36px; }
+      .gh-star-btn { padding: 0 9px; font-size: 12px; height: 36px; min-width: 36px; justify-content: center; }
+      .seg-control { height: 36px; }
+      .seg-control button { padding: 0 9px; font-size: 12px; }
       .gh-logo { width: 24px; height: 24px; }
-      .gh-footer { padding: 20px 16px 36px; }
-      .gh-footer-links a { padding: 4px 0; }
+      .gh-footer { padding: 20px 16px calc(36px + env(safe-area-inset-bottom)); }
+      .gh-footer-links a { padding: 6px 0; }
     }
     /* ===== END SHARED GLOBAL SHELL ===== */
 
@@ -644,6 +647,9 @@
     @media (max-width: 680px) {
       .pillars-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 480px) {
+      .spot-public-pill { display: none; }
+    }
     @media (max-width: 640px) {
       .intro-box { margin-bottom: 12px; }
       .intro-head { padding: 7px 12px; }
@@ -653,20 +659,28 @@
       .intro-bullets { gap: 5px; margin-top: 8px; }
       .intro-bullets li { font-size: 11px; padding: 1px 7px; }
       .repo-box-header { padding: 10px 12px; }
-      .gh-select { flex: 1 1 calc(50% - 4px); min-width: 0; height: 34px; }
+      .toolbar-search-wrap { height: 40px; }
+      .toolbar-search { font-size: 16px; }
+      .gh-select { flex: 1 1 calc(50% - 4px); min-width: 0; height: 38px; font-size: 13px; }
       .chips {
         flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; margin-top: 8px; gap: 6px; padding-bottom: 2px;
+        scrollbar-width: none; margin-top: 8px; gap: 6px; padding-bottom: 2px; padding-right: 20px;
+        mask-image: linear-gradient(90deg, #000 90%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
       }
       .chips::-webkit-scrollbar { display: none; }
-      .chip { flex-shrink: 0; height: 30px; padding: 0 11px; font-size: 12px; }
-      .spot-body { padding: 14px 16px; }
-      .spot-title { font-size: 17.5px; }
-      .spot-next-step { padding: 14px 16px; }
-      .spot-actions .btn { flex: 1 1 auto; }
-      .spot-next-btns .btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; padding: 8px 12px; }
+      .chip { flex-shrink: 0; height: 34px; padding: 0 12px; font-size: 12.5px; }
+      .spot-head { padding: 10px 12px; }
+      .spot-close { width: 36px; height: 36px; font-size: 20px; }
+      .spot-body { padding: 14px 14px; }
+      .spot-hero-grid { gap: 12px; margin-bottom: 12px; }
+      .spot-title { font-size: 17.5px; margin-bottom: 10px; }
+      .spot-next-step { padding: 14px 14px; }
+      .spot-actions .btn { flex: 1 1 auto; height: 40px; font-size: 13px; }
+      .spot-actions .btn-primary { width: 100%; height: 42px; font-size: 13.5px; }
+      .spot-next-btns .btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 42px; padding: 9px 12px; }
       .repo-start-inline { white-space: normal; word-break: break-word; }
-      .topic-pill { height: 28px; padding: 0 10px; font-size: 12px; }
+      .topic-pill { height: 32px; padding: 0 11px; font-size: 12px; }
     }
   </style>
 </head>
@@ -1393,7 +1407,7 @@
             <div class="spot-head-left">
               ${ICO_REPO}
               <span class="spot-repo-name">${esc(r.repository)}</span>
-              <span class="label-pill">Public</span>
+              <span class="label-pill spot-public-pill">Public</span>
               <span class="spot-star-tag">${ICO_STAR}${esc(r.stars_display || "—")}</span>
               <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${catColor};margin-right:5px;"></span>${esc(catName)}</span>
               <span class="label-pill">${esc(r.level.replace("->", "→"))}</span>
