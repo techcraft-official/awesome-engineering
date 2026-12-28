@@ -535,6 +535,7 @@ def build_html(payload: dict) -> str:
     safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     total = payload["total_repos"]
     cat_count = len(payload["categories"])
+    hub_url = "https://techcraft-official.github.io/"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -542,6 +543,7 @@ def build_html(payload: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>techcraft-official/awesome-engineering: {total} Curated GitHub Repos for Production Engineers</title>
   <meta name="description" content="A production-first curated directory of {total} high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers — with where-to-start guides and real-world scenarios by TechCraft." />
+  <link rel="canonical" href="{SITE_URL}" />
   <meta property="og:title" content="techcraft-official/awesome-engineering — {total} Curated Repos" />
   <meta property="og:description" content="Stop bookmarking giant repos without knowing where to start. Explore {total} vetted engineering repositories with start-here paths and production thought experiments." />
   <meta property="og:image" content="{SITE_URL}assets/techcraft-logo.png" />
@@ -565,6 +567,8 @@ def build_html(payload: dict) -> str:
       --success-emphasis-hover: #2ea043;
       --success-fg: #3fb950;
       --attention-fg: #d29922;
+      --attention-subtle: rgba(187, 128, 9, 0.12);
+      --attention-border: rgba(210, 153, 34, 0.45);
       --done-underline: #f78166;
       --btn-bg: #21262d;
       --btn-hover-bg: #30363d;
@@ -588,6 +592,7 @@ def build_html(payload: dict) -> str:
     }}
     a {{ color: var(--accent-fg); text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
+    :focus-visible {{ outline: 2px solid var(--accent-fg); outline-offset: 2px; border-radius: 4px; }}
     .ico {{ width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; display: inline-block; vertical-align: text-bottom; }}
     .ico-sm {{ width: 14px; height: 14px; }}
 
@@ -614,7 +619,7 @@ def build_html(payload: dict) -> str:
     .gh-quick-search {{
       position: relative; display: flex; align-items: center;
       background: var(--canvas-default); border: 1px solid var(--border-default); border-radius: 6px;
-      padding: 0 8px 0 10px; height: 32px; width: 230px; transition: border-color 0.15s ease;
+      padding: 0 8px 0 10px; height: 32px; width: 228px; transition: border-color 0.15s ease;
     }}
     .gh-quick-search:focus-within {{ border-color: var(--accent-fg); box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.25); }}
     .gh-quick-search .ico {{ color: var(--fg-muted); margin-right: 8px; }}
@@ -622,6 +627,7 @@ def build_html(payload: dict) -> str:
       border: 0; outline: 0; background: transparent; color: var(--fg-default);
       font-size: 13px; width: 100%; min-width: 0;
     }}
+    .gh-quick-search input:focus-visible {{ outline: none; }}
     .gh-quick-search input::placeholder {{ color: var(--fg-muted); }}
     .kbd-slash {{
       font-family: var(--mono); font-size: 11px; color: var(--fg-muted);
@@ -639,31 +645,29 @@ def build_html(payload: dict) -> str:
     .seg-control button:hover {{ color: var(--fg-default); background: var(--btn-hover-bg); }}
     .seg-control button.active {{ background: var(--accent-emphasis); color: #ffffff; }}
 
-    .gh-star-split {{
-      display: inline-flex; align-items: center; height: 32px; border-radius: 6px;
-      border: 1px solid var(--border-default); background: var(--btn-bg); color: var(--fg-default);
-      font-size: 12px; font-weight: 500; overflow: hidden;
+    .gh-star-btn {{
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px;
+      border-radius: 6px; border: 1px solid var(--border-default); background: var(--btn-bg);
+      color: var(--fg-default); font-size: 12px; font-weight: 500; white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }}
-    .gh-star-split:hover {{ text-decoration: none; border-color: var(--btn-hover-border); background: var(--btn-hover-bg); }}
-    .gh-star-split .s-main {{ display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; height: 100%; }}
-    .gh-star-split .s-main .ico {{ color: #e3b341; }}
-    .gh-star-split .s-count {{
-      display: inline-flex; align-items: center; height: 100%; padding: 0 9px;
-      border-left: 1px solid var(--border-default); background: var(--canvas-subtle);
-      color: var(--fg-default); font-family: var(--mono); font-size: 11px; font-weight: 600;
-    }}
+    .gh-star-btn .ico {{ color: #e3b341; }}
+    .gh-star-btn:hover {{ text-decoration: none; border-color: var(--btn-hover-border); background: var(--btn-hover-bg); }}
 
     /* Underline Nav */
-    .gh-tabs {{ background: var(--canvas-inset); border-bottom: 1px solid var(--border-default); }}
+    .gh-tabs {{ position: relative; background: var(--canvas-inset); border-bottom: 1px solid var(--border-default); }}
     .gh-tabs-inner {{
       max-width: 1280px; margin: 0 auto; padding: 0 24px;
       display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }}
+    .gh-tabs-inner::-webkit-scrollbar {{ display: none; }}
     .gh-tab {{
       display: inline-flex; align-items: center; gap: 7px;
       padding: 10px 12px; font-size: 14px; font-weight: 400; color: var(--fg-default);
       border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer;
       background: transparent; border-top: 0; border-left: 0; border-right: 0; flex-shrink: 0;
+      font-family: var(--sans);
     }}
     .gh-tab .ico {{ color: var(--fg-muted); }}
     .gh-tab:hover {{ text-decoration: none; background: rgba(177, 186, 196, 0.08); border-radius: 6px 6px 0 0; }}
@@ -674,17 +678,63 @@ def build_html(payload: dict) -> str:
       border-radius: 999px; background: rgba(110, 118, 129, 0.35); color: var(--fg-default);
     }}
 
-    /* Main 2-column Layout */
+    @media (max-width: 760px) {{
+      .gh-tabs::after {{
+        content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, var(--canvas-inset));
+      }}
+      .gh-tabs-inner {{ padding-right: 36px; }}
+    }}
+
+    /* Main 2-column Layout (1280px unified) */
     .gh-page {{
       max-width: 1280px; margin: 0 auto; padding: 24px 24px 56px;
       display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 24px; align-items: start;
     }}
     .gh-main {{ min-width: 0; }}
 
-    /* About TechCraft View */
+    /* Pillars Tab View (inside .gh-main — rock-steady 1280px 2-col layout) */
+    .pillars-view {{ display: none; }}
+    .pillars-view.open {{ display: block; }}
+    .pillars-head-box {{
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-subtle);
+      padding: 16px 20px; margin-bottom: 16px;
+    }}
+    .pillars-head-box h1 {{ margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }}
+    .pillars-head-box p {{ margin: 0; font-size: 13.5px; color: var(--fg-muted); }}
+    .pillars-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }}
+    .pillar-card {{
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default);
+      padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      transition: border-color 0.12s ease;
+    }}
+    .pillar-card:hover {{ border-color: #8b949e; }}
+    .pillar-card-head {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }}
+    .pillar-card-title {{ margin: 0; font-size: 15px; font-weight: 600; color: var(--fg-default); display: flex; align-items: center; gap: 8px; line-height: 1.35; }}
+    .pillar-share {{ height: 6px; border-radius: 999px; background: var(--border-muted); overflow: hidden; }}
+    .pillar-share > span {{ display: block; height: 100%; border-radius: 999px; }}
+    .pillar-tagline {{ margin: 0; font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }}
+    .pillar-top-list {{ list-style: none; margin: 0; padding: 8px 10px; background: var(--canvas-subtle); border: 1px solid var(--border-muted); border-radius: 6px; display: grid; gap: 5px; }}
+    .pillar-top-list li {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; font-size: 12px; }}
+    .pillar-top-btn {{
+      border: 0; background: transparent; padding: 0; margin: 0; cursor: pointer;
+      font-family: var(--mono); font-size: 12px; color: var(--accent-fg); text-align: left;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1;
+    }}
+    .pillar-top-btn:hover {{ text-decoration: underline; }}
+    .pillar-top-stars {{ font-family: var(--mono); font-size: 11px; color: var(--fg-muted); flex-shrink: 0; }}
+    .pillar-card-foot {{
+      margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--fg-muted);
+    }}
+    .pillar-comp {{ font-family: var(--mono); font-size: 11.5px; color: var(--fg-muted); }}
+    .pillar-comp a {{ color: var(--accent-fg); }}
+
+    /* About TechCraft View (UNIFIED 1280px flush with header/nav/footer) */
     .about-view {{
       display: none;
-      max-width: 1040px; margin: 0 auto; padding: 24px 24px 56px;
+      max-width: 1280px; margin: 0 auto; padding: 24px 24px 56px;
     }}
     .about-view.open {{ display: block; }}
     .about-hero {{
@@ -698,11 +748,13 @@ def build_html(payload: dict) -> str:
     }}
     .about-hero-info {{ flex: 1 1 260px; min-width: 0; }}
     .about-hero-info h1 {{ margin: 0 0 6px; font-size: 22px; font-weight: 600; line-height: 1.3; }}
-    .about-hero-info p {{ margin: 0 0 12px; color: var(--fg-muted); font-size: 14px; max-width: 720px; }}
+    .about-hero-info p {{ margin: 0 0 12px; color: var(--fg-muted); font-size: 14px; max-width: 780px; }}
+    .about-hero-actions {{ display: flex; flex-wrap: wrap; gap: 8px; }}
     .about-section {{ margin-bottom: 24px; }}
     .about-section-h {{ margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--fg-default); display: flex; align-items: center; gap: 8px; }}
     .about-2col {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }}
     .about-3col {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }}
+    .about-4col {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
     .ab-card {{
       border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default);
       padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
@@ -717,23 +769,53 @@ def build_html(payload: dict) -> str:
     }}
     .ch-card:hover {{ border-color: #8b949e; text-decoration: none; }}
     .ch-head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
-    .ch-name {{ font-size: 14px; font-weight: 600; color: var(--fg-default); }}
+    .ch-name {{ font-size: 14px; font-weight: 600; color: var(--fg-default); display: inline-flex; align-items: center; gap: 6px; }}
     .ch-handle {{ font-family: var(--mono); font-size: 11.5px; color: var(--accent-fg); word-break: break-word; }}
     .ch-desc {{ margin: 0; font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }}
+
+    /* Invalid Repo Notice Banner */
+    .notice-banner {{
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 6px;
+      background: var(--attention-subtle); border: 1px solid var(--attention-border);
+      color: var(--fg-default); font-size: 13px;
+    }}
+    .notice-banner.open {{ display: flex; }}
+    .notice-banner strong {{ font-family: var(--mono); font-size: 12.5px; color: #e3b341; }}
+    .notice-close {{
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--fg-muted); font-size: 17px; line-height: 1; cursor: pointer; flex-shrink: 0;
+    }}
+    .notice-close:hover {{ background: var(--btn-hover-bg); color: var(--fg-default); }}
 
     @media (max-width: 960px) {{
       .gh-page {{ grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }}
       .about-view {{ padding: 14px 16px 40px; }}
-      .gh-quick-search {{ width: 100%; order: 3; }}
+      .gh-quick-search {{ display: none; }}
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
-      .about-3col {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+      .about-3col, .about-4col {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    }}
+    @media (max-width: 680px) {{
+      .pillars-grid {{ grid-template-columns: 1fr; }}
     }}
     @media (max-width: 640px) {{
-      .gh-header-right {{ width: 100%; justify-content: space-between; }}
-      .gh-quick-search {{ width: 100%; order: 1; }}
-      .seg-control {{ order: 2; }}
-      .gh-star-split {{ order: 3; }}
-      .about-2col, .about-3col {{ grid-template-columns: 1fr; }}
+      .gh-header-inner {{ padding: 8px 14px; gap: 8px; }}
+      .gh-header-right {{ width: 100%; justify-content: space-between; gap: 6px; }}
+      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 28px; }}
+      .seg-control {{ height: 28px; }}
+      .seg-control button {{ padding: 0 8px; font-size: 11.5px; }}
+      .gh-crumb {{ font-size: 13px; gap: 5px; }}
+      .gh-logo {{ width: 24px; height: 24px; }}
+      .about-2col, .about-3col, .about-4col {{ grid-template-columns: 1fr; }}
+      .intro-box {{ margin-bottom: 12px; }}
+      .intro-head {{ padding: 7px 12px; }}
+      .intro-body {{ padding: 12px 14px; }}
+      .intro-body h1 {{ font-size: 17px; margin-bottom: 4px; }}
+      .intro-body p {{ font-size: 12.5px; line-height: 1.4; }}
+      .intro-bullets {{ gap: 5px; margin-top: 8px; }}
+      .intro-bullets li {{ font-size: 11px; padding: 1px 7px; }}
+      .repo-box-header {{ padding: 10px 12px; }}
+      .chips {{ margin-top: 8px; gap: 5px; }}
       .spot-body {{ padding: 14px 16px; }}
       .spot-next-step {{ padding: 14px 16px; }}
       .spot-actions .btn {{ flex: 1 1 auto; }}
@@ -749,7 +831,7 @@ def build_html(payload: dict) -> str:
       font-size: 13px; font-weight: 500; line-height: 20px;
       border: 1px solid var(--border-default); background: var(--btn-bg); color: var(--fg-default);
       cursor: pointer; white-space: nowrap; transition: background 0.12s ease, border-color 0.12s ease;
-      max-width: 100%;
+      max-width: 100%; font-family: var(--sans);
     }}
     .btn:hover {{ background: var(--btn-hover-bg); border-color: var(--btn-hover-border); text-decoration: none; }}
     .btn-sm {{ height: 28px; padding: 0 10px; font-size: 12px; }}
@@ -762,7 +844,7 @@ def build_html(payload: dict) -> str:
     }}
     .btn-insider:hover {{ background: rgba(56, 139, 253, 0.22); border-color: #58a6ff; color: #a5d6ff; }}
 
-    /* Spotlight Box (GitHub Box + Markdown Alerts + Next Step CTA) */
+    /* Spotlight Box */
     .spotlight {{
       display: none; margin-bottom: 18px;
       border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default); overflow: hidden;
@@ -800,7 +882,6 @@ def build_html(payload: dict) -> str:
     .md-alert-important {{ border-left-color: var(--attention-fg); }}
     .md-alert-important .md-alert-title {{ color: #e3b341; }}
 
-    /* Upgraded Spotlight Next-Step CTA */
     .spot-next-step {{
       background: var(--canvas-subtle); border-top: 1px solid var(--border-default);
       padding: 16px 20px;
@@ -860,6 +941,7 @@ def build_html(payload: dict) -> str:
       display: inline-flex; align-items: center; gap: 5px;
       height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
       border: 1px solid var(--border-default); background: var(--canvas-default); color: var(--fg-muted); cursor: pointer;
+      font-family: var(--sans);
     }}
     .chip:hover {{ border-color: var(--fg-muted); color: var(--fg-default); }}
     .chip.active {{ background: var(--topic-bg); border-color: rgba(88, 166, 255, 0.55); color: var(--accent-fg); font-weight: 600; }}
@@ -942,7 +1024,7 @@ def build_html(payload: dict) -> str:
     .topic-pill {{
       display: inline-flex; align-items: center; padding: 0 9px; height: 22px; border-radius: 999px;
       background: var(--topic-bg); color: var(--topic-fg); font-size: 11.5px; font-weight: 500;
-      border: 0; cursor: pointer; text-decoration: none;
+      border: 0; cursor: pointer; text-decoration: none; font-family: var(--sans);
     }}
     .topic-pill:hover {{ background: var(--topic-hover-bg); color: #ffffff; text-decoration: none; }}
 
@@ -956,6 +1038,7 @@ def build_html(payload: dict) -> str:
     .lang-item {{
       border: 0; background: transparent; padding: 2px 0; cursor: pointer;
       display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-default); text-align: left; min-width: 0;
+      font-family: var(--sans);
     }}
     .lang-item:hover .lang-name {{ color: var(--accent-fg); }}
     .lang-name {{ white-space: nowrap; }}
@@ -990,7 +1073,7 @@ def build_html(payload: dict) -> str:
   <header class="gh-header">
     <div class="gh-header-inner">
       <div class="gh-crumb">
-        <a href="./" id="brand-home" style="display:inline-flex;align-items:center;gap:8px;">
+        <a href="{hub_url}" id="brand-home" title="TechCraft Engineering Hub" style="display:inline-flex;align-items:center;gap:8px;">
           <img class="gh-logo" src="./assets/techcraft-logo.png" alt="TechCraft" />
           <span>techcraft-official</span>
         </a>
@@ -1008,33 +1091,29 @@ def build_html(payload: dict) -> str:
           <button type="button" id="btn-en" class="active">EN</button>
           <button type="button" id="btn-vi">VI</button>
         </div>
-        <a class="gh-star-split" href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star">
-          <span class="s-main">
-            <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-            <span id="star-label">Star</span>
-          </span>
-          <span class="s-count">{total}</span>
+        <a class="gh-star-btn" href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+          <span id="star-label">Star on GitHub ↗</span>
         </a>
       </div>
     </div>
   </header>
 
   <nav class="gh-tabs" aria-label="Repository navigation">
-    <div class="gh-tabs-inner">
-      <button type="button" class="gh-tab active" id="tab-dir">
+    <div class="gh-tabs-inner" role="tablist">
+      <button type="button" class="gh-tab active" id="tab-dir" role="tab" aria-selected="true" aria-controls="directory-view">
         <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
         <span id="tab-dir-lbl">Directory</span>
         <span class="counter">{total}</span>
       </button>
-      <button type="button" class="gh-tab" id="tab-about">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Z"></path></svg>
-        <span id="tab-about-lbl">About TechCraft</span>
-        <span class="counter">8</span>
-      </button>
-      <button type="button" class="gh-tab" id="tab-pillars">
+      <button type="button" class="gh-tab" id="tab-pillars" role="tab" aria-selected="false" aria-controls="pillars-view">
         <svg class="ico" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5Z"></path></svg>
         <span id="tab-pil-lbl">Pillars</span>
         <span class="counter">{cat_count}</span>
+      </button>
+      <button type="button" class="gh-tab" id="tab-about" role="tab" aria-selected="false" aria-controls="about-view">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Z"></path></svg>
+        <span id="tab-about-lbl">About TechCraft</span>
       </button>
       <a class="gh-tab" href="{GH_ORG_URL}" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
@@ -1047,9 +1126,14 @@ def build_html(payload: dict) -> str:
     </div>
   </nav>
 
-  <!-- DIRECTORY VIEW -->
+  <!-- DIRECTORY + PILLARS VIEW (Unified 1280px 2-col layout) -->
   <main id="directory-view" class="gh-page">
     <div class="gh-main">
+      <div id="invalid-repo-banner" class="notice-banner" role="alert">
+        <span id="invalid-repo-text"></span>
+        <button type="button" class="notice-close" id="invalid-repo-close" aria-label="Dismiss">×</button>
+      </div>
+
       <section id="spotlight" class="spotlight" aria-live="polite"></section>
 
       <section id="intro-box" class="intro-box">
@@ -1074,7 +1158,7 @@ def build_html(payload: dict) -> str:
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
-            <input id="search" class="toolbar-search" type="search" placeholder="Find a repository, Postgres, caching, K8s, RAG..." autocomplete="off" />
+            <input id="search" class="toolbar-search" type="search" placeholder="Find a repository, Postgres, caching, K8s, RAG..." autocomplete="off" aria-label="Search repositories" />
             <select id="level-filter" class="gh-select" aria-label="Filter by level">
               <option value="all">Level: All</option>
               <option value="Foundation">Foundation</option>
@@ -1099,6 +1183,9 @@ def build_html(payload: dict) -> str:
         </div>
         <div id="repo-container" class="repo-list-wrap"></div>
       </section>
+
+      <!-- PILLARS TAB VIEW (?tab=pillars) -->
+      <section id="pillars-view" class="pillars-view" role="tabpanel" aria-labelledby="tab-pillars" aria-live="polite"></section>
     </div>
 
     <aside class="gh-sidebar" aria-label="Repository sidebar">
@@ -1120,11 +1207,11 @@ def build_html(payload: dict) -> str:
         </div>
         <div class="sb-link-row">
           <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
-          <a href="{GH_REPO_URL}#readme" target="_blank" rel="noopener noreferrer">Readme</a>
+          <a href="{GH_REPO_URL}#readme" target="_blank" rel="noopener noreferrer" id="sb-readme-lnk">Readme</a>
         </div>
         <div class="sb-link-row">
           <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.53.53-.001.002-.002.002-.006.006-.016.015-.045.04a3.514 3.514 0 0 1-.686.45A4.492 4.492 0 0 1 13 11c-.88 0-1.556-.22-2.023-.454a3.515 3.515 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L12.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.245.245 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.245.245 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.53.53-.001.002-.002.002-.006.006-.016.015-.045.04a3.517 3.517 0 0 1-.686.45A4.492 4.492 0 0 1 3 11c-.88 0-1.556-.22-2.023-.454a3.512 3.512 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.249.249 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z"></path></svg>
-          <a href="{GH_REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
+          <a href="{GH_REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" id="sb-license-lnk">MIT license</a>
         </div>
         <div class="sb-link-row">
           <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
@@ -1157,8 +1244,8 @@ def build_html(payload: dict) -> str:
     </aside>
   </main>
 
-  <!-- ABOUT TECHCRAFT VIEW (?tab=about) -->
-  <section id="about-view" class="about-view" aria-live="polite"></section>
+  <!-- ABOUT TECHCRAFT VIEW (?tab=about, unified 1280px) -->
+  <section id="about-view" class="about-view" role="tabpanel" aria-labelledby="tab-about" aria-live="polite"></section>
 
   <footer class="gh-footer">
     <div class="gh-footer-left">
@@ -1166,10 +1253,11 @@ def build_html(payload: dict) -> str:
       <span>© 2026 TechCraft · Engineering Education Platform · Truth &gt; Virality</span>
     </div>
     <div class="gh-footer-links">
+      <a href="{hub_url}">TechCraft Hub</a>
       <a href="./?tab=about" id="ft-about-lnk">About TechCraft</a>
-      <a href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer">Source</a>
-      <a href="{GH_REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
-      <a href="{GH_REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      <a href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="ft-src-lnk">Source</a>
+      <a href="{GH_REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="ft-contrib-lnk">Contributing</a>
+      <a href="{GH_REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" id="ft-license-lnk">MIT License</a>
       <a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="{DI_URLS['HOME'][1]}" target="_blank" rel="noopener noreferrer">Dev Insider</a>
@@ -1184,8 +1272,9 @@ def build_html(payload: dict) -> str:
       const payload = JSON.parse(document.getElementById("repos-data").textContent);
       const repos = payload.repos || [];
       const cats = payload.categories || [];
+      const catIds = new Set(cats.map(c => c.id));
       const bySlug = new Map(repos.map(r => [r.slug, r]));
-      const urlParams = new URLSearchParams(window.location.search);
+      const HUB_URL = "{hub_url}";
 
       const CAT_COLORS = {{
         "system-design": "#3178c6",
@@ -1219,6 +1308,26 @@ def build_html(payload: dict) -> str:
           "cs-roadmap-career": "CS & Lộ trình",
           "ai-engineering": "AI & LLMs",
         }},
+      }};
+
+      const CAT_TAGLINES_VI = {{
+        "system-design": "Đánh đổi thiết kế, case study mở rộng hệ thống, ranh giới module và đồng thuận phân tán từ nguyên lý gốc.",
+        "database-caching": "Storage engine, B+Tree, MVCC, vận hành Redis, migration không downtime và chẩn đoán execution plan.",
+        "backend-api-security": "Hợp đồng API, bảo mật OWASP, bản chất networking, graceful shutdown và kiến trúc backend thực chiến.",
+        "reliability-sre-testing": "Post-mortem thực tế, SLO, tracing với OpenTelemetry, playbook trực sự cố và kiểm thử giá trị cao.",
+        "devops-cloud-linux": "Bảo mật container, bản chất Kubernetes, Terraform an toàn, nhân Linux và làm chủ công cụ CLI.",
+        "clean-code-internals": "Kỷ luật code review, design pattern thực dụng, runtime ngôn ngữ và kỹ nghệ frontend/systems.",
+        "cs-roadmap-career": "Khoa học máy tính cốt lõi, bài lab tự xây từ đầu, paper kinh điển, lộ trình học và tư duy leadership.",
+        "ai-engineering": "Prompt có cấu trúc, đánh giá RAG, công cụ MCP, bản chất transformer và workflow lập trình spec-driven với AI.",
+      }};
+
+      const TC_BY_KEY = {{
+        "roadmap": ["backend-engineering-roadmap", "{GH_ORG_URL}/backend-engineering-roadmap"],
+        "database": ["database-internals", "{GH_ORG_URL}/database-internals"],
+        "sysdesign": ["system-design-visualized", "{GH_ORG_URL}/system-design-visualized"],
+        "incidents": ["production-incident-handbook", "{GH_ORG_URL}/production-incident-handbook"],
+        "distributed": ["distributed-systems-patterns", "{GH_ORG_URL}/distributed-systems-patterns"],
+        "cheatsheets": ["engineering-cheatsheets", "{GH_ORG_URL}/engineering-cheatsheets"],
       }};
 
       const DI_LABELS = {{
@@ -1321,20 +1430,24 @@ def build_html(payload: dict) -> str:
       const ICO_NOTE = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>`;
       const ICO_IMP = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>`;
 
-      let lang = (urlParams.get("lang") || "en").toLowerCase() === "vi" ? "vi" : "en";
-      let activeTab = (urlParams.get("tab") || "").toLowerCase() === "about" ? "about" : "directory";
+      let lang = "en";
+      let activeTab = "directory";
       let activeCat = "all";
       let activeLevel = "all";
       let sortBy = "curated";
       let viewMode = "list";
       let query = "";
-      let activeSlug = urlParams.get("repo") || "";
+      let activeSlug = "";
+      let invalidSlug = "";
       let visibleLimit = 20;
 
       const UI = {{
         en: {{
+          docTitleDefault: `techcraft-official/awesome-engineering: {total} Curated GitHub Repos for Production Engineers`,
+          docTitlePillars: `{cat_count} Engineering Pillars | TechCraft Awesome Engineering`,
+          docTitleAbout: `About TechCraft — Ecosystem & Official Channels`,
           topSearchPh: "Type / to search",
-          starLabel: "Star",
+          starLabel: "Star on GitHub ↗",
           tabDir: "Directory",
           tabAbout: "About TechCraft",
           tabPil: "Pillars",
@@ -1346,7 +1459,7 @@ def build_html(payload: dict) -> str:
           p2: 'Exact "Start Here" path',
           p3: "Production trade-offs > hype",
           p4: "Updated " + payload.updated_at,
-          searchPh: "Find a repository, Postgres, caching, K8s, RAG...",
+          searchPh: "Find a repo, Postgres, caching, K8s, RAG...",
           allLevels: "Level: All",
           sortCurated: "Sort: Curated",
           sortStars: "Sort: Most stars",
@@ -1374,8 +1487,17 @@ def build_html(payload: dict) -> str:
           nextAbout: "About TechCraft & all 8 channels →",
           copied: "Share link copied!",
           empty: "No repositories matched your filter. Try clearing the search or selecting another pillar.",
+          invalidRepo: (slug) => `Repository <strong>${{esc(slug)}}</strong> was not found in this directory. Showing all {total} repositories below.`,
+          pilTitle: `{cat_count} Engineering Pillars`,
+          pilDesc: `Explore {total} curated repositories grouped by production domain. Open any standout repo directly or filter the full directory by pillar.`,
+          pilRepos: (n) => `${{n}} repos`,
+          pilFilterBtn: (n) => `Filter ${{n}} repos →`,
+          pilTopLabel: "Top starred in this pillar",
+          pilCompanion: "Companion:",
           sbAbout: "About",
           sbAboutD: `A production-first curated directory of {total} high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers.`,
+          sbReadme: "Readme",
+          sbLicense: "MIT license",
           sbCount: `{total} curated repositories`,
           sbContrib: "Contributing guidelines",
           sbPillars: "Pillars",
@@ -1383,9 +1505,13 @@ def build_html(payload: dict) -> str:
           sbEco: "Deep-Dive Ecosystem",
           sbOpenAbout: "Explore About TechCraft →",
           ftAbout: "About TechCraft",
+          ftSrc: "Source",
+          ftContrib: "Contributing",
+          ftLicense: "MIT License",
           abTitle: "TechCraft — Engineering Education Platform",
           abDesc: "Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.",
           abBack: "← Browse 101 Curated Repos",
+          abHubCta: "TechCraft Hub (techcraft-official.github.io) ↗",
           abDiH: "TechCraft Dev Insider",
           abDiBadge: "Patreon",
           abDiD: "Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.",
@@ -1395,28 +1521,32 @@ def build_html(payload: dict) -> str:
           abUdD: "Complete end-to-end video tracks moving cleanly from foundational internals to production decisions — with free preview lessons at the start of each course.",
           abCoreH: "6 Core Open-Source Repositories (Vietnamese)",
           abChH: "Official Channels — Follow TechCraft Everywhere",
+          abRepoLang: "Vietnamese",
         }},
         vi: {{
+          docTitleDefault: `techcraft-official/awesome-engineering: {total} Repo Đáng Đọc Cho Production Engineer`,
+          docTitlePillars: `{cat_count} Trụ cột Kỹ thuật | TechCraft Awesome Engineering`,
+          docTitleAbout: `Về TechCraft — Hệ sinh thái & 8 Kênh chính thức`,
           topSearchPh: "Nhấn / để tìm nhanh",
-          starLabel: "Star",
+          starLabel: "Star trên GitHub ↗",
           tabDir: "Danh bạ",
           tabAbout: "Về TechCraft",
           tabPil: "Trụ cột",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
           heroTitle: `{total} Repo Đáng Đọc Cho Production Engineer`,
-          heroDesc: `Thay vì lưu hàng chục repo rồi không biết mở tab nào, mỗi mục ở đây đều chỉ sẵn <strong>mục nên đọc trước</strong>, góc nhìn thực chiến và tình huống Production của TechCraft.`,
+          heroDesc: `Thay vì lưu hàng chục repo rồi không biết mở tab nào, mỗi mục đều chỉ sẵn <strong>mục nên đọc trước</strong>, góc nhìn thực chiến và tình huống Production của TechCraft.`,
           p1: "Tuyển chọn, không nhồi link",
           p2: "Chỉ rõ mục đọc đầu tiên",
           p3: "Trade-off thực tế > trào lưu",
           p4: "Cập nhật " + payload.updated_at,
-          searchPh: "Tìm repo, Postgres, caching, K8s, RAG (có/không dấu)...",
+          searchPh: "Tìm repo, Postgres, K8s, RAG...",
           allLevels: "Mức độ: Tất cả",
           sortCurated: "Sắp xếp: Tuyển chọn",
           sortStars: "Sắp xếp: Nhiều sao",
           sortAlpha: "Sắp xếp: A–Z",
-          viewList: "List",
-          viewCards: "Cards",
+          viewList: "Danh sách",
+          viewCards: "Thẻ",
           allChip: "Tất cả",
           showing: (shown, totalFiltered, totalAll) => shown < totalFiltered ? `Đang hiển thị ${{shown}} / ${{totalFiltered}} repo` : `${{totalFiltered}} / ${{totalAll}} repo`,
           showMore: (n) => `Xem thêm ${{n}} repo`,
@@ -1438,8 +1568,17 @@ def build_html(payload: dict) -> str:
           nextAbout: "Về TechCraft & 8 kênh chính thức →",
           copied: "Đã sao chép link chia sẻ!",
           empty: "Không tìm thấy repo phù hợp. Thử xóa từ khóa hoặc chọn trụ cột khác.",
+          invalidRepo: (slug) => `Không tìm thấy repo <strong>${{esc(slug)}}</strong> trong danh bạ. Đang hiển thị toàn bộ {total} repo bên dưới.`,
+          pilTitle: `{cat_count} Trụ cột Kỹ thuật`,
+          pilDesc: `Khám phá {total} repo tuyển chọn theo từng miền Production. Mở nhanh repo nổi bật hoặc bấm lọc danh bạ theo đúng trụ cột.`,
+          pilRepos: (n) => `${{n}} repo`,
+          pilFilterBtn: (n) => `Lọc ${{n}} repo →`,
+          pilTopLabel: "Nhiều sao nhất trong trụ cột",
+          pilCompanion: "Repo gốc:",
           sbAbout: "Giới thiệu",
           sbAboutD: `Danh bạ tuyển chọn theo góc nhìn Production gồm {total} GitHub repo chất lượng cao cho Backend, System Design, Database Internals, SRE, DevOps & AI Engineer.`,
+          sbReadme: "Tài liệu README",
+          sbLicense: "Giấy phép MIT",
           sbCount: `{total} repo đã tuyển chọn`,
           sbContrib: "Hướng dẫn đóng góp",
           sbPillars: "8 Trụ cột",
@@ -1447,9 +1586,13 @@ def build_html(payload: dict) -> str:
           sbEco: "Hệ sinh thái đào sâu",
           sbOpenAbout: "Xem trang Về TechCraft →",
           ftAbout: "Về TechCraft",
+          ftSrc: "Mã nguồn",
+          ftContrib: "Đóng góp",
+          ftLicense: "Giấy phép MIT",
           abTitle: "TechCraft — Engineering Education Platform",
           abDesc: "Nền tảng giáo dục kỹ thuật phần mềm giúp Developer hiểu bản chất bên dưới, nhìn rõ đánh đổi (trade-off) và xử lý bài toán Production một cách có căn cứ.",
           abBack: "← Quay lại danh bạ 101 repo",
+          abHubCta: "TechCraft Hub (techcraft-official.github.io) ↗",
           abDiH: "TechCraft Dev Insider",
           abDiBadge: "Patreon",
           abDiD: "Chuỗi bài chuyên sâu 20–41 phần/series kết hợp bài phân tích dài, sơ đồ minh họa, Audio/Video và bài thực hành Production có lời giải đối chiếu. Các series cốt lõi mở đọc thử miễn phí P01–P05.",
@@ -1459,6 +1602,7 @@ def build_html(payload: dict) -> str:
           abUdD: "Lộ trình video đóng gói từ cơ chế nền tảng tới quyết định kiến trúc & vận hành Production — có sẵn bài xem trước miễn phí ở đầu mỗi khóa.",
           abCoreH: "6 Repository Mã Nguồn Mở của TechCraft",
           abChH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
+          abRepoLang: "Tiếng Việt",
         }},
       }};
 
@@ -1475,30 +1619,115 @@ def build_html(payload: dict) -> str:
         setTimeout(() => t.classList.remove("show"), 1800);
       }}
 
-      function syncUrl() {{
+      function readStateFromUrl() {{
         const p = new URLSearchParams(window.location.search);
-        if (activeTab === "about") {{
-          p.set("tab", "about");
-          p.delete("repo");
+        lang = (p.get("lang") || "en").toLowerCase() === "vi" ? "vi" : "en";
+        const tabRaw = (p.get("tab") || "").toLowerCase();
+        if (tabRaw === "about" || tabRaw === "pillars") {{
+          activeTab = tabRaw;
         }} else {{
-          p.delete("tab");
-          if (activeSlug) p.set("repo", activeSlug); else p.delete("repo");
+          activeTab = "directory";
         }}
-        if (lang === "vi") p.set("lang", "vi"); else p.delete("lang");
-        const qs = p.toString();
-        history.replaceState(null, "", qs ? `?${{qs}}` : window.location.pathname);
+        const catRaw = p.get("cat") || "all";
+        activeCat = catIds.has(catRaw) ? catRaw : "all";
+        const repoRaw = p.get("repo") || "";
+        if (activeTab === "directory" && repoRaw) {{
+          if (bySlug.has(repoRaw)) {{
+            activeSlug = repoRaw;
+            invalidSlug = "";
+          }} else {{
+            activeSlug = "";
+            invalidSlug = repoRaw;
+          }}
+        }} else {{
+          activeSlug = "";
+          invalidSlug = "";
+        }}
       }}
 
-      function switchTab(tab) {{
-        activeTab = tab;
-        const isAbout = tab === "about";
-        el("tab-dir").classList.toggle("active", !isAbout);
+      function buildUrlString() {{
+        const p = new URLSearchParams();
+        if (activeTab === "about") {{
+          p.set("tab", "about");
+        }} else if (activeTab === "pillars") {{
+          p.set("tab", "pillars");
+        }} else {{
+          if (activeSlug) p.set("repo", activeSlug);
+          if (activeCat !== "all") p.set("cat", activeCat);
+        }}
+        if (lang === "vi") p.set("lang", "vi");
+        const qs = p.toString();
+        return qs ? `${{window.location.pathname}}?${{qs}}` : window.location.pathname;
+      }}
+
+      function syncUrl(push = false) {{
+        const target = buildUrlString();
+        const current = window.location.pathname + window.location.search;
+        if (push && target !== current) {{
+          history.pushState(null, "", target);
+        }} else if (target !== current) {{
+          history.replaceState(null, "", target);
+        }}
+      }}
+
+      function updateDocTitle() {{
+        const t = UI[lang];
+        if (activeTab === "about") {{
+          document.title = t.docTitleAbout;
+        }} else if (activeTab === "pillars") {{
+          document.title = t.docTitlePillars;
+        }} else if (activeSlug && bySlug.has(activeSlug)) {{
+          const r = bySlug.get(activeSlug);
+          const ttl = lang === "vi" ? r.title_vi : r.title_en;
+          document.title = `${{r.repository}} — ${{ttl}} | TechCraft Awesome Engineering`;
+        }} else {{
+          document.title = t.docTitleDefault;
+        }}
+      }}
+
+      function syncTabUI() {{
+        const isDir = activeTab === "directory";
+        const isPil = activeTab === "pillars";
+        const isAbout = activeTab === "about";
+
+        el("tab-dir").classList.toggle("active", isDir);
+        el("tab-dir").setAttribute("aria-selected", String(isDir));
+        el("tab-pillars").classList.toggle("active", isPil);
+        el("tab-pillars").setAttribute("aria-selected", String(isPil));
         el("tab-about").classList.toggle("active", isAbout);
+        el("tab-about").setAttribute("aria-selected", String(isAbout));
+
         el("directory-view").style.display = isAbout ? "none" : "";
         el("about-view").classList.toggle("open", isAbout);
-        if (isAbout) renderAbout();
-        syncUrl();
-        window.scrollTo({{ top: 0, behavior: "smooth" }});
+        el("pillars-view").classList.toggle("open", isPil);
+        el("directory-section").style.display = isDir ? "" : "none";
+
+        if (isPil) {{
+          el("spotlight").classList.remove("open");
+          el("intro-box").style.display = "none";
+          el("invalid-repo-banner").classList.remove("open");
+          renderPillars();
+        }} else if (isAbout) {{
+          renderAbout();
+        }} else {{
+          renderInvalidBanner();
+          renderSpotlight();
+        }}
+      }}
+
+      function switchTab(tab, push = true, opts = {{}}) {{
+        activeTab = tab;
+        if (tab === "about" || tab === "pillars") {{
+          activeSlug = "";
+          invalidSlug = "";
+        }} else if (!opts.preserveSlug) {{
+          activeSlug = "";
+          invalidSlug = "";
+        }}
+        syncTabUI();
+        updateDocTitle();
+        syncUrl(push);
+        if (!opts.noScroll) window.scrollTo({{ top: 0, behavior: "smooth" }});
       }}
 
       function syncSearchInputs(val) {{
@@ -1506,13 +1735,30 @@ def build_html(payload: dict) -> str:
         visibleLimit = 20;
         if (el("search").value !== val) el("search").value = val;
         if (el("top-search").value !== val) el("top-search").value = val;
-        if (activeTab === "about" && val.trim()) switchTab("directory");
+        if (activeTab !== "directory" && val.trim()) {{
+          switchTab("directory", true, {{ noScroll: true }});
+        }}
         renderList();
+      }}
+
+      function renderInvalidBanner() {{
+        const banner = el("invalid-repo-banner");
+        if (activeTab !== "directory" || !invalidSlug) {{
+          banner.classList.remove("open");
+          return;
+        }}
+        el("invalid-repo-text").innerHTML = UI[lang].invalidRepo(invalidSlug);
+        banner.classList.add("open");
       }}
 
       function renderSpotlight() {{
         const box = el("spotlight");
         const intro = el("intro-box");
+        if (activeTab !== "directory") {{
+          box.classList.remove("open");
+          box.innerHTML = "";
+          return;
+        }}
         const r = bySlug.get(activeSlug);
         if (!r) {{
           box.classList.remove("open");
@@ -1583,8 +1829,14 @@ def build_html(payload: dict) -> str:
           </div>
         `;
         box.classList.add("open");
-        el("spot-close").addEventListener("click", () => {{ activeSlug = ""; renderSpotlight(); syncUrl(); }});
-        el("spot-about-lnk").addEventListener("click", () => switchTab("about"));
+        el("spot-close").addEventListener("click", () => {{
+          activeSlug = "";
+          invalidSlug = "";
+          renderSpotlight();
+          updateDocTitle();
+          syncUrl(true);
+        }});
+        el("spot-about-lnk").addEventListener("click", () => switchTab("about", true));
         el("spot-copy").addEventListener("click", () => {{
           if (navigator.clipboard && navigator.clipboard.writeText) {{
             navigator.clipboard.writeText(shareUrl).then(() => showToast(t.copied)).catch(() => showToast(shareUrl));
@@ -1612,6 +1864,7 @@ def build_html(payload: dict) -> str:
             visibleLimit = 20;
             renderChipsAndSidebar();
             renderList();
+            syncUrl(true);
           }});
         }});
 
@@ -1633,10 +1886,8 @@ def build_html(payload: dict) -> str:
         el("lang-bar").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectCat(btn.dataset.cat)));
         el("lang-legend").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectCat(btn.dataset.cat)));
 
-        // Sidebar Core Repos
         el("sb-core-repos").innerHTML = CORE_REPOS.map(cr => `<li><a href="${{esc(cr.url)}}" target="_blank" rel="noopener noreferrer">${{ICO_REPO}}<span>${{esc(cr.name)}}</span></a></li>`).join("");
 
-        // Sidebar Deep-Dive Ecosystem (bilingual!)
         const ecoLinks = [
           ["{DI_URLS['HOME'][1]}", diText("{DI_URLS['HOME'][1]}", "")],
           ["{DI_URLS['BE'][1]}", diText("{DI_URLS['BE'][1]}", "")],
@@ -1648,11 +1899,19 @@ def build_html(payload: dict) -> str:
         el("sb-eco-links").innerHTML = ecoLinks.map(([u, lbl]) => `<div class="sb-link-row"><a href="${{esc(u)}}" target="_blank" rel="noopener noreferrer">${{esc(lbl)}}</a></div>`).join("");
       }}
 
-      function selectCat(catId) {{
-        activeCat = (activeCat === catId ? "all" : catId);
+      function selectCat(catId, forceSet = false) {{
+        activeCat = forceSet ? catId : (activeCat === catId ? "all" : catId);
         visibleLimit = 20;
+        activeSlug = "";
+        invalidSlug = "";
+        if (activeTab !== "directory") {{
+          activeTab = "directory";
+          syncTabUI();
+        }}
         renderChipsAndSidebar();
         renderList();
+        updateDocTitle();
+        syncUrl(true);
         el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }});
       }}
 
@@ -1675,10 +1934,75 @@ def build_html(payload: dict) -> str:
 
       function openRepoSpotlight(slug) {{
         activeSlug = slug;
-        if (activeTab !== "directory") switchTab("directory");
-        renderSpotlight();
-        syncUrl();
+        invalidSlug = "";
+        if (activeTab !== "directory") {{
+          activeTab = "directory";
+          syncTabUI();
+        }} else {{
+          renderSpotlight();
+        }}
+        updateDocTitle();
+        syncUrl(true);
         window.scrollTo({{ top: 0, behavior: "smooth" }});
+      }}
+
+      function renderPillars() {{
+        const t = UI[lang];
+        const byCat = {{}};
+        cats.forEach(c => byCat[c.id] = []);
+        repos.forEach(r => {{
+          if (byCat[r.category_id]) byCat[r.category_id].push(r);
+        }});
+
+        const cardsHtml = cats.map(c => {{
+          const list = byCat[c.id] || [];
+          const cnt = list.length;
+          const pct = (cnt / repos.length * 100).toFixed(1);
+          const col = CAT_COLORS[c.id] || "#58a6ff";
+          const name = lang === "vi" ? c.name_vi : c.name_en;
+          const tagline = lang === "vi" ? (CAT_TAGLINES_VI[c.id] || c.tagline_en) : c.tagline_en;
+          const top3 = [...list].sort((a, b) => (b.stars_num || 0) - (a.stars_num || 0)).slice(0, 3);
+          const tcPair = TC_BY_KEY[c.tc_key] || TC_BY_KEY.roadmap;
+
+          return `
+            <article class="pillar-card">
+              <div class="pillar-card-head">
+                <h2 class="pillar-card-title"><span class="pdot-lg" style="background:${{col}}"></span><span>${{esc(name)}}</span></h2>
+                <span class="label-pill">${{esc(t.pilRepos(cnt))}}</span>
+              </div>
+              <div class="pillar-share" title="${{pct}}%">
+                <span style="width:${{Math.max(4, Number(pct))}}%;background:${{col}};"></span>
+              </div>
+              <p class="pillar-tagline">${{esc(tagline)}}</p>
+              <ul class="pillar-top-list" aria-label="${{esc(t.pilTopLabel)}}">
+                ${{top3.map(r => `
+                  <li>
+                    <button type="button" class="pillar-top-btn" data-open="${{esc(r.slug)}}">${{esc(r.repository)}}</button>
+                    <span class="pillar-top-stars">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
+                  </li>
+                `).join("")}}
+              </ul>
+              <div class="pillar-card-foot">
+                <span class="pillar-comp">${{esc(t.pilCompanion)}} <a href="${{esc(tcPair[1])}}" target="_blank" rel="noopener noreferrer">${{esc(tcPair[0])}}</a></span>
+                <button type="button" class="btn btn-sm" data-filter-cat="${{esc(c.id)}}">${{esc(t.pilFilterBtn(cnt))}}</button>
+              </div>
+            </article>
+          `;
+        }}).join("");
+
+        el("pillars-view").innerHTML = `
+          <div class="pillars-head-box">
+            <h1>${{esc(t.pilTitle)}}</h1>
+            <p>${{esc(t.pilDesc)}}</p>
+          </div>
+          <div class="pillars-grid">${{cardsHtml}}</div>
+        `;
+        el("pillars-view").querySelectorAll("button[data-open]").forEach(btn => {{
+          btn.addEventListener("click", () => openRepoSpotlight(btn.dataset.open));
+        }});
+        el("pillars-view").querySelectorAll("button[data-filter-cat]").forEach(btn => {{
+          btn.addEventListener("click", () => selectCat(btn.dataset.filterCat, true));
+        }});
       }}
 
       function renderList() {{
@@ -1798,7 +2122,10 @@ def build_html(payload: dict) -> str:
                   <li>Production &gt; Theory</li>
                   <li>Long-term Thinking &gt; Short-term Trends</li>
                 </ul>
-                <button type="button" class="btn btn-sm" id="ab-back-btn">${{esc(t.abBack)}}</button>
+                <div class="about-hero-actions">
+                  <button type="button" class="btn btn-sm btn-primary" id="ab-back-btn">${{esc(t.abBack)}}</button>
+                  <a class="btn btn-sm" href="${{HUB_URL}}${{lang === "vi" ? "?lang=vi" : ""}}">${{esc(t.abHubCta)}}</a>
+                </div>
               </div>
             </div>
           </div>
@@ -1825,7 +2152,7 @@ def build_html(payload: dict) -> str:
 
           <div class="about-section">
             <h2 class="about-section-h">${{ICO_REPO}} ${{esc(t.abCoreH)}}</h2>
-            <div class="about-2col">
+            <div class="about-3col">
               ${{CORE_REPOS.map(cr => `
                 <article class="pin-card">
                   <div class="pin-card-head">
@@ -1835,7 +2162,7 @@ def build_html(payload: dict) -> str:
                   <p class="repo-desc">${{esc(lang === "vi" ? cr.vi : cr.en)}}</p>
                   <div class="repo-meta-line">
                     <span class="repo-meta-item"><span class="pdot-lg" style="background:${{cr.color}}"></span>MIT</span>
-                    <span class="repo-meta-item">Vietnamese</span>
+                    <span class="repo-meta-item">${{esc(t.abRepoLang)}}</span>
                   </div>
                 </article>
               `).join("")}}
@@ -1844,11 +2171,11 @@ def build_html(payload: dict) -> str:
 
           <div class="about-section">
             <h2 class="about-section-h">${{esc(t.abChH)}}</h2>
-            <div class="about-3col">
+            <div class="about-4col">
               ${{CHANNELS.map(ch => `
                 <a class="ch-card" href="${{esc(ch.url)}}" target="_blank" rel="noopener noreferrer">
                   <div class="ch-head">
-                    <span class="ch-name"><span class="pdot-lg" style="background:${{ch.color}};margin-right:6px;"></span>${{esc(ch.name)}}</span>
+                    <span class="ch-name"><span class="pdot-lg" style="background:${{ch.color}}"></span>${{esc(ch.name)}}</span>
                     <span style="color:var(--fg-muted);font-size:12px;">↗</span>
                   </div>
                   <span class="ch-handle">${{esc(ch.handle)}}</span>
@@ -1858,7 +2185,7 @@ def build_html(payload: dict) -> str:
             </div>
           </div>
         `;
-        el("ab-back-btn").addEventListener("click", () => switchTab("directory"));
+        el("ab-back-btn").addEventListener("click", () => switchTab("directory", true));
       }}
 
       function applyLang() {{
@@ -1889,6 +2216,8 @@ def build_html(payload: dict) -> str:
         el("propose-link").textContent = t.propose;
         el("sb-about-h").textContent = t.sbAbout;
         el("sb-about-d").textContent = t.sbAboutD;
+        el("sb-readme-lnk").textContent = t.sbReadme;
+        el("sb-license-lnk").textContent = t.sbLicense;
         el("sb-count-txt").textContent = t.sbCount;
         el("sb-contrib-lnk").textContent = t.sbContrib;
         el("sb-pillars-h").textContent = t.sbPillars;
@@ -1896,14 +2225,17 @@ def build_html(payload: dict) -> str:
         el("sb-eco-h").textContent = t.sbEco;
         el("sb-open-about").textContent = t.sbOpenAbout;
         el("ft-about-lnk").textContent = t.ftAbout;
+        el("ft-src-lnk").textContent = t.ftSrc;
+        el("ft-contrib-lnk").textContent = t.ftContrib;
+        el("ft-license-lnk").textContent = t.ftLicense;
         renderChipsAndSidebar();
-        renderSpotlight();
         renderList();
-        if (activeTab === "about") renderAbout();
+        syncTabUI();
+        updateDocTitle();
       }}
 
-      el("btn-en").addEventListener("click", () => {{ lang = "en"; applyLang(); syncUrl(); }});
-      el("btn-vi").addEventListener("click", () => {{ lang = "vi"; applyLang(); syncUrl(); }});
+      el("btn-en").addEventListener("click", () => {{ lang = "en"; applyLang(); syncUrl(true); }});
+      el("btn-vi").addEventListener("click", () => {{ lang = "vi"; applyLang(); syncUrl(true); }});
       el("search").addEventListener("input", (e) => syncSearchInputs(e.target.value));
       el("top-search").addEventListener("input", (e) => syncSearchInputs(e.target.value));
       el("level-filter").addEventListener("change", (e) => {{ activeLevel = e.target.value; visibleLimit = 20; renderList(); }});
@@ -1920,54 +2252,142 @@ def build_html(payload: dict) -> str:
         el("view-list").classList.remove("active");
         renderList();
       }});
-      el("tab-dir").addEventListener("click", () => switchTab("directory"));
-      el("tab-about").addEventListener("click", () => switchTab("about"));
-      el("sb-open-about").addEventListener("click", () => switchTab("about"));
-      el("ft-about-lnk").addEventListener("click", (e) => {{ e.preventDefault(); switchTab("about"); }});
-      el("tab-pillars").addEventListener("click", () => {{
-        if (activeTab !== "directory") switchTab("directory");
-        setTimeout(() => el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }}), 60);
+      el("invalid-repo-close").addEventListener("click", () => {{
+        invalidSlug = "";
+        el("invalid-repo-banner").classList.remove("open");
+        syncUrl(false);
       }});
+      el("tab-dir").addEventListener("click", () => switchTab("directory", true));
+      el("tab-pillars").addEventListener("click", () => switchTab("pillars", true));
+      el("tab-about").addEventListener("click", () => switchTab("about", true));
+      el("sb-open-about").addEventListener("click", () => switchTab("about", true));
+      el("ft-about-lnk").addEventListener("click", (e) => {{ e.preventDefault(); switchTab("about", true); }});
+
       el("sb-topics").querySelectorAll(".topic-pill").forEach(btn => {{
         btn.addEventListener("click", () => {{
           syncSearchInputs(btn.dataset.q || "");
           el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }});
         }});
       }});
-      const resetHome = (e) => {{
+
+      el("crumb-repo").addEventListener("click", (e) => {{
         e.preventDefault();
         activeTab = "directory";
-        activeSlug = ""; activeCat = "all"; activeLevel = "all"; visibleLimit = 20; el("level-filter").value = "all";
-        el("tab-dir").classList.add("active");
-        el("tab-about").classList.remove("active");
-        el("directory-view").style.display = "";
-        el("about-view").classList.remove("open");
+        activeSlug = "";
+        invalidSlug = "";
+        activeCat = "all";
+        activeLevel = "all";
+        visibleLimit = 20;
+        el("level-filter").value = "all";
         syncSearchInputs("");
-        renderChipsAndSidebar(); renderSpotlight(); syncUrl();
-      }};
-      el("brand-home").addEventListener("click", resetHome);
-      el("crumb-repo").addEventListener("click", resetHome);
+        renderChipsAndSidebar();
+        syncTabUI();
+        updateDocTitle();
+        syncUrl(true);
+        window.scrollTo({{ top: 0, behavior: "smooth" }});
+      }});
 
       document.addEventListener("keydown", (e) => {{
         if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {{
           e.preventDefault();
-          el("top-search").focus();
+          const topSearch = el("top-search");
+          if (topSearch.offsetParent !== null) {{
+            topSearch.focus();
+          }} else {{
+            if (activeTab !== "directory") switchTab("directory", true, {{ noScroll: true }});
+            el("search").focus();
+          }}
         }}
       }});
 
+      window.addEventListener("popstate", () => {{
+        readStateFromUrl();
+        applyLang();
+      }});
+
+      readStateFromUrl();
       applyLang();
-      if (activeTab === "about") {{
-        el("tab-dir").classList.remove("active");
-        el("tab-about").classList.add("active");
-        el("directory-view").style.display = "none";
-        el("about-view").classList.add("open");
-        renderAbout();
-      }}
     }})();
   </script>
 </body>
 </html>
 """
+
+
+def build_404_html(payload: dict) -> str:
+    total = payload["total_repos"]
+    hub_url = "https://techcraft-official.github.io/"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — techcraft-official/awesome-engineering</title>
+  <link rel="icon" type="image/png" href="{SITE_URL}assets/techcraft-logo.png" />
+  <style>
+    :root {{
+      --canvas-inset: #010409;
+      --canvas-default: #0d1117;
+      --canvas-subtle: #161b22;
+      --border-default: #30363d;
+      --fg-default: #e6edf3;
+      --fg-muted: #8b949e;
+      --accent-fg: #58a6ff;
+      --success-emphasis: #238636;
+      --success-emphasis-hover: #2ea043;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; background: var(--canvas-default); color: var(--fg-default); font-family: var(--sans);
+    }}
+    .card {{
+      width: 100%; max-width: 560px; border: 1px solid var(--border-default); border-radius: 6px;
+      background: var(--canvas-subtle); overflow: hidden;
+    }}
+    .head {{
+      padding: 12px 18px; background: var(--canvas-inset); border-bottom: 1px solid var(--border-default);
+      display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--fg-muted);
+    }}
+    .head img {{ width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--border-default); }}
+    .body {{ padding: 28px 24px; }}
+    .code {{ font-family: var(--mono); font-size: 40px; font-weight: 700; color: var(--fg-muted); line-height: 1; margin: 0 0 10px; }}
+    h1 {{ margin: 0 0 8px; font-size: 20px; font-weight: 600; }}
+    p {{ margin: 0 0 20px; font-size: 14px; color: var(--fg-muted); line-height: 1.5; }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 10px; }}
+    .btn {{
+      display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 14px;
+      border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none;
+      border: 1px solid var(--border-default); background: #21262d; color: var(--fg-default);
+    }}
+    .btn:hover {{ background: #30363d; border-color: #8b949e; }}
+    .btn-primary {{ background: var(--success-emphasis); border-color: rgba(240,246,252,0.1); color: #fff; font-weight: 600; }}
+    .btn-primary:hover {{ background: var(--success-emphasis-hover); }}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="head">
+      <img src="{SITE_URL}assets/techcraft-logo.png" alt="TechCraft" />
+      <span>techcraft-official / awesome-engineering</span>
+    </div>
+    <div class="body">
+      <p class="code">404</p>
+      <h1>This page doesn&apos;t exist</h1>
+      <p>The link may be outdated or mistyped. Head back to the curated directory of {total} engineering repositories or explore the main TechCraft Hub.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{SITE_URL}">← Back to Directory ({total} Repos)</a>
+        <a class="btn" href="{hub_url}">TechCraft Hub</a>
+        <a class="btn" href="{GH_ORG_URL}">GitHub Org ↗</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+"""
+
 
 def build_comment_links_md(payload: dict) -> str:
     repos = payload["repos"]
@@ -2012,6 +2432,8 @@ def main():
     README_PATH.write_text(build_readme(payload), encoding="utf-8", newline="\n")
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     HTML_PATH.write_text(build_html(payload), encoding="utf-8", newline="\n")
+    NOTFOUND_PATH = DOCS_DIR / "404.html"
+    NOTFOUND_PATH.write_text(build_404_html(payload), encoding="utf-8", newline="\n")
     NOJEKYLL_PATH.write_text("", encoding="utf-8")
 
     # Local comment helper saved OUTSIDE awesome-engineering repo (never pushed publicly)
@@ -2020,6 +2442,7 @@ def main():
 
     print(f"BUILT README.md ({README_PATH.stat().st_size} bytes)")
     print(f"BUILT docs/index.html ({HTML_PATH.stat().st_size} bytes)")
+    print(f"BUILT docs/404.html ({NOTFOUND_PATH.stat().st_size} bytes)")
     print(f"BUILT local AWESOME_COMMENT_LINKS.md ({comment_md.stat().st_size} bytes)")
 
 if __name__ == "__main__":
