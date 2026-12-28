@@ -30,9 +30,11 @@ SITE_URL = "https://techcraft-official.github.io/awesome-engineering/"
 GH_REPO_URL = "https://github.com/techcraft-official/awesome-engineering"
 GH_ORG_URL = "https://github.com/techcraft-official"
 
+DI_CTA_URL = "https://dub.sh/cta-insider"
+
 DI_URLS = {
-    "HOME": ("TechCraft Dev Insider (Free P01–P05 previews)", "https://www.patreon.com/cw/techcraft_official?source=github"),
-    "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2114789?view=expanded&source=github"),
+    "HOME": ("TechCraft Dev Insider (Free P01–P05 previews)", DI_CTA_URL),
+    "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", DI_CTA_URL),
     "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2115129?view=expanded&source=github"),
     "PDD":  ("Production Database Design (Dev Insider · P1–P35)", "https://www.patreon.com/collection/2489303?view=expanded&source=github"),
     "DBO":  ("Database Optimization (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2555584?view=expanded&source=github"),
@@ -41,7 +43,7 @@ DI_URLS = {
 }
 
 UD_URLS = {
-    "BE":  ("Backend Engineering for Production (Udemy, VI)", "https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13"),
+    "BE":  ("Backend Engineering for Production (Udemy, VI)", "https://dub.sh/backend-udemy"),
     "DBI": ("Database Internals (Udemy, VI · Free P01–P02)", "https://dub.sh/database-udemy"),
     "PDD": ("Production Database Design (Udemy, VI · Free P01–P02)", "https://dub.sh/db-design-udemy"),
 }
@@ -394,7 +396,8 @@ def extract_all() -> dict:
                 tc_key, di_key, ud_key = "distributed", "BE", "BE"
 
             tc_name, tc_url = TC_REPOS[tc_key]
-            di_label, di_url = DI_URLS[di_key]
+            di_label, _di_raw = DI_URLS[di_key]
+            di_url = DI_CTA_URL
             ud_label, ud_url = UD_URLS[ud_key]
 
             slug = make_slug(repo, used_slugs)
@@ -423,6 +426,7 @@ def extract_all() -> dict:
                 "reading_url": reading_url,
                 "related_tc_repo": {"name": tc_name, "url": tc_url},
                 "funnel": {
+                    "di_key": di_key,
                     "di_label": di_label,
                     "di_url": di_url,
                     "ud_label": ud_label,
@@ -448,11 +452,11 @@ def md_escape(s: str) -> str:
     return s.replace("|", "\\|").replace("\n", " ").strip()
 
 def anchor_for(cat_id: str, name_en: str, count: int) -> str:
-    # GitHub heading slugger approximation (simple ASCII lowercase)
-    raw = f"{name_en} ({count})"
-    slug = re.sub(r"[^a-z0-9 -]+", "", raw.lower())
-    slug = re.sub(r"\s+", "-", slug).strip("-")
-    return slug
+    # Match GitHub's github-slugger exactly: drop punctuation WITHOUT collapsing spaces,
+    # then convert each space 1-for-1 to '-' (so ' & ' becomes '--').
+    raw = f"{name_en} ({count})".strip().lower()
+    slug = re.sub(r"[^a-z0-9 _-]+", "", raw)
+    return slug.replace(" ", "-")
 
 def build_readme(payload: dict) -> str:
     repos = payload["repos"]
@@ -526,7 +530,7 @@ def build_readme(payload: dict) -> str:
         "",
         "Found a high-signal repository with a clear \"Start Here\" path? Read [CONTRIBUTING.md](./CONTRIBUTING.md) and open an issue or pull request.",
         "",
-        f"YouTube: [TechCraft Official](https://www.youtube.com/@TechCraftOfficial?source=github) · Facebook: [TechCraft](https://www.facebook.com/techcraft.official?source=github) · Threads / IG: `@techcraft7.official` · License: [MIT](./LICENSE)",
+        f"YouTube: [TechCraft Official](https://www.youtube.com/@TechCraftOfficial?source=github) · Facebook: [TechCraft](https://www.facebook.com/techcraft.official?source=github) · Threads / IG: `@techcraft7.official` · [All 8 Official Channels](https://techcraft-official.github.io/#channels) · License: [MIT](./LICENSE)",
         "",
     ])
     return "\n".join(lines)
@@ -711,6 +715,12 @@ def build_html(payload: dict) -> str:
       border: 1px solid var(--border-default); color: var(--fg-muted);
       white-space: nowrap;
     }}
+    .label-pill-accent {{
+      border-color: var(--insider-border); color: var(--pill-accent-fg); background: var(--insider-bg);
+    }}
+    .label-pill-planned {{
+      border-color: var(--udemy-hl-border); color: var(--pill-planned-fg); background: var(--udemy-hl-bg);
+    }}
     .gh-header-right {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
     .seg-control {{
       display: inline-flex; border: 1px solid var(--border-default); border-radius: 6px; overflow: hidden; height: 32px; background: var(--btn-bg);
@@ -786,13 +796,14 @@ def build_html(payload: dict) -> str:
     @media (max-width: 640px) {{
       .gh-header-inner {{ padding: 8px 14px; min-height: 0; gap: 8px; }}
       .gh-header-right {{ width: 100%; justify-content: space-between; gap: 6px; }}
-      .gh-theme-btn {{ width: 28px; height: 28px; }}
-      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 28px; }}
-      .seg-control {{ height: 28px; }}
+      .gh-theme-btn {{ width: 30px; height: 30px; }}
+      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 30px; }}
+      .seg-control {{ height: 30px; }}
       .seg-control button {{ padding: 0 8px; font-size: 11.5px; }}
       .gh-crumb {{ font-size: 13px; gap: 6px; }}
       .gh-logo {{ width: 24px; height: 24px; }}
       .gh-footer {{ padding: 20px 16px 36px; }}
+      .gh-footer-links a {{ padding: 4px 0; }}
     }}
     /* ===== END SHARED GLOBAL SHELL ===== */
 
@@ -855,28 +866,7 @@ def build_html(payload: dict) -> str:
     }}
     .notice-close:hover {{ background: var(--btn-hover-bg); color: var(--fg-default); }}
 
-    @media (max-width: 960px) {{
-      .gh-page {{ grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }}
-    }}
-    @media (max-width: 680px) {{
-      .pillars-grid {{ grid-template-columns: 1fr; }}
-    }}
-    @media (max-width: 640px) {{
-      .intro-box {{ margin-bottom: 12px; }}
-      .intro-head {{ padding: 7px 12px; }}
-      .intro-body {{ padding: 12px 14px; }}
-      .intro-body h1 {{ font-size: 17px; margin-bottom: 4px; }}
-      .intro-body p {{ font-size: 12.5px; line-height: 1.4; }}
-      .intro-bullets {{ gap: 5px; margin-top: 8px; }}
-      .intro-bullets li {{ font-size: 11px; padding: 1px 7px; }}
-      .repo-box-header {{ padding: 10px 12px; }}
-      .chips {{ margin-top: 8px; gap: 5px; }}
-      .spot-body {{ padding: 14px 16px; }}
-      .spot-next-step {{ padding: 14px 16px; }}
-      .spot-actions .btn {{ flex: 1 1 auto; }}
-      .spot-next-btns .btn {{ width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; padding: 8px 12px; }}
-      .repo-start-inline {{ white-space: normal; word-break: break-word; }}
-    }}
+    /* Remove early page-specific media queries (moved cleanly to the bottom of <style>) */
 
     /* Buttons (Primer) */
     .btn {{
@@ -910,14 +900,15 @@ def build_html(payload: dict) -> str:
     .btn-udemy-hl:hover {{ background: var(--udemy-hl-hover-bg); border-color: var(--attention-fg); color: var(--udemy-hl-hover-fg); }}
 
     /* Spotlight Box */
+    #directory-section {{ scroll-margin-top: 16px; }}
     .spotlight {{
-      display: none; margin-bottom: 18px;
+      display: none; margin-bottom: 18px; scroll-margin-top: 16px;
       border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default); overflow: hidden;
     }}
     .spotlight.open {{ display: block; }}
     .spot-head {{
       background: var(--canvas-subtle); border-bottom: 1px solid var(--border-default);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
     }}
     .spot-head-left {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }}
     .spot-repo-name {{ font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--fg-default); word-break: break-word; }}
@@ -973,10 +964,11 @@ def build_html(payload: dict) -> str:
     }}
     .intro-head {{
       background: var(--canvas-subtle); border-bottom: 1px solid var(--border-default);
-      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       font-size: 12px; font-weight: 600; color: var(--fg-default);
     }}
-    .intro-head span.meta {{ font-weight: 400; color: var(--fg-muted); }}
+    .intro-head > span:first-child {{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; }}
+    .intro-head span.meta {{ font-weight: 400; color: var(--fg-muted); flex-shrink: 0; white-space: nowrap; }}
     .intro-body {{ padding: 14px 16px; }}
     .intro-body h1 {{ margin: 0 0 6px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }}
     .intro-body p {{ margin: 0; font-size: 13.5px; color: var(--fg-muted); }}
@@ -1020,6 +1012,14 @@ def build_html(payload: dict) -> str:
       margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-muted);
       font-size: 12px; color: var(--fg-muted);
     }}
+    .toolbar-meta-left {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
+    .btn-clear-filter {{
+      display: none; align-items: center; gap: 4px; border: 1px solid var(--border-default);
+      background: var(--canvas-default); color: var(--accent-fg); border-radius: 6px;
+      padding: 2px 8px; font-size: 11.5px; font-weight: 500; cursor: pointer; font-family: var(--sans);
+    }}
+    .btn-clear-filter.show {{ display: inline-flex; }}
+    .btn-clear-filter:hover {{ background: var(--btn-hover-bg); border-color: var(--btn-hover-border); }}
     .chips {{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }}
     .chip {{
       display: inline-flex; align-items: center; gap: 5px;
@@ -1130,6 +1130,27 @@ def build_html(payload: dict) -> str:
     .sb-repo-list a {{ display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--accent-fg); word-break: break-word; }}
     .sb-repo-list .ico {{ color: var(--fg-muted); }}
 
+    .sb-meta-inline {{
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--fg-muted); margin-top: 4px;
+    }}
+    .sb-meta-inline a {{ color: var(--fg-muted); }}
+    .sb-meta-inline a:hover {{ color: var(--accent-fg); }}
+    .sb-cta-box {{
+      border: 1px solid var(--border-default); border-top: 2px solid var(--accent-emphasis);
+      border-radius: 8px; background: var(--spot-next-bg); padding: 14px;
+      display: flex; flex-direction: column; gap: 9px;
+    }}
+    .sb-cta-box .sb-title {{ margin: 0; font-size: 13.5px; }}
+    .sb-ud-list {{ display: flex; flex-direction: column; gap: 6px; }}
+    .sb-ud-link {{
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 12px; font-weight: 500; color: var(--udemy-hl-fg);
+      background: var(--udemy-hl-bg); border: 1px solid var(--udemy-hl-border);
+      border-radius: 6px; padding: 6px 9px; text-decoration: none;
+    }}
+    .sb-ud-link:hover {{ background: var(--udemy-hl-hover-bg); color: var(--udemy-hl-hover-fg); text-decoration: none; }}
+    .sb-cta-box .btn-insider-solid {{ width: 100%; height: 34px; font-size: 12.5px; padding: 0 10px; }}
+
     .toast {{
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--canvas-subtle); color: var(--success-fg); border: 1px solid rgba(63, 185, 80, 0.45);
@@ -1138,6 +1159,38 @@ def build_html(payload: dict) -> str:
       opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 60;
     }}
     .toast.show {{ opacity: 1; }}
+
+    /* Page-specific responsive rules (ALWAYS at the very bottom of <style>) */
+    @media (max-width: 960px) {{
+      .gh-page {{ grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }}
+    }}
+    @media (max-width: 680px) {{
+      .pillars-grid {{ grid-template-columns: 1fr; }}
+    }}
+    @media (max-width: 640px) {{
+      .intro-box {{ margin-bottom: 12px; }}
+      .intro-head {{ padding: 7px 12px; }}
+      .intro-body {{ padding: 12px 14px; }}
+      .intro-body h1 {{ font-size: 17px; margin-bottom: 4px; }}
+      .intro-body p {{ font-size: 12.5px; line-height: 1.4; }}
+      .intro-bullets {{ gap: 5px; margin-top: 8px; }}
+      .intro-bullets li {{ font-size: 11px; padding: 1px 7px; }}
+      .repo-box-header {{ padding: 10px 12px; }}
+      .gh-select {{ flex: 1 1 calc(50% - 4px); min-width: 0; height: 34px; }}
+      .chips {{
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; margin-top: 8px; gap: 6px; padding-bottom: 2px;
+      }}
+      .chips::-webkit-scrollbar {{ display: none; }}
+      .chip {{ flex-shrink: 0; height: 30px; padding: 0 11px; font-size: 12px; }}
+      .spot-body {{ padding: 14px 16px; }}
+      .spot-title {{ font-size: 17.5px; }}
+      .spot-next-step {{ padding: 14px 16px; }}
+      .spot-actions .btn {{ flex: 1 1 auto; }}
+      .spot-next-btns .btn {{ width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; padding: 8px 12px; }}
+      .repo-start-inline {{ white-space: normal; word-break: break-word; }}
+      .topic-pill {{ height: 28px; padding: 0 10px; font-size: 12px; }}
+    }}
   </style>
 </head>
 <body>
@@ -1246,7 +1299,10 @@ def build_html(payload: dict) -> str:
           </div>
           <div id="chips" class="chips"></div>
           <div class="toolbar-meta">
-            <span id="result-count"></span>
+            <div class="toolbar-meta-left">
+              <span id="result-count"></span>
+              <button type="button" id="btn-clear-filters" class="btn-clear-filter">Clear filters ×</button>
+            </div>
             <a href="{GH_REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="propose-link">Propose a repo →</a>
           </div>
         </div>
@@ -1274,21 +1330,21 @@ def build_html(payload: dict) -> str:
           <button type="button" class="topic-pill" data-q="rag">rag</button>
           <button type="button" class="topic-pill" data-q="security">security</button>
         </div>
-        <div class="sb-link-row">
-          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+        <div class="sb-meta-inline">
           <a href="{GH_REPO_URL}#readme" target="_blank" rel="noopener noreferrer" id="sb-readme-lnk">Readme</a>
-        </div>
-        <div class="sb-link-row">
-          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.53.53-.001.002-.002.002-.006.006-.016.015-.045.04a3.514 3.514 0 0 1-.686.45A4.492 4.492 0 0 1 13 11c-.88 0-1.556-.22-2.023-.454a3.515 3.515 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L12.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.245.245 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.245.245 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.53.53-.001.002-.002.002-.006.006-.016.015-.045.04a3.517 3.517 0 0 1-.686.45A4.492 4.492 0 0 1 3 11c-.88 0-1.556-.22-2.023-.454a3.512 3.512 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.249.249 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z"></path></svg>
+          <span>·</span>
           <a href="{GH_REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" id="sb-license-lnk">MIT license</a>
+          <span>·</span>
+          <a href="{GH_REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="sb-contrib-lnk">Contributing</a>
         </div>
-        <div class="sb-link-row">
-          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-          <span id="sb-count-txt">{total} curated repositories</span>
-        </div>
-        <div class="sb-link-row">
-          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a.75.75 0 1 0 0 1.5 1.5 1.5 0 0 1 .666 2.844.75.75 0 0 0-.416.672v.352a.75.75 0 0 0 .574.73c1.2.289 2.162 1.2 2.522 2.372a.75.75 0 1 0 1.434-.44 5.01 5.01 0 0 0-2.56-3.012A3 3 0 0 0 11 4Z"></path></svg>
-          <a href="{GH_REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="sb-contrib-lnk">Contributing guidelines</a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-cta-box">
+          <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <div class="sb-ud-list" id="sb-ud-links"></div>
+          <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
         </div>
       </div>
 
@@ -1301,14 +1357,6 @@ def build_html(payload: dict) -> str:
       <div class="sb-section">
         <h2 class="sb-title" id="sb-repos-h">TechCraft Core Repos</h2>
         <ul class="sb-repo-list" id="sb-core-repos"></ul>
-      </div>
-
-      <div class="sb-section">
-        <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-        <div id="sb-eco-links"></div>
-        <div style="margin-top:8px;">
-          <a class="btn btn-sm" id="sb-open-about" href="{hub_url}" style="width:100%;">Overview · 8 Official Channels →</a>
-        </div>
       </div>
     </aside>
   </main>
@@ -1434,39 +1482,39 @@ def build_html(payload: dict) -> str:
         "cheatsheets": ["engineering-cheatsheets", "{GH_ORG_URL}/engineering-cheatsheets"],
       }};
 
-      const DI_LABELS = {{
-        "https://www.patreon.com/cw/techcraft_official?source=github": {{
+      const DI_LABELS_BY_KEY = {{
+        "HOME": {{
           en: "TechCraft Dev Insider (Free P01–P05 previews)",
           vi: "TechCraft Dev Insider (Mở đọc thử P01–P05)",
         }},
-        "https://www.patreon.com/collection/2114789?view=expanded&source=github": {{
+        "BE": {{
           en: "Dev Insider: Backend Internals (Free P01–P05)",
           vi: "Dev Insider: Backend Internals (Miễn phí P01–P05)",
         }},
-        "https://www.patreon.com/collection/2115129?view=expanded&source=github": {{
+        "DBI": {{
           en: "Dev Insider: Database Internals (Free P01–P05)",
           vi: "Dev Insider: Database Internals (Miễn phí P01–P05)",
         }},
-        "https://www.patreon.com/collection/2555584?view=expanded&source=github": {{
+        "DBO": {{
           en: "Dev Insider: Database Optimization (Free P01–P05)",
           vi: "Dev Insider: Tối ưu Database (Miễn phí P01–P05)",
         }},
-        "https://www.patreon.com/collection/2489303?view=expanded&source=github": {{
+        "PDD": {{
           en: "Dev Insider: Production Database Design (P1–P35)",
           vi: "Dev Insider: Production Database Design (P1–P35)",
         }},
-        "https://www.patreon.com/collection/2451327?view=expanded&source=github": {{
+        "DA": {{
           en: "Dev Insider: Data Architecture (P1–P20)",
           vi: "Dev Insider: Data Architecture (P1–P20)",
         }},
-        "https://www.patreon.com/collection/2388709?view=expanded&source=github": {{
+        "ES": {{
           en: "Dev Insider: Event Sourcing & CQRS (P1–P30)",
           vi: "Dev Insider: Event Sourcing & CQRS (P1–P30)",
         }},
       }};
 
       const UD_LABELS = {{
-        "https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13": {{
+        "https://dub.sh/backend-udemy": {{
           en: "Udemy Course: Backend Engineering (VI)",
           vi: "Khóa Udemy: Backend Engineering chuẩn Production",
         }},
@@ -1479,6 +1527,12 @@ def build_html(payload: dict) -> str:
           vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02)",
         }},
       }};
+
+      const SB_UD_LINKS = [
+        {{ url: "https://dub.sh/backend-udemy", en: "Udemy: Backend Engineering", vi: "Udemy: Backend Engineering" }},
+        {{ url: "https://dub.sh/database-udemy", en: "Udemy: Database Internals", vi: "Udemy: Database Internals" }},
+        {{ url: "https://dub.sh/db-design-udemy", en: "Udemy: Production DB Design", vi: "Udemy: Prod DB Design" }},
+      ];
 
       const CORE_REPOS = [
         {{ name: "backend-engineering-roadmap", url: "{GH_ORG_URL}/backend-engineering-roadmap" }},
@@ -1533,6 +1587,7 @@ def build_html(payload: dict) -> str:
           showing: (shown, totalFiltered, totalAll) => shown < totalFiltered ? `Showing ${{shown}} of ${{totalFiltered}} repositories` : `${{totalFiltered}} of ${{totalAll}} repositories`,
           showMore: (n) => `Show ${{n}} more`,
           showAll: (n) => `Show all (${{n}})`,
+          clearFilters: "Clear filters ×",
           propose: "Propose a repo →",
           startHere: "Start here",
           openGuide: "Guide",
@@ -1562,12 +1617,12 @@ def build_html(payload: dict) -> str:
           sbAboutD: `A production-first curated directory of {total} high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers.`,
           sbReadme: "Readme",
           sbLicense: "MIT license",
-          sbCount: `{total} curated repositories`,
-          sbContrib: "Contributing guidelines",
+          sbContrib: "Contributing",
           sbPillars: "Pillars",
           sbRepos: "TechCraft Core Repos",
           sbEco: "Deep-Dive Ecosystem",
-          sbOpenOverview: "Overview · 8 Official Channels →",
+          sbDiCta: "Preview Dev Insider (P01–P05) ↗",
+          sbOpenOverview: "TechCraft · 8 Official Channels →",
           ftOverview: "Overview",
           ftDir: "Directory",
           ftPillars: "Pillars",
@@ -1599,6 +1654,7 @@ def build_html(payload: dict) -> str:
           showing: (shown, totalFiltered, totalAll) => shown < totalFiltered ? `Đang hiển thị ${{shown}} / ${{totalFiltered}} repo` : `${{totalFiltered}} / ${{totalAll}} repo`,
           showMore: (n) => `Xem thêm ${{n}} repo`,
           showAll: (n) => `Hiện tất cả (${{n}})`,
+          clearFilters: "Bỏ lọc ×",
           propose: "Đề xuất thêm repo →",
           startHere: "Mở trước",
           openGuide: "Ghi chú",
@@ -1626,14 +1682,14 @@ def build_html(payload: dict) -> str:
           pilCompanion: "Repo gốc:",
           sbAbout: "Giới thiệu",
           sbAboutD: `Danh bạ tuyển chọn theo góc nhìn Production gồm {total} GitHub repo chất lượng cao cho Backend, System Design, Database Internals, SRE, DevOps & AI Engineer.`,
-          sbReadme: "Tài liệu README",
-          sbLicense: "Giấy phép MIT",
-          sbCount: `{total} repo đã tuyển chọn`,
-          sbContrib: "Hướng dẫn đóng góp",
+          sbReadme: "README",
+          sbLicense: "MIT",
+          sbContrib: "Đóng góp",
           sbPillars: "8 Trụ cột",
           sbRepos: "6 Repo gốc của TechCraft",
           sbEco: "Hệ sinh thái đào sâu",
-          sbOpenOverview: "Tổng quan · 8 kênh chính thức →",
+          sbDiCta: "Đọc thử Dev Insider (P01–P05) ↗",
+          sbOpenOverview: "TechCraft · 8 kênh chính thức →",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
           ftPillars: "Trụ cột",
@@ -1643,9 +1699,10 @@ def build_html(payload: dict) -> str:
       const el = (id) => document.getElementById(id);
       const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({{ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }}[m]));
       const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-      const diText = (url, fallback) => (DI_LABELS[url] && DI_LABELS[url][lang]) || fallback;
+      const diText = (funnel) => (funnel && funnel.di_key && DI_LABELS_BY_KEY[funnel.di_key] && DI_LABELS_BY_KEY[funnel.di_key][lang]) || (funnel && funnel.di_label) || "";
       const udText = (url, fallback) => (UD_LABELS[url] && UD_LABELS[url][lang]) || fallback;
       const hubUrl = () => (lang === "vi" ? `${{HUB_URL}}?lang=vi` : HUB_URL);
+      const hubChannelsUrl = () => `${{hubUrl()}}#channels`;
       const siteUrl = (extra = "") => {{
         const parts = [];
         if (extra) parts.push(extra);
@@ -1721,7 +1778,7 @@ def build_html(payload: dict) -> str:
       function syncCrossSiteLinks() {{
         el("brand-home").href = hubUrl();
         el("tab-overview").href = hubUrl();
-        el("sb-open-about").href = hubUrl();
+        el("sb-open-about").href = hubChannelsUrl();
         el("ft-overview").href = hubUrl();
         el("ft-dir").href = siteUrl();
         el("ft-pillars").href = siteUrl("tab=pillars");
@@ -1822,7 +1879,7 @@ def build_html(payload: dict) -> str:
         const readFirst = lang === "vi" ? r.read_first_vi : r.read_first_en;
         const scenario = lang === "vi" ? r.scenario_vi : r.scenario_en;
         const shareUrl = `${{payload.site_url}}?repo=${{encodeURIComponent(r.slug)}}${{lang === "vi" ? "&lang=vi" : ""}}`;
-        const diLbl = diText(r.funnel.di_url, r.funnel.di_label);
+        const diLbl = diText(r.funnel);
         const udLbl = udText(r.funnel.ud_url, r.funnel.ud_label);
 
         const readingBtn = r.reading_url
@@ -1845,7 +1902,7 @@ def build_html(payload: dict) -> str:
             <button type="button" class="spot-close" id="spot-close" aria-label="Close">×</button>
           </div>
           <div class="spot-body">
-            <h2 class="spot-title">${{esc(title)}}</h2>
+            <h1 class="spot-title">${{esc(title)}}</h1>
             <div class="spot-actions">
               <a class="btn btn-primary" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenGh)}}</a>
               ${{readingBtn}}
@@ -1874,7 +1931,7 @@ def build_html(payload: dict) -> str:
             <div class="spot-next-meta">
               <span>${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}}</a></span>
               <span>·</span>
-              <a href="${{hubUrl()}}" id="spot-overview-lnk">${{esc(t.nextOverview)}}</a>
+              <a href="${{hubChannelsUrl()}}" id="spot-overview-lnk">${{esc(t.nextOverview)}}</a>
             </div>
           </div>
         `;
@@ -1937,15 +1994,9 @@ def build_html(payload: dict) -> str:
 
         el("sb-core-repos").innerHTML = CORE_REPOS.map(cr => `<li><a href="${{esc(cr.url)}}" target="_blank" rel="noopener noreferrer">${{ICO_REPO}}<span>${{esc(cr.name)}}</span></a></li>`).join("");
 
-        const ecoLinks = [
-          ["{DI_URLS['HOME'][1]}", diText("{DI_URLS['HOME'][1]}", "")],
-          ["{DI_URLS['BE'][1]}", diText("{DI_URLS['BE'][1]}", "")],
-          ["{DI_URLS['DBI'][1]}", diText("{DI_URLS['DBI'][1]}", "")],
-          ["{UD_URLS['BE'][1]}", udText("{UD_URLS['BE'][1]}", "")],
-          ["{UD_URLS['DBI'][1]}", udText("{UD_URLS['DBI'][1]}", "")],
-          ["{UD_URLS['PDD'][1]}", udText("{UD_URLS['PDD'][1]}", "")],
-        ];
-        el("sb-eco-links").innerHTML = ecoLinks.map(([u, lbl]) => `<div class="sb-link-row"><a href="${{esc(u)}}" target="_blank" rel="noopener noreferrer">${{esc(lbl)}}</a></div>`).join("");
+        el("sb-ud-links").innerHTML = SB_UD_LINKS.map(u =>
+          `<a class="sb-ud-link" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span><span>↗</span></a>`
+        ).join("");
       }}
 
       function selectCat(catId, forceSet = false) {{
@@ -2059,6 +2110,11 @@ def build_html(payload: dict) -> str:
         const list = getFiltered();
         const shown = list.slice(0, visibleLimit);
         el("result-count").textContent = t.showing(shown.length, list.length, repos.length);
+        const clearBtn = el("btn-clear-filters");
+        if (clearBtn) {{
+          clearBtn.textContent = t.clearFilters;
+          clearBtn.classList.toggle("show", activeCat !== "all" || activeLevel !== "all" || query.trim() !== "");
+        }}
         const container = el("repo-container");
         if (!list.length) {{
           container.innerHTML = `<div class="empty">${{esc(t.empty)}}</div>`;
@@ -2168,11 +2224,11 @@ def build_html(payload: dict) -> str:
         el("sb-about-d").textContent = t.sbAboutD;
         el("sb-readme-lnk").textContent = t.sbReadme;
         el("sb-license-lnk").textContent = t.sbLicense;
-        el("sb-count-txt").textContent = t.sbCount;
         el("sb-contrib-lnk").textContent = t.sbContrib;
         el("sb-pillars-h").textContent = t.sbPillars;
         el("sb-repos-h").textContent = t.sbRepos;
         el("sb-eco-h").textContent = t.sbEco;
+        el("sb-di-cta").textContent = t.sbDiCta;
         el("sb-open-about").textContent = t.sbOpenOverview;
         el("ft-overview").textContent = t.ftOverview;
         el("ft-dir").textContent = t.ftDir;
@@ -2210,6 +2266,17 @@ def build_html(payload: dict) -> str:
         el("view-list").classList.remove("active");
         renderList();
       }});
+      el("btn-clear-filters").addEventListener("click", () => {{
+        activeCat = "all";
+        activeLevel = "all";
+        query = "";
+        visibleLimit = 20;
+        el("search").value = "";
+        el("level-filter").value = "all";
+        renderChipsAndSidebar();
+        renderList();
+        syncUrl(true);
+      }});
       el("invalid-repo-close").addEventListener("click", () => {{
         invalidSlug = "";
         el("invalid-repo-banner").classList.remove("open");
@@ -2240,6 +2307,11 @@ def build_html(payload: dict) -> str:
 
       readStateFromUrl();
       applyLang();
+      if (!activeSlug && activeTab === "directory" && (activeCat !== "all" || window.location.hash === "#directory-section")) {{
+        requestAnimationFrame(() => {{
+          el("directory-section").scrollIntoView({{ behavior: "auto", block: "start" }});
+        }});
+      }}
     }})();
   </script>
 </body>

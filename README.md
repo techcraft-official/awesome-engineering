@@ -12,14 +12,14 @@
 
 ## Pillars
 
-- [System Design & Architecture](#system-design-architecture-12) (`12`) — Trade-offs, scalability case studies, modular boundaries, and distributed consensus from first principles.
-- [Database Internals, Caching & Data](#database-internals-caching-data-7) (`7`) — Storage engines, B+Trees, MVCC, Redis operations, online schema changes, and query-plan diagnostics.
-- [Backend, API Design & Security](#backend-api-design-security-15) (`15`) — API contracts, OWASP hardening, networking internals, graceful runtime habits, and production web stacks.
-- [Production Reliability, SRE & Testing](#production-reliability-sre-testing-6) (`6`) — Real post-mortems, SLOs, OpenTelemetry tracing, on-call playbooks, and high-signal testing practices.
-- [DevOps, Cloud, Kubernetes & Linux](#devops-cloud-kubernetes-linux-16) (`16`) — Container hardening, Kubernetes internals, Terraform safety, Linux kernel mechanics, and CLI fluency.
-- [Clean Code, Patterns & Language Internals](#clean-code-patterns-language-internals-20) (`20`) — Code review discipline, pragmatic design patterns, language runtimes, and frontend/systems craft.
-- [CS Fundamentals, Roadmaps & Leadership](#cs-fundamentals-roadmaps-leadership-12) (`12`) — Core computer science, build-from-scratch labs, classic papers, study blueprints, and engineering leadership.
-- [AI Engineering, LLMs & Agents](#ai-engineering-llms-agents-13) (`13`) — Structured prompting, RAG evaluation, MCP tooling, transformer internals, and spec-driven AI workflows.
+- [System Design & Architecture](#system-design--architecture-12) (`12`) — Trade-offs, scalability case studies, modular boundaries, and distributed consensus from first principles.
+- [Database Internals, Caching & Data](#database-internals-caching--data-7) (`7`) — Storage engines, B+Trees, MVCC, Redis operations, online schema changes, and query-plan diagnostics.
+- [Backend, API Design & Security](#backend-api-design--security-15) (`15`) — API contracts, OWASP hardening, networking internals, graceful runtime habits, and production web stacks.
+- [Production Reliability, SRE & Testing](#production-reliability-sre--testing-6) (`6`) — Real post-mortems, SLOs, OpenTelemetry tracing, on-call playbooks, and high-signal testing practices.
+- [DevOps, Cloud, Kubernetes & Linux](#devops-cloud-kubernetes--linux-16) (`16`) — Container hardening, Kubernetes internals, Terraform safety, Linux kernel mechanics, and CLI fluency.
+- [Clean Code, Patterns & Language Internals](#clean-code-patterns--language-internals-20) (`20`) — Code review discipline, pragmatic design patterns, language runtimes, and frontend/systems craft.
+- [CS Fundamentals, Roadmaps & Leadership](#cs-fundamentals-roadmaps--leadership-12) (`12`) — Core computer science, build-from-scratch labs, classic papers, study blueprints, and engineering leadership.
+- [AI Engineering, LLMs & Agents](#ai-engineering-llms--agents-13) (`13`) — Structured prompting, RAG evaluation, MCP tooling, transformer internals, and spec-driven AI workflows.
 
 ---
 
@@ -211,11 +211,11 @@ This directory points you to great external references. When you want structured
 
 ### Structured Deep-Dive Series & Video Courses
 
-- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [TechCraft Dev Insider (Free P01–P05 previews)](https://www.patreon.com/cw/techcraft_official?source=github) · [Backend Internals](https://www.patreon.com/collection/2114789?view=expanded&source=github) · [Database Internals](https://www.patreon.com/collection/2115129?view=expanded&source=github) · [Database Optimization](https://www.patreon.com/collection/2555584?view=expanded&source=github)
-- **Video Courses on Udemy (Vietnamese):** [Backend Engineering for Production (Udemy, VI)](https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13) · [Database Internals (Udemy, VI · Free P01–P02)](https://dub.sh/database-udemy) · [Production Database Design (Udemy, VI · Free P01–P02)](https://dub.sh/db-design-udemy)
+- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [TechCraft Dev Insider (Free P01–P05 previews)](https://dub.sh/cta-insider) · [Backend Internals](https://dub.sh/cta-insider) · [Database Internals](https://www.patreon.com/collection/2115129?view=expanded&source=github) · [Database Optimization](https://www.patreon.com/collection/2555584?view=expanded&source=github)
+- **Video Courses on Udemy (Vietnamese):** [Backend Engineering for Production (Udemy, VI)](https://dub.sh/backend-udemy) · [Database Internals (Udemy, VI · Free P01–P02)](https://dub.sh/database-udemy) · [Production Database Design (Udemy, VI · Free P01–P02)](https://dub.sh/db-design-udemy)
 
 ### Community & Contributions
 
 Found a high-signal repository with a clear "Start Here" path? Read [CONTRIBUTING.md](./CONTRIBUTING.md) and open an issue or pull request.
 
-YouTube: [TechCraft Official](https://www.youtube.com/@TechCraftOfficial?source=github) · Facebook: [TechCraft](https://www.facebook.com/techcraft.official?source=github) · Threads / IG: `@techcraft7.official` · License: [MIT](./LICENSE)
+YouTube: [TechCraft Official](https://www.youtube.com/@TechCraftOfficial?source=github) · Facebook: [TechCraft](https://www.facebook.com/techcraft.official?source=github) · Threads / IG: `@techcraft7.official` · [All 8 Official Channels](https://techcraft-official.github.io/#channels) · License: [MIT](./LICENSE)
