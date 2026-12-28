@@ -35,11 +35,11 @@ DI_CTA_URL = "https://dub.sh/cta-insider"
 DI_URLS = {
     "HOME": ("TechCraft Dev Insider (Free P01–P05 previews)", DI_CTA_URL),
     "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", DI_CTA_URL),
-    "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2115129?view=expanded&source=github"),
-    "PDD":  ("Production Database Design (Dev Insider · P1–P35)", "https://www.patreon.com/collection/2489303?view=expanded&source=github"),
-    "DBO":  ("Database Optimization (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2555584?view=expanded&source=github"),
-    "ES":   ("Event Sourcing & CQRS (Dev Insider · P1–P30)", "https://www.patreon.com/collection/2388709?view=expanded&source=github"),
-    "DA":   ("Data Architecture (Dev Insider · P1–P20)", "https://www.patreon.com/collection/2451327?view=expanded&source=github"),
+    "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", DI_CTA_URL),
+    "PDD":  ("Production Database Design (Dev Insider · P1–P35)", DI_CTA_URL),
+    "DBO":  ("Database Optimization (Dev Insider · Free P01–P05)", DI_CTA_URL),
+    "ES":   ("Event Sourcing & CQRS (Dev Insider · P1–P30)", DI_CTA_URL),
+    "DA":   ("Data Architecture (Dev Insider · P1–P20)", DI_CTA_URL),
 }
 
 UD_URLS = {
@@ -2305,13 +2305,16 @@ def build_html(payload: dict) -> str:
         applyLang();
       }});
 
+      function jumpToDirectoryIfNeeded() {{
+        if (!activeSlug && activeTab === "directory" && (activeCat !== "all" || window.location.hash === "#directory-section")) {{
+          el("directory-section").scrollIntoView({{ behavior: "auto", block: "start" }});
+        }}
+      }}
+
       readStateFromUrl();
       applyLang();
-      if (!activeSlug && activeTab === "directory" && (activeCat !== "all" || window.location.hash === "#directory-section")) {{
-        requestAnimationFrame(() => {{
-          el("directory-section").scrollIntoView({{ behavior: "auto", block: "start" }});
-        }});
-      }}
+      requestAnimationFrame(jumpToDirectoryIfNeeded);
+      window.addEventListener("load", () => requestAnimationFrame(jumpToDirectoryIfNeeded));
     }})();
   </script>
 </body>

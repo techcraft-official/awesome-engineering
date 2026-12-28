@@ -1763,13 +1763,16 @@
         applyLang();
       });
 
+      function jumpToDirectoryIfNeeded() {
+        if (!activeSlug && activeTab === "directory" && (activeCat !== "all" || window.location.hash === "#directory-section")) {
+          el("directory-section").scrollIntoView({ behavior: "auto", block: "start" });
+        }
+      }
+
       readStateFromUrl();
       applyLang();
-      if (!activeSlug && activeTab === "directory" && (activeCat !== "all" || window.location.hash === "#directory-section")) {
-        requestAnimationFrame(() => {
-          el("directory-section").scrollIntoView({ behavior: "auto", block: "start" });
-        });
-      }
+      requestAnimationFrame(jumpToDirectoryIfNeeded);
+      window.addEventListener("load", () => requestAnimationFrame(jumpToDirectoryIfNeeded));
     })();
   </script>
 </body>
