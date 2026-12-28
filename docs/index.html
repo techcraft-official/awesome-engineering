@@ -381,8 +381,23 @@
     }
     .spot-close:hover { background: var(--btn-hover-bg); border-color: var(--border-default); color: var(--fg-default); }
     .spot-body { padding: 20px; }
+    .spot-hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start; margin-bottom: 16px;
+    }
+    .spot-hero-left { min-width: 0; }
     .spot-title { margin: 0 0 14px; font-size: 19px; font-weight: 600; color: var(--fg-default); line-height: 1.35; letter-spacing: -0.01em; }
-    .spot-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .spot-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+    .spot-og-wrap {
+      display: block; aspect-ratio: 2 / 1; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border-default); background: var(--canvas-subtle);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .spot-og-wrap:hover { border-color: var(--accent-fg); transform: translateY(-1px); text-decoration: none; }
+    .spot-og-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 760px) {
+      .spot-hero-grid { grid-template-columns: 1fr; gap: 14px; }
+      .spot-og-wrap { max-width: 100%; }
+    }
 
     .md-alert {
       border-left: 3px solid var(--border-default); padding: 8px 14px; margin-bottom: 12px; border-radius: 0 6px 6px 0;
@@ -1365,6 +1380,10 @@
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
           : "";
+        const ogUrl = r.repository ? `https://opengraph.githubassets.com/1/${r.repository}` : "";
+        const ogHtml = ogUrl
+          ? `<a class="spot-og-wrap" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" title="${esc(r.repository)} — GitHub preview"><img class="spot-og-img" src="${esc(ogUrl)}" alt="${esc(r.repository)} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></a>`
+          : "";
         const scenarioHtml = scenario
           ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${ICO_IMP}${esc(t.spotScenarioH)}</div><p>${esc(scenario)}</p></div>`
           : "";
@@ -1382,11 +1401,16 @@
             <button type="button" class="spot-close" id="spot-close" aria-label="Close">×</button>
           </div>
           <div class="spot-body">
-            <h1 class="spot-title">${esc(title)}</h1>
-            <div class="spot-actions">
-              <a class="btn btn-primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenGh)}</a>
-              ${readingBtn}
-              <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
+            <div class="spot-hero-grid">
+              <div class="spot-hero-left">
+                <h1 class="spot-title">${esc(title)}</h1>
+                <div class="spot-actions">
+                  <a class="btn btn-primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenGh)}</a>
+                  ${readingBtn}
+                  <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
+                </div>
+              </div>
+              ${ogHtml}
             </div>
             <div class="md-alert md-alert-tip">
               <div class="md-alert-title">${ICO_TIP}${esc(t.spotStartH)}</div>

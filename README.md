@@ -4,6 +4,14 @@
 
 **[Interactive Web Directory & Instant Search](https://techcraft-official.github.io/awesome-engineering/)** · **[TechCraft Open-Source Org](https://github.com/techcraft-official)** · **[Contribute](./CONTRIBUTING.md)**
 
+<a href="https://techcraft-official.github.io/awesome-engineering/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/directory-preview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/directory-preview-light.svg" />
+    <img alt="Awesome Engineering Interactive Web Directory Preview" src="./assets/directory-preview-dark.svg" width="100%" />
+  </picture>
+</a>
+
 ## Why another awesome list?
 
 - **Curated, not dumped:** Every entry earned its spot for practical engineering depth, not star-chasing noise.

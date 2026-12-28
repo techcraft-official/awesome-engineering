@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" fill="none">
+  <rect width="1200" height="420" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <!-- Top browser / GitHub header -->
+  <rect x="0" y="0" width="1200" height="48" rx="12" fill="#f6f8fa"/>
+  <rect x="0" y="36" width="1200" height="12" fill="#f6f8fa"/>
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="#d8dee4"/>
+  <circle cx="26" cy="24" r="5.5" fill="#cf222e"/>
+  <circle cx="44" cy="24" r="5.5" fill="#bf8700"/>
+  <circle cx="62" cy="24" r="5.5" fill="#1a7f37"/>
+  <rect x="92" y="11" width="28" height="26" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <path d="M100 19h12M106 19v11" stroke="#0969da" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="132" y="29" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">techcraft-official / awesome-engineering</text>
+  <rect x="952" y="11" width="108" height="26" rx="6" fill="#0969da"/>
+  <text x="1006" y="28" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">EN | VI</text>
+  <rect x="1072" y="11" width="104" height="26" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="1124" y="28" text-anchor="middle" fill="#9a6700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Open Web ↗</text>
+
+  <!-- Search + Pillar Chips -->
+  <rect x="34" y="70" width="1132" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="52" y="84" width="760" height="32" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="68" y="104" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Search 101 repos by topic, stack, or production problem...</text>
+  <rect x="826" y="84" width="158" height="32" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="905" y="104" text-anchor="middle" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">All Levels</text>
+  <rect x="996" y="84" width="152" height="32" rx="6" fill="#1f883d"/>
+  <text x="1072" y="104" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Sort: Stars ★</text>
+
+  <!-- 8 Pillar chips -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">
+    <rect x="52" y="126" width="128" height="24" rx="12" fill="#ddf4ff" stroke="#0969da" stroke-opacity="0.5"/>
+    <circle cx="65" cy="138" r="4" fill="#0969da"/><text x="74" y="142" fill="#0550ae">System Design (12)</text>
+
+    <rect x="188" y="126" width="106" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="201" cy="138" r="4" fill="#336791"/><text x="210" y="142" fill="#1f2328">Database (7)</text>
+
+    <rect x="302" y="126" width="128" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="315" cy="138" r="4" fill="#1a7f37"/><text x="324" y="142" fill="#1f2328">Backend &amp; API (15)</text>
+
+    <rect x="438" y="126" width="120" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="451" cy="138" r="4" fill="#cf222e"/><text x="460" y="142" fill="#1f2328">SRE &amp; Testing (6)</text>
+
+    <rect x="566" y="126" width="132" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="579" cy="138" r="4" fill="#9a6700"/><text x="588" y="142" fill="#1f2328">DevOps &amp; Linux (16)</text>
+
+    <rect x="706" y="126" width="118" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="719" cy="138" r="4" fill="#8250df"/><text x="728" y="142" fill="#1f2328">Clean Code (20)</text>
+
+    <rect x="832" y="126" width="116" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="845" cy="138" r="4" fill="#0969da"/><text x="854" y="142" fill="#1f2328">CS &amp; Career (12)</text>
+
+    <rect x="956" y="126" width="108" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+    <circle cx="969" cy="138" r="4" fill="#bf3989"/><text x="978" y="142" fill="#1f2328">AI &amp; LLMs (13)</text>
+  </g>
+
+  <!-- Spotlight Preview Card -->
+  <rect x="34" y="180" width="1132" height="214" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="34" y="180" width="1132" height="40" rx="8" fill="#f6f8fa"/>
+  <rect x="34" y="208" width="1132" height="12" fill="#f6f8fa"/>
+  <line x1="34" y1="220" x2="1166" y2="220" stroke="#d0d7de"/>
+  <text x="54" y="205" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">donnemartin/system-design-primer</text>
+  <rect x="352" y="191" width="54" height="20" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="379" y="205" text-anchor="middle" fill="#57606a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Public</text>
+  <text x="424" y="205" fill="#9a6700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">★ 381.5k</text>
+
+  <!-- Callouts inside spotlight -->
+  <text x="54" y="252" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Adding Redis is easy — what breaks when you remove it?</text>
+
+  <rect x="54" y="268" width="730" height="48" rx="4" fill="#f6f8fa"/>
+  <rect x="54" y="268" width="4" height="48" rx="2" fill="#1a7f37"/>
+  <text x="70" y="287" fill="#1a7f37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">TIP — START HERE</text>
+  <text x="70" y="306" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">solutions/system_design/pastebin/README.md</text>
+
+  <rect x="54" y="328" width="730" height="48" rx="4" fill="#f6f8fa"/>
+  <rect x="54" y="328" width="4" height="48" rx="2" fill="#9a6700"/>
+  <text x="70" y="347" fill="#9a6700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">IMPORTANT — PRODUCTION SCENARIO</text>
+  <text x="70" y="366" fill="#424a53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">You cache short-link targets for 1h, but revoked links must stop redirecting within 10s...</text>
+
+  <!-- OG Preview Card Placeholder on right -->
+  <rect x="812" y="236" width="332" height="140" rx="8" fill="#edf6ff" stroke="#0969da" stroke-opacity="0.4"/>
+  <rect x="830" y="256" width="120" height="14" rx="4" fill="#0969da" fill-opacity="0.22"/>
+  <rect x="830" y="280" width="248" height="10" rx="4" fill="#57606a" fill-opacity="0.25"/>
+  <rect x="830" y="298" width="210" height="10" rx="4" fill="#57606a" fill-opacity="0.18"/>
+  <rect x="830" y="326" width="100" height="26" rx="6" fill="#1f883d"/>
+  <text x="880" y="343" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">GitHub OG</text>
+  <text x="948" y="343" fill="#424a53" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Auto-loaded live preview</text>
+</svg>
