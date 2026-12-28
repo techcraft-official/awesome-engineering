@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome Engineering — 101 Curated GitHub Repos for Production Engineers | TechCraft</title>
-  <meta name="description" content="A production-first directory of 101 high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers — with where-to-start guides and real-world scenarios by TechCraft." />
-  <meta property="og:title" content="Awesome Engineering — 101 Curated GitHub Repos | TechCraft" />
+  <title>techcraft-official/awesome-engineering: 101 Curated GitHub Repos for Production Engineers</title>
+  <meta name="description" content="A production-first curated directory of 101 high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers — with where-to-start guides and real-world scenarios by TechCraft." />
+  <meta property="og:title" content="techcraft-official/awesome-engineering — 101 Curated Repos" />
   <meta property="og:description" content="Stop bookmarking giant repos without knowing where to start. Explore 101 vetted engineering repositories with start-here paths and production thought experiments." />
   <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/techcraft-logo.png" />
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/" />
@@ -14,269 +14,557 @@
   <link rel="icon" type="image/png" href="./assets/techcraft-logo.png" />
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-elev: #111827;
-      --bg-card: #131c31;
-      --bg-card-hover: #18233d;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
-      --text-soft: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --green: #34d399;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --canvas-inset: #010409;
+      --canvas-default: #0d1117;
+      --canvas-subtle: #161b22;
+      --canvas-hover: #1c2128;
+      --border-default: #30363d;
+      --border-muted: #21262d;
+      --fg-default: #e6edf3;
+      --fg-muted: #8b949e;
+      --fg-subtle: #6e7681;
+      --accent-fg: #58a6ff;
+      --accent-emphasis: #1f6feb;
+      --success-emphasis: #238636;
+      --success-emphasis-hover: #2ea043;
+      --success-fg: #3fb950;
+      --attention-fg: #d29922;
+      --done-underline: #f78166;
+      --btn-bg: #21262d;
+      --btn-hover-bg: #30363d;
+      --btn-border: rgba(240, 246, 252, 0.1);
+      --btn-hover-border: #8b949e;
+      --topic-bg: rgba(56, 139, 253, 0.1);
+      --topic-fg: #58a6ff;
+      --topic-hover-bg: #1f6feb;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent); text-decoration: none; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--canvas-default);
+      color: var(--fg-default);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-fg); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .ico { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; display: inline-block; vertical-align: text-bottom; }
+    .ico-sm { width: 14px; height: 14px; }
 
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 17, 32, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* GitHub Global Header */
+    .gh-header { background: var(--canvas-inset); border-bottom: 1px solid var(--border-muted); }
+    .gh-header-inner {
+      max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .topbar-inner {
-      max-width: 1220px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .gh-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; }
+    .gh-logo { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-default); flex-shrink: 0; }
+    .gh-crumb a { color: var(--fg-default); }
+    .gh-crumb .sep { color: var(--fg-subtle); }
+    .gh-crumb strong { color: var(--fg-default); font-weight: 600; }
+    .label-pill {
+      display: inline-flex; align-items: center;
+      font-size: 12px; font-weight: 500; line-height: 18px;
+      padding: 0 7px; border-radius: 999px;
+      border: 1px solid var(--border-default); color: var(--fg-muted);
+      white-space: nowrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: -0.02em; }
-    .brand:hover { text-decoration: none; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); }
-    .brand small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 500; letter-spacing: 0.02em; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lang-toggle {
-      display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--bg-elev);
+
+    .gh-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gh-quick-search {
+      position: relative; display: flex; align-items: center;
+      background: var(--canvas-default); border: 1px solid var(--border-default); border-radius: 6px;
+      padding: 0 8px 0 10px; height: 32px; width: 240px; transition: border-color 0.15s ease;
     }
-    .lang-toggle button {
-      border: 0; background: transparent; color: var(--text-muted); padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .gh-quick-search:focus-within { border-color: var(--accent-fg); box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.25); }
+    .gh-quick-search .ico { color: var(--fg-muted); margin-right: 8px; }
+    .gh-quick-search input {
+      border: 0; outline: 0; background: transparent; color: var(--fg-default);
+      font-size: 13px; width: 100%; min-width: 0;
     }
-    .lang-toggle button.active { background: var(--accent); color: #0b1120; }
+    .gh-quick-search input::placeholder { color: var(--fg-muted); }
+    .kbd-slash {
+      font-family: var(--mono); font-size: 11px; color: var(--fg-muted);
+      border: 1px solid var(--border-default); border-radius: 4px; padding: 0 5px; line-height: 17px; flex-shrink: 0;
+    }
+
+    .seg-control {
+      display: inline-flex; border: 1px solid var(--border-default); border-radius: 6px; overflow: hidden; height: 32px; background: var(--btn-bg);
+    }
+    .seg-control button {
+      border: 0; background: transparent; color: var(--fg-muted);
+      padding: 0 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .seg-control button + button { border-left: 1px solid var(--border-default); }
+    .seg-control button:hover { color: var(--fg-default); background: var(--btn-hover-bg); }
+    .seg-control button.active { background: var(--accent-emphasis); color: #ffffff; }
+
+    .gh-star-split {
+      display: inline-flex; align-items: center; height: 32px; border-radius: 6px;
+      border: 1px solid var(--border-default); background: var(--btn-bg); color: var(--fg-default);
+      font-size: 12px; font-weight: 500; overflow: hidden;
+    }
+    .gh-star-split:hover { text-decoration: none; border-color: var(--btn-hover-border); background: var(--btn-hover-bg); }
+    .gh-star-split .s-main { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; height: 100%; }
+    .gh-star-split .s-main .ico { color: #e3b341; }
+    .gh-star-split .s-count {
+      display: inline-flex; align-items: center; height: 100%; padding: 0 9px;
+      border-left: 1px solid var(--border-default); background: var(--canvas-subtle);
+      color: var(--fg-default); font-family: var(--mono); font-size: 11px; font-weight: 600;
+    }
+
+    /* Underline Nav */
+    .gh-tabs { background: var(--canvas-inset); border-bottom: 1px solid var(--border-default); }
+    .gh-tabs-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 8px; overflow-x: auto;
+    }
+    .gh-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 12px; font-size: 14px; font-weight: 400; color: var(--fg-default);
+      border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer;
+      background: transparent; border-top: 0; border-left: 0; border-right: 0;
+    }
+    .gh-tab .ico { color: var(--fg-muted); }
+    .gh-tab:hover { text-decoration: none; background: rgba(177, 186, 196, 0.08); border-radius: 6px 6px 0 0; }
+    .gh-tab.active { font-weight: 600; border-bottom-color: var(--done-underline); }
+    .gh-tab.active .ico { color: var(--fg-default); }
+    .counter {
+      display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px;
+      border-radius: 999px; background: rgba(110, 118, 129, 0.35); color: var(--fg-default);
+    }
+
+    /* Main 2-column Layout */
+    .gh-page {
+      max-width: 1280px; margin: 0 auto; padding: 24px 24px 56px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 24px; align-items: start;
+    }
+    @media (max-width: 960px) {
+      .gh-page { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+      .gh-quick-search { width: 100%; order: 3; }
+      .gh-header-inner, .gh-tabs-inner { padding-left: 16px; padding-right: 16px; }
+    }
+
+    /* Buttons (Primer) */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); cursor: pointer; transition: 0.15s ease;
+      height: 32px; padding: 0 12px; border-radius: 6px;
+      font-size: 13px; font-weight: 500; line-height: 20px;
+      border: 1px solid var(--border-default); background: var(--btn-bg); color: var(--fg-default);
+      cursor: pointer; white-space: nowrap; transition: background 0.12s ease, border-color 0.12s ease;
     }
-    .btn:hover { background: var(--bg-card-hover); border-color: rgba(148, 163, 184, 0.35); text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #061321; border-color: var(--accent); }
-    .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
-    .btn-star { border-color: rgba(251, 191, 36, 0.4); color: var(--amber); background: var(--amber-soft); }
-    .btn-star:hover { background: rgba(251, 191, 36, 0.24); }
+    .btn:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); text-decoration: none; }
+    .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+    .btn-primary {
+      background: var(--success-emphasis); border-color: var(--btn-border); color: #ffffff; font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--success-emphasis-hover); border-color: rgba(240, 246, 252, 0.18); color: #ffffff; }
 
-    .container { max-width: 1220px; margin: 0 auto; padding: 28px 20px 64px; }
-
-    /* Spotlight Panel */
+    /* Spotlight Box (GitHub Box + Markdown Alerts) */
     .spotlight {
-      display: none;
-      margin-bottom: 28px;
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      background: linear-gradient(155deg, #132038 0%, #0f172a 100%);
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      display: none; margin-bottom: 20px;
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default); overflow: hidden;
     }
     .spotlight.open { display: block; }
-    .spot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.25);
+    .spot-head {
+      background: var(--canvas-subtle); border-bottom: 1px solid var(--border-default);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .badge-star { background: var(--amber-soft); color: var(--amber); border-color: rgba(251, 191, 36, 0.3); font-family: var(--mono); }
-    .badge-level { background: rgba(148, 163, 184, 0.12); color: var(--text-soft); border-color: var(--border); }
-    .spot-close { background: transparent; border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; }
-    .spot-close:hover { color: var(--text); border-color: var(--text-muted); }
-    .spot-repo { font-family: var(--mono); font-size: clamp(18px, 3vw, 24px); font-weight: 700; color: var(--text); margin: 0 0 6px; word-break: break-word; }
-    .spot-title { margin: 0 0 18px; color: var(--text-soft); font-size: 16px; max-width: 820px; }
-    .spot-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .spot-box {
-      background: rgba(11, 17, 32, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    .spot-head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .spot-repo-name { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--fg-default); word-break: break-word; }
+    .spot-star-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-family: var(--mono); color: var(--fg-muted); }
+    .spot-star-tag .ico { color: #e3b341; }
+    .spot-close {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--fg-muted); font-size: 18px; line-height: 1; cursor: pointer;
     }
-    .spot-box h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-    .spot-box p { margin: 0; font-size: 14px; color: var(--text-soft); }
-    .spot-box .mono-path { font-family: var(--mono); font-size: 13px; color: var(--text); word-break: break-word; }
-    .spot-box.scenario { border-color: rgba(251, 191, 36, 0.28); }
-    .spot-box.scenario h4 { color: var(--amber); }
-    .spot-funnel {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border);
-      font-size: 12px; color: var(--text-muted);
-    }
-    .pill-link {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.1); border: 1px solid var(--border); color: var(--text-soft); font-size: 12px; font-weight: 500;
-    }
-    .pill-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .spot-close:hover { background: var(--btn-hover-bg); border-color: var(--border-default); color: var(--fg-default); }
+    .spot-body { padding: 20px; }
+    .spot-title { margin: 0 0 14px; font-size: 19px; font-weight: 600; color: var(--fg-default); line-height: 1.35; letter-spacing: -0.01em; }
+    .spot-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
-    /* Hero */
-    .hero { margin-bottom: 24px; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.03em; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { margin: 0 0 16px; color: var(--text-soft); max-width: 760px; font-size: 15.5px; }
-    .principles { display: flex; flex-wrap: wrap; gap: 8px; }
-    .principle { font-size: 12px; color: var(--text-muted); background: var(--bg-elev); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; }
+    .md-alert {
+      border-left: 3px solid var(--border-default); padding: 8px 16px; margin-bottom: 14px; border-radius: 0 6px 6px 0;
+      background: rgba(22, 27, 34, 0.55);
+    }
+    .md-alert:last-of-type { margin-bottom: 0; }
+    .md-alert-title {
+      display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; margin-bottom: 4px;
+    }
+    .md-alert p { margin: 0; font-size: 13.5px; color: var(--fg-default); }
+    .md-alert .mono-path { font-family: var(--mono); font-size: 12.5px; color: var(--fg-default); word-break: break-word; }
+    .md-alert-tip { border-left-color: var(--success-fg); }
+    .md-alert-tip .md-alert-title { color: var(--success-fg); }
+    .md-alert-note { border-left-color: #2f81f7; }
+    .md-alert-note .md-alert-title { color: #58a6ff; }
+    .md-alert-important { border-left-color: var(--attention-fg); }
+    .md-alert-important .md-alert-title { color: #e3b341; }
 
-    /* Controls */
-    .controls {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 20px;
+    .spot-foot {
+      background: var(--canvas-subtle); border-top: 1px solid var(--border-default);
+      padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--fg-muted);
     }
-    .control-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .search-input {
-      flex: 1 1 280px; min-width: 0; padding: 10px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; outline: none;
+
+    /* README Intro Strip */
+    .intro-box {
+      border: 1px solid var(--border-default); border-radius: 6px; margin-bottom: 16px; background: var(--canvas-default); overflow: hidden;
     }
-    .search-input:focus { border-color: var(--accent); }
-    select.ctrl-select {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+    .intro-head {
+      background: var(--canvas-subtle); border-bottom: 1px solid var(--border-default);
+      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--fg-default);
     }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .intro-head span.meta { font-weight: 400; color: var(--fg-muted); }
+    .intro-body { padding: 14px 16px; }
+    .intro-body h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+    .intro-body p { margin: 0; font-size: 13.5px; color: var(--fg-muted); }
+    .intro-bullets { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .intro-bullets li {
+      font-size: 12px; color: var(--fg-muted); background: var(--canvas-subtle); border: 1px solid var(--border-default);
+      padding: 2px 9px; border-radius: 999px;
+    }
+
+    /* Filter Toolbar + Repo Box */
+    .repo-box-header {
+      background: var(--canvas-subtle); border: 1px solid var(--border-default); border-radius: 6px 6px 0 0;
+      padding: 12px 16px;
+    }
+    .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .toolbar-search {
+      flex: 1 1 220px; min-width: 0; height: 32px; padding: 0 10px;
+      background: var(--canvas-default); border: 1px solid var(--border-default); border-radius: 6px;
+      color: var(--fg-default); font-size: 13px; outline: none;
+    }
+    .toolbar-search:focus { border-color: var(--accent-fg); box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.25); }
+    .gh-select {
+      height: 32px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border-default); background: var(--btn-bg); color: var(--fg-default); outline: none; cursor: pointer;
+    }
+    .gh-select:hover { border-color: var(--btn-hover-border); }
+    .toolbar-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-muted);
+      font-size: 12px; color: var(--fg-muted);
+    }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .chip {
-      border: 1px solid var(--border); background: var(--bg); color: var(--text-soft);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.14s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
+      border: 1px solid var(--border-default); background: var(--canvas-default); color: var(--fg-muted); cursor: pointer;
     }
-    .chip:hover { border-color: var(--accent); color: var(--text); }
-    .chip.active { background: var(--accent); color: #061321; border-color: var(--accent); }
-    .chip .cnt { opacity: 0.72; font-family: var(--mono); margin-left: 3px; font-weight: 500; }
+    .chip:hover { border-color: var(--fg-muted); color: var(--fg-default); }
+    .chip.active { background: var(--topic-bg); border-color: rgba(88, 166, 255, 0.55); color: var(--accent-fg); font-weight: 600; }
+    .chip .pdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .chip .cnt { font-family: var(--mono); opacity: 0.8; }
 
-    .result-meta { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 13px; margin-bottom: 14px; }
-
-    /* Grid */
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-
-    .card {
-      display: flex; flex-direction: column; gap: 10px;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    /* List View (GitHub Repositories Tab Style) */
+    .repo-list-wrap {
+      border: 1px solid var(--border-default); border-top: 0; border-radius: 0 0 6px 6px;
+      background: var(--canvas-default); overflow: hidden;
     }
-    .card:hover { border-color: rgba(56, 189, 248, 0.42); background: var(--bg-card-hover); transform: translateY(-2px); }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-repo { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); word-break: break-word; margin: 0; }
-    .card-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-soft); line-height: 1.4; }
-    .card-start {
-      font-size: 12px; color: var(--text-muted); background: rgba(11, 17, 32, 0.55); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 9px; font-family: var(--mono); line-height: 1.35;
+    .repo-row {
+      padding: 16px 20px; border-bottom: 1px solid var(--border-muted);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      transition: background 0.1s ease;
     }
-    .card-start strong { font-family: var(--sans); color: var(--accent); font-weight: 600; }
-    .card-actions { margin-top: auto; display: flex; gap: 8px; padding-top: 4px; }
-    .card-actions .btn { flex: 1; padding: 7px 10px; font-size: 12px; }
-
-    .empty { text-align: center; padding: 48px 20px; color: var(--text-muted); border: 1px dashed var(--border); border-radius: 14px; grid-column: 1 / -1; }
-
-    /* Footer */
-    .footer {
-      margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;
-      color: var(--text-muted); font-size: 13px;
+    .repo-row:last-child { border-bottom: 0; }
+    .repo-row:hover { background: rgba(22, 27, 34, 0.6); }
+    .repo-row-main { min-width: 0; flex: 1; }
+    .repo-row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .repo-link-btn {
+      border: 0; background: transparent; padding: 0; margin: 0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--accent-fg); text-align: left; word-break: break-word;
     }
-    .footer h3 { margin: 0 0 10px; font-size: 14px; color: var(--text); }
-    .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .repo-link-btn:hover { text-decoration: underline; }
+    .repo-link-btn .ico { color: var(--fg-muted); }
+    .repo-desc { margin: 0 0 8px; font-size: 13.5px; color: var(--fg-muted); max-width: 720px; }
+    .repo-start-inline {
+      display: inline-block; margin-bottom: 8px; font-size: 12px; color: var(--fg-muted);
+      background: var(--canvas-subtle); border: 1px solid var(--border-muted); border-radius: 6px; padding: 2px 8px;
+      font-family: var(--mono); max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    }
+    .repo-start-inline strong { font-family: var(--sans); color: var(--fg-default); font-weight: 500; }
+    .repo-meta-line { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--fg-muted); }
+    .repo-meta-item { display: inline-flex; align-items: center; gap: 5px; }
+    .pdot-lg { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .repo-row-actions { display: flex; gap: 6px; flex-shrink: 0; padding-top: 2px; }
+    @media (max-width: 640px) {
+      .repo-row { flex-direction: column; padding: 14px 16px; }
+      .repo-row-actions { width: 100%; }
+      .repo-row-actions .btn { flex: 1; }
+    }
+
+    /* Cards View (GitHub Pinned Repos 2-col Grid) */
+    .repo-cards-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px;
+    }
+    @media (max-width: 680px) { .repo-cards-grid { grid-template-columns: 1fr; } }
+    .pin-card {
+      display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid var(--border-default); border-radius: 6px; padding: 16px; background: var(--canvas-default);
+    }
+    .pin-card:hover { border-color: #8b949e; }
+    .pin-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pin-card .repo-link-btn { font-size: 14px; }
+    .pin-card .repo-desc { margin: 0; font-size: 12.5px; }
+    .pin-card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+
+    .empty { padding: 48px 20px; text-align: center; color: var(--fg-muted); font-size: 14px; }
+
+    /* Right Sidebar (GitHub About Style) */
+    .gh-sidebar { display: flex; flex-direction: column; }
+    .sb-section { padding: 16px 0; border-bottom: 1px solid var(--border-muted); }
+    .sb-section:first-child { padding-top: 0; }
+    .sb-section:last-child { border-bottom: 0; }
+    .sb-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--fg-default); display: flex; align-items: center; justify-content: space-between; }
+    .sb-desc { margin: 0 0 12px; font-size: 13.5px; color: var(--fg-default); line-height: 1.5; }
+    .sb-link-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-muted); margin-bottom: 7px; word-break: break-word; }
+    .sb-link-row a { color: var(--fg-muted); }
+    .sb-link-row a:hover { color: var(--accent-fg); }
+    .sb-link-row strong a { color: var(--fg-default); font-weight: 600; }
+
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 12px; }
+    .topic-pill {
+      display: inline-flex; align-items: center; padding: 0 9px; height: 22px; border-radius: 999px;
+      background: var(--topic-bg); color: var(--topic-fg); font-size: 11.5px; font-weight: 500;
+      border: 0; cursor: pointer; text-decoration: none;
+    }
+    .topic-pill:hover { background: var(--topic-hover-bg); color: #ffffff; text-decoration: none; }
+
+    /* GitHub Languages-style Pillar Bar */
+    .lang-bar {
+      display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--border-muted); margin-bottom: 12px; gap: 2px;
+    }
+    .lang-bar button { border: 0; padding: 0; height: 100%; cursor: pointer; transition: opacity 0.12s ease; }
+    .lang-bar button:hover { opacity: 0.78; }
+    .lang-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+    .lang-item {
+      border: 0; background: transparent; padding: 2px 0; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-default); text-align: left; min-width: 0;
+    }
+    .lang-item:hover .lang-name { color: var(--accent-fg); }
+    .lang-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lang-pct { color: var(--fg-muted); font-family: var(--mono); font-size: 11px; margin-left: auto; }
+
+    .sb-repo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+    .sb-repo-list a { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--accent-fg); }
+    .sb-repo-list .ico { color: var(--fg-muted); }
+
+    .gh-footer {
+      max-width: 1280px; margin: 0 auto; padding: 24px 24px 40px; border-top: 1px solid var(--border-muted);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--fg-muted);
+    }
+    .gh-footer-left { display: flex; align-items: center; gap: 10px; }
+    .gh-footer-left img { width: 20px; height: 20px; border-radius: 4px; opacity: 0.85; }
+    .gh-footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .gh-footer-links a { color: var(--fg-muted); }
+    .gh-footer-links a:hover { color: var(--accent-fg); }
+
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4);
-      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 60;
+      background: var(--canvas-subtle); color: var(--success-fg); border: 1px solid rgba(63, 185, 80, 0.45);
+      padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 8px 24px rgba(1, 4, 9, 0.7);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 60;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./" id="brand-home">
-        <img src="./assets/techcraft-logo.png" alt="TechCraft logo" />
-        <span>Awesome Engineering<small id="sub-brand">Curated by TechCraft · Truth &gt; Virality</small></span>
-      </a>
-      <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language switch">
+  <header class="gh-header">
+    <div class="gh-header-inner">
+      <div class="gh-crumb">
+        <a href="./" id="brand-home" style="display:inline-flex;align-items:center;gap:8px;">
+          <img class="gh-logo" src="./assets/techcraft-logo.png" alt="TechCraft" />
+          <span>techcraft-official</span>
+        </a>
+        <span class="sep">/</span>
+        <a href="./" id="crumb-repo"><strong>awesome-engineering</strong></a>
+        <span class="label-pill">Public</span>
+      </div>
+      <div class="gh-header-right">
+        <div class="gh-quick-search" title="Press / to search">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
+          <input id="top-search" type="search" placeholder="Type / to search" autocomplete="off" aria-label="Quick search" />
+          <span class="kbd-slash">/</span>
+        </div>
+        <div class="seg-control" role="group" aria-label="Language switch">
           <button type="button" id="btn-en" class="active">EN</button>
           <button type="button" id="btn-vi">VI</button>
         </div>
-        <a class="btn" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer" id="btn-org">TechCraft Org</a>
-        <a class="btn btn-star" href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer" id="btn-star">★ Star on GitHub</a>
+        <a class="gh-star-split" href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer" id="btn-star">
+          <span class="s-main">
+            <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+            <span id="star-label">Star</span>
+          </span>
+          <span class="s-count">101</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="spotlight" class="spotlight" aria-live="polite"></section>
+  <nav class="gh-tabs" aria-label="Repository navigation">
+    <div class="gh-tabs-inner">
+      <button type="button" class="gh-tab active" id="tab-dir">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+        <span id="tab-dir-lbl">Directory</span>
+        <span class="counter">101</span>
+      </button>
+      <button type="button" class="gh-tab" id="tab-pillars">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5Z"></path></svg>
+        <span id="tab-pil-lbl">Pillars</span>
+        <span class="counter">8</span>
+      </button>
+      <a class="gh-tab" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Z"></path></svg>
+        <span id="tab-org-lbl">TechCraft Org</span>
+      </a>
+      <a class="gh-tab" href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"></path></svg>
+        <span id="tab-di-lbl">Dev Insider</span>
+      </a>
+    </div>
+  </nav>
 
-    <section class="hero">
-      <h1 id="hero-title">101 High-Signal Repos for <span>Production Engineers</span></h1>
-      <p id="hero-desc">Stop bookmarking giant repositories without knowing where to start. Every entry includes a concrete <strong>Start Here</strong> entry point, TechCraft&apos;s production lens, and a real-world thought experiment.</p>
-      <div class="principles">
-        <span class="principle" id="p1">Curated, not dumped</span>
-        <span class="principle" id="p2">Exact &ldquo;Start Here&rdquo; path</span>
-        <span class="principle" id="p3">Production trade-offs &gt; hype</span>
-        <span class="principle" id="p4">Updated 2026-12-28</span>
-      </div>
-    </section>
+  <main class="gh-page">
+    <div class="gh-main">
+      <section id="spotlight" class="spotlight" aria-live="polite"></section>
 
-    <section class="controls">
-      <div class="control-row">
-        <input id="search" class="search-input" type="search" placeholder="Search repos, topics, Postgres, caching, K8s, RAG..." autocomplete="off" />
-        <select id="level-filter" class="ctrl-select" aria-label="Filter by level">
-          <option value="all">All Levels</option>
-          <option value="Foundation">Foundation</option>
-          <option value="Mid -> Senior">Mid → Senior</option>
-          <option value="Production / Deep Dive">Production / Deep Dive</option>
-        </select>
-        <select id="sort-by" class="ctrl-select" aria-label="Sort repositories">
-          <option value="curated">Curated Order</option>
-          <option value="stars">Most Stars</option>
-          <option value="alpha">A → Z</option>
-        </select>
-      </div>
-      <div id="chips" class="chips"></div>
-    </section>
+      <section class="intro-box">
+        <div class="intro-head">
+          <span>
+            <svg class="ico ico-sm" viewBox="0 0 16 16" style="margin-right:5px;color:var(--fg-muted);"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+            README.md
+          </span>
+          <span class="meta" id="p4">Updated 2026-12-28</span>
+        </div>
+        <div class="intro-body">
+          <h1 id="hero-title">101 High-Signal Repos for Production Engineers</h1>
+          <p id="hero-desc">Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.</p>
+          <ul class="intro-bullets">
+            <li id="p1">Curated, not dumped</li>
+            <li id="p2">Exact &ldquo;Start Here&rdquo; path</li>
+            <li id="p3">Production trade-offs &gt; hype</li>
+          </ul>
+        </div>
+      </section>
 
-    <div class="result-meta">
-      <span id="result-count"></span>
-      <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="propose-link">Propose a repo →</a>
+      <section id="directory-section">
+        <div class="repo-box-header">
+          <div class="toolbar-row">
+            <input id="search" class="toolbar-search" type="search" placeholder="Find a repository, Postgres, caching, K8s, RAG..." autocomplete="off" />
+            <select id="level-filter" class="gh-select" aria-label="Filter by level">
+              <option value="all">Level: All</option>
+              <option value="Foundation">Foundation</option>
+              <option value="Mid -> Senior">Mid → Senior</option>
+              <option value="Production / Deep Dive">Production / Deep Dive</option>
+            </select>
+            <select id="sort-by" class="gh-select" aria-label="Sort repositories">
+              <option value="curated">Sort: Curated</option>
+              <option value="stars">Sort: Most stars</option>
+              <option value="alpha">Sort: Name A–Z</option>
+            </select>
+            <div class="seg-control" role="group" aria-label="View mode">
+              <button type="button" id="view-list" class="active" title="List view">List</button>
+              <button type="button" id="view-cards" title="Pinned cards view">Cards</button>
+            </div>
+          </div>
+          <div id="chips" class="chips"></div>
+          <div class="toolbar-meta">
+            <span id="result-count"></span>
+            <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="propose-link">Propose a repo →</a>
+          </div>
+        </div>
+        <div id="repo-container" class="repo-list-wrap"></div>
+      </section>
     </div>
 
-    <section id="grid" class="grid"></section>
+    <aside class="gh-sidebar" aria-label="Repository sidebar">
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-about-h">About</h2>
+        <p class="sb-desc" id="sb-about-d">A production-first curated directory of 101 high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps &amp; AI Engineers.</p>
+        <div class="sb-link-row">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+          <strong><a href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer">github.com/techcraft-official/awesome-engineering</a></strong>
+        </div>
+        <div class="topic-pills" id="sb-topics">
+          <button type="button" class="topic-pill" data-q="system design">system-design</button>
+          <button type="button" class="topic-pill" data-q="postgres">postgresql</button>
+          <button type="button" class="topic-pill" data-q="kubernetes">kubernetes</button>
+          <button type="button" class="topic-pill" data-q="sre">sre</button>
+          <button type="button" class="topic-pill" data-q="redis">redis</button>
+          <button type="button" class="topic-pill" data-q="rag">rag</button>
+          <button type="button" class="topic-pill" data-q="security">security</button>
+        </div>
+        <div class="sb-link-row">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+          <a href="https://github.com/techcraft-official/awesome-engineering#readme" target="_blank" rel="noopener noreferrer">Readme</a>
+        </div>
+        <div class="sb-link-row">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.53.53-.001.002-.002.002-.006.006-.016.015-.045.04a3.514 3.514 0 0 1-.686.45A4.492 4.492 0 0 1 13 11c-.88 0-1.556-.22-2.023-.454a3.515 3.515 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L12.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.245.245 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.245.245 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.53.53-.001.002-.002.002-.006.006-.016.015-.045.04a3.517 3.517 0 0 1-.686.45A4.492 4.492 0 0 1 3 11c-.88 0-1.556-.22-2.023-.454a3.512 3.512 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.249.249 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z"></path></svg>
+          <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
+        </div>
+        <div class="sb-link-row">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+          <span id="sb-count-txt">101 curated repositories</span>
+        </div>
+        <div class="sb-link-row">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a.75.75 0 1 0 0 1.5 1.5 1.5 0 0 1 .666 2.844.75.75 0 0 0-.416.672v.352a.75.75 0 0 0 .574.73c1.2.289 2.162 1.2 2.522 2.372a.75.75 0 1 0 1.434-.44 5.01 5.01 0 0 0-2.56-3.012A3 3 0 0 0 11 4Z"></path></svg>
+          <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="sb-contrib-lnk">Contributing guidelines</a>
+        </div>
+      </div>
 
-    <footer class="footer">
-      <div>
-        <h3 id="ft-repos-h">TechCraft Core Repos (Vietnamese)</h3>
-        <ul>
-          <li><a href="https://github.com/techcraft-official/backend-engineering-roadmap" target="_blank" rel="noopener noreferrer">backend-engineering-roadmap</a></li>
-          <li><a href="https://github.com/techcraft-official/database-internals" target="_blank" rel="noopener noreferrer">database-internals</a></li>
-          <li><a href="https://github.com/techcraft-official/system-design-visualized" target="_blank" rel="noopener noreferrer">system-design-visualized</a></li>
-          <li><a href="https://github.com/techcraft-official/production-incident-handbook" target="_blank" rel="noopener noreferrer">production-incident-handbook</a></li>
-          <li><a href="https://github.com/techcraft-official/distributed-systems-patterns" target="_blank" rel="noopener noreferrer">distributed-systems-patterns</a></li>
-          <li><a href="https://github.com/techcraft-official/engineering-cheatsheets" target="_blank" rel="noopener noreferrer">engineering-cheatsheets</a></li>
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-pillars-h">Pillars</h2>
+        <div id="lang-bar" class="lang-bar" aria-label="Pillar distribution"></div>
+        <div id="lang-legend" class="lang-legend"></div>
+      </div>
+
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-repos-h">TechCraft Core Repos</h2>
+        <ul class="sb-repo-list">
+          <li><a href="https://github.com/techcraft-official/backend-engineering-roadmap" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>backend-engineering-roadmap</a></li>
+          <li><a href="https://github.com/techcraft-official/database-internals" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>database-internals</a></li>
+          <li><a href="https://github.com/techcraft-official/system-design-visualized" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>system-design-visualized</a></li>
+          <li><a href="https://github.com/techcraft-official/production-incident-handbook" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>production-incident-handbook</a></li>
+          <li><a href="https://github.com/techcraft-official/distributed-systems-patterns" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>distributed-systems-patterns</a></li>
+          <li><a href="https://github.com/techcraft-official/engineering-cheatsheets" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>engineering-cheatsheets</a></li>
         </ul>
       </div>
-      <div>
-        <h3 id="ft-di-h">TechCraft Dev Insider (Deep-Dive Series)</h3>
-        <ul>
-          <li><a href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">TechCraft Dev Insider (Free P01–P05 previews)</a></li>
-          <li><a href="https://www.patreon.com/collection/2114789?view=expanded&source=github" target="_blank" rel="noopener noreferrer">Backend Internals (Dev Insider · Free P01–P05)</a></li>
-          <li><a href="https://www.patreon.com/collection/2115129?view=expanded&source=github" target="_blank" rel="noopener noreferrer">Database Internals (Dev Insider · Free P01–P05)</a></li>
-          <li><a href="https://www.patreon.com/collection/2555584?view=expanded&source=github" target="_blank" rel="noopener noreferrer">Database Optimization (Dev Insider · Free P01–P05)</a></li>
-        </ul>
+
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
+        <div class="sb-link-row"><a href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">TechCraft Dev Insider (Free P01–P05 previews)</a></div>
+        <div class="sb-link-row"><a href="https://www.patreon.com/collection/2114789?view=expanded&source=github" target="_blank" rel="noopener noreferrer">Backend Internals (Dev Insider · Free P01–P05)</a></div>
+        <div class="sb-link-row"><a href="https://www.patreon.com/collection/2115129?view=expanded&source=github" target="_blank" rel="noopener noreferrer">Database Internals (Dev Insider · Free P01–P05)</a></div>
+        <div class="sb-link-row"><a href="https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13" target="_blank" rel="noopener noreferrer">Backend Engineering for Production (Udemy, VI)</a></div>
+        <div class="sb-link-row"><a href="https://dub.sh/database-udemy" target="_blank" rel="noopener noreferrer">Database Internals (Udemy, VI · Free P01–P02)</a></div>
+        <div class="sb-link-row"><a href="https://dub.sh/db-design-udemy" target="_blank" rel="noopener noreferrer">Production Database Design (Udemy, VI · Free P01–P02)</a></div>
       </div>
-      <div>
-        <h3 id="ft-ud-h">Structured Video Courses (Udemy · VI)</h3>
-        <ul>
-          <li><a href="https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13" target="_blank" rel="noopener noreferrer">Backend Engineering for Production (Udemy, VI)</a></li>
-          <li><a href="https://dub.sh/database-udemy" target="_blank" rel="noopener noreferrer">Database Internals (Udemy, VI · Free P01–P02)</a></li>
-          <li><a href="https://dub.sh/db-design-udemy" target="_blank" rel="noopener noreferrer">Production Database Design (Udemy, VI · Free P01–P02)</a></li>
-          <li style="margin-top:6px;"><a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer">MIT License</a></li>
-        </ul>
-      </div>
-    </footer>
+    </aside>
   </main>
+
+  <footer class="gh-footer">
+    <div class="gh-footer-left">
+      <img src="./assets/techcraft-logo.png" alt="TechCraft" />
+      <span>© 2026 TechCraft · Engineering Education Platform · Truth &gt; Virality</span>
+    </div>
+    <div class="gh-footer-links">
+      <a href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer">Source</a>
+      <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+      <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      <a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">Dev Insider</a>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status">Copied link!</div>
 
@@ -289,81 +577,119 @@
       const bySlug = new Map(repos.map(r => [r.slug, r]));
       const urlParams = new URLSearchParams(window.location.search);
 
+      const CAT_COLORS = {
+        "system-design": "#3178c6",
+        "database-caching": "#336791",
+        "backend-api-security": "#3fb950",
+        "reliability-sre-testing": "#f78166",
+        "devops-cloud-linux": "#e3b341",
+        "clean-code-internals": "#a371f7",
+        "cs-roadmap-career": "#58a6ff",
+        "ai-engineering": "#ec6cb9",
+      };
+
+      const ICO_REPO = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>`;
+      const ICO_STAR = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>`;
+      const ICO_TIP = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>`;
+      const ICO_NOTE = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>`;
+      const ICO_IMP = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>`;
+
       let lang = (urlParams.get("lang") || "en").toLowerCase() === "vi" ? "vi" : "en";
       let activeCat = "all";
       let activeLevel = "all";
       let sortBy = "curated";
+      let viewMode = "list";
       let query = "";
       let activeSlug = urlParams.get("repo") || "";
 
       const UI = {
         en: {
-          subBrand: "Curated by TechCraft · Truth > Virality",
-          org: "TechCraft Org",
-          star: "★ Star on GitHub",
-          heroTitle: `101 High-Signal Repos for <span>Production Engineers</span>`,
-          heroDesc: `Stop bookmarking giant repositories without knowing where to start. Every entry includes a concrete <strong>Start Here</strong> entry point, TechCraft&apos;s production lens, and a real-world thought experiment.`,
+          topSearchPh: "Type / to search",
+          starLabel: "Star",
+          tabDir: "Directory",
+          tabPil: "Pillars",
+          tabOrg: "TechCraft Org",
+          tabDi: "Dev Insider",
+          heroTitle: `101 High-Signal Repos for Production Engineers`,
+          heroDesc: `Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.`,
           p1: "Curated, not dumped",
           p2: 'Exact "Start Here" path',
           p3: "Production trade-offs > hype",
           p4: "Updated " + payload.updated_at,
-          searchPh: "Search repos, topics, Postgres, caching, K8s, RAG...",
-          allLevels: "All Levels",
-          sortCurated: "Curated Order",
-          sortStars: "Most Stars",
-          sortAlpha: "A → Z",
+          searchPh: "Find a repository, Postgres, caching, K8s, RAG...",
+          allLevels: "Level: All",
+          sortCurated: "Sort: Curated",
+          sortStars: "Sort: Most stars",
+          sortAlpha: "Sort: Name A–Z",
+          viewList: "List",
+          viewCards: "Cards",
           allChip: "All",
-          showing: (n, t) => `Showing ${n} of ${t} repositories`,
+          showing: (n, t) => `${n} of ${t} repositories`,
           propose: "Propose a repo →",
           startHere: "Start here",
-          openGuide: "Guide & Notes",
+          openGuide: "Guide",
           openGh: "GitHub ↗",
+          verified: "Verified",
           spotOpenGh: "Open on GitHub ↗",
           spotOpenRead: "Open Suggested Reading ↗",
           spotCopy: "Copy Share Link",
-          spotStartH: "Where to Start",
-          spotLensH: "Why TechCraft Selected This",
-          spotScenarioH: "Production Thought Experiment",
+          spotStartH: "Tip — Where to Start",
+          spotLensH: "Note — Why TechCraft Selected This",
+          spotScenarioH: "Important — Production Thought Experiment",
           spotDeeper: "Go deeper:",
           copied: "Share link copied!",
-          empty: "No repositories matched your filter. Try clearing the search or picking another pillar.",
-          ftRepos: "TechCraft Core Repos (Vietnamese)",
-          ftDi: "TechCraft Dev Insider (Deep-Dive Series)",
-          ftUd: "Structured Video Courses (Udemy · VI)",
+          empty: "No repositories matched your filter. Try clearing the search or selecting another pillar.",
+          sbAbout: "About",
+          sbAboutD: `A production-first curated directory of 101 high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers.`,
+          sbCount: `101 curated repositories`,
+          sbContrib: "Contributing guidelines",
+          sbPillars: "Pillars",
+          sbRepos: "TechCraft Core Repos",
+          sbEco: "Deep-Dive Ecosystem",
         },
         vi: {
-          subBrand: "Tuyển chọn bởi TechCraft · Truth > Virality",
-          org: "GitHub TechCraft",
-          star: "★ Star trên GitHub",
-          heroTitle: `101 Repo Đáng Đọc Cho <span>Production Engineer</span>`,
+          topSearchPh: "Nhấn / để tìm nhanh",
+          starLabel: "Star",
+          tabDir: "Danh bạ",
+          tabPil: "Trụ cột",
+          tabOrg: "GitHub TechCraft",
+          tabDi: "Dev Insider",
+          heroTitle: `101 Repo Đáng Đọc Cho Production Engineer`,
           heroDesc: `Thay vì lưu hàng chục repo rồi không biết mở tab nào, mỗi mục ở đây đều chỉ sẵn <strong>mục nên đọc trước</strong>, góc nhìn thực chiến và tình huống Production của TechCraft.`,
           p1: "Tuyển chọn, không nhồi link",
           p2: "Chỉ rõ mục đọc đầu tiên",
           p3: "Trade-off thực tế > trào lưu",
           p4: "Cập nhật " + payload.updated_at,
           searchPh: "Tìm repo, Postgres, caching, K8s, RAG (có/không dấu)...",
-          allLevels: "Mọi mức độ",
-          sortCurated: "Thứ tự tuyển chọn",
-          sortStars: "Nhiều sao nhất",
-          sortAlpha: "A → Z",
+          allLevels: "Mức độ: Tất cả",
+          sortCurated: "Sắp xếp: Tuyển chọn",
+          sortStars: "Sắp xếp: Nhiều sao",
+          sortAlpha: "Sắp xếp: A–Z",
+          viewList: "List",
+          viewCards: "Cards",
           allChip: "Tất cả",
           showing: (n, t) => `Đang hiển thị ${n} / ${t} repo`,
           propose: "Đề xuất thêm repo →",
           startHere: "Mở trước",
-          openGuide: "Xem ghi chú",
+          openGuide: "Ghi chú",
           openGh: "GitHub ↗",
+          verified: "Đã kiểm tra",
           spotOpenGh: "Mở Repo gốc trên GitHub ↗",
           spotOpenRead: "Mở bài đọc gợi ý ↗",
           spotCopy: "Sao chép link chia sẻ",
-          spotStartH: "Nên mở mục nào trước",
-          spotLensH: "Góc nhìn từ TechCraft",
-          spotScenarioH: "Tình huống thực chiến",
+          spotStartH: "Tip — Nên mở mục nào trước",
+          spotLensH: "Note — Góc nhìn từ TechCraft",
+          spotScenarioH: "Important — Tình huống thực chiến",
           spotDeeper: "Đào sâu hơn:",
           copied: "Đã sao chép link chia sẻ!",
-          empty: "Không tìm thấy repo phù hợp. Thử xóa từ khóa hoặc chọn danh mục khác.",
-          ftRepos: "6 Repo kỹ thuật gốc của TechCraft",
-          ftDi: "TechCraft Dev Insider (Series chuyên sâu)",
-          ftUd: "Khóa học Video trên Udemy",
+          empty: "Không tìm thấy repo phù hợp. Thử xóa từ khóa hoặc chọn trụ cột khác.",
+          sbAbout: "Giới thiệu",
+          sbAboutD: `Danh bạ tuyển chọn theo góc nhìn Production gồm 101 GitHub repo chất lượng cao cho Backend, System Design, Database Internals, SRE, DevOps & AI Engineer.`,
+          sbCount: `101 repo đã tuyển chọn`,
+          sbContrib: "Hướng dẫn đóng góp",
+          sbPillars: "8 Trụ cột",
+          sbRepos: "6 Repo gốc của TechCraft",
+          sbEco: "Hệ sinh thái đào sâu",
         },
       };
 
@@ -386,6 +712,13 @@
         history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
       }
 
+      function syncSearchInputs(val) {
+        query = val;
+        if (el("search").value !== val) el("search").value = val;
+        if (el("top-search").value !== val) el("top-search").value = val;
+        renderList();
+      }
+
       function renderSpotlight() {
         const box = el("spotlight");
         const r = bySlug.get(activeSlug);
@@ -396,6 +729,7 @@
         }
         const t = UI[lang];
         const catName = lang === "vi" ? r.category_name_vi : r.category_name_en;
+        const catColor = CAT_COLORS[r.category_id] || "#58a6ff";
         const title = lang === "vi" ? r.title_vi : r.title_en;
         const summary = lang === "vi" ? r.summary_vi : r.summary_en;
         const readFirst = lang === "vi" ? r.read_first_vi : r.read_first_en;
@@ -405,45 +739,48 @@
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
           : "";
-
         const scenarioHtml = scenario
-          ? `<div class="spot-box scenario"><h4>${esc(t.spotScenarioH)}</h4><p>${esc(scenario)}</p></div>`
+          ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${ICO_IMP}${esc(t.spotScenarioH)}</div><p>${esc(scenario)}</p></div>`
           : "";
 
         box.innerHTML = `
-          <div class="spot-top">
-            <div class="badges">
-              <span class="badge">${esc(catName)}</span>
-              <span class="badge badge-star">★ ${esc(r.stars_display || "—")}</span>
-              <span class="badge badge-level">${esc(r.level.replace("->", "→"))}</span>
+          <div class="spot-head">
+            <div class="spot-head-left">
+              ${ICO_REPO}
+              <span class="spot-repo-name">${esc(r.repository)}</span>
+              <span class="label-pill">Public</span>
+              <span class="spot-star-tag">${ICO_STAR}${esc(r.stars_display || "—")}</span>
+              <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${catColor};margin-right:5px;"></span>${esc(catName)}</span>
+              <span class="label-pill">${esc(r.level.replace("->", "→"))}</span>
             </div>
             <button type="button" class="spot-close" id="spot-close" aria-label="Close">×</button>
           </div>
-          <h2 class="spot-repo">${esc(r.repository)}</h2>
-          <p class="spot-title">${esc(title)}</p>
-          <div class="spot-cta-row">
-            <a class="btn btn-primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenGh)}</a>
-            ${readingBtn}
-            <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
-          </div>
-          <div class="spot-grid">
-            <div class="spot-box"><h4>${esc(t.spotStartH)}</h4><p class="mono-path">${esc(readFirst)}</p></div>
-            <div class="spot-box"><h4>${esc(t.spotLensH)}</h4><p>${esc(summary)}</p></div>
+          <div class="spot-body">
+            <h2 class="spot-title">${esc(title)}</h2>
+            <div class="spot-actions">
+              <a class="btn btn-primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenGh)}</a>
+              ${readingBtn}
+              <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
+            </div>
+            <div class="md-alert md-alert-tip">
+              <div class="md-alert-title">${ICO_TIP}${esc(t.spotStartH)}</div>
+              <p class="mono-path">${esc(readFirst)}</p>
+            </div>
+            <div class="md-alert md-alert-note">
+              <div class="md-alert-title">${ICO_NOTE}${esc(t.spotLensH)}</div>
+              <p>${esc(summary)}</p>
+            </div>
             ${scenarioHtml}
           </div>
-          <div class="spot-funnel">
+          <div class="spot-foot">
             <span>${esc(t.spotDeeper)}</span>
-            <a class="pill-link" href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)}</a>
-            <a class="pill-link" href="${esc(r.funnel.di_url)}" target="_blank" rel="noopener noreferrer">${esc(r.funnel.di_label)}</a>
-            <a class="pill-link" href="${esc(r.funnel.ud_url)}" target="_blank" rel="noopener noreferrer">${esc(r.funnel.ud_label)}</a>
+            <a class="topic-pill" href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)}</a>
+            <a class="topic-pill" href="${esc(r.funnel.di_url)}" target="_blank" rel="noopener noreferrer">${esc(r.funnel.di_label)}</a>
+            <a class="topic-pill" href="${esc(r.funnel.ud_url)}" target="_blank" rel="noopener noreferrer">${esc(r.funnel.ud_label)}</a>
           </div>
         `;
         box.classList.add("open");
-        el("spot-close").addEventListener("click", () => {
-          activeSlug = "";
-          renderSpotlight();
-          syncUrl();
-        });
+        el("spot-close").addEventListener("click", () => { activeSlug = ""; renderSpotlight(); syncUrl(); });
         el("spot-copy").addEventListener("click", () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(shareUrl).then(() => showToast(t.copied)).catch(() => showToast(shareUrl));
@@ -453,23 +790,51 @@
         });
       }
 
-      function renderChips() {
+      function renderChipsAndSidebar() {
         const t = UI[lang];
         const counts = {};
         repos.forEach(r => counts[r.category_id] = (counts[r.category_id] || 0) + 1);
-        const chips = [`<button type="button" class="chip ${activeCat === "all" ? "active" : ""}" data-cat="all">${esc(t.allChip)}<span class="cnt">${repos.length}</span></button>`];
+
+        const chips = [`<button type="button" class="chip ${activeCat === "all" ? "active" : ""}" data-cat="all">${esc(t.allChip)} <span class="cnt">${repos.length}</span></button>`];
         cats.forEach(c => {
-          const label = lang === "vi" ? c.name_vi : c.name_en;
-          chips.push(`<button type="button" class="chip ${activeCat === c.id ? "active" : ""}" data-cat="${esc(c.id)}">${esc(label)}<span class="cnt">${counts[c.id] || 0}</span></button>`);
+          const label = (lang === "vi" ? c.name_vi : c.name_en).split("&")[0].trim();
+          const col = CAT_COLORS[c.id] || "#58a6ff";
+          chips.push(`<button type="button" class="chip ${activeCat === c.id ? "active" : ""}" data-cat="${esc(c.id)}"><span class="pdot" style="background:${col}"></span>${esc(label)} <span class="cnt">${counts[c.id] || 0}</span></button>`);
         });
         el("chips").innerHTML = chips.join("");
         el("chips").querySelectorAll("button").forEach(btn => {
           btn.addEventListener("click", () => {
             activeCat = btn.dataset.cat;
-            renderChips();
-            renderGrid();
+            renderChipsAndSidebar();
+            renderList();
           });
         });
+
+        // GitHub Languages-style Pillar bar sorted by count desc
+        const sortedCats = [...cats].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
+        el("lang-bar").innerHTML = sortedCats.map(c => {
+          const cnt = counts[c.id] || 0;
+          const pct = (cnt / repos.length * 100).toFixed(1);
+          const col = CAT_COLORS[c.id] || "#58a6ff";
+          const label = lang === "vi" ? c.name_vi : c.name_en;
+          return `<button type="button" data-cat="${esc(c.id)}" style="width:${pct}%;background:${col};" title="${esc(label)} (${cnt} — ${pct}%)"></button>`;
+        }).join("");
+        el("lang-legend").innerHTML = sortedCats.map(c => {
+          const cnt = counts[c.id] || 0;
+          const pct = (cnt / repos.length * 100).toFixed(1);
+          const col = CAT_COLORS[c.id] || "#58a6ff";
+          const label = (lang === "vi" ? c.name_vi : c.name_en).split(",")[0].split("&")[0].trim();
+          return `<button type="button" class="lang-item" data-cat="${esc(c.id)}"><span class="pdot" style="background:${col};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span><span class="lang-name">${esc(label)}</span><span class="lang-pct">${pct}%</span></button>`;
+        }).join("");
+        el("lang-bar").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectCat(btn.dataset.cat)));
+        el("lang-legend").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectCat(btn.dataset.cat)));
+      }
+
+      function selectCat(catId) {
+        activeCat = (activeCat === catId ? "all" : catId);
+        renderChipsAndSidebar();
+        renderList();
+        el("directory-section").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
       function getFiltered() {
@@ -489,43 +854,76 @@
         return list;
       }
 
-      function renderGrid() {
+      function openRepoSpotlight(slug) {
+        activeSlug = slug;
+        renderSpotlight();
+        syncUrl();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderList() {
         const t = UI[lang];
         const list = getFiltered();
         el("result-count").textContent = t.showing(list.length, repos.length);
-        const grid = el("grid");
+        const container = el("repo-container");
         if (!list.length) {
-          grid.innerHTML = `<div class="empty">${esc(t.empty)}</div>`;
+          container.innerHTML = `<div class="empty">${esc(t.empty)}</div>`;
           return;
         }
-        grid.innerHTML = list.map(r => {
-          const title = lang === "vi" ? r.title_vi : r.title_en;
-          const readFirst = lang === "vi" ? r.read_first_vi : r.read_first_en;
-          const catName = lang === "vi" ? r.category_name_vi : r.category_name_en;
-          return `
-            <article class="card">
-              <div class="card-head">
-                <span class="badge">${esc(catName.split("&")[0].trim())}</span>
-                <span class="badge badge-star">★ ${esc(r.stars_display || "—")}</span>
-              </div>
-              <h3 class="card-repo">${esc(r.repository)}</h3>
-              <p class="card-title">${esc(title)}</p>
-              <div class="card-start"><strong>${esc(t.startHere)}:</strong> ${esc(readFirst)}</div>
-              <div class="card-actions">
-                <button type="button" class="btn btn-primary" data-open="${esc(r.slug)}">${esc(t.openGuide)}</button>
-                <a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.openGh)}</a>
-              </div>
-            </article>
-          `;
-        }).join("");
+        if (viewMode === "cards") {
+          container.innerHTML = `<div class="repo-cards-grid">` + list.map(r => {
+            const title = lang === "vi" ? r.title_vi : r.title_en;
+            const catName = (lang === "vi" ? r.category_name_vi : r.category_name_en).split("&")[0].trim();
+            const col = CAT_COLORS[r.category_id] || "#58a6ff";
+            return `
+              <article class="pin-card">
+                <div class="pin-card-head">
+                  <button type="button" class="repo-link-btn" data-open="${esc(r.slug)}">${ICO_REPO}<span>${esc(r.repository)}</span></button>
+                  <span class="label-pill">${esc(r.level.split("/")[0].replace("->", "→").trim())}</span>
+                </div>
+                <p class="repo-desc">${esc(title)}</p>
+                <div class="pin-card-foot">
+                  <div class="repo-meta-line">
+                    <span class="repo-meta-item"><span class="pdot-lg" style="background:${col}"></span>${esc(catName)}</span>
+                    <span class="repo-meta-item">${ICO_STAR}${esc(r.stars_display || "—")}</span>
+                  </div>
+                  <a class="btn btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.openGh)}</a>
+                </div>
+              </article>
+            `;
+          }).join("") + `</div>`;
+        } else {
+          container.innerHTML = list.map(r => {
+            const title = lang === "vi" ? r.title_vi : r.title_en;
+            const readFirst = lang === "vi" ? r.read_first_vi : r.read_first_en;
+            const catName = lang === "vi" ? r.category_name_vi : r.category_name_en;
+            const col = CAT_COLORS[r.category_id] || "#58a6ff";
+            return `
+              <article class="repo-row">
+                <div class="repo-row-main">
+                  <div class="repo-row-title">
+                    <button type="button" class="repo-link-btn" data-open="${esc(r.slug)}">${ICO_REPO}<span>${esc(r.repository)}</span></button>
+                    <span class="label-pill">${esc(r.level.replace("->", "→"))}</span>
+                  </div>
+                  <p class="repo-desc">${esc(title)}</p>
+                  <div class="repo-start-inline"><strong>${esc(t.startHere)}:</strong> ${esc(readFirst)}</div>
+                  <div class="repo-meta-line">
+                    <span class="repo-meta-item"><span class="pdot-lg" style="background:${col}"></span>${esc(catName)}</span>
+                    <span class="repo-meta-item">${ICO_STAR}${esc(r.stars_display || "—")}</span>
+                    <span class="repo-meta-item">${esc(t.verified)} ${esc(r.checked || payload.updated_at)}</span>
+                  </div>
+                </div>
+                <div class="repo-row-actions">
+                  <button type="button" class="btn btn-sm" data-open="${esc(r.slug)}">${esc(t.openGuide)}</button>
+                  <a class="btn btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.openGh)}</a>
+                </div>
+              </article>
+            `;
+          }).join("");
+        }
 
-        grid.querySelectorAll("button[data-open]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            activeSlug = btn.dataset.open;
-            renderSpotlight();
-            syncUrl();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
+        container.querySelectorAll("button[data-open]").forEach(btn => {
+          btn.addEventListener("click", () => openRepoSpotlight(btn.dataset.open));
         });
       }
 
@@ -534,10 +932,13 @@
         document.documentElement.lang = lang;
         el("btn-en").classList.toggle("active", lang === "en");
         el("btn-vi").classList.toggle("active", lang === "vi");
-        el("sub-brand").textContent = t.subBrand;
-        el("btn-org").textContent = t.org;
-        el("btn-star").textContent = t.star;
-        el("hero-title").innerHTML = t.heroTitle;
+        el("top-search").placeholder = t.topSearchPh;
+        el("star-label").textContent = t.starLabel;
+        el("tab-dir-lbl").textContent = t.tabDir;
+        el("tab-pil-lbl").textContent = t.tabPil;
+        el("tab-org-lbl").textContent = t.tabOrg;
+        el("tab-di-lbl").textContent = t.tabDi;
+        el("hero-title").textContent = t.heroTitle;
         el("hero-desc").innerHTML = t.heroDesc;
         el("p1").textContent = t.p1;
         el("p2").textContent = t.p2;
@@ -548,24 +949,62 @@
         el("sort-by").options[0].textContent = t.sortCurated;
         el("sort-by").options[1].textContent = t.sortStars;
         el("sort-by").options[2].textContent = t.sortAlpha;
+        el("view-list").textContent = t.viewList;
+        el("view-cards").textContent = t.viewCards;
         el("propose-link").textContent = t.propose;
-        el("ft-repos-h").textContent = t.ftRepos;
-        el("ft-di-h").textContent = t.ftDi;
-        el("ft-ud-h").textContent = t.ftUd;
-        renderChips();
+        el("sb-about-h").textContent = t.sbAbout;
+        el("sb-about-d").textContent = t.sbAboutD;
+        el("sb-count-txt").textContent = t.sbCount;
+        el("sb-contrib-lnk").textContent = t.sbContrib;
+        el("sb-pillars-h").textContent = t.sbPillars;
+        el("sb-repos-h").textContent = t.sbRepos;
+        el("sb-eco-h").textContent = t.sbEco;
+        renderChipsAndSidebar();
         renderSpotlight();
-        renderGrid();
+        renderList();
       }
 
       el("btn-en").addEventListener("click", () => { lang = "en"; applyLang(); syncUrl(); });
       el("btn-vi").addEventListener("click", () => { lang = "vi"; applyLang(); syncUrl(); });
-      el("search").addEventListener("input", (e) => { query = e.target.value; renderGrid(); });
-      el("level-filter").addEventListener("change", (e) => { activeLevel = e.target.value; renderGrid(); });
-      el("sort-by").addEventListener("change", (e) => { sortBy = e.target.value; renderGrid(); });
-      el("brand-home").addEventListener("click", (e) => {
+      el("search").addEventListener("input", (e) => syncSearchInputs(e.target.value));
+      el("top-search").addEventListener("input", (e) => syncSearchInputs(e.target.value));
+      el("level-filter").addEventListener("change", (e) => { activeLevel = e.target.value; renderList(); });
+      el("sort-by").addEventListener("change", (e) => { sortBy = e.target.value; renderList(); });
+      el("view-list").addEventListener("click", () => {
+        viewMode = "list";
+        el("view-list").classList.add("active");
+        el("view-cards").classList.remove("active");
+        renderList();
+      });
+      el("view-cards").addEventListener("click", () => {
+        viewMode = "cards";
+        el("view-cards").classList.add("active");
+        el("view-list").classList.remove("active");
+        renderList();
+      });
+      el("tab-dir").addEventListener("click", () => el("directory-section").scrollIntoView({ behavior: "smooth" }));
+      el("tab-pillars").addEventListener("click", () => el("sb-pillars-h").scrollIntoView({ behavior: "smooth", block: "center" }));
+      el("sb-topics").querySelectorAll(".topic-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          syncSearchInputs(btn.dataset.q || "");
+          el("directory-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      const resetHome = (e) => {
         e.preventDefault();
-        activeSlug = ""; activeCat = "all"; activeLevel = "all"; query = ""; el("search").value = ""; el("level-filter").value = "all";
-        renderChips(); renderSpotlight(); renderGrid(); syncUrl();
+        activeSlug = ""; activeCat = "all"; activeLevel = "all"; el("level-filter").value = "all";
+        syncSearchInputs("");
+        renderChipsAndSidebar(); renderSpotlight(); syncUrl();
+      };
+      el("brand-home").addEventListener("click", resetHome);
+      el("crumb-repo").addEventListener("click", resetHome);
+
+      // GitHub-style "/" shortcut to focus quick search
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          el("top-search").focus();
+        }
       });
 
       applyLang();
