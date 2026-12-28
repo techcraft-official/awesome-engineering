@@ -678,7 +678,6 @@ def build_html(payload: dict) -> str:
 
     @media (max-width: 960px) {{
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
-      .gh-page {{ grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }}
     }}
     @media (max-width: 640px) {{
       .gh-header-inner {{ padding: 8px 14px; min-height: 0; gap: 8px; }}
@@ -751,6 +750,9 @@ def build_html(payload: dict) -> str:
     }}
     .notice-close:hover {{ background: var(--btn-hover-bg); color: var(--fg-default); }}
 
+    @media (max-width: 960px) {{
+      .gh-page {{ grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }}
+    }}
     @media (max-width: 680px) {{
       .pillars-grid {{ grid-template-columns: 1fr; }}
     }}
