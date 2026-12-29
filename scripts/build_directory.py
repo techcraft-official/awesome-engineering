@@ -20,6 +20,10 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
+GTM_HEAD = (SCRIPT_DIR / "gtm.html").read_text(encoding="utf8").strip()
+ANALYTICS = (SCRIPT_DIR / "analytics.js").read_text(encoding="utf8").strip()
+GTM_FRAME = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" '
+             'height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>')
 DATA_PATH = REPO_ROOT / "data" / "repos.json"
 README_PATH = REPO_ROOT / "README.md"
 DOCS_DIR = REPO_ROOT / "docs"
@@ -577,6 +581,7 @@ def build_html(payload: dict) -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  {GTM_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>techcraft-official/awesome-engineering: {total} Curated GitHub Repos for Production Engineers</title>
   <meta name="description" content="A production-first curated directory of {total} high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers — with where-to-start guides and real-world scenarios by TechCraft." />
@@ -1421,6 +1426,7 @@ def build_html(payload: dict) -> str:
   </style>
 </head>
 <body>
+  {GTM_FRAME}
   <header class="gh-header">
     <div class="gh-header-inner">
       <div class="gh-crumb">
@@ -1779,21 +1785,14 @@ def build_html(payload: dict) -> str:
       let query = "";
       let activeSlug = "";
       const currentRepo = () => activeSlug || null;
-      // Local events only. No cookies, external collector, search terms or visitor IDs.
-      window.dataLayer = window.dataLayer || [];
-      const campaign = new URLSearchParams(location.search).get("utm_source");
-      const source = ["facebook","threads","youtube","github","tiktok"].includes(campaign) ? campaign : "other";
-      const seen = new WeakSet();
-      const emit = (event, fields = {{}}) => {{
-        const record = {{event, source, lang, ...fields}};
-        if (window.dataLayer.length < 500) window.dataLayer.push(record);
-        window.dispatchEvent(new CustomEvent("techcraft:event", {{detail: record}}));
-      }};
+      {ANALYTICS}
       function product(a) {{
         if (a.matches(".spot-related a")) return "companion";
         if (a.matches(".spot-actions a:nth-child(2),.reading-path")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
-        if (/udemy/.test(a.href)) return "udemy";
+        if ((a.origin === location.origin && a.hash === "#udemy") ||
+            (a.hostname === "dub.sh" && a.pathname.endsWith("-udemy")) ||
+            a.hostname === "www.udemy.com") return "udemy";
         if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
         return "";
       }}
@@ -1818,12 +1817,6 @@ def build_html(payload: dict) -> str:
           if (product(a) && !seen.has(a)) visible.observe(a);
         }}
       }}
-      document.addEventListener("click", e => {{
-        const a = e.target.closest("a[href]");
-        if (!a || !product(a)) return;
-        const step = a.hash === "#udemy" || a.hash === "#dev-insider" ? "browse" : "outbound";
-        emit(product(a) + "_click", {{repo:currentRepo(), placement:placement(a), step}});
-      }},true);
       let milestones = new Set();
       window.addEventListener("scroll", () => {{
         const guide = document.querySelector(".spotlight.open");
@@ -2082,6 +2075,7 @@ def build_html(payload: dict) -> str:
       }}
 
       function updateDocTitle() {{
+        trackView();
         const t = UI[lang];
         const page = activeSlug && bySlug.has(activeSlug) ? "repo/" + activeSlug + "/" + (lang === "vi" ? "vi/" : "") : "";
         document.querySelector('link[rel="canonical"]').href = SITE_URL + page;
@@ -2427,10 +2421,8 @@ def build_html(payload: dict) -> str:
         visibleLimit = 20;
         activeSlug = "";
         invalidSlug = "";
-        if (activeTab !== "directory") {{
-          activeTab = "directory";
-          syncTabUI();
-        }}
+        activeTab = "directory";
+        syncTabUI();
         renderChipsAndSidebar();
         renderList();
         updateDocTitle();
@@ -2464,8 +2456,8 @@ def build_html(payload: dict) -> str:
         }} else {{
           renderSpotlight();
         }}
-        updateDocTitle();
         syncUrl(true);
+        updateDocTitle();
         el("spotlight").querySelector("h1").focus({{preventScroll:true}});
         window.scrollTo({{ top: 0, behavior: "instant" }});
       }}
@@ -2919,6 +2911,7 @@ def build_guides(payload, page):
             save(folder / "index.html", f"""<!DOCTYPE html>
 <html lang="{lang}"><head>
   <meta charset="utf-8">
+  {GTM_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | {repo} · TechCraft</title>
   <meta name="description" content="{summary}">
