@@ -299,6 +299,24 @@ def extract_vi_summary_and_scenario(cap: str, pc: str, repo: str) -> tuple[str, 
             scenario_vi = " ".join(pc_lines)[:260]
     return summary_vi, scenario_vi
 
+
+def apply_routes(payload):
+    routes = json.loads((DATA_PATH.parent / "guide_routes.json").read_text(encoding="utf8"))
+    for repo in payload["repos"]:
+        route = routes.get(repo["slug"], {})
+        if route.get("reading_url"):
+            repo["reading_url"] = route["reading_url"]
+        if repo["slug"] == "api-guidelines":
+            repo["read_first_en"] = "Azure REST API Guidelines (Errors, Pagination, Long-Running Operations)"
+            repo["read_first_vi"] = "Azure REST API Guidelines · lỗi, phân trang và tác vụ chạy lâu"
+        key = route.get("series", "HOME")
+        label, url = DI_URLS[key]
+        course = {"DBO": "DBI", "DBI": "DBI", "PDD": "PDD", "BE": "BE"}.get(key)
+        ud_label, ud_url = UD_URLS[course] if course else (
+            "Udemy video courses (VI)", "https://techcraft-official.github.io/#udemy")
+        repo["funnel"].update(di_key=key, di_label=label, di_url=url, ud_label=ud_label, ud_url=ud_url)
+    return payload
+
 def extract_all() -> dict:
     # Load EN curations
     sys.path.insert(0, str(SCRIPT_DIR))
@@ -396,8 +414,7 @@ def extract_all() -> dict:
                 tc_key, di_key, ud_key = "distributed", "BE", "BE"
 
             tc_name, tc_url = TC_REPOS[tc_key]
-            di_label, _di_raw = DI_URLS[di_key]
-            di_url = DI_CTA_URL
+            di_label, di_url = DI_URLS[di_key]
             ud_label, ud_url = UD_URLS[ud_key]
 
             slug = make_slug(repo, used_slugs)
@@ -444,6 +461,7 @@ def extract_all() -> dict:
         "categories": CATEGORIES,
         "repos": items,
     }
+    apply_routes(payload)
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return payload
@@ -470,7 +488,7 @@ def build_readme(payload: dict) -> str:
         "",
         "> A curated, production-first directory of repositories worth your time — complete with **exact \"Start Here\" entry points** and **real-world thought experiments** from **TechCraft**.",
         "",
-        f"**[Interactive Web Directory & Instant Search]({SITE_URL})** · **[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
+        f"**[Browse 101 guides on mobile · Search by topic]({SITE_URL})** · **[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
         "",
         "## Why another awesome list?",
         "",
@@ -502,7 +520,9 @@ def build_readme(payload: dict) -> str:
             stars = r["stars_display"] or "—"
             repo_link = f"[`{r['repository']}`]({r['url']})"
             start = md_escape(r["read_first_en"])
-            deep_url = f"{SITE_URL}?repo={r['slug']}"
+            if r.get("reading_url"):
+                start = f"[{start}]({r['reading_url']})"
+            deep_url = f"{SITE_URL}repo/{r['slug']}/"
             lens = f"{md_escape(r['title_en'])} — [Guide]({deep_url})"
             lines.append(f"| {repo_link} | `{stars}` | {start} | {lens} |")
         lines.extend(["", "---", ""])
@@ -524,7 +544,7 @@ def build_readme(payload: dict) -> str:
         "### Structured Deep-Dive Series & Video Courses",
         "",
         f"- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [{DI_URLS['HOME'][0]}]({DI_URLS['HOME'][1]}) · [Backend Internals]({DI_URLS['BE'][1]}) · [Database Internals]({DI_URLS['DBI'][1]}) · [Database Optimization]({DI_URLS['DBO'][1]})",
-        f"- **Video Courses on Udemy (Vietnamese · special offer available on all 3 courses):** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]})",
+        f"- **Video Courses on Udemy (Vietnamese):** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]})",
         "",
         "### Community & Contributions",
         "",
@@ -554,7 +574,7 @@ def build_html(payload: dict) -> str:
   <meta property="og:url" content="{SITE_URL}" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/png" href="./assets/techcraft-logo.png" />
+  <link rel="icon" type="image/png" href="/awesome-engineering/assets/techcraft-logo.png" />
   <script>(function(){{try{{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(_){{}}}})();</script>
   <style>
     :root {{
@@ -692,6 +712,7 @@ def build_html(payload: dict) -> str:
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }}
+    a, button {{ touch-action: manipulation; }}
     a {{ color: var(--accent-fg); text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
     :focus-visible {{ outline: 2px solid var(--accent-fg); outline-offset: 2px; border-radius: 4px; }}
@@ -773,14 +794,6 @@ def build_html(payload: dict) -> str:
       display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px;
       border-radius: 999px; background: var(--counter-bg); color: var(--fg-default);
     }}
-    @media (max-width: 760px) {{
-      .gh-tabs::after {{
-        content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px;
-        pointer-events: none;
-        background: linear-gradient(90deg, transparent, var(--canvas-inset));
-      }}
-      .gh-tabs-inner {{ padding-right: 36px; }}
-    }}
 
     .gh-footer {{
       max-width: 1280px; margin: 0 auto; padding: 24px 24px 40px; border-top: 1px solid var(--border-muted);
@@ -796,17 +809,51 @@ def build_html(payload: dict) -> str:
     @media (max-width: 960px) {{
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
     }}
+    @media (max-width: 760px) {{
+      .gh-tabs::after {{ display: none; }}
+      .gh-tabs-inner {{
+        height: auto; flex-wrap: wrap; overflow-x: visible;
+        padding: 6px 10px; gap: 5px;
+      }}
+      .gh-tab {{
+        height: 31px; padding: 0 7px; font-size: 11.5px; gap: 4px;
+        border: 1px solid var(--border-default); border-radius: 6px;
+        background: var(--canvas-default);
+      }}
+      .gh-tab .ico {{ width: 13px; height: 13px; }}
+      .gh-tab .counter {{ font-size: 10px; line-height: 14px; padding: 0 4px; }}
+      .gh-tab.active {{
+        border-color: var(--done-underline); background: var(--canvas-subtle);
+        border-bottom-width: 2px; border-radius: 6px;
+      }}
+      .gh-tab-di {{
+        order: 4; border-color: var(--insider-border); background: var(--insider-bg);
+        color: var(--insider-fg); font-weight: 600;
+      }}
+      .gh-tab-di .ico {{ color: var(--insider-fg); }}
+      .gh-tab-ud {{
+        order: 5; border-color: var(--udemy-hl-border); background: var(--udemy-hl-bg);
+        color: var(--udemy-hl-fg); font-weight: 600;
+      }}
+      .gh-tab-ud .ico {{ color: var(--udemy-hl-fg); }}
+      .gh-tab-org {{ order: 6; }}
+      #tab-overview {{ order: 1; }}
+      #tab-dir {{ order: 2; }}
+      #tab-pillars {{ order: 3; }}
+    }}
     @media (max-width: 640px) {{
-      .gh-header-inner {{ padding: 8px 14px; min-height: 0; gap: 8px; }}
-      .gh-header-right {{ width: 100%; justify-content: space-between; gap: 6px; }}
-      .gh-theme-btn {{ width: 30px; height: 30px; }}
-      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 30px; }}
-      .seg-control {{ height: 30px; }}
-      .seg-control button {{ padding: 0 8px; font-size: 11.5px; }}
-      .gh-crumb {{ font-size: 13px; gap: 6px; }}
+      .gh-header-inner {{ padding: 8px 12px; min-height: 0; gap: 6px; flex-wrap: nowrap; }}
+      .gh-crumb {{ flex: 1; min-width: 0; flex-wrap: nowrap; font-size: 13px; gap: 6px; }}
+      #hub-pill {{ display: none; }}
+      .gh-header-right {{ width: auto; justify-content: flex-end; flex-shrink: 0; gap: 6px; flex-wrap: nowrap; }}
+      #star-label {{ display: none; }}
+      .gh-theme-btn {{ width: 36px; height: 36px; }}
+      .gh-star-btn {{ padding: 0 9px; font-size: 12px; height: 36px; min-width: 36px; justify-content: center; }}
+      .seg-control {{ height: 36px; }}
+      .seg-control button {{ padding: 0 9px; font-size: 12px; }}
       .gh-logo {{ width: 24px; height: 24px; }}
-      .gh-footer {{ padding: 20px 16px 36px; }}
-      .gh-footer-links a {{ padding: 4px 0; }}
+      .gh-footer {{ padding: 20px 16px calc(36px + env(safe-area-inset-bottom)); }}
+      .gh-footer-links a {{ padding: 6px 0; }}
     }}
     /* ===== END SHARED GLOBAL SHELL ===== */
 
@@ -923,8 +970,23 @@ def build_html(payload: dict) -> str:
     }}
     .spot-close:hover {{ background: var(--btn-hover-bg); border-color: var(--border-default); color: var(--fg-default); }}
     .spot-body {{ padding: 20px; }}
+    .spot-hero-grid {{
+      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start; margin-bottom: 16px;
+    }}
+    .spot-hero-left {{ min-width: 0; }}
     .spot-title {{ margin: 0 0 14px; font-size: 19px; font-weight: 600; color: var(--fg-default); line-height: 1.35; letter-spacing: -0.01em; }}
-    .spot-actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }}
+    .spot-actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }}
+    .spot-og-wrap {{
+      display: block; aspect-ratio: 2 / 1; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border-default); background: var(--canvas-subtle);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }}
+    .spot-og-wrap:hover {{ border-color: var(--accent-fg); transform: translateY(-1px); text-decoration: none; }}
+    .spot-og-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+    @media (max-width: 760px) {{
+      .spot-hero-grid {{ grid-template-columns: 1fr; gap: 14px; }}
+      .spot-og-wrap {{ max-width: 100%; }}
+    }}
 
     .md-alert {{
       border-left: 3px solid var(--border-default); padding: 8px 14px; margin-bottom: 12px; border-radius: 0 6px 6px 0;
@@ -1171,6 +1233,9 @@ def build_html(payload: dict) -> str:
     @media (max-width: 680px) {{
       .pillars-grid {{ grid-template-columns: 1fr; }}
     }}
+    @media (max-width: 480px) {{
+      .spot-public-pill {{ display: none; }}
+    }}
     @media (max-width: 640px) {{
       .intro-box {{ margin-bottom: 12px; }}
       .intro-head {{ padding: 7px 12px; }}
@@ -1180,20 +1245,121 @@ def build_html(payload: dict) -> str:
       .intro-bullets {{ gap: 5px; margin-top: 8px; }}
       .intro-bullets li {{ font-size: 11px; padding: 1px 7px; }}
       .repo-box-header {{ padding: 10px 12px; }}
-      .gh-select {{ flex: 1 1 calc(50% - 4px); min-width: 0; height: 34px; }}
+      .toolbar-search-wrap {{ height: 40px; }}
+      .toolbar-search {{ font-size: 16px; }}
+      .gh-select {{ flex: 1 1 calc(50% - 4px); min-width: 0; height: 38px; font-size: 13px; }}
       .chips {{
         flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; margin-top: 8px; gap: 6px; padding-bottom: 2px;
+        scrollbar-width: none; margin-top: 8px; gap: 6px; padding-bottom: 2px; padding-right: 20px;
+        mask-image: linear-gradient(90deg, #000 90%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
       }}
       .chips::-webkit-scrollbar {{ display: none; }}
-      .chip {{ flex-shrink: 0; height: 30px; padding: 0 11px; font-size: 12px; }}
-      .spot-body {{ padding: 14px 16px; }}
-      .spot-title {{ font-size: 17.5px; }}
-      .spot-next-step {{ padding: 14px 16px; }}
-      .spot-actions .btn {{ flex: 1 1 auto; }}
-      .spot-next-btns .btn {{ width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; padding: 8px 12px; }}
+      .chip {{ flex-shrink: 0; height: 34px; padding: 0 12px; font-size: 12.5px; }}
+      .spot-head {{ padding: 10px 12px; }}
+      .spot-close {{ width: 36px; height: 36px; font-size: 20px; }}
+      .spot-body {{ padding: 14px 14px; }}
+      .spot-hero-grid {{ gap: 12px; margin-bottom: 12px; }}
+      .spot-title {{ font-size: 17.5px; margin-bottom: 10px; }}
+      .spot-next-step {{ padding: 14px 14px; }}
+      .spot-actions .btn {{
+        flex: 1 1 auto; height: auto; min-height: 40px; padding: 8px 10px;
+        white-space: normal; text-align: center; line-height: 1.3; font-size: 13px;
+      }}
+      .spot-actions .btn-primary {{
+        width: 100%; height: auto; min-height: 42px; padding: 9px 12px;
+        white-space: normal; text-align: center; line-height: 1.3; font-size: 13.5px;
+      }}
+      .spot-next-btns .btn {{ width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 42px; padding: 9px 12px; }}
       .repo-start-inline {{ white-space: normal; word-break: break-word; }}
-      .topic-pill {{ height: 28px; padding: 0 10px; font-size: 12px; }}
+      .topic-pill {{ height: 32px; padding: 0 11px; font-size: 12px; }}
+    }}
+    @media (max-width: 380px) {{
+      .gh-page {{ padding: 12px 10px 32px; }}
+      .gh-header-inner {{ padding: 6px 10px; gap: 4px; }}
+      .gh-crumb {{ font-size: 12px; gap: 5px; }}
+      .gh-theme-btn, .gh-star-btn {{ width: 32px; height: 32px; min-width: 32px; padding: 0 7px; }}
+      .seg-control {{ height: 32px; }}
+      .seg-control button {{ padding: 0 7px; font-size: 11.5px; }}
+      .gh-tabs-inner {{ padding: 6px 8px; gap: 4px; }}
+      .gh-tab {{ height: 30px; padding: 0 6px; font-size: 11px; gap: 3px; }}
+      .gh-tab .counter {{ font-size: 9.5px; line-height: 14px; padding: 0 4px; }}
+      .spot-actions .btn, .spot-actions .btn-primary {{ font-size: 12.5px; padding: 8px 10px; }}
+    }}
+
+    :focus-visible {{ outline: 3px solid var(--accent-fg); outline-offset: 2px; }}
+    .btn-insider-solid:hover {{ background: #125bc4; }}
+    @media (max-width: 960px) {{
+      .gh-tabs-inner {{ display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; padding: 6px 12px; overflow: visible; height: auto; }}
+      .gh-tabs-inner .gh-tab {{ grid-column:span 2; min-width:0; padding:0 3px; height:38px; font-size:13px; justify-content:center; gap:4px; border-radius:7px; }}
+      .gh-tabs-inner .gh-tab-org {{ display:none; }}
+      .gh-tabs-inner .gh-tab-di,.gh-tabs-inner .gh-tab-ud {{ grid-column:span 3; height:42px; font-weight:600; }}
+      .gh-tabs-inner .gh-tab-di {{ background:var(--insider-bg); color:var(--insider-fg); border:1px solid var(--insider-border); }}
+      .gh-tabs-inner .gh-tab-ud {{ background:var(--udemy-hl-bg); color:var(--udemy-hl-fg); border:1px solid var(--udemy-hl-border); }}
+      .gh-tab .ico {{ color:inherit; }}
+      .gh-tabs-inner .gh-tab-ud .cnt {{ display:none; }}
+    }}
+    @media (max-width:420px) {{
+      .gh-tabs-inner .gh-tab {{ font-size:12.5px; }}
+      .gh-tabs-inner .gh-tab:not(.gh-tab-ud):not(.gh-tab-di) .ico {{ display:none; }}
+    }}
+    @media (max-width:360px) {{
+      .gh-tabs-inner .gh-tab .ico, .gh-tabs-inner .gh-tab-ud > :last-child:not(#tab-udemy-lbl) {{ display:none; }}
+      .gh-tabs-inner .gh-tab {{ font-size:12px; }}
+    }}
+    @media(max-width:360px) {{
+      .spotlight .spot-next-btns {{ grid-template-columns:repeat(2,minmax(0,1fr)); }}
+      .spotlight .spot-next-btns .btn {{ padding:7px; }}
+      .spotlight .spot-next-btns strong {{ font-size:13px; }}
+      .spotlight .spot-next-btns small {{ font-size:12px; overflow-wrap:anywhere; }}
+      .spot-actions .btn {{ font-size:12.5px; }}
+      .spot-title {{ font-size:18px; }}
+      .spot-body {{ padding:10px; }}
+    }}
+    @media (prefers-reduced-motion:reduce) {{ html {{ scroll-behavior:auto; }} * {{ transition:none !important; }} }}
+
+    #filters-toggle,.study-bar {{ display:none; }}
+    .spot-title {{ text-wrap:balance; overflow-wrap:anywhere; }}
+    .spot-actions .btn,.spot-next-btns .btn {{ min-height:42px; height:auto; white-space:normal; }}
+    .spot-next-step {{ border:1px solid var(--border-default); border-radius:10px; margin:15px 0; padding:16px; }}
+    .spot-next-btns {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; }}
+    .spot-next-btns .btn {{ align-items:flex-start; text-align:left; flex-direction:column; line-height:1.4; padding:10px 13px; gap:2px; }}
+    .spot-next-btns strong {{ font-size:15px; }}
+    .spot-next-btns small {{ font-size:13px; font-weight:500; }}
+    .spot-next-meta {{ margin-top:15px; }}
+    .spot-og-wrap {{ display:block; max-width:480px; margin:18px auto 0; }}
+    .spot-hero-grid {{ display:block; }}
+    .spotlight .md-alert p {{ overflow-wrap:anywhere; }}
+    .spot-head-left {{ row-gap:5px; }}
+    .spot-head-left .spot-repo-name {{ overflow-wrap:anywhere; }}
+    @media(max-width:700px) {{
+      .intro-head,.intro-bullets,.spot-head-left>.ico,.spot-head-left>.label-pill:last-child {{ display:none; }}
+      .intro-body h1 {{ font-size:21px; line-height:1.25; margin-bottom:8px; }}
+      .intro-body p {{ font-size:14px; }}
+      .toolbar-row {{ display:grid; grid-template-columns:minmax(0,1fr) auto; }}
+      .toolbar-row .toolbar-search-wrap {{ min-width:0; width:100%; }}
+      #filters-toggle {{ display:inline-flex; height:40px; }}
+      .toolbar-row:not(.expanded) :is(.gh-select,.seg-control) {{ display:none; }}
+      .toolbar-row :is(.gh-select,.seg-control) {{ grid-column:1/-1; width:100%; min-height:40px; }}
+      .toolbar-row .seg-control button {{ flex:1; }}
+      #repo-container .btn {{ min-height:40px; }}
+      .spot-head {{ padding:9px 12px; }}
+      .spot-head .spot-repo-name {{ width:100%; font-size:13px; }}
+      .spot-head-left {{ gap:5px; }}
+      .spot-title {{ font-size:20px; line-height:1.25; }}
+      .spot-actions {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }}
+      .spot-actions .btn {{ width:100%; min-width:0; font-size:13px; padding:7px 4px; justify-content:center; }}
+      .spot-next-step {{ padding:10px; margin:12px 0; }}
+      .spot-next-btns {{ grid-template-columns:1fr; gap:7px; }}
+      .spot-next-btns .btn {{ padding:8px 12px; text-align:left; }}
+      .spot-next-head {{ margin-bottom:8px; }}
+      .spot-next-h {{ font-size:14px; }}
+      .spot-next-meta #spot-copy {{ min-height:40px; }}
+      .study-bar.visible {{ position:fixed; bottom:0; left:0; right:0; z-index:9; display:grid; grid-template-columns:1fr 1fr; padding:7px 12px calc(7px + env(safe-area-inset-bottom)); gap:8px; background:var(--canvas-default); border-top:1px solid var(--border-default); }}
+      .study-bar .btn {{ justify-content:center; height:42px; }}
+      body:has(.study-bar.visible) {{ padding-bottom:calc(58px + env(safe-area-inset-bottom)); }}
+      .spot-body {{ padding:12px; }}
+      .spotlight .md-alert p {{ font-size:14px; }}
     }}
   </style>
 </head>
@@ -1202,7 +1368,7 @@ def build_html(payload: dict) -> str:
     <div class="gh-header-inner">
       <div class="gh-crumb">
         <a href="{hub_url}" id="brand-home" class="gh-brand-link">
-          <img class="gh-logo" src="./assets/techcraft-logo.png" alt="TechCraft" />
+          <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
           <span>techcraft-official</span>
         </a>
         <span class="label-pill" id="hub-pill">Engineering Hub</span>
@@ -1213,7 +1379,7 @@ def build_html(payload: dict) -> str:
           <button type="button" id="btn-en" class="active">EN</button>
           <button type="button" id="btn-vi">VI</button>
         </div>
-        <a class="gh-star-btn" href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star">
+        <a class="gh-star-btn" href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star" aria-label="Star awesome-engineering on GitHub">
           <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
           <span id="star-label">Star on GitHub ↗</span>
         </a>
@@ -1237,15 +1403,15 @@ def build_html(payload: dict) -> str:
         <span id="tab-pil-lbl">Pillars</span>
         <span class="counter">{cat_count}</span>
       </button>
-      <a class="gh-tab" href="{GH_ORG_URL}" target="_blank" rel="noopener noreferrer">
+      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
         <span id="tab-org-lbl">GitHub Org ↗</span>
       </a>
-      <a class="gh-tab" href="{DI_URLS['HOME'][1]}" target="_blank" rel="noopener noreferrer">
+      <a class="gh-tab gh-tab-di" href="https://techcraft-official.github.io/#dev-insider" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
         <span id="tab-di-lbl">Dev Insider ↗</span>
       </a>
-      <a class="gh-tab" id="tab-udemy" href="{hub_url}#udemy">
+      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="https://techcraft-official.github.io/#udemy">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
         <span id="tab-udemy-lbl">Udemy Courses</span>
         <span class="counter">3</span>
@@ -1287,9 +1453,10 @@ def build_html(payload: dict) -> str:
           <div class="toolbar-row">
             <div class="toolbar-search-wrap" title="Press / to search">
               <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
-              <input id="search" class="toolbar-search" type="search" placeholder="Find a repo, Postgres, caching, K8s, RAG..." autocomplete="off" aria-label="Search repositories" />
+              <input id="search" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
               <span class="kbd-slash">/</span>
             </div>
+            <button type="button" id="filters-toggle" class="btn" aria-expanded="false" aria-controls="level-filter sort-by view-list view-cards">Filters</button>
             <select id="level-filter" class="gh-select" aria-label="Filter by level">
               <option value="all">Level: All</option>
               <option value="Foundation">Foundation</option>
@@ -1352,7 +1519,7 @@ def build_html(payload: dict) -> str:
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
           <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
-          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">Special Offer</span></div>
+          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">3 courses</span></div>
           <div class="sb-ud-list" id="sb-ud-links"></div>
           <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
         </div>
@@ -1373,7 +1540,7 @@ def build_html(payload: dict) -> str:
 
   <footer class="gh-footer">
     <div class="gh-footer-left">
-      <img src="./assets/techcraft-logo.png" alt="TechCraft" />
+      <img src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
       <span>© 2026 TechCraft · Engineering Education Platform · Truth &gt; Virality</span>
     </div>
     <div class="gh-footer-links">
@@ -1406,7 +1573,7 @@ def build_html(payload: dict) -> str:
           const saved = localStorage.getItem("tc_lang");
           if (saved === "vi" || saved === "en") return saved;
         }} catch (_) {{}}
-        return "en";
+        return navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en";
       }}
 
       const ICO_SUN = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg>`;
@@ -1524,20 +1691,6 @@ def build_html(payload: dict) -> str:
         }},
       }};
 
-      const UD_LABELS = {{
-        "https://dub.sh/backend-udemy": {{
-          en: "Udemy: Backend Engineering (VI · Special Offer)",
-          vi: "Khóa Udemy: Backend Engineering chuẩn Production · Đang có ưu đãi",
-        }},
-        "https://dub.sh/database-udemy": {{
-          en: "Udemy: Database Internals (VI · Special Offer)",
-          vi: "Khóa Udemy: Database Internals (Xem trước P01–P02) · Đang có ưu đãi",
-        }},
-        "https://dub.sh/db-design-udemy": {{
-          en: "Udemy: Production DB Design (VI · Special Offer)",
-          vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02) · Đang có ưu đãi",
-        }},
-      }};
 
       const SB_UD_LINKS = [
         {{ url: "https://dub.sh/backend-udemy", en: "Udemy: Backend Engineering", vi: "Udemy: Backend Engineering" }},
@@ -1567,6 +1720,63 @@ def build_html(payload: dict) -> str:
       let viewMode = "list";
       let query = "";
       let activeSlug = "";
+      const currentRepo = () => activeSlug || null;
+      // Local events only. No cookies, external collector, search terms or visitor IDs.
+      window.dataLayer = window.dataLayer || [];
+      const campaign = new URLSearchParams(location.search).get("utm_source");
+      const source = ["facebook","threads","youtube","github","tiktok"].includes(campaign) ? campaign : "other";
+      const seen = new WeakSet();
+      const emit = (event, fields = {{}}) => {{
+        const record = {{event, source, lang, ...fields}};
+        if (window.dataLayer.length < 500) window.dataLayer.push(record);
+        window.dispatchEvent(new CustomEvent("techcraft:event", {{detail: record}}));
+      }};
+      function product(a) {{
+        if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
+        if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
+        if (/udemy/.test(a.href)) return "udemy";
+        if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
+        return "";
+      }}
+      function placement(a) {{
+        return a.closest(".study-bar") ? "bar" : a.closest(".spotlight") ? "guide" :
+          a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
+          a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
+      }}
+      const visible = typeof IntersectionObserver === "function" && new IntersectionObserver(entries => {{
+        for (const entry of entries) {{
+          if (entry.intersectionRatio < 0.5 || seen.has(entry.target)) continue;
+          seen.add(entry.target);
+          const a = entry.target;
+          emit("cta_impression", {{repo: currentRepo(), product:product(a), placement:placement(a)}});
+          visible.unobserve(a);
+        }}
+      }},{{threshold:0.5}});
+      function observeLinks() {{
+        if (!visible) return;
+        visible.disconnect();
+        for (const a of document.querySelectorAll("a[href]")) {{
+          if (product(a) && !seen.has(a)) visible.observe(a);
+        }}
+      }}
+      document.addEventListener("click", e => {{
+        const a = e.target.closest("a[href]");
+        if (!a || !product(a)) return;
+        const step = a.hash === "#udemy" || a.hash === "#dev-insider" ? "browse" : "outbound";
+        emit(product(a) + "_click", {{repo:currentRepo(), placement:placement(a), step}});
+      }},true);
+      let milestones = new Set();
+      window.addEventListener("scroll", () => {{
+        const guide = document.querySelector(".spotlight.open");
+        const end = guide ? guide.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
+        for (const depth of [25,50,75,100]) {{
+          if ((scrollY + innerHeight + 1) * 100 >= end * depth && !milestones.has(depth)) {{
+            milestones.add(depth);
+            emit("scroll_depth", {{repo:currentRepo(), depth}});
+          }}
+        }}
+      }},{{passive:true}});
+
       let invalidSlug = "";
       let visibleLimit = 20;
 
@@ -1581,14 +1791,14 @@ def build_html(payload: dict) -> str:
           tabPil: "Pillars",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
-          tabUdemy: "Udemy Courses",
+          tabUdemy: "Udemy",
           heroTitle: `{total} High-Signal Repos for Production Engineers`,
           heroDesc: `Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.`,
           p1: "Curated, not dumped",
           p2: 'Exact "Start Here" path',
           p3: "Production trade-offs > hype",
           p4: "Updated " + payload.updated_at,
-          searchPh: "Find a repo, Postgres, caching, K8s, RAG...",
+          searchPh: "Search repos, Redis…",
           allLevels: "Level: All",
           sortCurated: "Sort: Curated",
           sortStars: "Sort: Most stars",
@@ -1602,17 +1812,17 @@ def build_html(payload: dict) -> str:
           clearFilters: "Clear filters ×",
           propose: "Propose a repo →",
           startHere: "Start here",
-          openGuide: "Guide",
+          openGuide: "Read guide",
           openGh: "GitHub ↗",
           verified: "Verified",
-          spotOpenGh: "Open on GitHub ↗",
-          spotOpenRead: "Open Suggested Reading ↗",
-          spotCopy: "Copy Share Link",
-          spotStartH: "Tip — Where to Start",
-          spotLensH: "Note — Why TechCraft Selected This",
-          spotScenarioH: "Important — Production Thought Experiment",
+          spotOpenGh: "GitHub ↗",
+          spotOpenRead: "Start reading ↗",
+          spotCopy: "Copy link",
+          spotStartH: "Start here",
+          spotLensH: "Why we chose it",
+          spotScenarioH: "Production scenario",
           nextBadge: "TechCraft Deep Dive",
-          nextH: "Want the full production deep dive?",
+          nextH: "Keep learning in Vietnamese",
           nextD: "External repos give great breadth. TechCraft breaks down the underlying internals, real trade-offs, and failure labs step by step:",
           nextCompanion: "Companion repo:",
           nextOverview: "Overview & all 8 official channels →",
@@ -1635,7 +1845,7 @@ def build_html(payload: dict) -> str:
           sbEco: "Deep-Dive Ecosystem",
           sbDiCta: "Preview Dev Insider (P01–P05) ↗",
           sbUdH: "Udemy Courses",
-          sbUdOffer: "Special Offer",
+          sbUdOffer: "3 courses",
           sbOpenOverview: "TechCraft · 8 Official Channels →",
           ftOverview: "Overview",
           ftDir: "Directory",
@@ -1652,14 +1862,14 @@ def build_html(payload: dict) -> str:
           tabPil: "Trụ cột",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
-          tabUdemy: "Khóa học Udemy",
+          tabUdemy: "Udemy",
           heroTitle: `{total} Repo Đáng Đọc Cho Production Engineer`,
-          heroDesc: `Thay vì lưu hàng chục repo rồi không biết mở tab nào, mỗi mục đều chỉ sẵn <strong>mục nên đọc trước</strong>, góc nhìn thực chiến và tình huống Production của TechCraft.`,
+          heroDesc: `Mỗi repo có điểm bắt đầu, phân tích và một tình huống thực tế.`,
           p1: "Tuyển chọn, không nhồi link",
           p2: "Chỉ rõ mục đọc đầu tiên",
           p3: "Trade-off thực tế > trào lưu",
           p4: "Cập nhật " + payload.updated_at,
-          searchPh: "Tìm repo, Postgres, K8s, RAG...",
+          searchPh: "Tìm repo, Redis, K8s…",
           allLevels: "Mức độ: Tất cả",
           sortCurated: "Sắp xếp: Tuyển chọn",
           sortStars: "Sắp xếp: Nhiều sao",
@@ -1673,17 +1883,17 @@ def build_html(payload: dict) -> str:
           clearFilters: "Bỏ lọc ×",
           propose: "Đề xuất thêm repo →",
           startHere: "Mở trước",
-          openGuide: "Ghi chú",
+          openGuide: "Xem hướng dẫn",
           openGh: "GitHub ↗",
           verified: "Đã kiểm tra",
-          spotOpenGh: "Mở Repo gốc trên GitHub ↗",
-          spotOpenRead: "Mở bài đọc gợi ý ↗",
-          spotCopy: "Sao chép link chia sẻ",
-          spotStartH: "Tip — Nên mở mục nào trước",
-          spotLensH: "Note — Góc nhìn từ TechCraft",
-          spotScenarioH: "Important — Tình huống thực chiến",
+          spotOpenGh: "Mở GitHub ↗",
+          spotOpenRead: "Đọc từ đây ↗",
+          spotCopy: "Sao chép link",
+          spotStartH: "Bắt đầu từ đâu?",
+          spotLensH: "Góc nhìn từ TechCraft",
+          spotScenarioH: "Tình huống thực tế",
           nextBadge: "Lộ trình chuyên sâu · TechCraft",
-          nextH: "Muốn đào sâu trọn bộ chuẩn Production?",
+          nextH: "Học tiếp cùng TechCraft",
           nextD: "Repo ngoài giúp mở rộng góc nhìn. TechCraft đi sâu cơ chế bên dưới, số liệu thực tế và bài lab xử lý sự cố theo lộ trình:",
           nextCompanion: "Repo gốc liên quan:",
           nextOverview: "Tổng quan TechCraft & 8 kênh chính thức →",
@@ -1706,7 +1916,7 @@ def build_html(payload: dict) -> str:
           sbEco: "Hệ sinh thái đào sâu",
           sbDiCta: "Đọc thử Dev Insider (P01–P05) ↗",
           sbUdH: "Khóa học Udemy",
-          sbUdOffer: "Đang có ưu đãi",
+          sbUdOffer: "3 khóa học",
           sbOpenOverview: "TechCraft · 8 kênh chính thức →",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
@@ -1719,7 +1929,7 @@ def build_html(payload: dict) -> str:
       const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({{ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }}[m]));
       const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
       const diText = (funnel) => (funnel && funnel.di_key && DI_LABELS_BY_KEY[funnel.di_key] && DI_LABELS_BY_KEY[funnel.di_key][lang]) || (funnel && funnel.di_label) || "";
-      const udText = (url, fallback) => (UD_LABELS[url] && UD_LABELS[url][lang]) || fallback;
+
       const hubUrl = () => (lang === "vi" ? `${{HUB_URL}}?lang=vi` : HUB_URL);
       const hubChannelsUrl = () => `${{hubUrl()}}#channels`;
       const hubUdemyUrl = () => `${{hubUrl()}}#udemy`;
@@ -1739,7 +1949,8 @@ def build_html(payload: dict) -> str:
 
       function readStateFromUrl() {{
         const p = new URLSearchParams(window.location.search);
-        const qLang = (p.get("lang") || "").toLowerCase();
+        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](vi[/])?$/);
+        const qLang = (p.get("lang") || (route ? (route[2] ? "vi" : "en") : "")).toLowerCase();
         if (qLang === "vi" || qLang === "en") {{
           lang = qLang;
           try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
@@ -1757,7 +1968,7 @@ def build_html(payload: dict) -> str:
         activeTab = tabRaw === "pillars" ? "pillars" : "directory";
         const catRaw = p.get("cat") || "all";
         activeCat = catIds.has(catRaw) ? catRaw : "all";
-        const repoRaw = p.get("repo") || "";
+        const repoRaw = p.get("repo") || route?.[1] || "";
         if (activeTab === "directory" && repoRaw) {{
           if (bySlug.has(repoRaw)) {{
             activeSlug = repoRaw;
@@ -1782,7 +1993,12 @@ def build_html(payload: dict) -> str:
         }}
         if (lang === "vi") p.set("lang", "vi");
         const qs = p.toString();
-        return qs ? `${{window.location.pathname}}?${{qs}}` : window.location.pathname;
+        const path = new URL(SITE_URL).pathname;
+        if (activeTab === "directory" && activeSlug && bySlug.has(activeSlug)) {{
+          const cat = activeCat === "all" ? "" : "?cat=" + encodeURIComponent(activeCat);
+          return path + "repo/" + encodeURIComponent(activeSlug) + "/" + (lang === "vi" ? "vi/" : "") + cat;
+        }}
+        return qs ? path + "?" + qs : path;
       }}
 
       function syncUrl(push = false) {{
@@ -1800,6 +2016,7 @@ def build_html(payload: dict) -> str:
         el("tab-overview").href = hubUrl();
         el("sb-open-about").href = hubChannelsUrl();
         el("tab-udemy").href = hubUdemyUrl();
+        document.querySelector(".gh-tab-di").href = hubUrl() + "#dev-insider";
         el("ft-overview").href = hubUrl();
         el("ft-dir").href = siteUrl();
         el("ft-pillars").href = siteUrl("tab=pillars");
@@ -1808,6 +2025,8 @@ def build_html(payload: dict) -> str:
 
       function updateDocTitle() {{
         const t = UI[lang];
+        const page = activeSlug && bySlug.has(activeSlug) ? "repo/" + activeSlug + "/" + (lang === "vi" ? "vi/" : "") : "";
+        document.querySelector('link[rel="canonical"]').href = SITE_URL + page;
         if (activeTab === "pillars") {{
           document.title = t.docTitlePillars;
         }} else if (activeSlug && bySlug.has(activeSlug)) {{
@@ -1832,6 +2051,7 @@ def build_html(payload: dict) -> str:
         el("directory-section").style.display = isDir ? "" : "none";
 
         if (isPil) {{
+          stopBar();
           el("spotlight").classList.remove("open");
           el("intro-box").style.display = "none";
           el("invalid-repo-banner").classList.remove("open");
@@ -1877,7 +2097,33 @@ def build_html(payload: dict) -> str:
         banner.classList.add("open");
       }}
 
+      let stopBar = () => {{}};
+      function setupStudyBar(box) {{
+        const actions = box.querySelector(".spot-next-btns");
+        const bar = document.createElement("nav");
+        bar.className = "study-bar";
+        bar.setAttribute("aria-label", UI[lang].nextH);
+        for (const action of actions.children) {{
+          const link = action.cloneNode(false);
+          link.textContent = action.querySelector("strong").textContent;
+          bar.append(link);
+        }}
+        document.body.append(bar);
+        const update = () => {{
+          const show = actions.getBoundingClientRect().bottom < 0 &&
+            box.getBoundingClientRect().bottom > 80 && !document.activeElement.matches("input,select,textarea");
+          bar.classList.toggle("visible",show);
+        }};
+        const events = ["scroll","resize","focusin","focusout"];
+        events.forEach(name => window.addEventListener(name,update,{{passive:true}}));
+        stopBar = () => {{
+          events.forEach(name => window.removeEventListener(name,update));
+          bar.remove();
+        }};
+        update();
+      }}
       function renderSpotlight() {{
+        stopBar();
         const box = el("spotlight");
         const intro = el("intro-box");
         if (activeTab !== "directory") {{
@@ -1900,12 +2146,22 @@ def build_html(payload: dict) -> str:
         const summary = lang === "vi" ? r.summary_vi : r.summary_en;
         const readFirst = lang === "vi" ? r.read_first_vi : r.read_first_en;
         const scenario = lang === "vi" ? r.scenario_vi : r.scenario_en;
-        const shareUrl = `${{payload.site_url}}?repo=${{encodeURIComponent(r.slug)}}${{lang === "vi" ? "&lang=vi" : ""}}`;
-        const diLbl = diText(r.funnel);
-        const udLbl = udText(r.funnel.ud_url, r.funnel.ud_label);
+        const shareUrl = payload.site_url + "repo/" + encodeURIComponent(r.slug) + "/" + (lang === "vi" ? "vi/" : "");
+        const general = r.funnel.di_key === "HOME";
+        const diLbl = general ? (lang === "vi" ? "Chọn series đọc thử" : "Browse free previews")
+          : diText(r.funnel).replace(/^Dev Insider: /, "").replace(/ ?[(].*$/, "");
+        const free = ["BE","DBI","DBO"].includes(r.funnel.di_key);
+        const udHome = r.funnel.ud_url.endsWith("#udemy");
+        const udLink = udHome ? hubUdemyUrl() : r.funnel.ud_url;
+        const udLbl = udHome ? (lang === "vi" ? "Xem 3 khóa video" : "Browse all 3 courses")
+          : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production");
 
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
+          : "";
+        const ogUrl = r.repository ? `https://opengraph.githubassets.com/1/${{r.repository}}` : "";
+        const ogHtml = ogUrl
+          ? `<a class="spot-og-wrap" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer" title="${{esc(r.repository)}} — GitHub preview"><img class="spot-og-img" src="${{esc(ogUrl)}}" alt="${{esc(r.repository)}} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></a>`
           : "";
         const scenarioHtml = scenario
           ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${{ICO_IMP}}${{esc(t.spotScenarioH)}}</div><p>${{esc(scenario)}}</p></div>`
@@ -1916,7 +2172,7 @@ def build_html(payload: dict) -> str:
             <div class="spot-head-left">
               ${{ICO_REPO}}
               <span class="spot-repo-name">${{esc(r.repository)}}</span>
-              <span class="label-pill">Public</span>
+              <span class="label-pill spot-public-pill">Public</span>
               <span class="spot-star-tag">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
               <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${{catColor}};margin-right:5px;"></span>${{esc(catName)}}</span>
               <span class="label-pill">${{esc(r.level.replace("->", "→"))}}</span>
@@ -1924,44 +2180,55 @@ def build_html(payload: dict) -> str:
             <button type="button" class="spot-close" id="spot-close" aria-label="Close">×</button>
           </div>
           <div class="spot-body">
-            <h1 class="spot-title">${{esc(title)}}</h1>
-            <div class="spot-actions">
-              <a class="btn btn-primary" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenGh)}}</a>
-              ${{readingBtn}}
-              <button type="button" class="btn" id="spot-copy">${{esc(t.spotCopy)}}</button>
+            <div class="spot-hero-grid">
+              <div class="spot-hero-left">
+                <h1 class="spot-title" tabindex="-1">${{esc(title)}}</h1>
+                <div class="spot-actions">
+                  <a class="btn btn-primary" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenGh)}}</a>
+                  ${{readingBtn}}
+                </div>
+              </div>
             </div>
             <div class="md-alert md-alert-tip">
               <div class="md-alert-title">${{ICO_TIP}}${{esc(t.spotStartH)}}</div>
               <p class="mono-path">${{esc(readFirst)}}</p>
             </div>
+            <section class="spot-next-step">
+              <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
+              <div class="spot-next-btns">
+                <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
+                  <strong>Dev Insider ↗</strong><small>${{esc(diLbl)}}${{free ? (lang === "vi" ? " · Đọc thử" : " · Preview") : ""}}</small>
+                </a>
+                <a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
+                  <strong>Udemy ↗</strong><small>${{esc(udLbl)}}</small>
+                </a>
+              </div>
+            </section>
             <div class="md-alert md-alert-note">
               <div class="md-alert-title">${{ICO_NOTE}}${{esc(t.spotLensH)}}</div>
               <p>${{esc(summary)}}</p>
             </div>
             ${{scenarioHtml}}
-          </div>
-          <div class="spot-next-step">
-            <div class="spot-next-head">
-              <span class="spot-next-badge">${{esc(t.nextBadge)}}</span>
-              <h3 class="spot-next-h">${{esc(t.nextH)}}</h3>
-            </div>
-            <p class="spot-next-d">${{esc(t.nextD)}}</p>
-            <div class="spot-next-btns">
-              <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">${{esc(diLbl)}} ↗</a>
-              <a class="btn btn-udemy-hl" href="${{esc(r.funnel.ud_url)}}" target="_blank" rel="noopener noreferrer">${{esc(udLbl)}} ↗</a>
-            </div>
             <div class="spot-next-meta">
+              <button type="button" class="btn" id="spot-copy">${{esc(t.spotCopy)}}</button>
               <span>${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}}</a></span>
-              <span>·</span>
               <a href="${{hubChannelsUrl()}}" id="spot-overview-lnk">${{esc(t.nextOverview)}}</a>
             </div>
+            ${{ogHtml}}
           </div>
         `;
         box.classList.add("open");
+        el("spot-close").setAttribute("aria-label",lang === "vi" ? "Đóng hướng dẫn" : "Close guide");
+        setupStudyBar(box);
+        milestones.clear();
+        emit("spotlight_view",{{repo:activeSlug}});
+        requestAnimationFrame(observeLinks);
         el("spot-close").addEventListener("click", () => {{
+          const previous = activeSlug;
           activeSlug = "";
           invalidSlug = "";
           renderSpotlight();
+          (document.querySelector('[data-open="' + previous + '"]') || el("search")).focus();
           updateDocTitle();
           syncUrl(true);
         }});
@@ -2065,7 +2332,8 @@ def build_html(payload: dict) -> str:
         }}
         updateDocTitle();
         syncUrl(true);
-        window.scrollTo({{ top: 0, behavior: "smooth" }});
+        el("spotlight").querySelector("h1").focus({{preventScroll:true}});
+        window.scrollTo({{ top: 0, behavior: "instant" }});
       }}
 
       function renderPillars() {{
@@ -2207,6 +2475,7 @@ def build_html(payload: dict) -> str:
         }}
 
         container.innerHTML = html;
+        requestAnimationFrame(observeLinks);
         container.querySelectorAll("button[data-open]").forEach(btn => {{
           btn.addEventListener("click", () => openRepoSpotlight(btn.dataset.open));
         }});
@@ -2235,6 +2504,7 @@ def build_html(payload: dict) -> str:
         el("p2").textContent = t.p2;
         el("p3").textContent = t.p3;
         el("p4").textContent = t.p4;
+        el("filters-toggle").textContent = lang === "vi" ? "Bộ lọc" : "Filters";
         el("search").placeholder = t.searchPh;
         el("level-filter").options[0].textContent = t.allLevels;
         el("sort-by").options[0].textContent = t.sortCurated;
@@ -2277,7 +2547,16 @@ def build_html(payload: dict) -> str:
       el("btn-theme").addEventListener("click", () => {{ theme = theme === "dark" ? "light" : "dark"; try {{ localStorage.setItem("tc_theme", theme); }} catch (_) {{}} applyTheme(); }});
       el("btn-en").addEventListener("click", () => setLang("en"));
       el("btn-vi").addEventListener("click", () => setLang("vi"));
-      el("search").addEventListener("input", (e) => syncSearchInputs(e.target.value));
+      el("filters-toggle").addEventListener("click", e => {{
+        const open = e.currentTarget.closest(".toolbar-row").classList.toggle("expanded");
+        e.currentTarget.setAttribute("aria-expanded",String(open));
+      }});
+      let searchTimer;
+      el("search").addEventListener("input", e => {{
+        syncSearchInputs(e.target.value);
+        clearTimeout(searchTimer);
+        if (query.trim()) searchTimer = setTimeout(() => emit("directory_search",{{results:getFiltered().length}}),500);
+      }});
       el("level-filter").addEventListener("change", (e) => {{ activeLevel = e.target.value; visibleLimit = 20; renderList(); }});
       el("sort-by").addEventListener("change", (e) => {{ sortBy = e.target.value; visibleLimit = 20; renderList(); }});
       el("view-list").addEventListener("click", () => {{
@@ -2438,19 +2717,93 @@ def build_404_html(payload: dict) -> str:
 """
 
 
+def build_guides(payload, page):
+    """Publish bilingual HTML with a usable first read even without JavaScript."""
+    assets = DOCS_DIR / "assets"
+    assets.mkdir(exist_ok=True)
+    def save(path, text):
+        path.write_text("\n".join(line.rstrip() for line in text.strip().splitlines()) + "\n", encoding="utf8", newline="\n")
+    styles = page.split("<style>", 1)[1].split("</style>", 1)[0]
+    app = page.rsplit("<script>", 1)[1].split("</script>", 1)[0]
+    save(assets / "guide.css", styles)
+    save(assets / "guide.js", app.replace('JSON.parse(document.getElementById("repos-data").textContent)', "window.techcraftDirectory"))
+    save(assets / "directory.js", "window.techcraftDirectory = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    body = page.split("<body>", 1)[1].split('<script id="repos-data"', 1)[0]
+    body = body.replace('./assets/', '/awesome-engineering/assets/')
+    body = body.replace('id="intro-box"', 'id="intro-box" style="display:none"')
+    shell = page.split('<script>',1)[1].split('</script>',1)[0]
+    esc = html.escape
+    sitemap = [SITE_URL]
+    for r in payload["repos"]:
+        slug = r["slug"]
+        if not re.fullmatch("[a-z0-9-]+", slug):
+            raise ValueError(slug)
+        base = SITE_URL + "repo/" + slug + "/"
+        for lang in ("en", "vi"):
+            vi = lang == "vi"
+            folder = DOCS_DIR / "repo" / slug
+            if vi:
+                folder = folder / "vi"
+            folder.mkdir(parents=True, exist_ok=True)
+            url = base + ("vi/" if vi else "")
+            sitemap.append(url)
+            title = esc(r["title_" + lang])
+            repo = esc(r["repository"])
+            summary = esc(r["summary_" + lang])
+            intro = esc(r["read_first_" + lang])
+            scenario = esc(r["scenario_" + lang])
+            image = "https://opengraph.githubassets.com/1/" + repo
+            first = esc(r.get("reading_url") or r["url"])
+            article = f"""<section id="spotlight" class="spotlight open" aria-live="polite">
+  <div class="spot-body"><h1>{title}</h1>
+    <p><a href="{esc(r['url'])}">{repo}</a></p>
+    <p><a href="{first}">{intro}</a></p>
+    <p>{summary}</p><p>{scenario}</p>
+    <p><a href="{esc(r['funnel']['di_url'])}">Dev Insider</a> · <a href="{esc(r['funnel']['ud_url'])}">Udemy</a></p>
+  </div></section>"""
+            content = body.replace('<section id="spotlight" class="spotlight" aria-live="polite"></section>', article)
+            assert article in content
+            save(folder / "index.html", f"""<!DOCTYPE html>
+<html lang="{lang}"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | {repo} · TechCraft</title>
+  <meta name="description" content="{summary}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="vi" href="{base}vi/">
+  <link rel="alternate" hreflang="en" href="{base}">
+  <meta property="og:title" content="{title} | {repo}">
+  <meta property="og:description" content="{summary}">
+  <meta property="og:image" content="{image}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechCraft">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
+  <script>{shell}</script>
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css">
+</head><body>{content}
+  <script src="/awesome-engineering/assets/directory.js"></script>
+  <script src="/awesome-engineering/assets/guide.js"></script>
+</body></html>
+""")
+    save(DOCS_DIR / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+         "".join("<url><loc>" + esc(u) + "</loc></url>\n" for u in sitemap) + "</urlset>\n")
+
+
 def build_comment_links_md(payload: dict) -> str:
     repos = payload["repos"]
     lines = [
         "# TechCraft — Bảng Link Comment `awesome-engineering` (101 Repo)",
         "",
-        f"> **Trang web live:** `{SITE_URL}` *(mặc định tiếng Anh cho reach quốc tế; thêm `&lang=vi` nếu muốn mở sẵn ghi chú tiếng Việt)*",
+        f"> **Trang web live:** `{SITE_URL}` *(dùng cột VI cho bình luận tiếng Việt)*",
         "> **Quy tắc mới khi đăng bài share repo (Facebook / Threads / LinkedIn / YT Community):** Giữ thân bài sạch không link; đặt deep-link TechCraft ở bình luận đầu tiên thay vì dẫn thẳng sang repo ngoài.",
         "",
         "## Mẫu bình luận chuẩn cho bài `system-design-primer`",
         "",
         "```text",
         "⭐ System Design Primer — Repo gốc, bài thiết kế Pastebin và gợi ý xử lý tình huống cuối bài:",
-        f"{SITE_URL}?repo=system-design-primer&lang=vi",
+        f"{SITE_URL}repo/system-design-primer/vi/",
         "",
         "(Kèm thư viện 101 repo Backend / System Design / Database / DevOps đã phân loại theo mục nên đọc trước.)",
         "```",
@@ -2461,8 +2814,8 @@ def build_comment_links_md(payload: dict) -> str:
         "|---:|---|---|---|---|",
     ]
     for r in repos:
-        en_url = f"{SITE_URL}?repo={r['slug']}"
-        vi_url = f"{SITE_URL}?repo={r['slug']}&lang=vi"
+        en_url = f"{SITE_URL}repo/{r['slug']}/"
+        vi_url = f"{en_url}vi/"
         lines.append(f"| {r['order']} | `{r['repository']}` | {r['category_name_en']} | `{en_url}` | `{vi_url}` |")
     lines.append("")
     return "\n".join(lines)
@@ -2478,11 +2831,13 @@ def main():
     else:
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 
+    apply_routes(payload)
     README_PATH.write_text(build_readme(payload), encoding="utf-8", newline="\n")
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     HTML_PATH.write_text(build_html(payload), encoding="utf-8", newline="\n")
     NOTFOUND_PATH = DOCS_DIR / "404.html"
     NOTFOUND_PATH.write_text(build_404_html(payload), encoding="utf-8", newline="\n")
+    build_guides(payload, HTML_PATH.read_text(encoding="utf8"))
     NOJEKYLL_PATH.write_text("", encoding="utf-8")
 
     # Local comment helper saved OUTSIDE awesome-engineering repo (never pushed publicly)

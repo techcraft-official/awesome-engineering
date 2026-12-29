@@ -109,7 +109,7 @@
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -143,11 +143,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -179,7 +179,7 @@
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -213,11 +213,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -248,11 +248,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -285,8 +285,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -318,11 +318,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -347,14 +347,14 @@
       "summary_vi": "Cứ mỗi lần deploy lại có vài khách báo đặt hàng thất bại. Mở database ra thì đơn vẫn còn. Chạy lại test, mọi thứ đều xanh.",
       "read_first_vi": "8.6. Shutdown smartly and gracefully",
       "scenario_vi": "Bạn sẽ tìm dấu vết nào trong log để biết có đúng request đó bị ngắt lúc tiến trình dừng?",
-      "reading_url": "https://github.com/goldbergyoni/nodebestpractices#86-shutdown-smartly-and-gracefully",
+      "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -388,11 +388,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -423,11 +423,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -460,8 +460,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -487,14 +487,14 @@
       "summary_vi": "Lưu cả chục sơ đồ lộ trình Backend, DevOps, System Design. Đến tối thứ Hai mở ra, thấy cả trăm ô vuông xanh vàng… rồi đóng lại đi xem video giải trí",
       "read_first_vi": "roadmaps/ + Best Practices + Questions",
       "scenario_vi": "Nếu chỉ được khoanh đúng 1 ô trên roadmap để đào sâu trong tháng 1 này, bạn chọn mảng nào?",
-      "reading_url": "",
+      "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -522,14 +522,14 @@
       "summary_vi": "Trong buổi review kiến trúc, ai cũng nhắc tới Load Balancer, Cache, Message Queue. Đến lúc API bị rớt gói tin giữa 2 service, hỏi khác biệt giữa TCP và UDP ở tầng Transport thì cả bàn im lặng.",
       "read_first_vi": "Table of contents → IP, OSI Model, Transport",
       "scenario_vi": "Khi debug một API gọi chéo service bị timeout thất thường, bạn kiểm tra tầng nào đầu tiên?",
-      "reading_url": "https://github.com/karanpratapsingh/system-design#table-of-contents",
+      "reading_url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -564,7 +564,7 @@
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -599,7 +599,7 @@
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -627,17 +627,17 @@
       "summary_vi": "Có những Pull Request không hề sai logic, nhưng vẫn nằm im 3 ngày vì người review góp ý 25 dòng kiểu \"mình thấy đặt tên này hay hơn\" còn tác giả thì không biết cái nào bắt buộc sửa, cái nào chỉ là gợi ý.",
       "read_first_vi": "Thư mục review/ + Terminology",
       "scenario_vi": "Khi review PR, team bạn có phân biệt rõ comment bắt buộc sửa với comment gợi ý (nit) không?",
-      "reading_url": "",
+      "reading_url": "https://github.com/google/eng-practices/tree/master/review",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -662,14 +662,14 @@
       "summary_vi": "Endpoint GET /orders/1052 kiểm tra JWT rất kỹ. Ai đăng nhập cũng gọi được. Rồi một hôm có người đổi số 1052 thành 1053 và… thấy nguyên thông tin đơn của khách khác.",
       "read_first_vi": "docs/ + editions/ (OWASP API Security Top 10)",
       "scenario_vi": "Khi kiểm tra phân quyền API, team bạn test tự động cho trường hợp truy cập chéo tài khoản hay vẫn kiểm tra tay?",
-      "reading_url": "",
+      "reading_url": "https://github.com/OWASP/API-Security/tree/master/editions",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -697,14 +697,14 @@
       "summary_vi": "Sắp release tính năng đổi mật khẩu, bạn chợt băn khoăn: \"Hash thế này đủ chưa? Link reset sống bao lâu thì an toàn? Có cần chặn thử sai không?\" Mở sách 600 trang lúc đó chắc trễ luôn deadline.",
       "read_first_vi": "Thư mục cheatsheets/",
       "scenario_vi": "Trước khi release tính năng xác thực hoặc upload file, bạn thường dựa vào checklist có sẵn hay tự nhớ theo kinh nghiệm?",
-      "reading_url": "",
+      "reading_url": "https://github.com/OWASP/CheatSheetSeries/tree/master/cheatsheets",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -726,20 +726,20 @@
       "level": "Mid -> Senior",
       "title_en": "Keeping REST APIs predictable as teams and versions multiply",
       "summary_en": "Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.",
-      "read_first_en": "Guidelines.md (Errors, Pagination, Long-Running Operations)",
+      "read_first_en": "Azure REST API Guidelines (Errors, Pagination, Long-Running Operations)",
       "scenario_en": "If a client times out waiting for a POST /payments response and retries 3 seconds later, does your API contract guarantee at-most-once side effects?",
       "title_vi": "Vì sao 3 endpoint trong cùng dự án lại trả lỗi theo 3 kiểu khác nhau?",
       "summary_vi": "Endpoint A trả { error: \"not found\" } kèm HTTP 200. Endpoint B trả HTTP 404 với chuỗi text trần. Endpoint C trả { code: 400, msg: [] }. Frontend phải viết riêng 3 hàm đọc lỗi chỉ vì backend chưa chốt chuẩn.",
-      "read_first_vi": "Guidelines.md",
+      "read_first_vi": "Azure REST API Guidelines · lỗi, phân trang và tác vụ chạy lâu",
       "scenario_vi": "Trong dự án hiện tại của bạn, quy chuẩn nào cho REST API thường gây tranh luận nhất giữa Backend và Frontend?",
-      "reading_url": "",
+      "reading_url": "https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -773,11 +773,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -808,11 +808,11 @@
         "url": "https://github.com/techcraft-official/distributed-systems-patterns"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "di_label": "Event Sourcing & CQRS (Dev Insider · P1–P30)",
+        "di_url": "https://www.patreon.com/collection/2388709",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "ES"
       }
     },
     {
@@ -837,14 +837,14 @@
       "summary_vi": "Dùng PostgreSQL hay MySQL mỗi ngày, ai cũng nghe nói đến Buffer Pool, B+Tree, Lock Manager, Query Optimizer. Nhưng vì DB thật quá lớn nên nhiều người ngại mở mã nguồn đọc thử.",
       "read_first_vi": "README.md → Cloning this Repository + thư mục src/ & docs/",
       "scenario_vi": "Trong phần lõi của Database, cơ chế nào bạn tò mò muốn tự tay code mô phỏng nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/cmu-db/bustub#cloning-this-repository",
       "related_tc_repo": {
         "name": "database-internals",
         "url": "https://github.com/techcraft-official/database-internals"
       },
       "funnel": {
         "di_label": "Database Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2115129",
         "ud_label": "Database Internals (Udemy, VI · Free P01–P02)",
         "ud_url": "https://dub.sh/database-udemy",
         "di_key": "DBI"
@@ -879,7 +879,7 @@
       },
       "funnel": {
         "di_label": "Database Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2115129",
         "ud_label": "Database Internals (Udemy, VI · Free P01–P02)",
         "ud_url": "https://dub.sh/database-udemy",
         "di_key": "DBI"
@@ -913,11 +913,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -942,17 +942,17 @@
       "summary_vi": "Có những món đồ nghề nhỏ dùng rất ít nhưng lúc cần lại cực gấp: soi chứng chỉ TLS sắp hết hạn, kiểm tra DNS phân giải ở từng vùng, hay dựng nhanh 1 lệnh one-liner đo tốc độ đường truyền.",
       "read_first_vi": "README.md → Table of Contents / Chapters",
       "scenario_vi": "Bạn có đang giữ một danh sách công cụ/snippet cá nhân để tra nhanh khi vận hành hệ thống không?",
-      "reading_url": "https://github.com/trimstray/the-book-of-secret-knowledge#table-of-contents",
+      "reading_url": "https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -983,11 +983,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1018,11 +1018,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1053,11 +1053,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1082,17 +1082,17 @@
       "summary_vi": "Viết framework mỗi ngày vẫn dễ đoán sai thứ tự chạy giữa Promise, setTimeout và code đồng bộ, hoặc bị biến var/let và tham chiếu object cắn một vố bất ngờ ngay lúc debug.",
       "read_first_vi": "README.md (có sẵn bản dịch nhiều ngôn ngữ)",
       "scenario_vi": "Cơ chế nào của JavaScript từng khiến bạn \"vỡ mộng\" nhất khi debug code thật?",
-      "reading_url": "",
+      "reading_url": "https://github.com/lydiahallie/javascript-questions/blob/master/README.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1117,17 +1117,17 @@
       "summary_vi": "Repo iluwatar/java-design-patterns (95.0k ⭐ lúc chụp) không chỉ có các mẫu GoF kinh điển mà còn triển khai rất nhiều mẫu gắn thẳng với kiến trúc hệ thống thực tế như anti-corruption-layer/, backpressure/, ambassador/ và backends-for-frontends/ ngay ở thư…",
       "read_first_vi": "Các thư mục mẫu thực tế: anti-corruption-layer/, backpressure/, ambassador/",
       "scenario_vi": "Mẫu thiết kế nào (GoF hoặc kiến trúc phân tán) bạn thấy mình dùng hiệu quả nhất trong công việc thật?",
-      "reading_url": "",
+      "reading_url": "https://github.com/iluwatar/java-design-patterns/tree/master/circuit-breaker",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1158,11 +1158,11 @@
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1193,11 +1193,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1222,17 +1222,17 @@
       "summary_vi": "Đọc công thức toán và mã giả trong sách xong, đôi khi vẫn vướng ở bước chuyển sang code chạy được: khởi tạo biên thế nào, tránh tràn ngăn xếp ra sao, đặt tên biến sao cho dễ hiểu.",
       "read_first_vi": "Thư mục data_structures/, dynamic_programming/, backtracking/, ciphers/",
       "scenario_vi": "Khi ôn thuật toán bằng Python, nhóm bài nào khiến bạn phải vẽ ra giấy nhiều nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/TheAlgorithms/Python/tree/master/data_structures",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1263,11 +1263,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1298,11 +1298,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1327,14 +1327,14 @@
       "summary_vi": "Viết app demo toàn dữ liệu JSON cứng thì lúc nào chẳng chạy mượt. Nhưng vừa ghép với API thật bên ngoài, đủ thứ chuyện xuất hiện: rate limit, API trả chậm, format ngày lạ, token hết hạn giữa chừng.",
       "read_first_vi": "README.md → Index (Authentication, Currency Exchange, Data Validation, MCP Servers)",
       "scenario_vi": "Nếu làm một bài lab tích hợp API thật để rèn tay nghề, bạn thích dựng chủ đề nào nhất?",
-      "reading_url": "https://github.com/public-apis/public-apis#index",
+      "reading_url": "https://github.com/public-apis/public-apis/blob/master/README.md",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -1368,11 +1368,11 @@
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1397,7 +1397,7 @@
       "summary_vi": "Demo một chatbot gọi tool chạy trên laptop thì mất 1 tiếng. Đưa nó lên Production cho khách dùng thật mới lộ ra cả loạt bài toán kỹ sư: agent gọi sai tham số, lặp vô hạn đốt token, thiếu rào chắn kiểm duyệt.",
       "read_first_vi": "Thư mục 04-tool-use/, 06-building-trustworthy-agents/, 10-ai-agents-production/",
       "scenario_vi": "Khi đưa AI Agent lên dùng thật, điều gì khiến bạn lo ngại nhất: sai kết quả, bảo mật tool, hay chi phí token?",
-      "reading_url": "https://github.com/microsoft/ai-agents-for-beginners#-lessons",
+      "reading_url": "https://github.com/microsoft/ai-agents-for-beginners#️-lessons",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -1405,8 +1405,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -1440,8 +1440,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -1475,8 +1475,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -1510,8 +1510,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -1537,14 +1537,14 @@
       "summary_vi": "Ôn System Design được 3 tuần, đọc đủ Caching, Sharding, Queue… nhưng đến lúc ngồi vẽ lại bài toán thực tế vẫn không biết vì sao chọn phương án này thay vì phương án kia.",
       "read_first_vi": "System Design Tradeoffs + diagrams/ + implementations/",
       "scenario_vi": "Khi review một bản thiết kế hệ thống, đánh đổi nào bạn hay soi kỹ nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/ashishps1/awesome-system-design-resources/tree/main/diagrams",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -1572,17 +1572,17 @@
       "summary_vi": "Cứ hễ tách nhiều service là kiểu gì cũng gặp câu chuyện: timeout, gửi lặp, lệch trạng thái và hai node cùng nghĩ mình đang cầm quyền ghi.",
       "read_first_vi": "Bootcamp → Papers → Distributed Consensus and Fault-Tolerance",
       "scenario_vi": "Bài toán hệ phân tán nào đang làm đội bạn đau đầu nhất trên Production?",
-      "reading_url": "",
+      "reading_url": "https://github.com/theanalyst/awesome-distributed-systems#bootcamp",
       "related_tc_repo": {
         "name": "distributed-systems-patterns",
         "url": "https://github.com/techcraft-official/distributed-systems-patterns"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "di_label": "Data Architecture (Dev Insider · P1–P20)",
+        "di_url": "https://www.patreon.com/collection/2451327",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "DA"
       }
     },
     {
@@ -1607,14 +1607,14 @@
       "summary_vi": "Cảnh báo Telegram nổ 40 tin mỗi đêm nhưng 38 tin trong đó là báo động giả. Đến đêm xảy ra sự cố thật thì cả team đã quen tay… bấm tắt chuông.",
       "read_first_vi": "Reliability → Monitoring & Observability & Alerting → On-Call",
       "scenario_vi": "Alert nào từng kêu vô duyên nhất khiến team bạn mất ngủ oan?",
-      "reading_url": "",
+      "reading_url": "https://github.com/dastergon/awesome-sre#reliability",
       "related_tc_repo": {
         "name": "production-incident-handbook",
         "url": "https://github.com/techcraft-official/production-incident-handbook"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -1642,17 +1642,17 @@
       "summary_vi": "Đọc một dự án mẫu có đủ code chạy, docker-compose.yml và test tích hợp giúp rõ vấn đề nhanh hơn hàng chục bài blog lý thuyết.",
       "read_first_vi": "README (1. Introduction) + src/ + docker-compose.yml",
       "scenario_vi": "Team bạn đang giữ Monolith có kỷ luật hay đã tách Microservices từ sớm?",
-      "reading_url": "",
+      "reading_url": "https://github.com/kgrzybek/modular-monolith-with-ddd#1-introduction",
       "related_tc_repo": {
         "name": "distributed-systems-patterns",
         "url": "https://github.com/techcraft-official/distributed-systems-patterns"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "di_label": "Event Sourcing & CQRS (Dev Insider · P1–P30)",
+        "di_url": "https://www.patreon.com/collection/2388709",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "ES"
       }
     },
     {
@@ -1677,14 +1677,14 @@
       "summary_vi": "Học framework mới qua app TODO 50 dòng thì cái gì cũng thấy sạch đẹp. Đụng tới đăng nhập JWT, phân trang, CRUD lồng nhau và xử lý lỗi chuẩn REST mới thấy rõ mặt thật của stack.",
       "read_first_vi": "specs/ + Implementations + Spec-compliant backends",
       "scenario_vi": "Nếu chọn một ngôn ngữ backend thứ hai để đọc đối chiếu kiến trúc, bạn chọn stack nào?",
-      "reading_url": "",
+      "reading_url": "https://github.com/realworld-apps/realworld/tree/main/specs",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -1712,17 +1712,17 @@
       "summary_vi": "Trước khi tách thêm một service mới và loay hoay chọn framework, gateway hay toolkit, nhiều team mất cả tuần chỉ để tìm xem hệ sinh thái ngôn ngữ mình đang có sẵn những gì.",
       "read_first_vi": "Table of Contents → Infrastructure / Frameworks / Service Toolkits",
       "scenario_vi": "Khi làm việc với nhiều service, mảnh ghép nào team bạn thấy khó chuẩn hóa nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/mfornos/awesome-microservices#infrastructure",
       "related_tc_repo": {
         "name": "distributed-systems-patterns",
         "url": "https://github.com/techcraft-official/distributed-systems-patterns"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "di_label": "Event Sourcing & CQRS (Dev Insider · P1–P30)",
+        "di_url": "https://www.patreon.com/collection/2388709",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "ES"
       }
     },
     {
@@ -1747,17 +1747,17 @@
       "summary_vi": "Một PR mất 45 phút comment qua lại chỉ vì đặt tên biến, bọc lỗi hay dùng slice/map theo gu khác nhau — trong khi bug concurrency thật lại lọt qua.",
       "read_first_vi": "style.md + .golangci.yml",
       "scenario_vi": "Quy ước code nào mà team bạn từng cãi nhau nhiều nhất khi review PR?",
-      "reading_url": "",
+      "reading_url": "https://github.com/uber-go/guide/blob/master/style.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1782,17 +1782,17 @@
       "summary_vi": "Tạo một service Go nhỏ chỉ có 2 endpoint mà lôi nguyên 15 thư mục /build, /deployments, /third_party, /init về nhét sẵn — kết quả là mở repo chỉ thấy toàn thư mục rỗng.",
       "read_first_vi": "Overview → /cmd, /internal, /pkg, /api",
       "scenario_vi": "Khi khởi tạo một project backend mới, bạn thích dựng khung tối giản hay đủ folder ngay từ đầu?",
-      "reading_url": "",
+      "reading_url": "https://github.com/golang-standards/project-layout#overview",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1817,14 +1817,14 @@
       "summary_vi": "Cứ gắn từ khóa async def trước mọi endpoint FastAPI nhưng bên trong lại gọi thư viện đồng bộ blocking — kết quả là một request chậm làm đóng băng cả dàn request khác.",
       "read_first_vi": "Project Structure → Async Routes → I/O vs CPU Intensive Tasks → Pydantic",
       "scenario_vi": "Với Python API, team bạn hay vấp nhất ở chỗ async/blocking hay validate/cấu trúc Pydantic?",
-      "reading_url": "",
+      "reading_url": "https://github.com/zhanymkanov/fastapi-best-practices#project-structure",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -1852,17 +1852,17 @@
       "summary_vi": "Thư mục components/ chứa 140 file, hooks/ chứa 60 file, sửa một nút bấm trên màn hình thanh toán mà phải lần mò qua 7 thư mục khác nhau.",
       "read_first_vi": "Introduction → Table Of Contents → docs/ + apps/",
       "scenario_vi": "Dự án Frontend hiện tại của bạn đang chia thư mục theo loại file (components/hooks) hay theo từng tính năng (features)?",
-      "reading_url": "",
+      "reading_url": "https://github.com/alan2207/bulletproof-react#introduction",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1887,17 +1887,17 @@
       "summary_vi": "Có type đầy đủ vẫn không cứu nổi một hàm 90 dòng với các biến kiểu d, tmp, res2, flag — đọc lại sau 2 tuần chính người viết cũng phải tự đoán.",
       "read_first_vi": "Table of Contents → Variables → Avoid Mental Mapping",
       "scenario_vi": "Thói quen xấu nào trong code TypeScript/JS khiến bạn ngán nhất khi phải vào sửa hộ?",
-      "reading_url": "",
+      "reading_url": "https://github.com/labs42io/clean-code-typescript#variables",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1922,17 +1922,17 @@
       "summary_vi": "Thỉnh thoảng dính một bug kỳ quặc trên Python: mặc định tham số list bị giữ lại giữa các lần gọi, hay hai chuỗi trông giống hệt nhau nhưng `is` lại trả False.",
       "read_first_vi": "👀 Examples → Strain your brain! + snippets/",
       "scenario_vi": "Cú lừa (gotcha) Python nào từng khiến bạn debug mất cả buổi?",
-      "reading_url": "",
+      "reading_url": "https://github.com/satwikkansal/wtfpython/blob/master/README.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -1957,17 +1957,17 @@
       "summary_vi": "Lúc mới chạy app thì 1 con PostgreSQL mặc định là đủ. Đến khi dữ liệu lớn dần và cần backup tự động, failover không mất đơn hay soi query chậm, ai cũng bắt đầu lúng túng giữa hàng chục tool.",
       "read_first_vi": "Contents → High-Availability / Backups / Monitoring",
       "scenario_vi": "Công cụ hệ sinh thái PostgreSQL nào bạn thấy đáng tiền nhất khi vận hành thật?",
-      "reading_url": "",
+      "reading_url": "https://github.com/dhamaniasad/awesome-postgres#high-availability",
       "related_tc_repo": {
         "name": "database-internals",
         "url": "https://github.com/techcraft-official/database-internals"
       },
       "funnel": {
-        "di_label": "Database Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_label": "Database Optimization (Dev Insider · Free P01–P05)",
+        "di_url": "https://www.patreon.com/collection/2555584",
         "ud_label": "Database Internals (Udemy, VI · Free P01–P02)",
         "ud_url": "https://dub.sh/database-udemy",
-        "di_key": "DBI"
+        "di_key": "DBO"
       }
     },
     {
@@ -1992,14 +1992,14 @@
       "summary_vi": "Cứ mỗi lần cần vẽ lại ERD, so lệch schema giữa staging và production hay quản lý migration, lại mất cả tiếng thao tác tay dễ nhầm.",
       "read_first_vi": "Contents → GUI / CLI / Schema / Changes / Diagrams",
       "scenario_vi": "Phần mềm/CLI làm việc với database nào đang luôn mở trên máy bạn?",
-      "reading_url": "",
+      "reading_url": "https://github.com/mgramin/awesome-db-tools#cli",
       "related_tc_repo": {
         "name": "database-internals",
         "url": "https://github.com/techcraft-official/database-internals"
       },
       "funnel": {
         "di_label": "Production Database Design (Dev Insider · P1–P35)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2489303",
         "ud_label": "Production Database Design (Udemy, VI · Free P01–P02)",
         "ud_url": "https://dub.sh/db-design-udemy",
         "di_key": "PDD"
@@ -2027,17 +2027,17 @@
       "summary_vi": "MySQL chạy rất bền, nhưng khi gặp tải lớn mà thiếu công cụ phân tích binlog, benchmark hay kiểm tra replication lag thì việc khoanh vùng sự cố trở nên cực kỳ chậm.",
       "read_first_vi": "Contents → Analysis / Backup / Benchmarking / Binlog-Replication",
       "scenario_vi": "Nếu chọn giữa PostgreSQL và MySQL cho dự án backend mới năm 2027, bạn nghiêng về bên nào?",
-      "reading_url": "",
+      "reading_url": "https://github.com/shlomi-noach/awesome-mysql#analysis",
       "related_tc_repo": {
         "name": "database-internals",
         "url": "https://github.com/techcraft-official/database-internals"
       },
       "funnel": {
-        "di_label": "Production Database Design (Dev Insider · P1–P35)",
-        "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Production Database Design (Udemy, VI · Free P01–P02)",
-        "ud_url": "https://dub.sh/db-design-udemy",
-        "di_key": "PDD"
+        "di_label": "Database Optimization (Dev Insider · Free P01–P05)",
+        "di_url": "https://www.patreon.com/collection/2555584",
+        "ud_label": "Database Internals (Udemy, VI · Free P01–P02)",
+        "ud_url": "https://dub.sh/database-udemy",
+        "di_key": "DBO"
       }
     },
     {
@@ -2062,17 +2062,17 @@
       "summary_vi": "Mỗi ngày mình đều gõ parser, AST, closure, garbage collector qua framework — nhưng bên trong chúng chạy thật sự ra sao thì rất dễ cảm giác như 'hộp đen phép thuật'.",
       "read_first_vi": "README (Repository Layout) → java/ & c/",
       "scenario_vi": "Bạn từng tự tay code một 'mini wheel' nào (parser, HTTP server, KV store…) để hiểu bản chất chưa?",
-      "reading_url": "",
+      "reading_url": "https://github.com/munificent/craftinginterpreters/tree/main/c",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2097,17 +2097,17 @@
       "summary_vi": "Container bị OOMKill, CPU bị throttle dù máy còn trống hay lệnh chậm do syscall — nếu chỉ đọc surface-level thì rất khó đoán đúng chuyện gì xảy ra bên dưới.",
       "read_first_vi": "README (Chapter status) → Booting/, Cgroups/, SysCall/, MM/",
       "scenario_vi": "Khi container trên Production gặp sự cố lạ (OOMKill, CPU throttle), bạn thường đọc log app trước hay kiểm tra tài nguyên Linux trước?",
-      "reading_url": "",
+      "reading_url": "https://github.com/0xAX/linux-insides/tree/master/Booting",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2132,17 +2132,17 @@
       "summary_vi": "Push một bản vá 3 dòng code nhưng pipeline CI phải build và kéo nguyên cục Docker image nặng gần 2 GB qua mạng mỗi lần deploy.",
       "read_first_vi": "Contents → Building Images → Base Images / Dockerfile / Linter",
       "scenario_vi": "Docker image service chính của team bạn hiện đang nặng khoảng bao nhiêu MB?",
-      "reading_url": "",
+      "reading_url": "https://github.com/veggiemonk/awesome-docker#building-images",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2167,17 +2167,17 @@
       "summary_vi": "Mới mở Kubernetes ra mà đụng ngay một đống Deployment, StatefulSet, Ingress, Service Mesh, Helm chart… rất dễ rơi vào cảnh copy YAML chạy được nhưng không hiểu nó đang làm gì.",
       "read_first_vi": "README → Roadmap → Starting Point + docs/",
       "scenario_vi": "Khái niệm Kubernetes nào lúc mới học từng khiến bạn rối nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/ramitsurana/awesome-kubernetes#roadmap",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2202,17 +2202,17 @@
       "summary_vi": "Cần dựng nhanh backup, tự động hóa cấu hình máy chủ hay chọn tool giám sát nội bộ — gõ Google thì 10 trang đầu toàn quảng cáo SaaS đắt đỏ.",
       "read_first_vi": "Table of contents → Automation / Backups / Configuration Management",
       "scenario_vi": "Mảng vận hành nào bạn thấy chuyển sang open-source tự host lời nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/awesome-foss/awesome-sysadmin#automation",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2237,17 +2237,17 @@
       "summary_vi": "Cộng dồn hóa đơn SaaS mỗi tháng cho analytics, tự động hóa, ghi chú, backup… đến lúc nhìn sao kê mới giật mình vì phần lớn nhu cầu lại khá đơn giản.",
       "read_first_vi": "Table of contents → Analytics / Automation / Backup / Booking",
       "scenario_vi": "Dịch vụ self-host nào đang chạy ổn nhất trên homelab hoặc server công ty bạn?",
-      "reading_url": "",
+      "reading_url": "https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/README.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2272,17 +2272,17 @@
       "summary_vi": "Quen tay gõ lệnh Linux mỗi ngày, nhưng nếu được hỏi 'process zombie là gì và vì sao kill -9 không xóa được nó?' thì không phải ai cũng giải thích gọn được.",
       "read_first_vi": "Simple Questions → Junior → Regular → Senior Sysadmin",
       "scenario_vi": "Mỗi khi phỏng vấn hoặc tự kiểm tra Linux, chủ đề nào hay làm bạn ngập ngừng nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/trimstray/test-your-sysadmin-skills#diamond_shape_with_a_dot_inside-simple-questions",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2307,14 +2307,14 @@
       "summary_vi": "Câu hỏi 'chuyện gì xảy ra khi bạn gõ google.com rồi nhấn Enter?' ai cũng nghe từ hồi năm hai đại học — nhưng đi sâu xuống từng lớp OS, mạng, TLS và trình duyệt lại lộ ra khối thứ hay ho.",
       "read_first_vi": "README.rst → Parse URL → DNS / TCP / HTTP",
       "scenario_vi": "Khi tải một trang web bị chậm, chặng nào bạn thường kiểm tra đầu tiên (DNS, TLS, TTFB hay JS bundle)?",
-      "reading_url": "",
+      "reading_url": "https://github.com/alex/what-happens-when#parse-url",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -2342,17 +2342,17 @@
       "summary_vi": "Bảo mật không chỉ là chống SQL Injection trong code. Rất nhiều sự cố lộ dữ liệu kéo dài hàng tuần đơn giản vì mạng nội bộ thiếu giám sát, packet capture hay log tập trung.",
       "read_first_vi": "Network → Monitoring / Logging → IDS/IPS & SIEM",
       "scenario_vi": "Lớp giám sát bảo mật nào team bạn hiện vẫn đang thấy thiếu nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/sbilly/awesome-security#monitoring--logging",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2377,17 +2377,17 @@
       "summary_vi": "Bộ unit test mock kín từ database tới service chạy 0.8 giây báo xanh hết — đến lúc deploy thật vẫn nổ lỗi 500 chỉ vì đổi tên 1 trường JSON ở API.",
       "read_first_vi": "Section 0: The Golden Rule (Design for lean testing)",
       "scenario_vi": "Team bạn đang đau đầu nhất với test chạy quá chậm, test hay flaky hay mock quá tay?",
-      "reading_url": "",
+      "reading_url": "https://github.com/goldbergyoni/javascript-testing-best-practices#section-0-the-golden-rule",
       "related_tc_repo": {
         "name": "production-incident-handbook",
         "url": "https://github.com/techcraft-official/production-incident-handbook"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2412,17 +2412,17 @@
       "summary_vi": "Học thuộc 23 mẫu Design Patterns xong, đi đâu cũng thấy muốn áp Factory, Builder, Singleton vào một đoạn code 30 dòng vốn chỉ cần 1 hàm gọn.",
       "read_first_vi": "Introduction → ⚠️ Be Careful → Types of Design Patterns",
       "scenario_vi": "Mẫu Design Pattern nào bạn thấy hay bị lạm dụng quá tay nhất trong code thực tế?",
-      "reading_url": "",
+      "reading_url": "https://github.com/nilbuild/design-patterns-for-humans#introduction",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2447,7 +2447,7 @@
       "summary_vi": "Muốn bắt tay làm ứng dụng AI bài bản nhưng mở mạng ra toàn clip rời rạc: nay học mẹo prompt, mai đổi framework mới, cuối cùng vẫn chưa hiểu luồng end-to-end.",
       "read_first_vi": "04-prompt-engineering → 07-chat-apps → 08-search → 11-function-calling",
       "scenario_vi": "Bạn đang muốn học sâu mảnh nào nhất trong ứng dụng AI: Search/RAG, Function Calling hay Evaluation?",
-      "reading_url": "",
+      "reading_url": "https://github.com/microsoft/generative-ai-for-beginners/tree/main/04-prompt-engineering-fundamentals",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -2455,8 +2455,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -2482,7 +2482,7 @@
       "summary_vi": "Mô hình chạy rất đẹp trong Jupyter Notebook trên máy cá nhân, nhưng đến lúc đóng gói thành dịch vụ có test, CI/CD, theo dõi dữ liệu và rollback an toàn thì cả team chững lại.",
       "read_first_vi": "README (Lessons) → madewithml/ + tests/ + deploy/",
       "scenario_vi": "Ở đội bạn, khâu nào khó bàn giao nhất giữa notebook thử nghiệm và service Production?",
-      "reading_url": "",
+      "reading_url": "https://github.com/GokuMohandas/Made-With-ML#lessons",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -2490,8 +2490,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -2517,7 +2517,7 @@
       "summary_vi": "Đọc khái niệm AI Agent và MCP thì nhanh hiểu, nhưng đến lúc cần một khung code thật chạy được để xem cách nối tool, bộ nhớ và RAG thì lại phải mò ghép khắp nơi.",
       "read_first_vi": "starter_ai_agents/ → rag_tutorials/ → mcp_ai_agents/",
       "scenario_vi": "Bạn đang quan tâm hơn tới hướng RAG tra cứu, MCP nối công cụ hay Multi-Agent tự động?",
-      "reading_url": "",
+      "reading_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/starter_ai_agents",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -2525,8 +2525,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -2552,7 +2552,7 @@
       "summary_vi": "Viết demo gọi API AI thì chỉ mất 10 dòng code. Nhưng xử lý rate limit, structured output, embedding, đánh giá kết quả (eval) và tối ưu chi phí lại là câu chuyện khác hẳn.",
       "read_first_vi": "examples/ + articles/ + registry.yaml",
       "scenario_vi": "Khi tích hợp LLM API vào sản phẩm thật, bài toán nào tốn công nhất: structured output, eval hay kiểm soát chi phí?",
-      "reading_url": "",
+      "reading_url": "https://github.com/openai/openai-cookbook/tree/main/examples",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -2560,8 +2560,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -2587,17 +2587,17 @@
       "summary_vi": "Lúc làm Senior chỉ lo PR sạch và latency thấp. Vừa nhận vai dẫn dắt team mới thấy bài toán khó nhất lại là tuyển người, giữ quy trình nhẹ và ra quyết định kiến trúc khi thông tin chưa đủ 100%.",
       "read_first_vi": "Hiring → People Management → Development process → Architecture",
       "scenario_vi": "Khi chuyển từ coder sang dẫn dắt team, kỹ năng nào bạn thấy khó rèn nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/kuchin/awesome-cto#hiring",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2622,14 +2622,14 @@
       "summary_vi": "Repo upgundecha/howtheysre (9.9k ⭐ lúc chụp) tổng hợp các bài viết, talk và tài nguyên công khai về cách nhiều tổ chức công nghệ thực hành Site Reliability Engineering (SRE).",
       "read_first_vi": "Topics → Organizations → SRECon Mix Playlist",
       "scenario_vi": "Thói quen SRE nào bạn thấy dễ áp dụng nhất cho team nhỏ dưới 10 người?",
-      "reading_url": "",
+      "reading_url": "https://github.com/upgundecha/howtheysre#topics",
       "related_tc_repo": {
         "name": "production-incident-handbook",
         "url": "https://github.com/techcraft-official/production-incident-handbook"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -2657,17 +2657,17 @@
       "summary_vi": "Tranh luận mãi giữa Unit Test, Integration Test với E2E mà không biết thực tế ở các đội lớn họ phân bổ công sức test ra sao khi phát hành mỗi ngày.",
       "read_first_vi": "README (Notice → abhivaikar.github.io/howtheytest/) + data/",
       "scenario_vi": "Nếu CI hiện tại chỉ cho chạy nhanh trong 3 phút, bạn ưu tiên giữ tầng test nào?",
-      "reading_url": "",
+      "reading_url": "https://github.com/abhivaikar/howtheytest#kind-of-topics-here",
       "related_tc_repo": {
         "name": "production-incident-handbook",
         "url": "https://github.com/techcraft-official/production-incident-handbook"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2692,14 +2692,14 @@
       "summary_vi": "Càng ôn System Design càng thấy lan man: mở 15 tab blog cùng lúc nhưng không biết bài nào dành cho người mới, bài nào là kiến thức nâng cao.",
       "read_first_vi": "Articles (Introduction / Advanced) → Books → Tools (RDBMS / NoSQL / Cache)",
       "scenario_vi": "Khi tự học System Design, bạn thường vướng nhất ở tầng Database, Cache hay Message Queue?",
-      "reading_url": "",
+      "reading_url": "https://github.com/madd86/awesome-system-design#articles",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -2727,17 +2727,17 @@
       "summary_vi": "Repo mehdihadeli/awesome-software-architecture (11.9k ⭐ lúc chụp) gom bài viết, video và tài liệu thực hành kiến trúc phần mềm, có cả thư mục docs/, web/ và Catalog Tree ngay trong README.md để bạn định vị nhanh theo từng chủ đề.",
       "read_first_vi": "Explore Awesome Architecture → Catalog Tree → Browse Resources",
       "scenario_vi": "Mô hình kiến trúc nào bạn thấy đội mình áp dụng thành công nhất ngoài đời thực?",
-      "reading_url": "",
+      "reading_url": "https://github.com/mehdihadeli/awesome-software-architecture#explore-awesome-architecture",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2762,14 +2762,14 @@
       "summary_vi": "Hardcode config vào code, lưu file upload ngay trong ổ đĩa container, hay chạy cron song song trên 5 pod mà không khóa — gần hết đều là vi phạm những nguyên tắc rất cơ bản của 12-Factor App.",
       "read_first_vi": "content/ + locales/ + Readme.md (www.12factor.net/)",
       "scenario_vi": "Trong 12 yếu tố của 12-Factor App, dự án bạn hay 'lách luật' ở điểm nào nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/heroku/12factor/tree/main/content",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -2797,17 +2797,17 @@
       "summary_vi": "Team đa ngôn ngữ rất dễ mỗi repo một phong cách, khiến người mới chuyển giữa 2 dự án mất cả tuần chỉ để làm quen quy ước đặt tên và cấu trúc file.",
       "read_first_vi": "README.md → cppguide.md / csharpguide.md / Rguide.md / go/",
       "scenario_vi": "Bạn thích dùng bộ chuẩn cộng đồng có sẵn (Google/Airbnb) hay tự viết style guide nội bộ?",
-      "reading_url": "",
+      "reading_url": "https://github.com/google/styleguide/blob/gh-pages/README.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2832,17 +2832,17 @@
       "summary_vi": "Nhiều người cài preset ESLint của Airbnb xong cứ gặp lỗi đỏ là… thêm dòng eslint-disable cho qua chuyện mà không hề hiểu quy tắc đó giúp tránh lỗi gì.",
       "read_first_vi": "Types → References → Objects → Functions → Arrow Functions → Modules",
       "scenario_vi": "Quy tắc ESLint nào bạn hay giữ chặt nhất, và quy tắc nào thường tắt đầu tiên khi tạo project mới?",
-      "reading_url": "",
+      "reading_url": "https://github.com/airbnb/javascript#types",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2867,17 +2867,17 @@
       "summary_vi": "Biết viết React/Node.js chạy được giao diện rất nhanh, nhưng chỉ cần gặp bug biến bị giữ giá trị cũ trong Closure hay thứ tự chạy Promise lệch nhẹ là ngồi đoán mò cả buổi.",
       "read_first_vi": "get-started/ → scope-closures/ → objects-classes/ → sync-async/",
       "scenario_vi": "Cơ chế nào của JavaScript từng khiến bạn mất nhiều thời gian debug nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/getify/You-Dont-Know-JS/tree/2nd-ed/get-started",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2902,17 +2902,17 @@
       "summary_vi": "Trước buổi phỏng vấn Frontend hoặc Fullstack, đọc lan man hàng trăm câu hỏi mẹo rất nhanh rối — trong khi chỉ cần rà chắc đúng các cơ chế nền là tự tin xử lý hầu hết tình huống.",
       "read_first_vi": "Fundamentals → Functions & Execution → Async JavaScript → Language Mechanics",
       "scenario_vi": "Trong nhóm Async, Execution Context và Functional JS, bạn tự tin nhất ở mảng nào?",
-      "reading_url": "",
+      "reading_url": "https://github.com/leonardomso/33-js-concepts#fundamentals",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2937,17 +2937,17 @@
       "summary_vi": "Đọc sách Rust thấy rất hợp lý, nhưng vừa tự gõ 20 dòng đầu tiên là compiler báo đỏ liên hoàn vì ownership và borrowing.",
       "read_first_vi": "exercises/ + solutions/ + rustlings.rust-lang.org",
       "scenario_vi": "Bạn đã thử học Rust chưa, và khái niệm nào khiến bạn dừng lâu nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/rust-lang/rustlings/tree/main/exercises",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -2972,14 +2972,14 @@
       "summary_vi": "Mới từ Java/C# chuyển sang Go rất dễ bê nguyên kiểu lớp trừu tượng phức tạp sang — code chạy được nhưng đồng nghiệp Go đọc thấy rất gượng.",
       "read_first_vi": "concurrency/ + synchronization/ + stability/ + idiom/",
       "scenario_vi": "Khi viết Go, bạn thấy mảng nào hữu ích nhất: Concurrency patterns hay Stability patterns?",
-      "reading_url": "",
+      "reading_url": "https://github.com/tmrts/go-patterns/tree/master/concurrency",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -3007,17 +3007,17 @@
       "summary_vi": "Cần thêm thư viện làm auth, parse config hay build CLI trong Go — tìm trên Google ra 8 lựa chọn khác nhau và không biết cái nào còn được cộng đồng tin dùng.",
       "read_first_vi": "Contents → Authentication and Authorization / Build Automation / Command Line",
       "scenario_vi": "Tiêu chí nào bạn soi đầu tiên trước khi thêm một package mã nguồn mở vào dự án?",
-      "reading_url": "",
+      "reading_url": "https://github.com/avelino/awesome-go/blob/main/README.md",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3042,17 +3042,17 @@
       "summary_vi": "Hệ sinh thái Python quá rộng: chỉ riêng mảng web framework, scraping hay AI agent đã có hàng chục lựa chọn na ná nhau.",
       "read_first_vi": "Categories → Projects (AI and Agents, Web Frameworks, Web APIs)",
       "scenario_vi": "Thư viện Python nào bạn thấy 'đáng tiền' nhất mà gần như dự án nào cũng dùng?",
-      "reading_url": "",
+      "reading_url": "https://github.com/vinta/awesome-python#categories",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3077,17 +3077,17 @@
       "summary_vi": "Bắt đầu viết công cụ CLI hoặc dịch vụ nhỏ bằng Rust nhưng loay hoay không biết crate nào được cộng đồng sử dụng rộng rãi cho Database, File hay Graphics.",
       "read_first_vi": "Applications → Database / Embedded / Emulators / Finance",
       "scenario_vi": "Công cụ viết bằng Rust nào bạn đang dùng hằng ngày trong terminal (rg, fd, bat, uv...)?",
-      "reading_url": "",
+      "reading_url": "https://github.com/rust-unofficial/awesome-rust/blob/main/README.md",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3112,14 +3112,14 @@
       "summary_vi": "Rất nhiều đội dùng Redis chỉ để lưu JSON tạm với GET/SET, tới lúc RAM vọt 90% hoặc latency spike thì không biết bật công cụ nào để soi key nóng và lệnh chậm.",
       "read_first_vi": "Performance Monitoring → Debugging or Profiling → Use Cases",
       "scenario_vi": "Trên Production bạn đang dùng Redis chủ yếu để cache, làm rate limiter hay quản lý queue/lock?",
-      "reading_url": "",
+      "reading_url": "https://github.com/JamzyWang/awesome-redis#performance-monitoring",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -3147,14 +3147,14 @@
       "summary_vi": "Biết viết JOIN và tạo Index giúp chạy ổn lúc đầu, nhưng khi câu query bỗng đổi Execution Plan chậm gấp 20 lần thì hiểu cách Query Optimizer suy nghĩ mới cứu được tình hình.",
       "read_first_vi": "Recommended Courses → SQL & Relation Algebra → Query Optimizer",
       "scenario_vi": "Khi debug một câu SQL chạy chậm, bạn hay soi bước nào đầu tiên trong Execution Plan?",
-      "reading_url": "",
+      "reading_url": "https://github.com/pingcap/awesome-database-learning#recommended-courses-books-and-talks",
       "related_tc_repo": {
         "name": "database-internals",
         "url": "https://github.com/techcraft-official/database-internals"
       },
       "funnel": {
         "di_label": "Database Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2115129",
         "ud_label": "Database Internals (Udemy, VI · Free P01–P02)",
         "ud_url": "https://dub.sh/database-udemy",
         "di_key": "DBI"
@@ -3182,17 +3182,17 @@
       "summary_vi": "Mở bảng điều khiển AWS lần đầu nhìn như buồng lái máy bay — mỗi nhu cầu nhỏ lại có 3–4 dịch vụ, blog hướng dẫn và repo mẫu khác nhau.",
       "read_first_vi": "The Fiery Meter of AWSome → Index → SDKs and Samples",
       "scenario_vi": "Dịch vụ AWS nào bạn thấy tốn thời gian cấu hình/tối ưu chi phí nhất?",
-      "reading_url": "",
+      "reading_url": "https://github.com/donnemartin/awesome-aws#index",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3217,17 +3217,17 @@
       "summary_vi": "Bấm tay trên console cloud lúc mới dựng dự án thì nhanh, nhưng đến lúc dựng lại môi trường Staging giống hệt Production mới thấm nỗi khổ thiếu Infrastructure as Code.",
       "read_first_vi": "Official Resources → Books → Beginner Guides → How-To",
       "scenario_vi": "Team bạn đang quản lý hạ tầng cloud bằng Terraform, OpenTofu, Pulumi hay vẫn thao tác tay trên console?",
-      "reading_url": "",
+      "reading_url": "https://github.com/shuaibiyy/awesome-tf#official-resources",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3252,17 +3252,17 @@
       "summary_vi": "Cứ mỗi lần dựng môi trường dev nhiều service (app + DB + Redis/ELK) lại ngồi chắp vá docker-compose.yml cũ từ stack này sang stack khác và gỡ lỗi mạng cả buổi.",
       "read_first_vi": "README (Samples) + thư mục fastapi/, flask-redis/, elasticsearch-logstash-kibana/",
       "scenario_vi": "Khi chạy môi trường dev trên máy cá nhân, bạn ưu tiên Docker Compose cho cả backend lẫn DB hay cài native?",
-      "reading_url": "",
+      "reading_url": "https://github.com/docker/awesome-compose#samples-of-docker-compose-applications-with-multiple-integrated-services",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3287,17 +3287,17 @@
       "summary_vi": "Cần nén file bằng tar, cắt cột với awk hay tra cổng mạng bằng ss — gõ man xong đọc 3 trang mô tả vẫn chưa tìm thấy đúng ví dụ mình cần.",
       "read_first_vi": "How do I use it? → Python / Rust / Node.js client",
       "scenario_vi": "Lệnh terminal nào bạn vẫn hay phải tra lại cờ (flag) mỗi lần dùng?",
-      "reading_url": "",
+      "reading_url": "https://github.com/tldr-pages/tldr#how-do-i-use-it",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3322,17 +3322,17 @@
       "summary_vi": "Làm backend hay DevOps cả ngày trong terminal nhưng vẫn gõ nhiều tầng thư mục cha bằng tay, cuộn mắt tìm lại lệnh cũ và mở 6 cửa sổ rời rạc.",
       "read_first_vi": "Command-Line Productivity → Directory Navigation → System Utilities",
       "scenario_vi": "Combo công cụ terminal nào bạn cài đầu tiên mỗi khi đổi máy mới?",
-      "reading_url": "",
+      "reading_url": "https://github.com/alebcay/awesome-shell#command-line-productivity",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3357,14 +3357,14 @@
       "summary_vi": "Đọc tài liệu Traces, Metrics, Logs riêng lẻ thì dễ hiểu, nhưng đến lúc nối OpenTelemetry xuyên qua 6 service viết bằng nhiều ngôn ngữ khác nhau vẫn rất dễ đứt ngữ cảnh.",
       "read_first_vi": "Quick start → Documentation → src/ + telemetry-schema/",
       "scenario_vi": "Đội bạn đã chuẩn hóa observability sang OpenTelemetry chưa, hay vẫn dùng SDK riêng từng công cụ?",
-      "reading_url": "",
+      "reading_url": "https://github.com/open-telemetry/opentelemetry-demo#quick-start",
       "related_tc_repo": {
         "name": "production-incident-handbook",
         "url": "https://github.com/techcraft-official/production-incident-handbook"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -3392,14 +3392,14 @@
       "summary_vi": "Lúc chạy gấp deadline để kịp demo, chỉ cần quên 1 bước nhỏ (rate limit login, kiểm tra quyền sở hữu đối tượng hay lỡ trả stack trace trong response lỗi) là mở ngay lỗ hổng cho cả API.",
       "read_first_vi": "Authentication → Access → Authorization → OAuth → Input → Output",
       "scenario_vi": "Bước kiểm tra bảo mật API nào mà team hay quên nhất lúc release gấp?",
-      "reading_url": "",
+      "reading_url": "https://github.com/shieldfy/API-Security-Checklist#authentication",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -3427,17 +3427,17 @@
       "summary_vi": "Muốn tự kiểm tra bảo mật cho ứng dụng Web của công ty trước khi thuê pentest ngoài, nhưng không biết nên bắt đầu quét và thử nghiệm theo kịch bản nào cho không sót.",
       "read_first_vi": "checklists/ + document/ + README.md (How To Reference WSTG Scenarios)",
       "scenario_vi": "Team bạn đang kiểm tra bảo mật định kỳ bằng công cụ tự động trong CI hay đợt pentest trước release lớn?",
-      "reading_url": "",
+      "reading_url": "https://github.com/OWASP/wstg/tree/master/checklists",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3462,17 +3462,17 @@
       "summary_vi": "Chuẩn bị phỏng vấn Frontend mà tài liệu trên mạng dàn trải từ CSS cơ bản tới micro-frontend — đọc xong 1 tuần vẫn không biết đâu là phần hay bị hỏi nhất.",
       "read_first_vi": "questions/ + website/ + README.md",
       "scenario_vi": "Khi phỏng vấn Frontend, vòng nào bạn thấy khó chuẩn bị nhất: JavaScript gốc, CSS/UI hay Frontend System Design?",
-      "reading_url": "",
+      "reading_url": "https://github.com/yangshun/front-end-interview-handbook/tree/main/questions",
       "related_tc_repo": {
         "name": "engineering-cheatsheets",
         "url": "https://github.com/techcraft-official/engineering-cheatsheets"
       },
       "funnel": {
-        "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
+        "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
-        "di_key": "BE"
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
+        "di_key": "HOME"
       }
     },
     {
@@ -3497,14 +3497,14 @@
       "summary_vi": "Repo checkcheckzz/system-design-interview (23.9k ⭐ lúc chụp) gói gọn trong đúng 1 README.md với các mục rất giá trị: System Design Interview Tips, Basic Knowledge, Company Engineering Blogs, Products and Systems, Hot Questions and Reference và Object…",
       "read_first_vi": "Tips → Basic Knowledge → Company Engineering Blogs → Hot Questions",
       "scenario_vi": "Bạn hay đọc engineering blog của công ty công nghệ nào để học thêm kiến trúc thực tế?",
-      "reading_url": "",
+      "reading_url": "https://github.com/checkcheckzz/system-design-interview#-system-design-interview-tips",
       "related_tc_repo": {
         "name": "system-design-visualized",
         "url": "https://github.com/techcraft-official/system-design-visualized"
       },
       "funnel": {
         "di_label": "Backend Internals (Dev Insider · Free P01–P05)",
-        "di_url": "https://dub.sh/cta-insider",
+        "di_url": "https://www.patreon.com/collection/2114789",
         "ud_label": "Backend Engineering for Production (Udemy, VI)",
         "ud_url": "https://dub.sh/backend-udemy",
         "di_key": "BE"
@@ -3532,7 +3532,7 @@
       "summary_vi": "Gọi API LLM cơ bản chỉ mất 10 dòng, nhưng làm sao để agent dùng tool ổn định, đo chất lượng bằng eval, giảm latency và chặn hóa đơn token phình to mới là việc khó.",
       "read_first_vi": "evals/agentic_search/ + cost_optimization/ + latency_optimization/ + Tool Use",
       "scenario_vi": "Khi đưa LLM vào sản phẩm thật, bài toán nào đang ngốn thời gian team bạn nhất: Eval, Latency hay chi phí token?",
-      "reading_url": "",
+      "reading_url": "https://github.com/anthropics/claude-cookbooks/tree/main/evals/agentic_search",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -3540,8 +3540,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -3567,7 +3567,7 @@
       "summary_vi": "Cứ mỗi lần muốn AI Agent đọc dữ liệu từ repo, database hay issue tracker lại phải tự viết wrapper API riêng lẻ từ đầu rất tốn công.",
       "read_first_vi": "What is MCP? → Clients → Remote Servers → Tutorials",
       "scenario_vi": "Bạn đang dùng MCP server nào thấy tiết kiệm thời gian thật nhất khi code hằng ngày?",
-      "reading_url": "",
+      "reading_url": "https://github.com/punkpeye/awesome-mcp-servers/blob/main/README.md",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -3575,8 +3575,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     },
@@ -3602,7 +3602,7 @@
       "summary_vi": "Nhảy thẳng vào gọi LLM API giúp dựng demo rất nhanh, nhưng khi cần hiểu bài toán hồi quy, phân loại, dự báo chuỗi thời gian hay đánh giá mô hình cơ bản thì nền ML cổ điển vẫn cực kỳ đáng giá.",
       "read_first_vi": "1-Introduction → 2-Regression → 4-Classification → 6-NLP → quiz-app/",
       "scenario_vi": "Theo bạn dev làm ứng dụng AI hiện nay có cần học lại nền Machine Learning cổ điển (regression, classification) không?",
-      "reading_url": "",
+      "reading_url": "https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction",
       "related_tc_repo": {
         "name": "backend-engineering-roadmap",
         "url": "https://github.com/techcraft-official/backend-engineering-roadmap"
@@ -3610,8 +3610,8 @@
       "funnel": {
         "di_label": "TechCraft Dev Insider (Free P01–P05 previews)",
         "di_url": "https://dub.sh/cta-insider",
-        "ud_label": "Backend Engineering for Production (Udemy, VI)",
-        "ud_url": "https://dub.sh/backend-udemy",
+        "ud_label": "Udemy video courses (VI)",
+        "ud_url": "https://techcraft-official.github.io/#udemy",
         "di_key": "HOME"
       }
     }

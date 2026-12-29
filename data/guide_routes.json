@@ -1,0 +1,379 @@
+{
+  "system-design-primer": {
+    "series": "BE"
+  },
+  "ui-ux-pro-max-skill": {
+    "series": "HOME"
+  },
+  "system-design-101": {
+    "series": "BE"
+  },
+  "tech-interview-handbook": {
+    "series": "HOME"
+  },
+  "build-your-own-x": {
+    "series": "HOME"
+  },
+  "prompt-engineering-guide": {
+    "series": "HOME"
+  },
+  "papers-we-love": {
+    "series": "HOME"
+  },
+  "nodebestpractices": {
+    "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
+    "series": "BE"
+  },
+  "computer-science": {
+    "series": "HOME"
+  },
+  "devops-exercises": {
+    "series": "HOME"
+  },
+  "spec-kit": {
+    "series": "HOME"
+  },
+  "developer-roadmap": {
+    "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",
+    "series": "BE"
+  },
+  "system-design": {
+    "reading_url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md",
+    "series": "BE"
+  },
+  "awesome-scalability": {
+    "series": "BE"
+  },
+  "post-mortems": {
+    "series": "BE"
+  },
+  "eng-practices": {
+    "reading_url": "https://github.com/google/eng-practices/tree/master/review",
+    "series": "HOME"
+  },
+  "api-security": {
+    "reading_url": "https://github.com/OWASP/API-Security/tree/master/editions",
+    "series": "BE"
+  },
+  "cheatsheetseries": {
+    "reading_url": "https://github.com/OWASP/CheatSheetSeries/tree/master/cheatsheets",
+    "series": "BE"
+  },
+  "api-guidelines": {
+    "reading_url": "https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md",
+    "series": "BE"
+  },
+  "kubernetes-the-hard-way": {
+    "series": "HOME"
+  },
+  "microservices-demo": {
+    "series": "ES"
+  },
+  "bustub": {
+    "reading_url": "https://github.com/cmu-db/bustub#cloning-this-repository",
+    "series": "DBI"
+  },
+  "talent-plan": {
+    "series": "DBI"
+  },
+  "the-art-of-command-line": {
+    "series": "HOME"
+  },
+  "the-book-of-secret-knowledge": {
+    "reading_url": "https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md",
+    "series": "HOME"
+  },
+  "every-programmer-should-know": {
+    "series": "HOME"
+  },
+  "professional-programming": {
+    "series": "HOME"
+  },
+  "clean-code-javascript": {
+    "series": "HOME"
+  },
+  "javascript-questions": {
+    "reading_url": "https://github.com/lydiahallie/javascript-questions/blob/master/README.md",
+    "series": "HOME"
+  },
+  "java-design-patterns": {
+    "reading_url": "https://github.com/iluwatar/java-design-patterns/tree/master/circuit-breaker",
+    "series": "HOME"
+  },
+  "python-patterns": {
+    "series": "HOME"
+  },
+  "javascript-algorithms": {
+    "series": "HOME"
+  },
+  "python": {
+    "reading_url": "https://github.com/TheAlgorithms/Python/tree/master/data_structures",
+    "series": "HOME"
+  },
+  "coding-interview-university": {
+    "series": "HOME"
+  },
+  "project-based-learning": {
+    "series": "HOME"
+  },
+  "public-apis": {
+    "reading_url": "https://github.com/public-apis/public-apis/blob/master/README.md",
+    "series": "BE"
+  },
+  "free-programming-books": {
+    "series": "HOME"
+  },
+  "ai-agents-for-beginners": {
+    "reading_url": "https://github.com/microsoft/ai-agents-for-beginners#️-lessons",
+    "series": "HOME"
+  },
+  "rag-techniques": {
+    "series": "HOME"
+  },
+  "llms-from-scratch": {
+    "series": "HOME"
+  },
+  "llm-course": {
+    "series": "HOME"
+  },
+  "awesome-system-design-resources": {
+    "reading_url": "https://github.com/ashishps1/awesome-system-design-resources/tree/main/diagrams",
+    "series": "BE"
+  },
+  "awesome-distributed-systems": {
+    "reading_url": "https://github.com/theanalyst/awesome-distributed-systems#bootcamp",
+    "series": "DA"
+  },
+  "awesome-sre": {
+    "reading_url": "https://github.com/dastergon/awesome-sre#reliability",
+    "series": "BE"
+  },
+  "modular-monolith-with-ddd": {
+    "reading_url": "https://github.com/kgrzybek/modular-monolith-with-ddd#1-introduction",
+    "series": "ES"
+  },
+  "realworld": {
+    "reading_url": "https://github.com/realworld-apps/realworld/tree/main/specs",
+    "series": "BE"
+  },
+  "awesome-microservices": {
+    "reading_url": "https://github.com/mfornos/awesome-microservices#infrastructure",
+    "series": "ES"
+  },
+  "guide": {
+    "reading_url": "https://github.com/uber-go/guide/blob/master/style.md",
+    "series": "HOME"
+  },
+  "project-layout": {
+    "reading_url": "https://github.com/golang-standards/project-layout#overview",
+    "series": "HOME"
+  },
+  "fastapi-best-practices": {
+    "reading_url": "https://github.com/zhanymkanov/fastapi-best-practices#project-structure",
+    "series": "BE"
+  },
+  "bulletproof-react": {
+    "reading_url": "https://github.com/alan2207/bulletproof-react#introduction",
+    "series": "HOME"
+  },
+  "clean-code-typescript": {
+    "reading_url": "https://github.com/labs42io/clean-code-typescript#variables",
+    "series": "HOME"
+  },
+  "wtfpython": {
+    "reading_url": "https://github.com/satwikkansal/wtfpython/blob/master/README.md",
+    "series": "HOME"
+  },
+  "awesome-postgres": {
+    "reading_url": "https://github.com/dhamaniasad/awesome-postgres#high-availability",
+    "series": "DBO"
+  },
+  "awesome-db-tools": {
+    "reading_url": "https://github.com/mgramin/awesome-db-tools#cli",
+    "series": "PDD"
+  },
+  "awesome-mysql": {
+    "reading_url": "https://github.com/shlomi-noach/awesome-mysql#analysis",
+    "series": "DBO"
+  },
+  "craftinginterpreters": {
+    "reading_url": "https://github.com/munificent/craftinginterpreters/tree/main/c",
+    "series": "HOME"
+  },
+  "linux-insides": {
+    "reading_url": "https://github.com/0xAX/linux-insides/tree/master/Booting",
+    "series": "HOME"
+  },
+  "awesome-docker": {
+    "reading_url": "https://github.com/veggiemonk/awesome-docker#building-images",
+    "series": "HOME"
+  },
+  "awesome-kubernetes": {
+    "reading_url": "https://github.com/ramitsurana/awesome-kubernetes#roadmap",
+    "series": "HOME"
+  },
+  "awesome-sysadmin": {
+    "reading_url": "https://github.com/awesome-foss/awesome-sysadmin#automation",
+    "series": "HOME"
+  },
+  "awesome-selfhosted": {
+    "reading_url": "https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/README.md",
+    "series": "HOME"
+  },
+  "test-your-sysadmin-skills": {
+    "reading_url": "https://github.com/trimstray/test-your-sysadmin-skills#diamond_shape_with_a_dot_inside-simple-questions",
+    "series": "HOME"
+  },
+  "what-happens-when": {
+    "reading_url": "https://github.com/alex/what-happens-when#parse-url",
+    "series": "BE"
+  },
+  "awesome-security": {
+    "reading_url": "https://github.com/sbilly/awesome-security#monitoring--logging",
+    "series": "HOME"
+  },
+  "javascript-testing-best-practices": {
+    "reading_url": "https://github.com/goldbergyoni/javascript-testing-best-practices#section-0-the-golden-rule",
+    "series": "HOME"
+  },
+  "design-patterns-for-humans": {
+    "reading_url": "https://github.com/nilbuild/design-patterns-for-humans#introduction",
+    "series": "HOME"
+  },
+  "generative-ai-for-beginners": {
+    "reading_url": "https://github.com/microsoft/generative-ai-for-beginners/tree/main/04-prompt-engineering-fundamentals",
+    "series": "HOME"
+  },
+  "made-with-ml": {
+    "reading_url": "https://github.com/GokuMohandas/Made-With-ML#lessons",
+    "series": "HOME"
+  },
+  "awesome-llm-apps": {
+    "reading_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/starter_ai_agents",
+    "series": "HOME"
+  },
+  "openai-cookbook": {
+    "reading_url": "https://github.com/openai/openai-cookbook/tree/main/examples",
+    "series": "HOME"
+  },
+  "awesome-cto": {
+    "reading_url": "https://github.com/kuchin/awesome-cto#hiring",
+    "series": "HOME"
+  },
+  "howtheysre": {
+    "reading_url": "https://github.com/upgundecha/howtheysre#topics",
+    "series": "BE"
+  },
+  "howtheytest": {
+    "reading_url": "https://github.com/abhivaikar/howtheytest#kind-of-topics-here",
+    "series": "HOME"
+  },
+  "awesome-system-design": {
+    "reading_url": "https://github.com/madd86/awesome-system-design#articles",
+    "series": "BE"
+  },
+  "awesome-software-architecture": {
+    "reading_url": "https://github.com/mehdihadeli/awesome-software-architecture#explore-awesome-architecture",
+    "series": "HOME"
+  },
+  "12factor": {
+    "reading_url": "https://github.com/heroku/12factor/tree/main/content",
+    "series": "BE"
+  },
+  "styleguide": {
+    "reading_url": "https://github.com/google/styleguide/blob/gh-pages/README.md",
+    "series": "HOME"
+  },
+  "javascript": {
+    "reading_url": "https://github.com/airbnb/javascript#types",
+    "series": "HOME"
+  },
+  "you-dont-know-js": {
+    "reading_url": "https://github.com/getify/You-Dont-Know-JS/tree/2nd-ed/get-started",
+    "series": "HOME"
+  },
+  "33-js-concepts": {
+    "reading_url": "https://github.com/leonardomso/33-js-concepts#fundamentals",
+    "series": "HOME"
+  },
+  "rustlings": {
+    "reading_url": "https://github.com/rust-lang/rustlings/tree/main/exercises",
+    "series": "HOME"
+  },
+  "go-patterns": {
+    "reading_url": "https://github.com/tmrts/go-patterns/tree/master/concurrency",
+    "series": "BE"
+  },
+  "awesome-go": {
+    "reading_url": "https://github.com/avelino/awesome-go/blob/main/README.md",
+    "series": "HOME"
+  },
+  "awesome-python": {
+    "reading_url": "https://github.com/vinta/awesome-python#categories",
+    "series": "HOME"
+  },
+  "awesome-rust": {
+    "reading_url": "https://github.com/rust-unofficial/awesome-rust/blob/main/README.md",
+    "series": "HOME"
+  },
+  "awesome-redis": {
+    "reading_url": "https://github.com/JamzyWang/awesome-redis#performance-monitoring",
+    "series": "BE"
+  },
+  "awesome-database-learning": {
+    "reading_url": "https://github.com/pingcap/awesome-database-learning#recommended-courses-books-and-talks",
+    "series": "DBI"
+  },
+  "awesome-aws": {
+    "reading_url": "https://github.com/donnemartin/awesome-aws#index",
+    "series": "HOME"
+  },
+  "awesome-tf": {
+    "reading_url": "https://github.com/shuaibiyy/awesome-tf#official-resources",
+    "series": "HOME"
+  },
+  "awesome-compose": {
+    "reading_url": "https://github.com/docker/awesome-compose#samples-of-docker-compose-applications-with-multiple-integrated-services",
+    "series": "HOME"
+  },
+  "tldr": {
+    "reading_url": "https://github.com/tldr-pages/tldr#how-do-i-use-it",
+    "series": "HOME"
+  },
+  "awesome-shell": {
+    "reading_url": "https://github.com/alebcay/awesome-shell#command-line-productivity",
+    "series": "HOME"
+  },
+  "opentelemetry-demo": {
+    "reading_url": "https://github.com/open-telemetry/opentelemetry-demo#quick-start",
+    "series": "BE"
+  },
+  "api-security-checklist": {
+    "reading_url": "https://github.com/shieldfy/API-Security-Checklist#authentication",
+    "series": "BE"
+  },
+  "wstg": {
+    "reading_url": "https://github.com/OWASP/wstg/tree/master/checklists",
+    "series": "HOME"
+  },
+  "front-end-interview-handbook": {
+    "reading_url": "https://github.com/yangshun/front-end-interview-handbook/tree/main/questions",
+    "series": "HOME"
+  },
+  "system-design-interview": {
+    "reading_url": "https://github.com/checkcheckzz/system-design-interview#-system-design-interview-tips",
+    "series": "BE"
+  },
+  "claude-cookbooks": {
+    "reading_url": "https://github.com/anthropics/claude-cookbooks/tree/main/evals/agentic_search",
+    "series": "HOME"
+  },
+  "awesome-mcp-servers": {
+    "reading_url": "https://github.com/punkpeye/awesome-mcp-servers/blob/main/README.md",
+    "series": "HOME"
+  },
+  "ml-for-beginners": {
+    "reading_url": "https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction",
+    "series": "HOME"
+  }
+}
