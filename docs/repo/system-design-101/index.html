@@ -21,15 +21,17 @@
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-101/">
   <meta property="og:title" content="Visual mental models when payment succeeds but the UI keeps spinning | ByteByteGoHq/system-design-101">
   <meta property="og:description" content="High-clarity diagrams that demystify everyday backend mechanisms such as polling, webhooks, caching, and distributed coordination without forcing you through a textbook first.">
-  <meta property="og:image" content="https://opengraph.githubassets.com/1/ByteByteGoHq/system-design-101">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/system-design-101-en.jpg">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/system-design-101/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="ByteByteGoHq/system-design-101 · GitHub">
+  <meta property="og:image:alt" content="Visual mental models when payment succeeds but the UI keeps spinning · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="Visual mental models when payment succeeds but the UI keeps spinning | TechCraft">
   <meta name="twitter:description" content="High-clarity diagrams that demystify everyday backend mechanisms such as polling, webhooks, caching, and distributed coordination without forcing you through a textbook first.">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/ByteByteGoHq/system-design-101">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/system-design-101-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -103,8 +105,8 @@
   <div class="spot-body"><h1>Visual mental models when payment succeeds but the UI keeps spinning</h1>
     <p><a href="https://github.com/ByteByteGoHq/system-design-101">ByteByteGoHq/system-design-101</a></p>
     <p><a href="https://bytebytego.com/guides/polling-vs-webhooks/">Polling vs Webhooks guide</a></p>
-    <p>High-clarity diagrams that demystify everyday backend mechanisms such as polling, webhooks, caching, and distributed coordination without forcing you through a textbook first.</p><p>An external payment gateway sends duplicate webhooks out of order during a network blip. Would you fall back to polling, enforce idempotent webhook handling, or combine both?</p><details><summary>Try it yourself</summary><p>Mark payment, order update and UI confirmation on a timeline. Drop the final response. Give the buyer a way to check the existing transaction before offering another payment.</p></details>
-    <nav><strong>Service design</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/">system-design-primer</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/">awesome-redis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a></nav>
+    <p>High-clarity diagrams that demystify everyday backend mechanisms such as polling, webhooks, caching, and distributed coordination without forcing you through a textbook first.</p><p>Mark payment, order update and UI confirmation on a timeline. Drop the final response. Give the buyer a way to check the existing transaction before offering another payment.</p><details><summary>See a suggested approach</summary><p>Look up the saved transaction ID.</p></details><details><summary>Common pitfall</summary><p>Assuming a timeout means failure.</p></details><details><summary>When does this break down?</summary><p>Reconcile pending charges before retrying.</p></details>
+    <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/">Service design</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/">system-design-primer</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/">awesome-redis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 

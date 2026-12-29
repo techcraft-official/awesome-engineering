@@ -21,15 +21,17 @@
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/linux-insides/">
   <meta property="og:title" content="Hết sợ kernel Linux: Đọc từng bước từ Booting, Cgroups tới SysCall | 0xAX/linux-insides">
   <meta property="og:description" content="Container bị OOMKill, CPU bị throttle dù máy còn trống hay lệnh chậm do syscall — nếu chỉ đọc surface-level thì rất khó đoán đúng chuyện gì xảy ra bên dưới.">
-  <meta property="og:image" content="https://opengraph.githubassets.com/1/0xAX/linux-insides">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/linux-insides-vi.jpg">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/linux-insides/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="vi_VN">
-  <meta property="og:image:alt" content="0xAX/linux-insides · GitHub">
+  <meta property="og:image:alt" content="Hết sợ kernel Linux: Đọc từng bước từ Booting, Cgroups tới SysCall · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="Hết sợ kernel Linux: Đọc từng bước từ Booting, Cgroups tới SysCall | TechCraft">
   <meta name="twitter:description" content="Container bị OOMKill, CPU bị throttle dù máy còn trống hay lệnh chậm do syscall — nếu chỉ đọc surface-level thì rất khó đoán đúng chuyện gì xảy ra bên dưới.">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/0xAX/linux-insides">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/linux-insides-vi.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -103,8 +105,8 @@
   <div class="spot-body"><h1>Hết sợ kernel Linux: Đọc từng bước từ Booting, Cgroups tới SysCall</h1>
     <p><a href="https://github.com/0xAX/linux-insides">0xAX/linux-insides</a></p>
     <p><a href="https://github.com/0xAX/linux-insides/tree/master/Booting">README (Chapter status) → Booting/, Cgroups/, SysCall/, MM/</a></p>
-    <p>Container bị OOMKill, CPU bị throttle dù máy còn trống hay lệnh chậm do syscall — nếu chỉ đọc surface-level thì rất khó đoán đúng chuyện gì xảy ra bên dưới.</p><p>Khi container trên Production gặp sự cố lạ (OOMKill, CPU throttle), bạn thường đọc log app trước hay kiểm tra tài nguyên Linux trước?</p><details><summary>Thử áp dụng</summary><p>Chọn ba mốc từ khi khởi động tới tiến trình người dùng đầu tiên. Với mỗi mốc, ghi thành phần nào đang kiểm soát CPU và điều kiện chuyển sang mốc kế.</p></details>
-    <nav><strong>Linux và terminal</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/tldr/vi/">tldr</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/the-art-of-command-line/vi/">the-art-of-command-line</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-shell/vi/">awesome-shell</a></nav>
+    <p>Container bị OOMKill, CPU bị throttle dù máy còn trống hay lệnh chậm do syscall — nếu chỉ đọc surface-level thì rất khó đoán đúng chuyện gì xảy ra bên dưới.</p><p>Chọn ba mốc từ khi khởi động tới tiến trình người dùng đầu tiên. Với mỗi mốc, ghi thành phần nào đang kiểm soát CPU và điều kiện chuyển sang mốc kế.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Theo dấu bootloader, kernel rồi tiến trình PID 1.</p></details><details><summary>Lỗi dễ mắc</summary><p>Đồng nhất kernel với init.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Kiểm tra initramfs nếu có bước chuyển root.</p></details>
+    <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/linux-and-terminal/vi/">Linux và terminal</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/tldr/vi/">tldr</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/the-art-of-command-line/vi/">the-art-of-command-line</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-shell/vi/">awesome-shell</a></nav>
     <p></p>
   </div></section>
 

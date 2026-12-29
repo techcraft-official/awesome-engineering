@@ -21,15 +21,17 @@
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/wtfpython/">
   <meta property="og:title" content="Turning weird Python quirks into sharp language-internals intuition | satwikkansal/wtfpython">
   <meta property="og:description" content="Short, surprising snippets explaining mutability, default arguments, hashing, caching, and scoping traps that actually bite backend engineers in production.">
-  <meta property="og:image" content="https://opengraph.githubassets.com/1/satwikkansal/wtfpython">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/wtfpython-en.jpg">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/wtfpython/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="satwikkansal/wtfpython · GitHub">
+  <meta property="og:image:alt" content="Turning weird Python quirks into sharp language-internals intuition · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="Turning weird Python quirks into sharp language-internals intuition | TechCraft">
   <meta name="twitter:description" content="Short, surprising snippets explaining mutability, default arguments, hashing, caching, and scoping traps that actually bite backend engineers in production.">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/satwikkansal/wtfpython">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/wtfpython-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -103,8 +105,8 @@
   <div class="spot-body"><h1>Turning weird Python quirks into sharp language-internals intuition</h1>
     <p><a href="https://github.com/satwikkansal/wtfpython">satwikkansal/wtfpython</a></p>
     <p><a href="https://github.com/satwikkansal/wtfpython/blob/master/README.md">Examples -&gt; Strain your brain! (guess before opening)</a></p>
-    <p>Short, surprising snippets explaining mutability, default arguments, hashing, caching, and scoping traps that actually bite backend engineers in production.</p><p>A mutable default list argument accumulates data across separate customer requests in a web worker. Why does it happen, and what safer pattern prevents it permanently?</p><details><summary>Try it yourself</summary><p>Call a function with a default list twice and compare it with one creating the list inside. Draw references to shared objects.</p></details>
-    <nav><strong>Python and algorithms</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-python/">awesome-python</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/craftinginterpreters/">craftinginterpreters</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/python/">python</a></nav>
+    <p>Short, surprising snippets explaining mutability, default arguments, hashing, caching, and scoping traps that actually bite backend engineers in production.</p><p>Call a function with a default list twice and compare it with one creating the list inside. Draw references to shared objects.</p><details><summary>See a suggested approach</summary><p>Use None and allocate a fresh list inside.</p></details><details><summary>Common pitfall</summary><p>Expecting a new default on every call.</p></details><details><summary>When does this break down?</summary><p>Pass shared state explicitly when intended.</p></details>
+    <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/python-and-algorithms/">Python and algorithms</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-python/">awesome-python</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/craftinginterpreters/">craftinginterpreters</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/python/">python</a></nav>
     <p></p>
   </div></section>
 

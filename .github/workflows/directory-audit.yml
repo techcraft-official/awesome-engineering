@@ -1,0 +1,64 @@
+name: Weekly directory audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate current pages
+        run: python scripts/check_guides.py
+      - name: Read public repository star counts
+        id: snapshot
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs')
+            const {repos} = JSON.parse(fs.readFileSync('data/repos.json', 'utf8'))
+            const stars = {}
+            for (const item of repos) {
+              const [owner, repo] = item.repository.split('/')
+              const {data} = await github.rest.repos.get({owner, repo})
+              stars[item.slug] = data.stargazers_count
+            }
+            fs.writeFileSync('stars.json', JSON.stringify(stars, null, 2))
+      - name: Check reading links and prepare snapshot locally
+        id: links
+        continue-on-error: true
+        run: |
+          if test -f stars.json; then
+            python scripts/audit_directory.py --stars stars.json
+          else
+            python scripts/audit_directory.py
+          fi
+      - name: Validate regenerated pages and export patch for approval
+        run: |
+          python scripts/build_directory.py
+          python scripts/check_guides.py
+          git diff --check
+          git diff -- data/repos.json README.md docs > stars.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directory-review
+          path: |
+            links.json
+            stars.json
+            stars.patch
+          retention-days: 14
+      - name: Flag incomplete checks
+        if: steps.snapshot.outcome != 'success' || steps.links.outcome != 'success'
+        run: exit 1

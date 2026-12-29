@@ -2001,8 +2001,8 @@ def build_html(payload: dict) -> str:
 
       function readStateFromUrl() {{
         const p = new URLSearchParams(window.location.search);
-        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](vi[/])?$/);
-        const qLang = (p.get("lang") || (route ? (route[2] ? "vi" : "en") : "")).toLowerCase();
+        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
+        const qLang = (route?.[2] || p.get("lang") || (route ? "en" : "")).toLowerCase();
         if (qLang === "vi" || qLang === "en") {{
           lang = qLang;
           try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
@@ -2048,7 +2048,9 @@ def build_html(payload: dict) -> str:
         const path = new URL(SITE_URL).pathname;
         if (activeTab === "directory" && activeSlug && bySlug.has(activeSlug)) {{
           const cat = activeCat === "all" ? "" : "?cat=" + encodeURIComponent(activeCat);
-          return path + "repo/" + encodeURIComponent(activeSlug) + "/" + (lang === "vi" ? "vi/" : "") + cat;
+          const prefix = path + "repo/" + encodeURIComponent(activeSlug) + "/";
+          const explicitEn = location.pathname.replace(/[/]$/, "") === prefix + "en";
+          return prefix + (lang === "vi" ? "vi/" : explicitEn ? "en/" : "") + cat;
         }}
         return qs ? path + "?" + qs : path;
       }}
@@ -2180,12 +2182,13 @@ def build_html(payload: dict) -> str:
       function guideLink(slug, origin, text) {{
         return '<a data-guide="'+slug+'" data-origin="'+origin+'" href="'+guideUrl(slug)+'">'+esc(text || bySlug.get(slug)["title_"+lang])+'</a>';
       }}
+      const topicUrl = path => SITE_URL + "topics/" + (path ? path.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "/" : "") + (lang === "vi" ? "vi/" : "");
       function pathMarkup(r) {{
         const path = readingPath(r.slug);
         const i = path.slugs.indexOf(r.slug);
         const others = path.slugs.slice(i+1).concat(path.slugs.slice(0,i)).slice(0,3);
         return '<nav class="lesson-path" aria-label="'+label("Bài liên quan","Related lessons")+'"><strong>'+
-          label("Đọc tiếp","Keep reading")+' · '+esc(path[lang])+'</strong><span>'+(i+1)+' / '+path.slugs.length+'</span><div>'+
+          label("Đọc tiếp","Keep reading")+' · <a href="'+topicUrl(path)+'">'+esc(path[lang])+'</a></strong><span>'+(i+1)+' / '+path.slugs.length+'</span><div>'+
           others.map(slug => guideLink(slug,"related",slug)).join("")+'</div></nav>';
       }}
       function savedLabel() {{
@@ -2198,6 +2201,7 @@ def build_html(payload: dict) -> str:
           (memory[key].map(s => guideLink(s,key)).join("") || label("Chưa có bài nào.","No lessons yet."))+
           (key==="recent" && memory.recent.length ? '<button class="btn" id="clear-history">'+label("Xóa lịch sử trên máy","Clear history on this device")+'</button>' : "")+'</div></details>';
         shelf.innerHTML = '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
+          '<a class="btn" href="'+topicUrl()+'">'+label("Cả 18 lộ trình →","All 18 paths →")+'</a>'+
           payload.paths.map(path => '<details><summary>'+esc(path[lang])+'</summary><ol>'+
             path.slugs.map(s => '<li>'+guideLink(s,"path")+'</li>').join("")+'</ol></details>').join("")+'</div></details>'+
           section("saved",label("Đã lưu","Saved"))+section("recent",label("Gần đây","Recent"))+
@@ -2859,7 +2863,8 @@ def build_guides(payload, page):
     body = body.replace('id="intro-box"', 'id="intro-box" style="display:none"')
     shell = page.split('<script>',1)[1].split('</script>',1)[0]
     esc = html.escape
-    sitemap = [SITE_URL]
+    from topics import topic_id, build_topics
+    sitemap = [SITE_URL] + build_topics(payload, DOCS_DIR, SITE_URL, GTM_HEAD, GTM_FRAME, ANALYTICS, save)
     for r in payload["repos"]:
         slug = r["slug"]
         if not re.fullmatch("[a-z0-9-]+", slug):
@@ -2878,7 +2883,7 @@ def build_guides(payload, page):
             summary = esc(r["summary_" + lang])
             intro = esc(r["read_first_" + lang])
             scenario = esc(r["scenario_" + lang])
-            image = "https://opengraph.githubassets.com/1/" + repo
+            image = SITE_URL + f"assets/social/{slug}-{lang}.jpg"
             first = esc(r.get("reading_url") or r["url"])
             hint = esc(r.get("discussion", {}).get(lang, ""))
             prompt = "Xem gợi ý của TechCraft" if vi else "See a suggested approach"
@@ -2903,7 +2908,7 @@ def build_guides(payload, page):
     <p><a href="{esc(r['url'])}">{repo}</a></p>
     <p><a href="{first}">{intro}</a></p>
     <p>{summary}</p><p>{scenario}</p>{detail}
-    <nav><strong>{esc(path[lang])}</strong> · {related}</nav>
+    <nav><strong><a href="{SITE_URL}topics/{topic_id(path)}/{"vi/" if vi else ""}">{esc(path[lang])}</a></strong> · {related}</nav>
     <p>{" · ".join(links)}</p>
   </div></section>"""
             content = body.replace('<section id="spotlight" class="spotlight" aria-live="polite"></section>', article)
@@ -2925,7 +2930,9 @@ def build_guides(payload, page):
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="{"vi_VN" if vi else "en_US"}">
-  <meta property="og:image:alt" content="{repo} · GitHub">
+  <meta property="og:image:alt" content="{title} · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="{title} | TechCraft">
   <meta name="twitter:description" content="{summary}">
   <meta name="twitter:image" content="{image}">
@@ -2938,6 +2945,11 @@ def build_guides(payload, page):
   <script src="/awesome-engineering/assets/guide.js"></script>
 </body></html>
 """)
+            # Explicit /en/ also serves the English document. Keep one canonical URL.
+            if not vi:
+                alias = folder / "en"
+                alias.mkdir(exist_ok=True)
+                (alias / "index.html").write_bytes((folder / "index.html").read_bytes())
     save(DOCS_DIR / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
          "".join("<url><loc>" + esc(u) + "</loc></url>\n" for u in sitemap) + "</urlset>\n")
 

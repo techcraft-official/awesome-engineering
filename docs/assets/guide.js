@@ -217,7 +217,8 @@ document.addEventListener("click", e => {
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
   const toHub = a.pathname === "/" || a.pathname === "/index.html";
-  if (toHub === onHub) return;
+  const topicBase = "/awesome-engineering/topics/";
+  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
@@ -476,8 +477,8 @@ document.addEventListener("auxclick", e => {
 
       function readStateFromUrl() {
         const p = new URLSearchParams(window.location.search);
-        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](vi[/])?$/);
-        const qLang = (p.get("lang") || (route ? (route[2] ? "vi" : "en") : "")).toLowerCase();
+        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
+        const qLang = (route?.[2] || p.get("lang") || (route ? "en" : "")).toLowerCase();
         if (qLang === "vi" || qLang === "en") {
           lang = qLang;
           try { localStorage.setItem("tc_lang", lang); } catch (_) {}
@@ -523,7 +524,9 @@ document.addEventListener("auxclick", e => {
         const path = new URL(SITE_URL).pathname;
         if (activeTab === "directory" && activeSlug && bySlug.has(activeSlug)) {
           const cat = activeCat === "all" ? "" : "?cat=" + encodeURIComponent(activeCat);
-          return path + "repo/" + encodeURIComponent(activeSlug) + "/" + (lang === "vi" ? "vi/" : "") + cat;
+          const prefix = path + "repo/" + encodeURIComponent(activeSlug) + "/";
+          const explicitEn = location.pathname.replace(/[/]$/, "") === prefix + "en";
+          return prefix + (lang === "vi" ? "vi/" : explicitEn ? "en/" : "") + cat;
         }
         return qs ? path + "?" + qs : path;
       }
@@ -655,12 +658,13 @@ document.addEventListener("auxclick", e => {
       function guideLink(slug, origin, text) {
         return '<a data-guide="'+slug+'" data-origin="'+origin+'" href="'+guideUrl(slug)+'">'+esc(text || bySlug.get(slug)["title_"+lang])+'</a>';
       }
+      const topicUrl = path => SITE_URL + "topics/" + (path ? path.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "/" : "") + (lang === "vi" ? "vi/" : "");
       function pathMarkup(r) {
         const path = readingPath(r.slug);
         const i = path.slugs.indexOf(r.slug);
         const others = path.slugs.slice(i+1).concat(path.slugs.slice(0,i)).slice(0,3);
         return '<nav class="lesson-path" aria-label="'+label("Bài liên quan","Related lessons")+'"><strong>'+
-          label("Đọc tiếp","Keep reading")+' · '+esc(path[lang])+'</strong><span>'+(i+1)+' / '+path.slugs.length+'</span><div>'+
+          label("Đọc tiếp","Keep reading")+' · <a href="'+topicUrl(path)+'">'+esc(path[lang])+'</a></strong><span>'+(i+1)+' / '+path.slugs.length+'</span><div>'+
           others.map(slug => guideLink(slug,"related",slug)).join("")+'</div></nav>';
       }
       function savedLabel() {
@@ -673,6 +677,7 @@ document.addEventListener("auxclick", e => {
           (memory[key].map(s => guideLink(s,key)).join("") || label("Chưa có bài nào.","No lessons yet."))+
           (key==="recent" && memory.recent.length ? '<button class="btn" id="clear-history">'+label("Xóa lịch sử trên máy","Clear history on this device")+'</button>' : "")+'</div></details>';
         shelf.innerHTML = '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
+          '<a class="btn" href="'+topicUrl()+'">'+label("Cả 18 lộ trình →","All 18 paths →")+'</a>'+
           payload.paths.map(path => '<details><summary>'+esc(path[lang])+'</summary><ol>'+
             path.slugs.map(s => '<li>'+guideLink(s,"path")+'</li>').join("")+'</ol></details>').join("")+'</div></details>'+
           section("saved",label("Đã lưu","Saved"))+section("recent",label("Gần đây","Recent"))+

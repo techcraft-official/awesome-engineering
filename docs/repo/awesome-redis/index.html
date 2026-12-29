@@ -21,15 +21,17 @@
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/">
   <meta property="og:title" content="Operational Redis references focused on latency, memory, and safety | JamzyWang/awesome-redis">
   <meta property="og:description" content="Curates deep-dives on persistence, eviction, pipelining, monitoring, and debugging production Redis clusters — far more operational than basic GET/SET tutorials.">
-  <meta property="og:image" content="https://opengraph.githubassets.com/1/JamzyWang/awesome-redis">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-redis-en.jpg">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="JamzyWang/awesome-redis · GitHub">
+  <meta property="og:image:alt" content="Operational Redis references focused on latency, memory, and safety · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="Operational Redis references focused on latency, memory, and safety | TechCraft">
   <meta name="twitter:description" content="Curates deep-dives on persistence, eviction, pipelining, monitoring, and debugging production Redis clusters — far more operational than basic GET/SET tutorials.">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/JamzyWang/awesome-redis">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-redis-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -104,7 +106,7 @@
     <p><a href="https://github.com/JamzyWang/awesome-redis">JamzyWang/awesome-redis</a></p>
     <p><a href="https://github.com/JamzyWang/awesome-redis#performance-monitoring">Performance Monitoring -&gt; Debugging &amp; Best Practices</a></p>
     <p>Curates deep-dives on persistence, eviction, pipelining, monitoring, and debugging production Redis clusters — far more operational than basic GET/SET tutorials.</p><p>Every minute 50,000 cache keys expire together. Redis CPU stays low while the database overloads. What do you inspect first?</p><details><summary>See a suggested approach</summary><p>Graph misses per second beside database queries. Replay the same load with staggered expirations and compare peak queries.</p></details><details><summary>Common pitfall</summary><p>An hourly hit rate can hide a one-second spike. Zoom in around the expiration boundary.</p></details><details><summary>When does this break down?</summary><p>If a single hot key dominates, staggering different keys helps little. Coalesce concurrent reloads for that key.</p></details>
-    <nav><strong>Service design</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/">awesome-system-design-resources</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design/">awesome-system-design</a></nav>
+    <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/">Service design</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/">awesome-system-design-resources</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design/">awesome-system-design</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 

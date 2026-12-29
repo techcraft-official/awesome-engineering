@@ -36,7 +36,7 @@ paths = live["paths"]
 slugs = [s for p in paths for s in p["slugs"]]
 assert len(paths) == 18 and len(slugs) == len(set(slugs)) == 101 and set(slugs) == set(routes)
 assert all(len(p["slugs"]) >= 4 and p["vi"] and p["en"] for p in paths)
-assert sum("mistake" in r for r in live["repos"]) == 10
+assert sum("mistake" in r for r in live["repos"]) == 101
 urls = set()
 for r in live["repos"]:
     slug = r["slug"]
@@ -52,6 +52,11 @@ for r in live["repos"]:
         url = data["site_url"] + suffix
         urls.add(url)
         html = (DOCS / suffix / "index.html").read_text(encoding="utf8")
+        if lang == "en":
+            assert html == (DOCS / suffix / "en/index.html").read_text(encoding="utf8")
+        image = f"assets/social/{slug}-{lang}.jpg"
+        assert (DOCS / image).is_file()
+        assert f'property="og:image" content="{data["site_url"]}{image}"' in html
         check_menu(html)
         assert 'id="sb-eco-h"' in html and 'id="sb-ud-links"' in html
         for field in (["discussion", "mistake", "limit"] if "mistake" in r else ["exercise"]):
@@ -70,5 +75,18 @@ for r in live["repos"]:
                        escape(r["reading_url"]), escape(r["scenario_" + lang]), "/assets/guide.js"]:
             assert marker in html, (slug, lang, marker)
 locs = {loc.text for loc in ET.parse(DOCS / "sitemap.xml").iterfind(".//{*}loc")}
-assert urls | {data["site_url"]} == locs
+from topics import topic_id
+topics = set()
+for path in [None, *paths]:
+    for suffix in ("", "vi/"):
+        route = "topics/" + (topic_id(path) + "/" if path else "") + suffix
+        target = data["site_url"] + route
+        topics.add(target)
+        page = (DOCS / route / "index.html").read_text(encoding="utf8")
+        assert f'rel="canonical" href="{target}"' in page
+        assert page.count("<li>") == (len(path["slugs"]) if path else len(paths))
+        for link in re.findall('href="([^"]+)"', page):
+            if link.startswith(data["site_url"]):
+                assert (DOCS / link[len(data["site_url"]):].split("?")[0] / "index.html").exists(), link
+assert len(topics) == 38 and urls | topics | {data["site_url"]} == locs
 print(f"Verified {len(routes)} repositories, {len(urls)} guides, {len(locs)} sitemap entries")

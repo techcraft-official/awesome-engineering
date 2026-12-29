@@ -21,15 +21,17 @@
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">
   <meta property="og:title" content="A curated map of PostgreSQL extensions, HA, backups, and tuning | dhamaniasad/awesome-postgres">
   <meta property="og:description" content="Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.">
-  <meta property="og:image" content="https://opengraph.githubassets.com/1/dhamaniasad/awesome-postgres">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-postgres-en.jpg">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="dhamaniasad/awesome-postgres · GitHub">
+  <meta property="og:image:alt" content="A curated map of PostgreSQL extensions, HA, backups, and tuning · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="A curated map of PostgreSQL extensions, HA, backups, and tuning | TechCraft">
   <meta name="twitter:description" content="Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/dhamaniasad/awesome-postgres">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-postgres-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -104,7 +106,7 @@
     <p><a href="https://github.com/dhamaniasad/awesome-postgres">dhamaniasad/awesome-postgres</a></p>
     <p><a href="https://github.com/dhamaniasad/awesome-postgres#high-availability">Contents -&gt; High-Availability / Backups / Monitoring</a></p>
     <p>Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.</p><p>Nightly PostgreSQL backups succeed. Operations needs recovery to 14:32 in under 30 minutes. How would you prove it?</p><details><summary>See a suggested approach</summary><p>In isolation, restore an earlier base backup and replay WAL to the target time. Measure from the first download until the application can read a known record.</p></details><details><summary>Common pitfall</summary><p>Timing decompression misses transfer and replay. Insert test records on either side of 14:32 and check which one survives.</p></details><details><summary>When does this break down?</summary><p>A missing required WAL segment can leave a usable base backup unable to reach the target. Alert on gaps in the archive.</p></details>
-    <nav><strong>Database internals</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/">awesome-db-tools</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/">build-your-own-x</a></nav>
+    <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">Database internals</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/">awesome-db-tools</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/">build-your-own-x</a></nav>
     <p><a href="https://www.patreon.com/collection/2555584">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 

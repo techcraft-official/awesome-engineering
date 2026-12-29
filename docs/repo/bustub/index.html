@@ -21,15 +21,17 @@
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/bustub/">
   <meta property="og:title" content="Learning database internals by implementing buffer pools and B+Trees | cmu-db/bustub">
   <meta property="og:description" content="CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.">
-  <meta property="og:image" content="https://opengraph.githubassets.com/1/cmu-db/bustub">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/bustub-en.jpg">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/bustub/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="cmu-db/bustub · GitHub">
+  <meta property="og:image:alt" content="Learning database internals by implementing buffer pools and B+Trees · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="Learning database internals by implementing buffer pools and B+Trees | TechCraft">
   <meta name="twitter:description" content="CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.">
-  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/cmu-db/bustub">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/bustub-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -104,7 +106,7 @@
     <p><a href="https://github.com/cmu-db/bustub">cmu-db/bustub</a></p>
     <p><a href="https://github.com/cmu-db/bustub#cloning-this-repository">README.md -&gt; Cloning this Repository &amp; Architecture overview</a></p>
     <p>CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.</p><p>A two-frame pool holds pinned page A and dirty, unpinned page B. When C is requested, what happens to B’s bytes?</p><details><summary>See a suggested approach</summary><p>Select B. In a synchronous model, keep its frame stable until the write succeeds, then load C. Record the page-to-frame mapping after each step.</p></details><details><summary>Common pitfall</summary><p>Unpinning makes a page eligible for eviction. It does not prove durability. Simulate a failed write and read B again.</p></details><details><summary>When does this break down?</summary><p>When both pages are pinned, neither can be evicted. Check how the pool waits or reports exhaustion.</p></details>
-    <nav><strong>Database internals</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/">awesome-database-learning</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">awesome-postgres</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a></nav>
+    <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">Database internals</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/">awesome-database-learning</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">awesome-postgres</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a></nav>
     <p><a href="https://www.patreon.com/collection/2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 

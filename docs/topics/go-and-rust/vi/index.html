@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+  <script data-techcraft="gtm">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TWMX5Q8W');
+  </script>
+  <!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go và Rust · 5 bài | TechCraft</title>
+<meta name="description" content="Vẽ đồ thị import cho một ứng dụng Go có hai lệnh. Tách phần dùng chung và xác định gói nào chỉ nên được dùng nội bộ.">
+<link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/topics/go-and-rust/vi/">
+<link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/topics/go-and-rust/">
+<link rel="alternate" hreflang="vi" href="https://techcraft-official.github.io/awesome-engineering/topics/go-and-rust/vi/">
+<meta property="og:title" content="Go và Rust · TechCraft">
+<meta property="og:description" content="Vẽ đồ thị import cho một ứng dụng Go có hai lệnh. Tách phần dùng chung và xác định gói nào chỉ nên được dùng nội bộ.">
+<meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/project-layout-vi.jpg">
+<meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/topics/go-and-rust/vi/">
+<meta property="og:type" content="website">
+<style>
+:root {color-scheme:light dark;--bg:#f7f9fa;--card:white;--ink:#172838;--muted:#45596a;--accent:#00685d;--line:#d0dbe1}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#edf3f9;--muted:#b3c1ce;--accent:#62ddc8;--line:#303b49}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:950px;margin:auto;padding:0 5% 3rem}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-decoration:none;display:block;font-weight:650;padding:.9rem 0}
+nav a:first-child{margin-right:auto;color:var(--ink)}
+a:hover,a:focus-visible{text-decoration:underline}
+h1,h2{line-height:1.25;margin:.5em 0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-top:1em}h2{font-size:1.16rem;color:var(--ink)}
+p{color:var(--muted);font-weight:400;margin:.25rem 0}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));padding:0;gap:1rem;list-style:none;margin-top:1.7rem}
+li{border-radius:12px;border:1px solid var(--line);background:var(--card)}
+li:hover{border-color:var(--accent)}li a{box-sizing:border-box;padding:1.2rem;height:100%}
+</style></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<main><nav><a href="/?lang=vi">TechCraft</a><a href="https://techcraft-official.github.io/awesome-engineering/?lang=vi">Danh bạ</a>
+<a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/go-and-rust/">English</a></nav>
+<h1>Go và Rust · 5 bài</h1><p>Thử tự giải từng tình huống, sau đó mở gợi ý và kiểm tra giới hạn của cách làm.</p>
+<ol><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/project-layout/vi/"><small>01 · golang-standards/project-layout</small><h2>Dựng repo Go mới: Khi nào thật sự cần /cmd, /internal, /pkg? →</h2><p>Vẽ đồ thị import cho một ứng dụng Go có hai lệnh. Tách phần dùng chung và xác định gói nào chỉ nên được dùng nội bộ.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/go-patterns/vi/"><small>02 · tmrts/go-patterns</small><h2>Design Pattern &amp; Idioms viết theo đúng chất Go — đừng bê nguyên OOP Java sang →</h2><p>Trong ví dụ Go dùng worker, vẽ ai tạo channel, ai gửi và ai đóng. Mô tả cách từng goroutine thoát nếu bên nhận dừng sớm.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-go/vi/"><small>03 · avelino/awesome-go</small><h2>Tra thư viện Go uy tín trong 10 giây thay vì cài bừa package ít bảo trì →</h2><p>So sánh hai thư viện Go trên cùng tác vụ có timeout. Thử hủy context giữa chừng và kiểm tra lời gọi có kết thúc đúng hạn không.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/rustlings/vi/"><small>04 · rust-lang/rustlings</small><h2>Học Rust mãi không qua được Borrow Checker? Làm bài tập nhỏ Rustlings →</h2><p>Đánh dấu lần sử dụng cuối của mỗi tham chiếu trong bài tập Rust. Thử thu hẹp phạm vi mượn trước khi thêm clone và kiểm tra lại compiler.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-rust/vi/"><small>05 · rust-unofficial/awesome-rust</small><h2>Bản đồ hệ sinh thái Rust: từ CLI, Database tới Embedded →</h2><p>Chọn một crate phục vụ CLI. So sánh tính năng mặc định và cấu hình tối thiểu trên cùng ví dụ, ghi lại thời gian build và dependency.</p></a></li></ol><a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học ↑</a></main>
+<script>
+(() => {
+const lang = "vi", currentRepo = () => null, product = () => null, placement = () => "content";
+// Inline at build time so that blocked tags never block navigation.
+// Only hand off a short-lived, non-identifying context on internal navigation.
+const params = new URLSearchParams(location.search);
+const sources = new Map([
+  ["fb","facebook"], ["facebook","facebook"], ["youtube","youtube"], ["ytb","youtube"],
+  ["threads","threads"], ["github","github"], ["tiktok","tiktok"], ["tt","tiktok"]
+]);
+const tagged = (params.get("utm_source") || params.get("source") || "").trim().toLowerCase();
+let ref = null;
+try { ref = new URL(document.referrer); } catch {}
+const internal = ref?.origin === location.origin;
+const facebook = /(^|\.)facebook\.com$/.test(ref?.hostname || "") ||
+  ref?.hostname === "com.facebook.katana" || ref?.hostname === "com.facebook.orca";
+const handoffKey = "tc_navigation_v1";
+let prior;
+try {
+  const item = sessionStorage.getItem(handoffKey);
+  sessionStorage.removeItem(handoffKey);
+  if (internal && item) {
+    const v = JSON.parse(item);
+    if (v.path === location.pathname && Date.now() - v.time < 120000 &&
+        (v.source === "other" || sources.get(v.source) === v.source) &&
+        ["utm","alias","referrer","other"].includes(v.kind) &&
+        [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
+  }
+} catch {}
+const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : "other");
+const sourceKind = prior?.source === source ? prior.kind : tagged ?
+  (params.has("utm_source") ? "utm" : "alias") : facebook ? "referrer" : "other";
+const onHub = location.pathname === "/" || location.pathname === "/index.html";
+let entryRepo = prior?.entry || null;
+let lastView;
+const seen = new WeakSet();
+function report(name, repo, fields = {}) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, {
+    send_to: "G-8VWCJG1F0N",
+    tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
+    entry_repo: entryRepo || "none", page_kind: onHub ? "hub" : repo ? "guide" : "directory",
+    guide_lang: lang, ...fields
+  });
+}
+function trackView() {
+  const repo = currentRepo();
+  if (repo === lastView) return;
+  const landing = lastView === undefined && !internal && !prior &&
+    !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  lastView = repo;
+  if (!repo) return;
+  if (landing) entryRepo = repo;
+  report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
+      e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+  const toHub = a.pathname === "/" || a.pathname === "/index.html";
+  const topicBase = "/awesome-engineering/topics/";
+  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  try {
+    sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
+      source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
+      catalog:a.hash === "#udemy" ? placement(a) : null}));
+  } catch {}
+}, true);
+if (onHub && location.hash === "#udemy" && ["nav","footer","sidebar","guide","content"].includes(prior?.catalog)) {
+  report("tc_udemy_browse", currentRepo(), {cta_position:prior.catalog,link_step:"browse",click_target:"catalog"});
+}
+const emit = (event, fields = {}) => {
+  const record = {event, source, lang, ...fields};
+  if (window.dataLayer) window.dataLayer.push(record);
+  window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
+  if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+  if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
+};
+function trackClick(a) {
+  const kind = product(a);
+  if (!kind) return;
+  const browse = a.origin === location.origin && ["#udemy","#dev-insider"].includes(a.hash);
+  const step = browse ? "browse" : a.origin === location.origin ? "internal" : "outbound";
+  const repo = currentRepo();
+  const position = placement(a);
+  emit(kind + "_click", {repo:a.dataset.lesson || repo, placement:position, step});
+  if (browse && !onHub) return; // Report on arrival instead of racing page unload.
+  const fields = {cta_position:position,link_step:step};
+  if (kind === "reading_guide" || kind === "github_repo") {
+    report("tc_" + kind + "_click",repo,fields);
+  } else if (kind === "dev_insider" || kind === "udemy") {
+    const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
+    fields.click_target = browse ? "catalog" : target ? "series_" + target[1] :
+      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
+    report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (a) trackClick(a);
+},true);
+document.addEventListener("auxclick", e => {
+  const a = e.target.closest("a[href]");
+  if (a && e.button === 1) trackClick(a);
+},true);
+})();
+</script></body></html>

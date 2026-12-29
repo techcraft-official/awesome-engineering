@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+  <script data-techcraft="gtm">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TWMX5Q8W');
+  </script>
+  <!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảo vệ ứng dụng · 5 bài | TechCraft</title>
+<meta name="description" content="Lập bảng quyền cho hai tài khoản thử và hai đơn hàng giả. Mỗi ô ghi ai được xem đơn nào. Dùng bảng làm tiêu chí nghiệm thu cho kiểm tra quyền sở hữu ở server.">
+<link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/vi/">
+<link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/">
+<link rel="alternate" hreflang="vi" href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/vi/">
+<meta property="og:title" content="Bảo vệ ứng dụng · TechCraft">
+<meta property="og:description" content="Lập bảng quyền cho hai tài khoản thử và hai đơn hàng giả. Mỗi ô ghi ai được xem đơn nào. Dùng bảng làm tiêu chí nghiệm thu cho kiểm tra quyền sở hữu ở server.">
+<meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/api-security-vi.jpg">
+<meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/topics/application-security/vi/">
+<meta property="og:type" content="website">
+<style>
+:root {color-scheme:light dark;--bg:#f7f9fa;--card:white;--ink:#172838;--muted:#45596a;--accent:#00685d;--line:#d0dbe1}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#edf3f9;--muted:#b3c1ce;--accent:#62ddc8;--line:#303b49}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:950px;margin:auto;padding:0 5% 3rem}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-decoration:none;display:block;font-weight:650;padding:.9rem 0}
+nav a:first-child{margin-right:auto;color:var(--ink)}
+a:hover,a:focus-visible{text-decoration:underline}
+h1,h2{line-height:1.25;margin:.5em 0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-top:1em}h2{font-size:1.16rem;color:var(--ink)}
+p{color:var(--muted);font-weight:400;margin:.25rem 0}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));padding:0;gap:1rem;list-style:none;margin-top:1.7rem}
+li{border-radius:12px;border:1px solid var(--line);background:var(--card)}
+li:hover{border-color:var(--accent)}li a{box-sizing:border-box;padding:1.2rem;height:100%}
+</style></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<main><nav><a href="/?lang=vi">TechCraft</a><a href="https://techcraft-official.github.io/awesome-engineering/?lang=vi">Danh bạ</a>
+<a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/">English</a></nav>
+<h1>Bảo vệ ứng dụng · 5 bài</h1><p>Thử tự giải từng tình huống, sau đó mở gợi ý và kiểm tra giới hạn của cách làm.</p>
+<ol><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/api-security/vi/"><small>01 · OWASP/API-Security</small><h2>Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B? →</h2><p>Lập bảng quyền cho hai tài khoản thử và hai đơn hàng giả. Mỗi ô ghi ai được xem đơn nào. Dùng bảng làm tiêu chí nghiệm thu cho kiểm tra quyền sở hữu ở server.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/api-security-checklist/vi/"><small>02 · shieldfy/API-Security-Checklist</small><h2>Checklist bảo mật API 1 trang trước khi mở endpoint mới ra Internet →</h2><p>Lập bảng cho từng endpoint với người được phép gọi, trường được trả về và lỗi dự kiến. Dùng dữ liệu giả để kiểm tra phản hồi có loại bỏ trường riêng tư không.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/cheatsheetseries/vi/"><small>03 · OWASP/CheatSheetSeries</small><h2>Đừng đọc sách bảo mật 600 trang ngay trước giờ deploy →</h2><p>Chọn một mục về ghi log. Dùng dữ liệu giả để viết mẫu log có mã yêu cầu và kết quả xử lý, rồi đánh dấu những trường riêng tư cần loại bỏ.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/wstg/vi/"><small>04 · OWASP/wstg</small><h2>Bộ cẩm nang kiểm thử bảo mật Web &amp; API bài bản từ OWASP →</h2><p>Chọn một yêu cầu quản lý phiên và chuyển nó thành tiêu chí nghiệm thu. Nêu hành vi mong đợi sau khi đăng xuất và bằng chứng cần ghi lại trong môi trường kiểm thử.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-security/vi/"><small>05 · sbilly/awesome-security</small><h2>Danh bạ tài nguyên Bảo mật từ Network, Logging tới SIEM để tra nhanh →</h2><p>Lập sơ đồ dữ liệu cho một biểu mẫu giả. Đánh dấu nơi dữ liệu được ghi log, thời hạn giữ và thành phần thực sự cần quyền đọc.</p></a></li></ol><a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học ↑</a></main>
+<script>
+(() => {
+const lang = "vi", currentRepo = () => null, product = () => null, placement = () => "content";
+// Inline at build time so that blocked tags never block navigation.
+// Only hand off a short-lived, non-identifying context on internal navigation.
+const params = new URLSearchParams(location.search);
+const sources = new Map([
+  ["fb","facebook"], ["facebook","facebook"], ["youtube","youtube"], ["ytb","youtube"],
+  ["threads","threads"], ["github","github"], ["tiktok","tiktok"], ["tt","tiktok"]
+]);
+const tagged = (params.get("utm_source") || params.get("source") || "").trim().toLowerCase();
+let ref = null;
+try { ref = new URL(document.referrer); } catch {}
+const internal = ref?.origin === location.origin;
+const facebook = /(^|\.)facebook\.com$/.test(ref?.hostname || "") ||
+  ref?.hostname === "com.facebook.katana" || ref?.hostname === "com.facebook.orca";
+const handoffKey = "tc_navigation_v1";
+let prior;
+try {
+  const item = sessionStorage.getItem(handoffKey);
+  sessionStorage.removeItem(handoffKey);
+  if (internal && item) {
+    const v = JSON.parse(item);
+    if (v.path === location.pathname && Date.now() - v.time < 120000 &&
+        (v.source === "other" || sources.get(v.source) === v.source) &&
+        ["utm","alias","referrer","other"].includes(v.kind) &&
+        [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
+  }
+} catch {}
+const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : "other");
+const sourceKind = prior?.source === source ? prior.kind : tagged ?
+  (params.has("utm_source") ? "utm" : "alias") : facebook ? "referrer" : "other";
+const onHub = location.pathname === "/" || location.pathname === "/index.html";
+let entryRepo = prior?.entry || null;
+let lastView;
+const seen = new WeakSet();
+function report(name, repo, fields = {}) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, {
+    send_to: "G-8VWCJG1F0N",
+    tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
+    entry_repo: entryRepo || "none", page_kind: onHub ? "hub" : repo ? "guide" : "directory",
+    guide_lang: lang, ...fields
+  });
+}
+function trackView() {
+  const repo = currentRepo();
+  if (repo === lastView) return;
+  const landing = lastView === undefined && !internal && !prior &&
+    !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  lastView = repo;
+  if (!repo) return;
+  if (landing) entryRepo = repo;
+  report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
+      e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+  const toHub = a.pathname === "/" || a.pathname === "/index.html";
+  const topicBase = "/awesome-engineering/topics/";
+  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  try {
+    sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
+      source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
+      catalog:a.hash === "#udemy" ? placement(a) : null}));
+  } catch {}
+}, true);
+if (onHub && location.hash === "#udemy" && ["nav","footer","sidebar","guide","content"].includes(prior?.catalog)) {
+  report("tc_udemy_browse", currentRepo(), {cta_position:prior.catalog,link_step:"browse",click_target:"catalog"});
+}
+const emit = (event, fields = {}) => {
+  const record = {event, source, lang, ...fields};
+  if (window.dataLayer) window.dataLayer.push(record);
+  window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
+  if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+  if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
+};
+function trackClick(a) {
+  const kind = product(a);
+  if (!kind) return;
+  const browse = a.origin === location.origin && ["#udemy","#dev-insider"].includes(a.hash);
+  const step = browse ? "browse" : a.origin === location.origin ? "internal" : "outbound";
+  const repo = currentRepo();
+  const position = placement(a);
+  emit(kind + "_click", {repo:a.dataset.lesson || repo, placement:position, step});
+  if (browse && !onHub) return; // Report on arrival instead of racing page unload.
+  const fields = {cta_position:position,link_step:step};
+  if (kind === "reading_guide" || kind === "github_repo") {
+    report("tc_" + kind + "_click",repo,fields);
+  } else if (kind === "dev_insider" || kind === "udemy") {
+    const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
+    fields.click_target = browse ? "catalog" : target ? "series_" + target[1] :
+      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
+    report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (a) trackClick(a);
+},true);
+document.addEventListener("auxclick", e => {
+  const a = e.target.closest("a[href]");
+  if (a && e.button === 1) trackClick(a);
+},true);
+})();
+</script></body></html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+  <script data-techcraft="gtm">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TWMX5Q8W');
+  </script>
+  <!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bên trong database · 6 bài | TechCraft</title>
+<meta name="description" content="Với kho key-value thử nghiệm, ghi hai giá trị cho cùng khóa rồi mở lại chương trình. Thử đọc một bản sao tệp có bản ghi cuối chưa đầy đủ. Quy định cách nhận biết và xử lý phần ghi dở.">
+<link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/">
+<link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">
+<link rel="alternate" hreflang="vi" href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/">
+<meta property="og:title" content="Bên trong database · TechCraft">
+<meta property="og:description" content="Với kho key-value thử nghiệm, ghi hai giá trị cho cùng khóa rồi mở lại chương trình. Thử đọc một bản sao tệp có bản ghi cuối chưa đầy đủ. Quy định cách nhận biết và xử lý phần ghi dở.">
+<meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/build-your-own-x-vi.jpg">
+<meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/">
+<meta property="og:type" content="website">
+<style>
+:root {color-scheme:light dark;--bg:#f7f9fa;--card:white;--ink:#172838;--muted:#45596a;--accent:#00685d;--line:#d0dbe1}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#edf3f9;--muted:#b3c1ce;--accent:#62ddc8;--line:#303b49}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:950px;margin:auto;padding:0 5% 3rem}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-decoration:none;display:block;font-weight:650;padding:.9rem 0}
+nav a:first-child{margin-right:auto;color:var(--ink)}
+a:hover,a:focus-visible{text-decoration:underline}
+h1,h2{line-height:1.25;margin:.5em 0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-top:1em}h2{font-size:1.16rem;color:var(--ink)}
+p{color:var(--muted);font-weight:400;margin:.25rem 0}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));padding:0;gap:1rem;list-style:none;margin-top:1.7rem}
+li{border-radius:12px;border:1px solid var(--line);background:var(--card)}
+li:hover{border-color:var(--accent)}li a{box-sizing:border-box;padding:1.2rem;height:100%}
+</style></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<main><nav><a href="/?lang=vi">TechCraft</a><a href="https://techcraft-official.github.io/awesome-engineering/?lang=vi">Danh bạ</a>
+<a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">English</a></nav>
+<h1>Bên trong database · 6 bài</h1><p>Thử tự giải từng tình huống, sau đó mở gợi ý và kiểm tra giới hạn của cách làm.</p>
+<ol><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/vi/"><small>01 · codecrafters-io/build-your-own-x</small><h2>Tắt chương trình rồi mở lại, dữ liệu còn không? →</h2><p>Với kho key-value thử nghiệm, ghi hai giá trị cho cùng khóa rồi mở lại chương trình. Thử đọc một bản sao tệp có bản ghi cuối chưa đầy đủ. Quy định cách nhận biết và xử lý phần ghi dở.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/bustub/vi/"><small>02 · cmu-db/bustub</small><h2>Muốn hiểu DB quản lý trang đĩa và Buffer Pool ra sao? Soi mã nguồn giáo dục của CMU →</h2><p>Buffer pool có hai frame. Trang A đang được giữ, trang B đã sửa và không còn ai giữ. Khi cần đọc C, dữ liệu của B sẽ đi đâu?</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/vi/"><small>03 · pingcap/awesome-database-learning</small><h2>Muốn hiểu Database từ trong ruột (Query Optimizer, Planner)? Mở repo PingCAP →</h2><p>Dự đoán kế hoạch truy vấn khi điều kiện lọc khớp 1% rồi 90% bảng mẫu. Đối chiếu với EXPLAIN và giải thích khi nào quét tuần tự hợp lý.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/vi/"><small>04 · dhamaniasad/awesome-postgres</small><h2>Dùng PostgreSQL mỗi ngày: Bản đồ công cụ HA, Backup &amp; Monitor đáng lưu →</h2><p>Job backup PostgreSQL báo thành công mỗi đêm. Đội vận hành cần khôi phục đến 14:32 trong 30 phút. Bạn sẽ chứng minh điều đó thế nào?</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/vi/"><small>05 · shlomi-noach/awesome-mysql</small><h2>Vận hành MySQL Production? Lưu ngay bản đồ Analysis, Backup &amp; Binlog →</h2><p>Chọn một truy vấn chậm trên dữ liệu mẫu. Đối chiếu số dòng dự kiến với số dòng thực đọc và giải thích vì sao có index mà vẫn quét nhiều dòng.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/vi/"><small>06 · mgramin/awesome-db-tools</small><h2>Làm việc với DB nhanh hơn gấp đôi nhờ chọn đúng GUI, CLI &amp; Schema tool →</h2><p>So sánh hai công cụ migration trên một schema mẫu. Thử thay đổi kiểu cột với dữ liệu cũ và kiểm tra cả đường nâng cấp lẫn phương án phục hồi.</p></a></li></ol><a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học ↑</a></main>
+<script>
+(() => {
+const lang = "vi", currentRepo = () => null, product = () => null, placement = () => "content";
+// Inline at build time so that blocked tags never block navigation.
+// Only hand off a short-lived, non-identifying context on internal navigation.
+const params = new URLSearchParams(location.search);
+const sources = new Map([
+  ["fb","facebook"], ["facebook","facebook"], ["youtube","youtube"], ["ytb","youtube"],
+  ["threads","threads"], ["github","github"], ["tiktok","tiktok"], ["tt","tiktok"]
+]);
+const tagged = (params.get("utm_source") || params.get("source") || "").trim().toLowerCase();
+let ref = null;
+try { ref = new URL(document.referrer); } catch {}
+const internal = ref?.origin === location.origin;
+const facebook = /(^|\.)facebook\.com$/.test(ref?.hostname || "") ||
+  ref?.hostname === "com.facebook.katana" || ref?.hostname === "com.facebook.orca";
+const handoffKey = "tc_navigation_v1";
+let prior;
+try {
+  const item = sessionStorage.getItem(handoffKey);
+  sessionStorage.removeItem(handoffKey);
+  if (internal && item) {
+    const v = JSON.parse(item);
+    if (v.path === location.pathname && Date.now() - v.time < 120000 &&
+        (v.source === "other" || sources.get(v.source) === v.source) &&
+        ["utm","alias","referrer","other"].includes(v.kind) &&
+        [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
+  }
+} catch {}
+const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : "other");
+const sourceKind = prior?.source === source ? prior.kind : tagged ?
+  (params.has("utm_source") ? "utm" : "alias") : facebook ? "referrer" : "other";
+const onHub = location.pathname === "/" || location.pathname === "/index.html";
+let entryRepo = prior?.entry || null;
+let lastView;
+const seen = new WeakSet();
+function report(name, repo, fields = {}) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, {
+    send_to: "G-8VWCJG1F0N",
+    tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
+    entry_repo: entryRepo || "none", page_kind: onHub ? "hub" : repo ? "guide" : "directory",
+    guide_lang: lang, ...fields
+  });
+}
+function trackView() {
+  const repo = currentRepo();
+  if (repo === lastView) return;
+  const landing = lastView === undefined && !internal && !prior &&
+    !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  lastView = repo;
+  if (!repo) return;
+  if (landing) entryRepo = repo;
+  report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
+      e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+  const toHub = a.pathname === "/" || a.pathname === "/index.html";
+  const topicBase = "/awesome-engineering/topics/";
+  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  try {
+    sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
+      source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
+      catalog:a.hash === "#udemy" ? placement(a) : null}));
+  } catch {}
+}, true);
+if (onHub && location.hash === "#udemy" && ["nav","footer","sidebar","guide","content"].includes(prior?.catalog)) {
+  report("tc_udemy_browse", currentRepo(), {cta_position:prior.catalog,link_step:"browse",click_target:"catalog"});
+}
+const emit = (event, fields = {}) => {
+  const record = {event, source, lang, ...fields};
+  if (window.dataLayer) window.dataLayer.push(record);
+  window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
+  if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+  if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
+};
+function trackClick(a) {
+  const kind = product(a);
+  if (!kind) return;
+  const browse = a.origin === location.origin && ["#udemy","#dev-insider"].includes(a.hash);
+  const step = browse ? "browse" : a.origin === location.origin ? "internal" : "outbound";
+  const repo = currentRepo();
+  const position = placement(a);
+  emit(kind + "_click", {repo:a.dataset.lesson || repo, placement:position, step});
+  if (browse && !onHub) return; // Report on arrival instead of racing page unload.
+  const fields = {cta_position:position,link_step:step};
+  if (kind === "reading_guide" || kind === "github_repo") {
+    report("tc_" + kind + "_click",repo,fields);
+  } else if (kind === "dev_insider" || kind === "udemy") {
+    const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
+    fields.click_target = browse ? "catalog" : target ? "series_" + target[1] :
+      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
+    report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (a) trackClick(a);
+},true);
+document.addEventListener("auxclick", e => {
+  const a = e.target.closest("a[href]");
+  if (a && e.button === 1) trackClick(a);
+},true);
+})();
+</script></body></html>
