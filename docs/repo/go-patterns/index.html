@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/go-patterns/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="tmrts/go-patterns · GitHub">
+  <meta name="twitter:title" content="Concise Go idioms for concurrency, stability, and synchronization | TechCraft">
+  <meta name="twitter:description" content="Clean reference examples showing worker pools, fan-in/fan-out, semaphores, circuit breakers, and pipelines directly in idiomatic Go.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/tmrts/go-patterns">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Concise Go idioms for concurrency, stability, and synchronization</h1>
     <p><a href="https://github.com/tmrts/go-patterns">tmrts/go-patterns</a></p>
     <p><a href="https://github.com/tmrts/go-patterns/tree/master/concurrency">concurrency/ + synchronization/ + stability/</a></p>
-    <p>Clean reference examples showing worker pools, fan-in/fan-out, semaphores, circuit breakers, and pipelines directly in idiomatic Go.</p><p>When spawning concurrent goroutines for batch items, how do you bound parallelism cleanly so a burst of 10,000 items does not exhaust downstream DB connections?</p>
+    <p>Clean reference examples showing worker pools, fan-in/fan-out, semaphores, circuit breakers, and pipelines directly in idiomatic Go.</p><p>When spawning concurrent goroutines for batch items, how do you bound parallelism cleanly so a burst of 10,000 items does not exhaust downstream DB connections?</p><details><summary>Try it yourself</summary><p>For a Go worker example, mark who creates, sends and closes the channel. Explain how each goroutine exits when the receiver stops early.</p></details>
+    <nav><strong>Go and Rust</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-go/">awesome-go</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/rustlings/">rustlings</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-rust/">awesome-rust</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

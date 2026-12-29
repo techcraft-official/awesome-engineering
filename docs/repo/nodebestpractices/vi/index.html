@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/nodebestpractices/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="goldbergyoni/nodebestpractices · GitHub">
+  <meta name="twitter:title" content="Vì sao cứ deploy là có vài đơn hàng báo lỗi? | TechCraft">
+  <meta name="twitter:description" content="Cứ mỗi lần deploy lại có vài khách báo đặt hàng thất bại. Mở database ra thì đơn vẫn còn. Chạy lại test, mọi thứ đều xanh.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/goldbergyoni/nodebestpractices">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Vì sao cứ deploy là có vài đơn hàng báo lỗi?</h1>
     <p><a href="https://github.com/goldbergyoni/nodebestpractices">goldbergyoni/nodebestpractices</a></p>
     <p><a href="https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully">8.6. Shutdown smartly and gracefully</a></p>
-    <p>Cứ mỗi lần deploy lại có vài khách báo đặt hàng thất bại. Mở database ra thì đơn vẫn còn. Chạy lại test, mọi thứ đều xanh.</p><p>Bạn sẽ tìm dấu vết nào trong log để biết có đúng request đó bị ngắt lúc tiến trình dừng?</p>
+    <p>Cứ mỗi lần deploy lại có vài khách báo đặt hàng thất bại. Mở database ra thì đơn vẫn còn. Chạy lại test, mọi thứ đều xanh.</p><p>Bạn sẽ tìm dấu vết nào trong log để biết có đúng request đó bị ngắt lúc tiến trình dừng?</p><details><summary>Thử áp dụng</summary><p>Trong môi trường thử, gửi một request chạy chậm rồi yêu cầu tiến trình dừng. Ghi lại khi nào ngừng nhận việc mới, khi nào tác vụ cũ xong và khi nào kết nối bị đóng.</p></details>
+    <nav><strong>API và vận hành</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/vi/">fastapi-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/12factor/vi/">12factor</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/realworld/vi/">realworld</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

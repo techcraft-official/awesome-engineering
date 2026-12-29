@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/kubernetes-the-hard-way/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="kelseyhightower/kubernetes-the-hard-way · GitHub">
+  <meta name="twitter:title" content="Understanding Kubernetes by wiring every control-plane piece yourself | TechCraft">
+  <meta name="twitter:description" content="No managed cloud shortcuts, no one-click installers — just TLS certs, etcd, API server, kubelet, and routing built manually until cluster magic turns into plain Linux networking.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/kelseyhightower/kubernetes-the-hard-way">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,8 +90,9 @@
   <div class="spot-body"><h1>Understanding Kubernetes by wiring every control-plane piece yourself</h1>
     <p><a href="https://github.com/kelseyhightower/kubernetes-the-hard-way">kelseyhightower/kubernetes-the-hard-way</a></p>
     <p><a href="https://github.com/kelseyhightower/kubernetes-the-hard-way#labs">README.md -&gt; Target Audience &amp; Cluster Design</a></p>
-    <p>No managed cloud shortcuts, no one-click installers — just TLS certs, etcd, API server, kubelet, and routing built manually until cluster magic turns into plain Linux networking.</p><p>If etcd loses quorum while worker nodes stay healthy, which cluster actions keep serving traffic and which operations fail immediately?</p>
-    <p><a href="https://dub.sh/cta-insider">Dev Insider</a> · <a href="https://techcraft-official.github.io/#udemy">Udemy</a></p>
+    <p>No managed cloud shortcuts, no one-click installers — just TLS certs, etcd, API server, kubelet, and routing built manually until cluster magic turns into plain Linux networking.</p><p>Three etcd members lose contact with each other. Existing pods still return HTTP 200. Is the cluster healthy?</p><details><summary>See a suggested approach</summary><p>Separate serving requests from committing state. Running pods may still serve while the cluster lacks a write quorum. In a lab, compare an application request with a test object update.</p></details><details><summary>Common pitfall</summary><p>An application health check misses the ability to schedule replacements. Monitor API server write errors too.</p></details><details><summary>When does this break down?</summary><p>Two connected members still form a majority. Sketch surviving connections before diagnosing quorum loss.</p></details>
+    <nav><strong>Infrastructure</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-tf/">awesome-tf</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-aws/">awesome-aws</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-selfhosted/">awesome-selfhosted</a></nav>
+    <p></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

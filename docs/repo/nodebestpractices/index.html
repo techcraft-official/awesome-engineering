@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/nodebestpractices/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="goldbergyoni/nodebestpractices · GitHub">
+  <meta name="twitter:title" content="Production Node.js habits that matter during deploys and spikes | TechCraft">
+  <meta name="twitter:description" content="Opinionated checklist spanning error handling, security, observability, and operations. Far more valuable as a PR review baseline than as a cover-to-cover read.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/goldbergyoni/nodebestpractices">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Production Node.js habits that matter during deploys and spikes</h1>
     <p><a href="https://github.com/goldbergyoni/nodebestpractices">goldbergyoni/nodebestpractices</a></p>
     <p><a href="https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully">Section 8.6 -&gt; Shutdown smartly and gracefully</a></p>
-    <p>Opinionated checklist spanning error handling, security, observability, and operations. Far more valuable as a PR review baseline than as a cover-to-cover read.</p><p>Rolling deploys briefly trigger 502 errors even though database writes succeed. What happens between SIGTERM, load balancer draining, and open HTTP keep-alive sockets?</p>
+    <p>Opinionated checklist spanning error handling, security, observability, and operations. Far more valuable as a PR review baseline than as a cover-to-cover read.</p><p>Rolling deploys briefly trigger 502 errors even though database writes succeed. What happens between SIGTERM, load balancer draining, and open HTTP keep-alive sockets?</p><details><summary>Try it yourself</summary><p>In a test environment, start a slow request and request shutdown. Record when new work stops, existing work completes and connections close.</p></details>
+    <nav><strong>API operations</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/">fastapi-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/12factor/">12factor</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/realworld/">realworld</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

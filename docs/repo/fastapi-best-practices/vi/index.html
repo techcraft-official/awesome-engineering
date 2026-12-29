@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="zhanymkanov/fastapi-best-practices · GitHub">
+  <meta name="twitter:title" content="Viết FastAPI chạy nhanh dev, lên tải thật hay dính bẫy Async! | TechCraft">
+  <meta name="twitter:description" content="Cứ gắn từ khóa async def trước mọi endpoint FastAPI nhưng bên trong lại gọi thư viện đồng bộ blocking — kết quả là một request chậm làm đóng băng cả dàn request khác.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/zhanymkanov/fastapi-best-practices">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Viết FastAPI chạy nhanh dev, lên tải thật hay dính bẫy Async!</h1>
     <p><a href="https://github.com/zhanymkanov/fastapi-best-practices">zhanymkanov/fastapi-best-practices</a></p>
     <p><a href="https://github.com/zhanymkanov/fastapi-best-practices#project-structure">Project Structure → Async Routes → I/O vs CPU Intensive Tasks → Pydantic</a></p>
-    <p>Cứ gắn từ khóa async def trước mọi endpoint FastAPI nhưng bên trong lại gọi thư viện đồng bộ blocking — kết quả là một request chậm làm đóng băng cả dàn request khác.</p><p>Với Python API, team bạn hay vấp nhất ở chỗ async/blocking hay validate/cấu trúc Pydantic?</p>
+    <p>Cứ gắn từ khóa async def trước mọi endpoint FastAPI nhưng bên trong lại gọi thư viện đồng bộ blocking — kết quả là một request chậm làm đóng băng cả dàn request khác.</p><p>Với Python API, team bạn hay vấp nhất ở chỗ async/blocking hay validate/cấu trúc Pydantic?</p><details><summary>Thử áp dụng</summary><p>Trong ứng dụng thử, so sánh thời gian phản hồi của một endpoint nhẹ khi endpoint khác thực hiện I/O chặn và khi dùng thư viện bất đồng bộ.</p></details>
+    <nav><strong>API và vận hành</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/12factor/vi/">12factor</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/realworld/vi/">realworld</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/what-happens-when/vi/">what-happens-when</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/project-layout/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="golang-standards/project-layout · GitHub">
+  <meta name="twitter:title" content="Understanding Go repository boundaries without over-engineering | TechCraft">
+  <meta name="twitter:description" content="Documents common layout conventions (/cmd, /internal, /pkg). Best read pragmatically as a reference rather than a mandatory template for every small CLI or service.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/golang-standards/project-layout">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,8 +90,9 @@
   <div class="spot-body"><h1>Understanding Go repository boundaries without over-engineering</h1>
     <p><a href="https://github.com/golang-standards/project-layout">golang-standards/project-layout</a></p>
     <p><a href="https://github.com/golang-standards/project-layout#overview">Overview -&gt; /cmd, /internal, /pkg, /api</a></p>
-    <p>Documents common layout conventions (/cmd, /internal, /pkg). Best read pragmatically as a reference rather than a mandatory template for every small CLI or service.</p><p>If a tiny Go service only has 4 files, when does creating deep nested folders actively slow down navigation instead of clarifying boundaries?</p>
-    <p><a href="https://dub.sh/cta-insider">Dev Insider</a> · <a href="https://techcraft-official.github.io/#udemy">Udemy</a></p>
+    <p>Documents common layout conventions (/cmd, /internal, /pkg). Best read pragmatically as a reference rather than a mandatory template for every small CLI or service.</p><p>If a tiny Go service only has 4 files, when does creating deep nested folders actively slow down navigation instead of clarifying boundaries?</p><details><summary>Try it yourself</summary><p>Draw imports for a Go app with two commands. Isolate shared code and mark packages that should remain internal.</p></details>
+    <nav><strong>Go and Rust</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/go-patterns/">go-patterns</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-go/">awesome-go</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/rustlings/">rustlings</a></nav>
+    <p></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

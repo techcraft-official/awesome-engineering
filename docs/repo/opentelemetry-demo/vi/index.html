@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/opentelemetry-demo/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="open-telemetry/opentelemetry-demo · GitHub">
+  <meta name="twitter:title" content="Học OpenTelemetry bằng nguyên một shop Microservices chạy thật (Astronomy Shop) | TechCraft">
+  <meta name="twitter:description" content="Đọc tài liệu Traces, Metrics, Logs riêng lẻ thì dễ hiểu, nhưng đến lúc nối OpenTelemetry xuyên qua 6 service viết bằng nhiều ngôn ngữ khác nhau vẫn rất dễ đứt ngữ cảnh.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/open-telemetry/opentelemetry-demo">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Học OpenTelemetry bằng nguyên một shop Microservices chạy thật (Astronomy Shop)</h1>
     <p><a href="https://github.com/open-telemetry/opentelemetry-demo">open-telemetry/opentelemetry-demo</a></p>
     <p><a href="https://github.com/open-telemetry/opentelemetry-demo#quick-start">Quick start → Documentation → src/ + telemetry-schema/</a></p>
-    <p>Đọc tài liệu Traces, Metrics, Logs riêng lẻ thì dễ hiểu, nhưng đến lúc nối OpenTelemetry xuyên qua 6 service viết bằng nhiều ngôn ngữ khác nhau vẫn rất dễ đứt ngữ cảnh.</p><p>Đội bạn đã chuẩn hóa observability sang OpenTelemetry chưa, hay vẫn dùng SDK riêng từng công cụ?</p>
+    <p>Đọc tài liệu Traces, Metrics, Logs riêng lẻ thì dễ hiểu, nhưng đến lúc nối OpenTelemetry xuyên qua 6 service viết bằng nhiều ngôn ngữ khác nhau vẫn rất dễ đứt ngữ cảnh.</p><p>Checkout mất 1,2 giây. Hai lời gọi song song tới kho và thanh toán mất 800 ms và 700 ms. Có thể kết luận chúng làm mất 1,5 giây không?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Đặt các span lên cùng trục thời gian. Nếu hai lời gọi cùng bắt đầu và phải chờ cả hai, đoạn chờ dài 800 ms. Tìm 400 ms còn lại trước hoặc sau đoạn này.</p></details><details><summary>Lỗi dễ mắc</summary><p>Cộng thời gian các span lồng nhau sẽ đếm trùng. Tô phần giao nhau trên timeline trước khi cộng.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu trace bị đứt ở hàng đợi, kiểm tra cách truyền ngữ cảnh giữa bên gửi và bên nhận trước khi kết luận phần thời gian trống là do mạng.</p></details>
+    <nav><strong>Từ cảnh báo tới nguyên nhân</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/post-mortems/vi/">post-mortems</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-sre/vi/">awesome-sre</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/howtheysre/vi/">howtheysre</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

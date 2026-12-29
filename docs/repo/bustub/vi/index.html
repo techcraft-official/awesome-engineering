@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/bustub/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="cmu-db/bustub · GitHub">
+  <meta name="twitter:title" content="Muốn hiểu DB quản lý trang đĩa và Buffer Pool ra sao? Soi mã nguồn giáo dục của CMU | TechCraft">
+  <meta name="twitter:description" content="Dùng PostgreSQL hay MySQL mỗi ngày, ai cũng nghe nói đến Buffer Pool, B+Tree, Lock Manager, Query Optimizer. Nhưng vì DB thật quá lớn nên nhiều người ngại mở mã nguồn đọc thử.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/cmu-db/bustub">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Muốn hiểu DB quản lý trang đĩa và Buffer Pool ra sao? Soi mã nguồn giáo dục của CMU</h1>
     <p><a href="https://github.com/cmu-db/bustub">cmu-db/bustub</a></p>
     <p><a href="https://github.com/cmu-db/bustub#cloning-this-repository">README.md → Cloning this Repository + thư mục src/ &amp; docs/</a></p>
-    <p>Dùng PostgreSQL hay MySQL mỗi ngày, ai cũng nghe nói đến Buffer Pool, B+Tree, Lock Manager, Query Optimizer. Nhưng vì DB thật quá lớn nên nhiều người ngại mở mã nguồn đọc thử.</p><p>Trong phần lõi của Database, cơ chế nào bạn tò mò muốn tự tay code mô phỏng nhất?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Thử mô phỏng buffer pool chỉ có hai frame. Đọc A và B, giữ A đang được sử dụng rồi yêu cầu C. Frame nào được thay? Nếu B đã bị sửa, hãy chỉ ra thời điểm cần lưu nội dung của nó trước khi tái sử dụng frame.</p></details>
+    <p>Dùng PostgreSQL hay MySQL mỗi ngày, ai cũng nghe nói đến Buffer Pool, B+Tree, Lock Manager, Query Optimizer. Nhưng vì DB thật quá lớn nên nhiều người ngại mở mã nguồn đọc thử.</p><p>Buffer pool có hai frame. Trang A đang được giữ, trang B đã sửa và không còn ai giữ. Khi cần đọc C, dữ liệu của B sẽ đi đâu?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Chọn B làm ứng viên. Trong mô hình ghi đồng bộ, giữ frame ổn định cho tới khi ghi B thành công rồi mới nạp C. Ghi lại ánh xạ trang tới frame sau mỗi bước.</p></details><details><summary>Lỗi dễ mắc</summary><p>Unpin chỉ cho phép xem xét thay trang. Nó không chứng minh rằng dữ liệu đã lưu. Thử cho thao tác ghi thất bại rồi đọc lại B.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu cả A và B đều bị giữ, không còn frame nào để thay. Kiểm tra cách hệ thống chờ hoặc trả lỗi khi hết chỗ.</p></details>
+    <nav><strong>Bên trong database</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/vi/">awesome-database-learning</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/vi/">awesome-postgres</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/vi/">awesome-mysql</a></nav>
     <p><a href="https://www.patreon.com/collection/2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

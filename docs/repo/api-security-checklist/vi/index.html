@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/api-security-checklist/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="shieldfy/API-Security-Checklist · GitHub">
+  <meta name="twitter:title" content="Checklist bảo mật API 1 trang trước khi mở endpoint mới ra Internet | TechCraft">
+  <meta name="twitter:description" content="Lúc chạy gấp deadline để kịp demo, chỉ cần quên 1 bước nhỏ (rate limit login, kiểm tra quyền sở hữu đối tượng hay lỡ trả stack trace trong response lỗi) là mở ngay lỗ hổng cho cả API.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/shieldfy/API-Security-Checklist">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Checklist bảo mật API 1 trang trước khi mở endpoint mới ra Internet</h1>
     <p><a href="https://github.com/shieldfy/API-Security-Checklist">shieldfy/API-Security-Checklist</a></p>
     <p><a href="https://github.com/shieldfy/API-Security-Checklist#authentication">Authentication → Access → Authorization → OAuth → Input → Output</a></p>
-    <p>Lúc chạy gấp deadline để kịp demo, chỉ cần quên 1 bước nhỏ (rate limit login, kiểm tra quyền sở hữu đối tượng hay lỡ trả stack trace trong response lỗi) là mở ngay lỗ hổng cho cả API.</p><p>Bước kiểm tra bảo mật API nào mà team hay quên nhất lúc release gấp?</p>
+    <p>Lúc chạy gấp deadline để kịp demo, chỉ cần quên 1 bước nhỏ (rate limit login, kiểm tra quyền sở hữu đối tượng hay lỡ trả stack trace trong response lỗi) là mở ngay lỗ hổng cho cả API.</p><p>Bước kiểm tra bảo mật API nào mà team hay quên nhất lúc release gấp?</p><details><summary>Thử áp dụng</summary><p>Lập bảng cho từng endpoint với người được phép gọi, trường được trả về và lỗi dự kiến. Dùng dữ liệu giả để kiểm tra phản hồi có loại bỏ trường riêng tư không.</p></details>
+    <nav><strong>Bảo vệ ứng dụng</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/cheatsheetseries/vi/">cheatsheetseries</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/wstg/vi/">wstg</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-security/vi/">awesome-security</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

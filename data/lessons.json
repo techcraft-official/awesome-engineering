@@ -1,0 +1,941 @@
+{
+  "paths": [
+    {
+      "vi": "Thiết kế dịch vụ",
+      "en": "Service design",
+      "slugs": [
+        "system-design-101",
+        "system-design-primer",
+        "awesome-redis",
+        "awesome-scalability",
+        "awesome-system-design-resources",
+        "awesome-system-design",
+        "system-design-interview"
+      ]
+    },
+    {
+      "vi": "API và vận hành",
+      "en": "API operations",
+      "slugs": [
+        "what-happens-when",
+        "api-guidelines",
+        "public-apis",
+        "nodebestpractices",
+        "fastapi-best-practices",
+        "12factor",
+        "realworld"
+      ]
+    },
+    {
+      "vi": "Kiến trúc phân tán",
+      "en": "Distributed architecture",
+      "slugs": [
+        "system-design",
+        "modular-monolith-with-ddd",
+        "microservices-demo",
+        "awesome-microservices",
+        "awesome-distributed-systems",
+        "talent-plan"
+      ]
+    },
+    {
+      "vi": "Bên trong database",
+      "en": "Database internals",
+      "slugs": [
+        "build-your-own-x",
+        "bustub",
+        "awesome-database-learning",
+        "awesome-postgres",
+        "awesome-mysql",
+        "awesome-db-tools"
+      ]
+    },
+    {
+      "vi": "Từ cảnh báo tới nguyên nhân",
+      "en": "Incident response",
+      "slugs": [
+        "devops-exercises",
+        "opentelemetry-demo",
+        "post-mortems",
+        "awesome-sre",
+        "howtheysre",
+        "awesome-sysadmin",
+        "test-your-sysadmin-skills"
+      ]
+    },
+    {
+      "vi": "Vận hành hạ tầng",
+      "en": "Infrastructure",
+      "slugs": [
+        "awesome-compose",
+        "awesome-docker",
+        "awesome-kubernetes",
+        "kubernetes-the-hard-way",
+        "awesome-tf",
+        "awesome-aws",
+        "awesome-selfhosted"
+      ]
+    },
+    {
+      "vi": "Linux và terminal",
+      "en": "Linux and terminal",
+      "slugs": [
+        "tldr",
+        "the-art-of-command-line",
+        "awesome-shell",
+        "the-book-of-secret-knowledge",
+        "linux-insides"
+      ]
+    },
+    {
+      "vi": "Lộ trình kỹ sư",
+      "en": "Engineering foundations",
+      "slugs": [
+        "developer-roadmap",
+        "computer-science",
+        "free-programming-books",
+        "coding-interview-university",
+        "project-based-learning",
+        "tech-interview-handbook",
+        "front-end-interview-handbook"
+      ]
+    },
+    {
+      "vi": "Kiểm thử và review",
+      "en": "Testing and reviews",
+      "slugs": [
+        "spec-kit",
+        "eng-practices",
+        "javascript-testing-best-practices",
+        "howtheytest",
+        "guide",
+        "styleguide"
+      ]
+    },
+    {
+      "vi": "Thiết kế mã nguồn",
+      "en": "Code design",
+      "slugs": [
+        "clean-code-javascript",
+        "clean-code-typescript",
+        "design-patterns-for-humans",
+        "java-design-patterns",
+        "python-patterns",
+        "bulletproof-react"
+      ]
+    },
+    {
+      "vi": "Nền tảng JavaScript",
+      "en": "JavaScript fundamentals",
+      "slugs": [
+        "javascript",
+        "javascript-questions",
+        "you-dont-know-js",
+        "33-js-concepts",
+        "javascript-algorithms"
+      ]
+    },
+    {
+      "vi": "Python và thuật toán",
+      "en": "Python and algorithms",
+      "slugs": [
+        "python",
+        "wtfpython",
+        "awesome-python",
+        "craftinginterpreters"
+      ]
+    },
+    {
+      "vi": "Go và Rust",
+      "en": "Go and Rust",
+      "slugs": [
+        "project-layout",
+        "go-patterns",
+        "awesome-go",
+        "rustlings",
+        "awesome-rust"
+      ]
+    },
+    {
+      "vi": "Đánh giá AI",
+      "en": "AI evaluation",
+      "slugs": [
+        "prompt-engineering-guide",
+        "rag-techniques",
+        "openai-cookbook",
+        "generative-ai-for-beginners",
+        "llm-course"
+      ]
+    },
+    {
+      "vi": "Dữ liệu và mô hình",
+      "en": "Data and models",
+      "slugs": [
+        "ml-for-beginners",
+        "llms-from-scratch",
+        "made-with-ml",
+        "papers-we-love"
+      ]
+    },
+    {
+      "vi": "Tích hợp AI",
+      "en": "AI integration",
+      "slugs": [
+        "ui-ux-pro-max-skill",
+        "ai-agents-for-beginners",
+        "awesome-llm-apps",
+        "claude-cookbooks",
+        "awesome-mcp-servers"
+      ]
+    },
+    {
+      "vi": "Bảo vệ ứng dụng",
+      "en": "Application security",
+      "slugs": [
+        "api-security",
+        "api-security-checklist",
+        "cheatsheetseries",
+        "wstg",
+        "awesome-security"
+      ]
+    },
+    {
+      "vi": "Quyết định kỹ thuật",
+      "en": "Engineering decisions",
+      "slugs": [
+        "every-programmer-should-know",
+        "professional-programming",
+        "awesome-cto",
+        "awesome-software-architecture"
+      ]
+    }
+  ],
+  "lessons": {
+    "system-design-primer": {
+      "scenario": {
+        "vi": "Một link được cache trong một giờ. Chủ link khóa nó lúc 09:00:00. Đến 09:00:10, mọi máy chủ phải dừng chuyển hướng, kể cả khi mất sự kiện xóa cache. Bạn kiểm tra điều gì ở mỗi lượt đọc?",
+        "en": "A link is cached for an hour and revoked at 09:00:00. Every server must stop redirecting by 09:00:10 even if it misses the invalidation. What must each read check?"
+      },
+      "hint": {
+        "vi": "Tách URL khỏi quyền chuyển hướng. Chỉ dùng xác nhận còn hiệu lực từ nguồn nhất quán trong một khoảng ngắn, chẳng hạn 8 giây tính từ lúc bắt đầu kiểm tra. Khi khóa, phát sự kiện xóa cache để rút ngắn độ trễ.",
+        "en": "Cache the URL separately from permission to redirect. Reuse a positive check from a consistent source for at most eight seconds from the start of the check. Publish an invalidation on revocation to shorten the delay."
+      },
+      "mistake": {
+        "vi": "Nếu mỗi cache hit lại gia hạn quyền thêm 8 giây, một link phổ biến có thể tồn tại mãi. Thử gửi request mỗi giây và bỏ qua sự kiện khóa.",
+        "en": "Refreshing permission on every hit could keep a popular link active forever. Test one request per second while dropping the invalidation."
+      },
+      "limit": {
+        "vi": "Khi hết hạn mà nguồn xác nhận chưa trả lời, phải tạm dừng chuyển hướng. Kiểm tra độ trễ và sai số thời gian có nằm trong 2 giây dự phòng không.",
+        "en": "If the check expires while its source is unavailable, stop redirecting. Verify delays and timing errors fit the two-second margin."
+      }
+    },
+    "developer-roadmap": {
+      "scenario": {
+        "vi": "Bạn chỉ có hai buổi để tìm hiểu vì sao API timeout dù CPU thấp. Trên roadmap, bạn mở ô nào trước?",
+        "en": "You have two evenings to investigate API timeouts despite low CPU usage. Where on the roadmap would you start?"
+      },
+      "hint": {
+        "vi": "Vẽ đường đi của một request. Đo riêng thời gian chờ lấy kết nối và thời gian thực thi truy vấn. Nếu chờ 900 ms để chạy SQL trong 20 ms, hãy học cách quản lý pool trước.",
+        "en": "Sketch a request and measure connection wait separately from SQL time. If it waits 900 ms for a connection and runs SQL for 20 ms, start with pooling."
+      },
+      "mistake": {
+        "vi": "Đo từ lúc gửi SQL sẽ bỏ qua cả 900 ms. Hãy đặt mốc thời gian trước khi xin kết nối.",
+        "en": "Starting a timer at SQL execution loses the 900 ms. Start before acquiring a connection."
+      },
+      "limit": {
+        "vi": "Nếu thời gian chờ gần bằng 0, chuyển sang đo lời gọi dịch vụ khác. Kết thúc buổi học bằng một trace giải thích được cho đồng đội.",
+        "en": "If acquisition is fast, inspect downstream calls. Finish with a trace you can explain to a teammate."
+      }
+    },
+    "eng-practices": {
+      "scenario": {
+        "vi": "PR đổi tên biến và thêm retry khi tạo đơn. Một reviewer muốn đổi tên khác, người thứ hai lo tạo trùng đơn. Nhận xét nào nên chặn merge?",
+        "en": "A PR renames a variable and retries order creation. One reviewer dislikes the name, another fears duplicate orders. What blocks the merge?"
+      },
+      "hint": {
+        "vi": "Gắn nhãn cần sửa cho rủi ro tạo trùng. Yêu cầu một test trong đó server đã ghi đơn nhưng phản hồi bị mất. Gửi lại cùng yêu cầu và kiểm tra chỉ có một đơn.",
+        "en": "Mark the duplicate-order risk as blocking. Ask for a test where the server saves an order but loses the response. Replay the request and assert there is one order."
+      },
+      "mistake": {
+        "vi": "Viết “retry nguy hiểm” khiến tác giả phải đoán điều kiện lỗi. Nêu rõ thời điểm mất phản hồi và kết quả mong đợi.",
+        "en": "“Retries are dangerous” leaves the author guessing. Describe the lost response and the expected outcome."
+      },
+      "limit": {
+        "vi": "Đề xuất tên biến là tùy chọn nếu hai tên đều chính xác. Nếu tên khiến người gọi nhầm đơn vị giây với mili giây, hãy chỉ ra lỗi cụ thể.",
+        "en": "A naming preference can be optional. If a name confuses seconds with milliseconds, show the concrete failure it causes."
+      }
+    },
+    "api-guidelines": {
+      "scenario": {
+        "vi": "Ba endpoint nhận cùng trường email sai. Một trả chuỗi, một trả mảng, một trả mã lỗi. Làm sao để frontend đánh dấu đúng ô mà không đọc câu thông báo?",
+        "en": "Three endpoints reject the same email with a string, an array and an error code. How can the client highlight the field without parsing prose?"
+      },
+      "hint": {
+        "vi": "Thống nhất cấu trúc lỗi có mã ổn định và đường dẫn trường, ví dụ invalid_format và contact.email. Gửi cùng dữ liệu sai qua cả ba endpoint và kiểm tra hợp đồng.",
+        "en": "Agree on a stable error code and field path such as invalid_format and contact.email. Run the same invalid input through all three endpoints as a contract test."
+      },
+      "mistake": {
+        "vi": "Nếu logic phụ thuộc câu thông báo, đổi ngôn ngữ sẽ làm hỏng giao diện. Chạy lại test với thông báo tiếng Anh.",
+        "en": "Branching on message text breaks on translation. Repeat the test with a different locale."
+      },
+      "limit": {
+        "vi": "Client cũ có thể đang đọc chuỗi. Thêm trường mới có giai đoạn chuyển tiếp hoặc phát hành phiên bản API mới nếu thay đổi phá vỡ tương thích.",
+        "en": "Older clients may expect a string. Introduce fields gradually or version the API if the change breaks compatibility."
+      }
+    },
+    "bustub": {
+      "scenario": {
+        "vi": "Buffer pool có hai frame. Trang A đang được giữ, trang B đã sửa và không còn ai giữ. Khi cần đọc C, dữ liệu của B sẽ đi đâu?",
+        "en": "A two-frame pool holds pinned page A and dirty, unpinned page B. When C is requested, what happens to B’s bytes?"
+      },
+      "hint": {
+        "vi": "Chọn B làm ứng viên. Trong mô hình ghi đồng bộ, giữ frame ổn định cho tới khi ghi B thành công rồi mới nạp C. Ghi lại ánh xạ trang tới frame sau mỗi bước.",
+        "en": "Select B. In a synchronous model, keep its frame stable until the write succeeds, then load C. Record the page-to-frame mapping after each step."
+      },
+      "mistake": {
+        "vi": "Unpin chỉ cho phép xem xét thay trang. Nó không chứng minh rằng dữ liệu đã lưu. Thử cho thao tác ghi thất bại rồi đọc lại B.",
+        "en": "Unpinning makes a page eligible for eviction. It does not prove durability. Simulate a failed write and read B again."
+      },
+      "limit": {
+        "vi": "Nếu cả A và B đều bị giữ, không còn frame nào để thay. Kiểm tra cách hệ thống chờ hoặc trả lỗi khi hết chỗ.",
+        "en": "When both pages are pinned, neither can be evicted. Check how the pool waits or reports exhaustion."
+      }
+    },
+    "awesome-postgres": {
+      "scenario": {
+        "vi": "Job backup PostgreSQL báo thành công mỗi đêm. Đội vận hành cần khôi phục đến 14:32 trong 30 phút. Bạn sẽ chứng minh điều đó thế nào?",
+        "en": "Nightly PostgreSQL backups succeed. Operations needs recovery to 14:32 in under 30 minutes. How would you prove it?"
+      },
+      "hint": {
+        "vi": "Trên môi trường cô lập, khôi phục bản nền trước 14:32 và phát lại WAL đến thời điểm mục tiêu. Đo từ lúc bắt đầu lấy dữ liệu tới khi ứng dụng đọc được bản ghi kiểm chứng.",
+        "en": "In isolation, restore an earlier base backup and replay WAL to the target time. Measure from the first download until the application can read a known record."
+      },
+      "mistake": {
+        "vi": "Chỉ đo thời gian giải nén sẽ bỏ sót tải dữ liệu và replay. Đặt hai bản ghi thử ở hai phía mốc 14:32 và kiểm tra bản nào xuất hiện.",
+        "en": "Timing decompression misses transfer and replay. Insert test records on either side of 14:32 and check which one survives."
+      },
+      "limit": {
+        "vi": "Nếu thiếu một đoạn WAL cần thiết, bản nền có thể vẫn dùng được nhưng không tới được mốc yêu cầu. Cảnh báo ngay khi chuỗi lưu trữ bị gián đoạn.",
+        "en": "A missing required WAL segment can leave a usable base backup unable to reach the target. Alert on gaps in the archive."
+      }
+    },
+    "awesome-redis": {
+      "scenario": {
+        "vi": "Mỗi phút, 50.000 khóa cache cùng hết hạn. CPU Redis vẫn thấp nhưng database quá tải. Bạn nhìn vào chỉ số nào trước?",
+        "en": "Every minute 50,000 cache keys expire together. Redis CPU stays low while the database overloads. What do you inspect first?"
+      },
+      "hint": {
+        "vi": "Đặt số cache miss mỗi giây cạnh số truy vấn database. Trong thử nghiệm với cùng tải, phân tán thời điểm hết hạn giữa các khóa rồi so sánh đỉnh truy vấn.",
+        "en": "Graph misses per second beside database queries. Replay the same load with staggered expirations and compare peak queries."
+      },
+      "mistake": {
+        "vi": "Tỷ lệ hit trung bình cả giờ có thể che mất một giây quá tải. Thu hẹp cửa sổ đo quanh mốc hết hạn.",
+        "en": "An hourly hit rate can hide a one-second spike. Zoom in around the expiration boundary."
+      },
+      "limit": {
+        "vi": "Nếu chỉ một khóa nóng gây tải, phân tán TTL giữa nhiều khóa ít tác dụng. Thử gộp các lần nạp lại đồng thời cho cùng một khóa.",
+        "en": "If a single hot key dominates, staggering different keys helps little. Coalesce concurrent reloads for that key."
+      }
+    },
+    "opentelemetry-demo": {
+      "scenario": {
+        "vi": "Checkout mất 1,2 giây. Hai lời gọi song song tới kho và thanh toán mất 800 ms và 700 ms. Có thể kết luận chúng làm mất 1,5 giây không?",
+        "en": "Checkout takes 1.2 seconds. Parallel inventory and payment calls last 800 and 700 ms. Can they account for 1.5 seconds of elapsed time?"
+      },
+      "hint": {
+        "vi": "Đặt các span lên cùng trục thời gian. Nếu hai lời gọi cùng bắt đầu và phải chờ cả hai, đoạn chờ dài 800 ms. Tìm 400 ms còn lại trước hoặc sau đoạn này.",
+        "en": "Align the spans. If both start together and both must finish, the wait is 800 ms. Look for the remaining 400 ms before or after that interval."
+      },
+      "mistake": {
+        "vi": "Cộng thời gian các span lồng nhau sẽ đếm trùng. Tô phần giao nhau trên timeline trước khi cộng.",
+        "en": "Adding nested durations double counts work. Mark overlapping intervals before summing."
+      },
+      "limit": {
+        "vi": "Nếu trace bị đứt ở hàng đợi, kiểm tra cách truyền ngữ cảnh giữa bên gửi và bên nhận trước khi kết luận phần thời gian trống là do mạng.",
+        "en": "When a trace breaks at a queue, inspect context propagation between producer and consumer before blaming the network."
+      }
+    },
+    "rag-techniques": {
+      "scenario": {
+        "vi": "Chatbot trả lời sai hạn đổi trả dù chính sách mới có trong kho tài liệu. Bạn cần xem gì trước khi đổi model?",
+        "en": "A chatbot quotes the wrong return window even though the new policy is indexed. What would you inspect before changing models?"
+      },
+      "hint": {
+        "vi": "Ghi lại các đoạn được truy xuất và phần thực sự gửi vào model. Thử lại cùng câu hỏi với đúng đoạn chính sách. Nếu câu trả lời cải thiện, kiểm tra xếp hạng và cắt ngữ cảnh.",
+        "en": "Compare retrieved passages with the text actually sent to the model. Retry with the correct policy passage. If that helps, inspect ranking and context truncation."
+      },
+      "mistake": {
+        "vi": "Tài liệu xuất hiện trong top 5 chưa đủ. Có thể con số nằm ở đoạn kế tiếp hoặc một phiên bản cũ xếp cao hơn.",
+        "en": "A top-five document hit can still miss the relevant sentence or rank an older version above it."
+      },
+      "limit": {
+        "vi": "Nếu model vẫn trả lời sai với bằng chứng đúng, thử yêu cầu trích câu gốc và kiểm tra đáp án trên nhiều câu hỏi đã gắn nhãn.",
+        "en": "If the answer still fails with correct evidence, request the original sentence and test more labeled questions."
+      }
+    },
+    "kubernetes-the-hard-way": {
+      "scenario": {
+        "vi": "Cụm có ba thành viên etcd. Hai thành viên mất kết nối với phần còn lại và với nhau. Pod vẫn trả HTTP 200. Bạn đã có thể kết luận cụm khỏe chưa?",
+        "en": "Three etcd members lose contact with each other. Existing pods still return HTTP 200. Is the cluster healthy?"
+      },
+      "hint": {
+        "vi": "Tách việc phục vụ request khỏi việc ghi trạng thái mới. Một pod đang chạy có thể tiếp tục phục vụ trong khi cụm không đủ đa số để ghi thay đổi. Trong lab, đối chiếu kết quả đọc ứng dụng và cập nhật một đối tượng thử.",
+        "en": "Separate serving requests from committing state. Running pods may still serve while the cluster lacks a write quorum. In a lab, compare an application request with a test object update."
+      },
+      "mistake": {
+        "vi": "Một health check ứng dụng không kiểm tra được khả năng điều phối pod thay thế. Theo dõi cả lỗi ghi từ API server.",
+        "en": "An application health check misses the ability to schedule replacements. Monitor API server write errors too."
+      },
+      "limit": {
+        "vi": "Nếu hai thành viên còn liên lạc được với nhau, nhóm đó vẫn có đa số. Vẽ các kết nối còn hoạt động trước khi kết luận mất quorum.",
+        "en": "Two connected members still form a majority. Sketch surviving connections before diagnosing quorum loss."
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "exercise": {
+        "vi": "Thử tên sản phẩm dài 80 ký tự, giá nhiều chữ số và ảnh bị thiếu trên màn hình 320 px. Kiểm tra người dùng còn đọc được giá và bấm mua mà không cuộn ngang.",
+        "en": "Test an 80-character product name, a large price and a missing image at 320 px. Check that the price and buy button remain usable without horizontal scrolling."
+      }
+    },
+    "system-design-101": {
+      "exercise": {
+        "vi": "Vẽ ba mốc khi thanh toán thành công, đơn hàng cập nhật và giao diện nhận kết quả. Giả sử phản hồi cuối bị mất. Hãy cho người mua tra cứu giao dịch cũ trước khi đề nghị trả tiền lại.",
+        "en": "Mark payment, order update and UI confirmation on a timeline. Drop the final response. Give the buyer a way to check the existing transaction before offering another payment."
+      }
+    },
+    "tech-interview-handbook": {
+      "exercise": {
+        "vi": "Kể lại một lần giảm độ trễ trong 90 giây. Nêu chỉ số ban đầu, quyết định bạn trực tiếp đưa ra, cách kiểm chứng và phần công việc của đồng đội.",
+        "en": "Describe a latency improvement in 90 seconds. Include the baseline, your decision, how it was verified and what teammates contributed."
+      }
+    },
+    "build-your-own-x": {
+      "exercise": {
+        "vi": "Với kho key-value thử nghiệm, ghi hai giá trị cho cùng khóa rồi mở lại chương trình. Thử đọc một bản sao tệp có bản ghi cuối chưa đầy đủ. Quy định cách nhận biết và xử lý phần ghi dở.",
+        "en": "In a toy key-value store, update a key twice and reopen it. Try a file copy ending in a partial record. Define how a reader detects and handles the incomplete tail."
+      }
+    },
+    "prompt-engineering-guide": {
+      "exercise": {
+        "vi": "Viết ba cách hỏi cùng một ý, thêm một câu thiếu dữ kiện. Đặt tiêu chí chấm trước khi đổi prompt, gồm cả trường hợp cần hỏi lại.",
+        "en": "Paraphrase one request three ways and add an underspecified version. Define success before editing the prompt, including when to ask for clarification."
+      }
+    },
+    "papers-we-love": {
+      "exercise": {
+        "vi": "Tìm bảng kết quả chính của một bài báo. Ghi lại dữ liệu, phần cứng và phương pháp đối chứng. Nếu đổi kích thước đầu vào, kết luận nào cần đo lại?",
+        "en": "Find the main results table. Record the dataset, hardware and baseline. Which claim needs fresh evidence if the input size changes?"
+      }
+    },
+    "nodebestpractices": {
+      "exercise": {
+        "vi": "Trong môi trường thử, gửi một request chạy chậm rồi yêu cầu tiến trình dừng. Ghi lại khi nào ngừng nhận việc mới, khi nào tác vụ cũ xong và khi nào kết nối bị đóng.",
+        "en": "In a test environment, start a slow request and request shutdown. Record when new work stops, existing work completes and connections close."
+      }
+    },
+    "computer-science": {
+      "exercise": {
+        "vi": "Chọn một khái niệm hệ điều hành và dành hai buổi cho nó. Buổi đầu dự đoán thứ tự chạy của hai tác vụ, buổi sau đo và giải thích điểm khác biệt.",
+        "en": "Pick one operating systems topic for two sessions. Predict how two tasks will be scheduled, then measure and explain where the prediction fails."
+      }
+    },
+    "devops-exercises": {
+      "exercise": {
+        "vi": "Tách độ trễ theo endpoint và nhóm người dùng. So sánh trung vị với p95 của từng nhóm trong cùng khoảng thời gian để tìm nhóm bị che bởi số liệu tổng.",
+        "en": "Split latency by endpoint and user cohort. Compare medians and p95s within the same interval to find a group hidden by aggregate metrics."
+      }
+    },
+    "spec-kit": {
+      "exercise": {
+        "vi": "Chọn một yêu cầu như hủy đơn. Viết trước hai ví dụ được phép hủy và một ví dụ phải từ chối. Dùng ba ví dụ để kiểm tra đặc tả lẫn mã sinh ra.",
+        "en": "For order cancellation, write two allowed examples and one refusal before generating code. Test both the specification and implementation against all three."
+      }
+    },
+    "system-design": {
+      "exercise": {
+        "vi": "Vẽ đường đi từ tên miền tới một dịch vụ sau proxy. Đánh dấu nơi phân giải DNS, kết thúc TLS và tạo kết nối mới. Đặt một phép đo thời gian tại mỗi ranh giới.",
+        "en": "Trace a domain name to a service behind a proxy. Mark DNS resolution, TLS termination and each new connection. Assign a timing measurement to each boundary."
+      }
+    },
+    "awesome-scalability": {
+      "exercise": {
+        "vi": "Tăng tải từng bước trên một mô hình nhỏ. Ghi lại throughput, độ dài hàng đợi và p95. Khi hàng đợi dài thêm mà throughput đứng yên, tìm tài nguyên bão hòa trước khi thêm máy.",
+        "en": "Increase load in steps on a small model. Record throughput, queue depth and p95. When the queue grows but throughput stalls, locate the saturated resource before adding capacity."
+      }
+    },
+    "post-mortems": {
+      "exercise": {
+        "vi": "Che phần kết luận của một báo cáo sự cố. Lập timeline từ tín hiệu đầu tiên tới lúc phục hồi rồi tìm một thay đổi có thể rút ngắn thời gian phát hiện.",
+        "en": "Hide the conclusion of a postmortem. Rebuild the timeline from the first signal to recovery and identify one change that could shorten detection time."
+      }
+    },
+    "api-security": {
+      "exercise": {
+        "vi": "Lập bảng quyền cho hai tài khoản thử và hai đơn hàng giả. Mỗi ô ghi ai được xem đơn nào. Dùng bảng làm tiêu chí nghiệm thu cho kiểm tra quyền sở hữu ở server.",
+        "en": "Build an access matrix for two test accounts and two fictional orders. Specify allowed reads in each cell and use the matrix as acceptance criteria for server-side ownership checks."
+      }
+    },
+    "cheatsheetseries": {
+      "exercise": {
+        "vi": "Chọn một mục về ghi log. Dùng dữ liệu giả để viết mẫu log có mã yêu cầu và kết quả xử lý, rồi đánh dấu những trường riêng tư cần loại bỏ.",
+        "en": "Pick a logging recommendation. With fictional data, design a log containing a request reference and outcome. Mark private fields to omit."
+      }
+    },
+    "microservices-demo": {
+      "exercise": {
+        "vi": "Theo dõi một lần đặt hàng từ giỏ tới xác nhận. Đánh dấu nơi mỗi dịch vụ ghi dữ liệu và hành vi mong đợi nếu thông báo xác nhận đến hai lần.",
+        "en": "Trace checkout from cart to confirmation. Mark each service’s writes and specify the expected outcome when confirmation arrives twice."
+      }
+    },
+    "talent-plan": {
+      "exercise": {
+        "vi": "Vẽ ba bản sao dữ liệu. Giả sử một bản chậm hai lần cập nhật. Chỉ ra người vừa ghi có thể đọc lại giá trị cũ ở đâu và khi nào cần đọc từ nguồn mới nhất.",
+        "en": "Draw three replicas with one two updates behind. Identify where a writer could read stale data and which reads require a fresh source."
+      }
+    },
+    "the-art-of-command-line": {
+      "exercise": {
+        "vi": "Tạo tệp log giả gồm thời gian, đường dẫn và mã phản hồi. Đếm lỗi theo đường dẫn rồi kiểm tra lại bằng tay trên năm dòng đầu để phát hiện tách sai cột.",
+        "en": "Make a sample log with time, path and status. Count errors per path and verify the first five rows by hand to catch incorrect field splitting."
+      }
+    },
+    "the-book-of-secret-knowledge": {
+      "exercise": {
+        "vi": "Chọn hai công cụ chẩn đoán cùng một vấn đề. Dựa trên ví dụ trong tài liệu, ghi rõ đơn vị, ý nghĩa mã thoát và trường hợp kết quả có thể gây hiểu lầm.",
+        "en": "Compare two diagnostic tools using their documented examples. Note units, exit codes and a case where the output could mislead you."
+      }
+    },
+    "every-programmer-should-know": {
+      "exercise": {
+        "vi": "Viết ba ví dụ phá vỡ giả định một ngày luôn dài 24 giờ hoặc tên người luôn có hai phần. So sánh chúng với quy tắc kiểm tra dữ liệu hiện tại.",
+        "en": "Write three counterexamples to assumptions about 24-hour days or two-part names. Compare them with your current validation rules."
+      }
+    },
+    "professional-programming": {
+      "exercise": {
+        "vi": "Viết một quyết định kỹ thuật trong nửa trang. Ghi hai lựa chọn, chi phí đổi ý và tín hiệu cụ thể khiến nhóm nên xem xét lại.",
+        "en": "Write a half-page decision record. Include two options, the cost of reversing course and an observable trigger for revisiting the choice."
+      }
+    },
+    "clean-code-javascript": {
+      "exercise": {
+        "vi": "Đặt hai lời gọi có tham số true và false cạnh nhau. Thử đổi sang tùy chọn có tên rồi nhờ một người dự đoán kết quả mà không mở thân hàm.",
+        "en": "Compare calls passing true and false. Replace the flag with a named option and ask someone to predict the result without opening the function."
+      }
+    },
+    "javascript-questions": {
+      "exercise": {
+        "vi": "Trước khi chạy ví dụ Promise, ghi thứ tự các dòng log. Đánh dấu đoạn đồng bộ và từng microtask rồi giải thích dòng đầu tiên dự đoán sai.",
+        "en": "Predict the log order in a Promise example. Label synchronous code and each microtask, then explain the first mismatch."
+      }
+    },
+    "java-design-patterns": {
+      "exercise": {
+        "vi": "Viết hai cách tính phí vận chuyển bằng điều kiện. Thử thêm cách thứ ba sau khi tách Strategy. Đếm số nơi phải sửa và số test phải viết lại.",
+        "en": "Implement two shipping rules with conditionals. Add a third after extracting a Strategy. Count affected files and rewritten tests."
+      }
+    },
+    "python-patterns": {
+      "exercise": {
+        "vi": "Thay lớp chỉ có một phương thức bằng hàm có cùng đầu vào và đầu ra. So sánh cách truyền trạng thái và cách kiểm thử trước khi chọn cấu trúc.",
+        "en": "Replace a single-method class with a function taking the same inputs. Compare state handling and testing effort before choosing a design."
+      }
+    },
+    "javascript-algorithms": {
+      "exercise": {
+        "vi": "Đo số phép so sánh khi tăng gấp đôi đầu vào đã sắp xếp và đầu vào ngẫu nhiên. Dùng kết quả để giải thích trường hợp xấu của thuật toán.",
+        "en": "Count comparisons as sorted and random inputs double. Explain how the observations relate to worst-case behavior."
+      }
+    },
+    "python": {
+      "exercise": {
+        "vi": "Chạy thuật toán tìm kiếm trên danh sách rỗng, một phần tử và nhiều giá trị trùng nhau. Ghi lại chỉ số đầu, cuối sau mỗi vòng để kiểm tra điều kiện dừng.",
+        "en": "Trace a search over empty, singleton and duplicate-filled inputs. Record bounds each iteration to check termination."
+      }
+    },
+    "coding-interview-university": {
+      "exercise": {
+        "vi": "Chọn một thao tác trên bảng băm. Giải thích cách xử lý va chạm rồi viết lại từ trí nhớ sau hai ngày. Đánh dấu bước bạn phải tra lại.",
+        "en": "Pick a hash table operation. Explain collision handling and reproduce it from memory two days later. Mark the first step requiring a reference."
+      }
+    },
+    "project-based-learning": {
+      "exercise": {
+        "vi": "Chọn một dự án nhỏ và đóng hướng dẫn. Viết tiêu chí hoàn thành cho phiên bản chỉ có một tính năng, chạy thử rồi so sánh quyết định thiết kế với tác giả.",
+        "en": "Pick a small project and close the tutorial. Define a one-feature milestone, run it and compare your design decisions with the author’s."
+      }
+    },
+    "public-apis": {
+      "exercise": {
+        "vi": "Dùng API giả lập trả 429 kèm Retry-After rồi trả thành công. Kiểm tra client tôn trọng thời gian chờ, giới hạn số lần thử và tổng thời gian xử lý.",
+        "en": "Mock a 429 response with Retry-After followed by success. Verify the delay, attempt cap and overall deadline."
+      }
+    },
+    "free-programming-books": {
+      "exercise": {
+        "vi": "Mở một chương có bài tập cuối chương. Thử giải một câu trước khi đọc, sau đó ghi lại chính xác đoạn nào giúp bạn sửa lời giải.",
+        "en": "Try an end-of-chapter problem before reading. Afterwards, identify the exact passage that corrected your reasoning."
+      }
+    },
+    "ai-agents-for-beginners": {
+      "exercise": {
+        "vi": "Cho agent một công cụ mô phỏng trả về lỗi tạm thời. Đặt số lượt gọi tối đa và kiểm tra agent có dừng, báo rõ phần chưa hoàn thành hay không.",
+        "en": "Give an agent a mock tool that returns a temporary failure. Cap the calls and check whether the agent stops and reports unfinished work."
+      }
+    },
+    "llms-from-scratch": {
+      "exercise": {
+        "vi": "Với chuỗi bốn token, vẽ ma trận attention nhân quả. Che các vị trí tương lai và đếm số token từng hàng được phép tham chiếu.",
+        "en": "Draw a causal attention matrix for four tokens. Mask future positions and count how many tokens each row may attend to."
+      }
+    },
+    "llm-course": {
+      "exercise": {
+        "vi": "So sánh hai mục tiêu trong một tuần học. Thử cải thiện chất lượng mô hình trên tập nhỏ hoặc giảm độ trễ suy luận. Chọn một kết quả có thể đo lại.",
+        "en": "Compare improving quality on a small dataset with reducing inference latency. Choose one reproducible outcome for a week of study."
+      }
+    },
+    "awesome-system-design-resources": {
+      "exercise": {
+        "vi": "Chọn một bài thiết kế có con số tải. Tự tính số request mỗi giây từ lượng người dùng và tần suất sử dụng trước khi xem kiến trúc đề xuất.",
+        "en": "Pick a design with traffic estimates. Derive requests per second from audience and usage frequency before reading the proposed architecture."
+      }
+    },
+    "awesome-distributed-systems": {
+      "exercise": {
+        "vi": "Đọc một bài về đồng thuận rồi vẽ thứ tự nhận thông điệp của ba nút. Phân biệt tình huống chưa có quyết định với tình huống có hai quyết định mâu thuẫn.",
+        "en": "Read a consensus paper and draw message arrival order at three nodes. Distinguish lack of progress from conflicting decisions."
+      }
+    },
+    "awesome-sre": {
+      "exercise": {
+        "vi": "Đặt mục tiêu 99,9% request thành công trên một triệu request hợp lệ. Tính ngân sách 1.000 lỗi và xác định khi nào tốc độ tiêu hao cần báo động.",
+        "en": "At a 99.9% success objective across one million eligible requests, budget 1,000 failures. Decide when the burn rate should trigger a page."
+      }
+    },
+    "modular-monolith-with-ddd": {
+      "exercise": {
+        "vi": "Vẽ ranh giới giữa đặt hàng và kho. Khoanh các truy vấn đọc trực tiếp bảng của module khác rồi thử thay một truy vấn bằng giao diện công khai.",
+        "en": "Draw the boundary between orders and inventory. Highlight direct reads across module tables and replace one with a public interface."
+      }
+    },
+    "realworld": {
+      "exercise": {
+        "vi": "Chạy cùng một ca phân trang trên hai triển khai. So sánh thứ tự khi nhiều bản ghi có cùng thời gian tạo và cách mỗi bên xử lý trang cuối.",
+        "en": "Apply the same pagination case to two implementations. Compare tie-breaking for identical timestamps and behavior on the final page."
+      }
+    },
+    "awesome-microservices": {
+      "exercise": {
+        "vi": "Chọn một lời gọi đồng bộ giữa hai dịch vụ. Ghi timeout của bên gọi, ngân sách retry và thời gian tối đa người dùng chờ trước khi chọn công cụ.",
+        "en": "Choose one synchronous service call. Record the caller timeout, retry budget and maximum user wait before selecting tooling."
+      }
+    },
+    "guide": {
+      "exercise": {
+        "vi": "Lấy ba nhận xét review gần nhất về định dạng. Đối chiếu với quy tắc của dự án và chọn phần có thể tự động hóa bằng formatter.",
+        "en": "Compare three formatting comments with the project rules. Identify which checks can move to a formatter."
+      }
+    },
+    "project-layout": {
+      "exercise": {
+        "vi": "Vẽ đồ thị import cho một ứng dụng Go có hai lệnh. Tách phần dùng chung và xác định gói nào chỉ nên được dùng nội bộ.",
+        "en": "Draw imports for a Go app with two commands. Isolate shared code and mark packages that should remain internal."
+      }
+    },
+    "fastapi-best-practices": {
+      "exercise": {
+        "vi": "Trong ứng dụng thử, so sánh thời gian phản hồi của một endpoint nhẹ khi endpoint khác thực hiện I/O chặn và khi dùng thư viện bất đồng bộ.",
+        "en": "In a sample app, time a lightweight endpoint while another endpoint performs blocking I/O, then repeat with an asynchronous client."
+      }
+    },
+    "bulletproof-react": {
+      "exercise": {
+        "vi": "Theo dấu một thao tác sửa hồ sơ từ component đến API. Đếm số module phụ thuộc trực tiếp vào định dạng phản hồi và thử gom chuyển đổi ở một nơi.",
+        "en": "Trace profile editing from component to API. Count modules coupled to the response format and try adapting it at one boundary."
+      }
+    },
+    "clean-code-typescript": {
+      "exercise": {
+        "vi": "Thử mô hình hóa ba trạng thái đang tải, thành công và thất bại bằng union có trường phân biệt. Kiểm tra compiler có loại được trạng thái vừa lỗi vừa thành công không.",
+        "en": "Represent loading, success and failure as a discriminated union. Check whether the compiler rules out simultaneous failure and success."
+      }
+    },
+    "wtfpython": {
+      "exercise": {
+        "vi": "Gọi hai lần hàm dùng danh sách mặc định rồi so sánh kết quả với phiên bản tạo danh sách trong thân hàm. Vẽ các tham chiếu tới cùng đối tượng.",
+        "en": "Call a function with a default list twice and compare it with one creating the list inside. Draw references to shared objects."
+      }
+    },
+    "awesome-db-tools": {
+      "exercise": {
+        "vi": "So sánh hai công cụ migration trên một schema mẫu. Thử thay đổi kiểu cột với dữ liệu cũ và kiểm tra cả đường nâng cấp lẫn phương án phục hồi.",
+        "en": "Compare two migration tools on a sample schema. Change a column type with existing data and verify the upgrade and recovery paths."
+      }
+    },
+    "awesome-mysql": {
+      "exercise": {
+        "vi": "Chọn một truy vấn chậm trên dữ liệu mẫu. Đối chiếu số dòng dự kiến với số dòng thực đọc và giải thích vì sao có index mà vẫn quét nhiều dòng.",
+        "en": "Pick a slow query on sample data. Compare estimated and actual rows examined and explain how an indexed query can still scan many rows."
+      }
+    },
+    "craftinginterpreters": {
+      "exercise": {
+        "vi": "Vẽ cây cú pháp của 2 + 3 × 4 rồi thêm ngoặc quanh phép cộng. So sánh cây và kết quả để xác minh độ ưu tiên toán tử.",
+        "en": "Draw the syntax tree for 2 + 3 × 4 and then parenthesize the addition. Compare trees and results to verify precedence."
+      }
+    },
+    "linux-insides": {
+      "exercise": {
+        "vi": "Chọn ba mốc từ khi khởi động tới tiến trình người dùng đầu tiên. Với mỗi mốc, ghi thành phần nào đang kiểm soát CPU và điều kiện chuyển sang mốc kế.",
+        "en": "Choose three boot milestones leading to the first user process. Identify what controls the CPU and what enables each transition."
+      }
+    },
+    "awesome-docker": {
+      "exercise": {
+        "vi": "Thử thay một dòng mã rồi build lại image mẫu. Tìm layer đầu tiên mất cache. Tách bước cài dependency khỏi bước sao chép phần mã thường thay đổi và đo lại.",
+        "en": "Change one source line and rebuild a sample image. Find the first cache miss. Separate dependency installation from frequently edited sources and measure again."
+      }
+    },
+    "awesome-kubernetes": {
+      "exercise": {
+        "vi": "Vẽ đường đi từ Service qua các endpoint tới Pod. Mô tả thay đổi mong đợi khi một Pod chưa sẵn sàng nhưng tiến trình vẫn đang chạy.",
+        "en": "Trace a Service through endpoints to a Pod. Explain what changes when a process is alive but its Pod is not ready."
+      }
+    },
+    "awesome-sysadmin": {
+      "exercise": {
+        "vi": "Chọn một cảnh báo đầy đĩa giả định. So sánh dung lượng theo filesystem và theo thư mục. Giải thích trường hợp tệp đã xóa vẫn đang được tiến trình mở.",
+        "en": "Investigate a fictional disk alert using filesystem and directory usage. Explain why an unlinked file held open by a process can create a gap."
+      }
+    },
+    "awesome-selfhosted": {
+      "exercise": {
+        "vi": "Lập bảng chi phí một năm cho dịch vụ tự host, gồm máy chủ, thời gian trực, backup và diễn tập phục hồi. Tính lại khi số người dùng tăng gấp đôi.",
+        "en": "Estimate a year of hosting, on-call time, backups and recovery drills. Recalculate for twice as many users."
+      }
+    },
+    "test-your-sysadmin-skills": {
+      "exercise": {
+        "vi": "Chọn một bài chẩn đoán máy chậm. Trước khi xem đáp án, ghi ba giả thuyết về CPU, bộ nhớ và I/O cùng một chỉ số để loại trừ từng giả thuyết.",
+        "en": "Choose a slow-host exercise. Before reading the answer, write CPU, memory and I/O hypotheses with one metric that could rule each out."
+      }
+    },
+    "what-happens-when": {
+      "exercise": {
+        "vi": "Đọc biểu đồ Network của một trang mẫu. So sánh lần tải đầu và lần dùng lại kết nối để tìm những bước DNS hoặc TLS đã được bỏ qua.",
+        "en": "Compare a first request with a reused connection in a sample network waterfall. Identify DNS or TLS phases that were skipped."
+      }
+    },
+    "awesome-security": {
+      "exercise": {
+        "vi": "Lập sơ đồ dữ liệu cho một biểu mẫu giả. Đánh dấu nơi dữ liệu được ghi log, thời hạn giữ và thành phần thực sự cần quyền đọc.",
+        "en": "Map a fictional form submission. Mark where data is logged, how long it is retained and which components genuinely need read access."
+      }
+    },
+    "javascript-testing-best-practices": {
+      "exercise": {
+        "vi": "Chọn một test dùng mock toàn bộ API. Thay phản hồi giả bằng dữ liệu mẫu thiếu một trường tùy chọn và kiểm tra giao diện có hiển thị trạng thái dự phòng không.",
+        "en": "Take a fully mocked API test. Omit an optional field from the fixture and verify the UI fallback."
+      }
+    },
+    "design-patterns-for-humans": {
+      "exercise": {
+        "vi": "Vẽ cách gửi thông báo tới hai kênh rồi thêm kênh thứ ba. So sánh số thay đổi giữa cách gọi trực tiếp và Observer, kể cả xử lý lỗi.",
+        "en": "Sketch delivery to two channels, then add a third. Compare changes for direct calls and Observer, including error handling."
+      }
+    },
+    "generative-ai-for-beginners": {
+      "exercise": {
+        "vi": "Lấy một bài sinh văn bản và đặt ba tiêu chí đánh giá đầu ra. Chạy lại với ba câu hỏi có cùng ý nhưng khác cách diễn đạt để xem tiêu chí nào thiếu ổn định.",
+        "en": "Define three output criteria for a generation example. Try three paraphrases of the same question to see which criterion is unstable."
+      }
+    },
+    "made-with-ml": {
+      "exercise": {
+        "vi": "Lưu phiên bản dữ liệu, bước tiền xử lý và cấu hình huấn luyện cho một lần chạy nhỏ. Thử lặp lại từ môi trường sạch và giải thích sai lệch.",
+        "en": "Record data version, preprocessing and training settings for a small run. Repeat in a clean environment and account for differences."
+      }
+    },
+    "awesome-llm-apps": {
+      "exercise": {
+        "vi": "Chọn một ứng dụng mẫu và vẽ các lời gọi model, truy xuất và công cụ cho một yêu cầu. Ước tính chi phí nếu một bước phải thử lại.",
+        "en": "Trace model, retrieval and tool calls for one sample request. Estimate cost when one step retries."
+      }
+    },
+    "openai-cookbook": {
+      "exercise": {
+        "vi": "Với ví dụ xuất JSON, chuẩn bị ba phản hồi giả gồm hợp lệ, thiếu trường và bị cắt giữa chừng. Viết quy tắc xác định trường hợp cần xử lý lại.",
+        "en": "For a JSON example, prepare valid, incomplete and truncated fixtures. Decide which cases warrant another attempt."
+      }
+    },
+    "awesome-cto": {
+      "exercise": {
+        "vi": "Ghi một quyết định nên giao cho nhóm và một quyết định cần người phụ trách liên nhóm. Với mỗi việc, nêu phạm vi ảnh hưởng và thời điểm đánh giá lại.",
+        "en": "Choose a team decision and a cross-team decision. Specify the impact and review point for each."
+      }
+    },
+    "howtheysre": {
+      "exercise": {
+        "vi": "So sánh hai cách tổ chức trực sự cố. Giữ cố định quy mô nhóm và số cảnh báo mỗi tuần rồi tính tải trực trung bình mỗi người.",
+        "en": "Compare two on-call rotations with fixed team size and weekly alert count. Estimate the average burden per person."
+      }
+    },
+    "howtheytest": {
+      "exercise": {
+        "vi": "Chọn một lỗi từng lọt qua CI. Tìm tầng kiểm thử rẻ nhất có thể phát hiện nó và nêu một rủi ro vẫn phải kiểm tra ở môi trường tích hợp.",
+        "en": "Pick a defect missed by CI. Identify the cheapest test layer that could catch it and one risk still needing an integration environment."
+      }
+    },
+    "awesome-system-design": {
+      "exercise": {
+        "vi": "Vẽ hai cách xử lý tác vụ gửi email, đồng bộ và qua hàng đợi. So sánh phản hồi người dùng nhận được khi dịch vụ email tạm ngừng.",
+        "en": "Sketch synchronous and queued email delivery. Compare what the user sees during an email service outage."
+      }
+    },
+    "awesome-software-architecture": {
+      "exercise": {
+        "vi": "Với cùng một luồng đặt hàng, vẽ kiến trúc hiện tại và phương án tách dịch vụ. Đếm số ranh giới mạng mới và ai sẽ trực khi từng phần gặp sự cố.",
+        "en": "Sketch current checkout and a split-service alternative. Count new network boundaries and identify on-call ownership for each failure."
+      }
+    },
+    "12factor": {
+      "exercise": {
+        "vi": "Giả sử tiến trình được thay thế sau mỗi lần deploy. Liệt kê dữ liệu sẽ mất trên ổ cục bộ rồi chọn nơi lưu phù hợp cho phiên và tệp tải lên.",
+        "en": "Assume processes are replaced on deployment. List local data that would disappear and choose storage for sessions and uploads."
+      }
+    },
+    "styleguide": {
+      "exercise": {
+        "vi": "Chọn ba quy tắc style gây tranh luận. Thử cấu hình công cụ kiểm tra trên một tệp mẫu và tách riêng phần vẫn cần đánh giá của con người.",
+        "en": "Pick three debated style rules. Test a checker on one sample file and separate the rules that still require judgment."
+      }
+    },
+    "javascript": {
+      "exercise": {
+        "vi": "Viết lại một hàm thay đổi mảng đầu vào theo cách trả về mảng mới. Kiểm tra kết quả của đoạn mã khác đang giữ tham chiếu tới mảng cũ.",
+        "en": "Rewrite a mutating function to return a new array. Check what another caller holding the original reference observes."
+      }
+    },
+    "you-dont-know-js": {
+      "exercise": {
+        "vi": "Tạo hai bộ đếm từ cùng một hàm khởi tạo. Gọi xen kẽ từng bộ rồi vẽ biến nào được mỗi closure giữ lại.",
+        "en": "Create two counters from one factory. Alternate calls and draw the variables retained by each closure."
+      }
+    },
+    "33-js-concepts": {
+      "exercise": {
+        "vi": "Chọn một khái niệm bạn nghĩ mình đã hiểu. Viết ví dụ tối đa mười dòng và một biến thể khiến kết quả thay đổi. Giải thích trước khi chạy.",
+        "en": "Pick a familiar concept. Write a ten-line example and a variation that changes the output. Explain both before running them."
+      }
+    },
+    "rustlings": {
+      "exercise": {
+        "vi": "Đánh dấu lần sử dụng cuối của mỗi tham chiếu trong bài tập Rust. Thử thu hẹp phạm vi mượn trước khi thêm clone và kiểm tra lại compiler.",
+        "en": "Mark each reference’s last use in a Rust exercise. Try narrowing the borrow before adding a clone and rerun the compiler."
+      }
+    },
+    "go-patterns": {
+      "exercise": {
+        "vi": "Trong ví dụ Go dùng worker, vẽ ai tạo channel, ai gửi và ai đóng. Mô tả cách từng goroutine thoát nếu bên nhận dừng sớm.",
+        "en": "For a Go worker example, mark who creates, sends and closes the channel. Explain how each goroutine exits when the receiver stops early."
+      }
+    },
+    "awesome-go": {
+      "exercise": {
+        "vi": "So sánh hai thư viện Go trên cùng tác vụ có timeout. Thử hủy context giữa chừng và kiểm tra lời gọi có kết thúc đúng hạn không.",
+        "en": "Compare two Go libraries on one timed task. Cancel the context midway and check whether the call returns promptly."
+      }
+    },
+    "awesome-python": {
+      "exercise": {
+        "vi": "Cài hai thư viện Python vào hai môi trường thử tách biệt. Chạy cùng dữ liệu mẫu rồi so sánh kết quả, dependency và thông báo lỗi.",
+        "en": "Test two Python libraries in isolated environments. Compare output, dependencies and errors on identical sample data."
+      }
+    },
+    "awesome-rust": {
+      "exercise": {
+        "vi": "Chọn một crate phục vụ CLI. So sánh tính năng mặc định và cấu hình tối thiểu trên cùng ví dụ, ghi lại thời gian build và dependency.",
+        "en": "Choose a CLI crate. Compare default and minimal features on one example, recording build time and dependencies."
+      }
+    },
+    "awesome-database-learning": {
+      "exercise": {
+        "vi": "Dự đoán kế hoạch truy vấn khi điều kiện lọc khớp 1% rồi 90% bảng mẫu. Đối chiếu với EXPLAIN và giải thích khi nào quét tuần tự hợp lý.",
+        "en": "Predict a plan at 1% and 90% selectivity on a sample table. Compare EXPLAIN output and explain when a sequential scan makes sense."
+      }
+    },
+    "awesome-aws": {
+      "exercise": {
+        "vi": "Vẽ luồng sao lưu giữa hai vùng giả định. Tính riêng lượng dữ liệu lưu, dữ liệu truyền và số lần đọc để phục hồi một bản.",
+        "en": "Sketch backup across two hypothetical regions. Estimate storage, transfer and read requests for one recovery."
+      }
+    },
+    "awesome-tf": {
+      "exercise": {
+        "vi": "Đọc bản kế hoạch mẫu và phân loại thay đổi tại chỗ với thay thế tài nguyên. Chọn một mục thay thế và mô tả tác động tới dữ liệu trước khi triển khai.",
+        "en": "Read a sample plan and separate in-place updates from replacements. Describe data impact for one replacement before deployment."
+      }
+    },
+    "awesome-compose": {
+      "exercise": {
+        "vi": "Giả sử database khởi động chậm hơn ứng dụng 20 giây. Phân biệt container đã chạy với dịch vụ đã sẵn sàng và vẽ thời điểm ứng dụng thử kết nối lại.",
+        "en": "Assume the database starts 20 seconds after the app. Distinguish a running container from a ready service and sketch connection retries."
+      }
+    },
+    "tldr": {
+      "exercise": {
+        "vi": "Chọn một ví dụ chỉ đọc, dự đoán đầu ra rồi so sánh với trang hướng dẫn đầy đủ. Tìm một tùy chọn mà ví dụ ngắn chưa giải thích.",
+        "en": "Predict the output of a read-only example and compare it with the full manual. Find one option omitted from the short version."
+      }
+    },
+    "awesome-shell": {
+      "exercise": {
+        "vi": "Thử viết một lệnh xử lý danh sách tên tệp mẫu có khoảng trắng và Unicode. Kiểm tra mỗi tên vẫn được truyền như một đối số riêng.",
+        "en": "Try a shell example with sample filenames containing spaces and Unicode. Check that each name remains a single argument."
+      }
+    },
+    "api-security-checklist": {
+      "exercise": {
+        "vi": "Lập bảng cho từng endpoint với người được phép gọi, trường được trả về và lỗi dự kiến. Dùng dữ liệu giả để kiểm tra phản hồi có loại bỏ trường riêng tư không.",
+        "en": "For each endpoint, list allowed roles, response fields and expected errors. Use fictional fixtures to verify private fields are excluded."
+      }
+    },
+    "wstg": {
+      "exercise": {
+        "vi": "Chọn một yêu cầu quản lý phiên và chuyển nó thành tiêu chí nghiệm thu. Nêu hành vi mong đợi sau khi đăng xuất và bằng chứng cần ghi lại trong môi trường kiểm thử.",
+        "en": "Turn a session management requirement into acceptance criteria. Specify expected behavior after sign-out and evidence to retain in a test environment."
+      }
+    },
+    "front-end-interview-handbook": {
+      "exercise": {
+        "vi": "Giải thích một lần danh sách React hiển thị sai sau khi đổi thứ tự. Vẽ cách key gắn state với từng phần tử trước và sau khi sắp xếp.",
+        "en": "Explain a React list state mix-up after sorting. Draw how keys associate state with items before and after reordering."
+      }
+    },
+    "system-design-interview": {
+      "exercise": {
+        "vi": "Đọc một thiết kế của công ty lớn rồi giảm lưu lượng giả định xuống 1%. Chọn thành phần có thể bỏ và nêu chỉ số khiến bạn cần đưa nó trở lại.",
+        "en": "Read a large-scale design and reduce assumed traffic to 1%. Remove one component and name a metric that would justify bringing it back."
+      }
+    },
+    "claude-cookbooks": {
+      "exercise": {
+        "vi": "Thay công cụ thật trong notebook bằng hàm mô phỏng có hai kết quả thành công và thiếu dữ liệu. Kiểm tra câu trả lời có nêu rõ giới hạn của kết quả không.",
+        "en": "Replace a notebook tool with a stub returning either success or incomplete data. Check whether the answer acknowledges missing evidence."
+      }
+    },
+    "awesome-mcp-servers": {
+      "exercise": {
+        "vi": "Chọn một tác vụ chỉ cần đọc tài liệu. Liệt kê các công cụ tối thiểu mà agent cần và mô phỏng cách phản hồi khi tài liệu không có sẵn.",
+        "en": "Choose a document-reading task. List the minimum tools needed and model how the agent responds when the document is unavailable."
+      }
+    },
+    "ml-for-beginners": {
+      "exercise": {
+        "vi": "Với tập dữ liệu mẫu có 95% nhãn âm, tính accuracy khi luôn đoán âm. So sánh recall của lớp dương để giải thích vì sao 95% chưa đủ.",
+        "en": "On a dataset with 95% negatives, compute accuracy for an always-negative prediction. Compare positive-class recall to explain why 95% alone is insufficient."
+      }
+    }
+  }
+}

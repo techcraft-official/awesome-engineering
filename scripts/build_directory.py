@@ -303,6 +303,8 @@ def extract_vi_summary_and_scenario(cap: str, pc: str, repo: str) -> tuple[str, 
 
 def apply_routes(payload):
     routes = json.loads((DATA_PATH.parent / "guide_routes.json").read_text(encoding="utf8"))
+    curriculum = json.loads((DATA_PATH.parent / "lessons.json").read_text(encoding="utf8"))
+    payload["paths"] = curriculum["paths"]
     for repo in payload["repos"]:
         route = routes.get(repo["slug"], {})
         if route.get("reading_url"):
@@ -312,6 +314,12 @@ def apply_routes(payload):
         if repo["slug"] == "api-guidelines":
             repo["read_first_en"] = "Azure REST API Guidelines (Errors, Pagination, Long-Running Operations)"
             repo["read_first_vi"] = "Azure REST API Guidelines · lỗi, phân trang và tác vụ chạy lâu"
+        lesson = curriculum["lessons"].get(repo["slug"], {})
+        for language, prompt in lesson.get("scenario", {}).items():
+            repo["scenario_" + language] = prompt
+        for part in ("hint", "mistake", "limit", "exercise"):
+            if part in lesson:
+                repo["discussion" if part == "hint" else part] = lesson[part]
         key = route.get("series", "HOME")
         label, url = DI_URLS[key]
         course = {"DBO": "DBI", "DBI": "DBI", "PDD": "PDD", "BE": "BE"}.get(key)
@@ -492,6 +500,8 @@ def build_readme(payload: dict) -> str:
         "> A curated, production-first directory of repositories worth your time — complete with **exact \"Start Here\" entry points** and **real-world thought experiments** from **TechCraft**.",
         "",
         f"**[Browse 101 guides on mobile · Search by topic]({SITE_URL})** · **[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
+        "",
+        f"**Try a lesson** · [Cache invalidation]({SITE_URL}repo/system-design-primer/?utm_source=github) · [Buffer pool eviction]({SITE_URL}repo/bustub/?utm_source=github) · [Tracing]({SITE_URL}repo/opentelemetry-demo/?utm_source=github)",
         "",
         "## Why another awesome list?",
         "",
@@ -1229,6 +1239,33 @@ def build_html(payload: dict) -> str:
     }}
     .toast.show {{ opacity: 1; }}
 
+    .spot-answer summary {{ min-height:40px; line-height:1.5; padding:9px 0; }}
+    .spot-answer + .spot-answer {{ margin-top:1px; padding-top:0; }}
+    .spot-answer[open] p {{ padding-bottom:10px; }}
+    .lesson-path {{ margin-top:14px; font-size:14px; }}
+    .lesson-path span {{ color:var(--fg-muted); margin-left:8px; font-variant-numeric:tabular-nums; }}
+    .lesson-path div,.lesson-tools,#shelf {{ display:flex; flex-wrap:wrap; align-items:center; gap:7px; }}
+    .lesson-path div {{ margin-top:7px; }}
+    .lesson-path a {{ padding:8px 11px; font-size:13px; border:1px solid var(--border-default); border-radius:6px; overflow-wrap:anywhere; }}
+    .lesson-path a:hover,#save-lesson[aria-pressed=true] {{ background:var(--canvas-subtle); border-color:var(--accent-fg); color:var(--accent-fg); }}
+    .lesson-tools .btn,.lesson-path a {{ min-height:40px; display:inline-flex; align-items:center; }}
+    .spot-next-btns a:only-child {{ grid-column:1/-1; }}
+    #shelf {{ margin:0 0 14px; padding:10px; border:1px solid var(--border-default); border-radius:8px; background:var(--canvas-subtle); font-size:14px; }}
+    #shelf:empty,#shelf details:not([open]) > :not(summary) {{ display:none; }}
+    #shelf #clear-history {{ white-space:normal; max-width:100%; }}
+    #shelf summary {{ cursor:pointer; font-weight:600; padding:10px 6px; }}
+    #shelf > details[open] {{ flex-basis:100%; order:1; border-top:1px solid var(--border-default); }}
+    #shelf a {{ display:block; padding:10px 6px; overflow-wrap:anywhere; }}
+    #shelf ol {{ padding-left:28px; }}
+    #shelf .btn {{ min-height:40px; }}
+    #surprise {{ margin-left:auto; }}
+    @media(max-width:600px) {{
+      #shelf {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }}
+      #shelf > details[open] {{ grid-column:1/-1; }}
+      #shelf summary,#shelf .btn {{ font-size:13px; padding:10px 4px; white-space:normal; }}
+      #surprise {{ margin:0; }}
+      .lesson-path a {{ font-size:12px; }}
+    }}
     /* Page-specific responsive rules (ALWAYS at the very bottom of <style>) */
     @media (max-width: 960px) {{
       .gh-page {{ grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }}
@@ -1337,7 +1374,7 @@ def build_html(payload: dict) -> str:
     .spot-next-meta #spot-copy {{ min-height:38px; }}
     .spotlight .reading-path {{ color:var(--fg-default); text-decoration:underline; text-decoration-color:var(--fg-muted); text-underline-offset:3px; }}
     .spotlight .reading-path:hover {{ color:var(--accent-fg); }}
-    .gh-main:has(.spotlight.open) + .gh-sidebar .sb-products {{ display:none; }}
+
     .spot-answer {{ border-top:1px solid var(--border-muted); margin-top:10px; padding-top:8px; }}
     .spot-answer summary {{ cursor:pointer; color:var(--accent-fg); font-weight:600; font-size:14px; padding:4px 0; }}
     .spot-answer[open] summary {{ margin-bottom:6px; }}
@@ -1468,6 +1505,7 @@ def build_html(payload: dict) -> str:
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
@@ -1752,6 +1790,7 @@ def build_html(payload: dict) -> str:
         window.dispatchEvent(new CustomEvent("techcraft:event", {{detail: record}}));
       }};
       function product(a) {{
+        if (a.matches(".spot-related a")) return "companion";
         if (a.matches(".spot-actions a:nth-child(2),.reading-path")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if (/udemy/.test(a.href)) return "udemy";
@@ -2068,6 +2107,8 @@ def build_html(payload: dict) -> str:
 
         el("pillars-view").classList.toggle("open", isPil);
         el("directory-section").style.display = isDir ? "" : "none";
+        el("shelf").style.display = isDir ? "" : "none";
+        if (isDir && !activeSlug) renderShelf();
 
         if (isPil) {{
           el("spotlight").classList.remove("open");
@@ -2115,6 +2156,95 @@ def build_html(payload: dict) -> str:
         banner.classList.add("open");
       }}
 
+      const label = (vi, en) => lang === "vi" ? vi : en;
+      const guideUrl = slug => SITE_URL + "repo/" + slug + "/" + (lang === "vi" ? "vi/" : "");
+      const readingPath = slug => payload.paths.find(path => path.slugs.includes(slug));
+      const memory = {{}};
+      function getList(key) {{
+        try {{
+          const list = JSON.parse(localStorage.getItem("tc_" + key) || "[]");
+          return Array.isArray(list) ? [...new Set(list.filter(s => bySlug.has(s)))] : [];
+        }} catch {{ return []; }}
+      }}
+      function putList(key, list) {{
+        memory[key] = list;
+        try {{ localStorage.setItem("tc_" + key, JSON.stringify(list)); }}
+        catch {{ showToast(label("Chỉ lưu trong tab này", "Saved in this tab only")); }}
+      }}
+      memory.saved = getList("saved");
+      memory.recent = getList("recent");
+      function lessonMarkup(r) {{
+        const blocks = [
+          ["discussion", "Xem gợi ý của TechCraft", "See a suggested approach"],
+          ["mistake", "Lỗi dễ mắc", "Common pitfall"],
+          ["limit", "Khi nào cần đổi cách làm?", "When does this break down?"],
+          ["exercise", "Thử áp dụng", "Try it yourself"]
+        ];
+        return blocks.filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
+          '<details class="spot-answer" data-part="'+k+'"><summary>'+label(vi,en)+'</summary><p>'+esc(r[k][lang])+'</p></details>').join("");
+      }}
+      function guideLink(slug, origin, text) {{
+        return '<a data-guide="'+slug+'" data-origin="'+origin+'" href="'+guideUrl(slug)+'">'+esc(text || bySlug.get(slug)["title_"+lang])+'</a>';
+      }}
+      function pathMarkup(r) {{
+        const path = readingPath(r.slug);
+        const i = path.slugs.indexOf(r.slug);
+        const others = path.slugs.slice(i+1).concat(path.slugs.slice(0,i)).slice(0,3);
+        return '<nav class="lesson-path" aria-label="'+label("Bài liên quan","Related lessons")+'"><strong>'+
+          label("Đọc tiếp","Keep reading")+' · '+esc(path[lang])+'</strong><span>'+(i+1)+' / '+path.slugs.length+'</span><div>'+
+          others.map(slug => guideLink(slug,"related",slug)).join("")+'</div></nav>';
+      }}
+      function savedLabel() {{
+        return memory.saved.includes(activeSlug) ? label("Đã lưu ✓","Saved ✓") : label("Lưu bài","Save");
+      }}
+      function renderShelf() {{
+        const shelf = el("shelf");
+        const selected = shelf.querySelector("details[open]")?.id;
+        const section = (key,name) => '<details id="shelf-'+key+'"><summary>'+name+' ('+memory[key].length+')</summary><div>'+
+          (memory[key].map(s => guideLink(s,key)).join("") || label("Chưa có bài nào.","No lessons yet."))+
+          (key==="recent" && memory.recent.length ? '<button class="btn" id="clear-history">'+label("Xóa lịch sử trên máy","Clear history on this device")+'</button>' : "")+'</div></details>';
+        shelf.innerHTML = '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
+          payload.paths.map(path => '<details><summary>'+esc(path[lang])+'</summary><ol>'+
+            path.slugs.map(s => '<li>'+guideLink(s,"path")+'</li>').join("")+'</ol></details>').join("")+'</div></details>'+
+          section("saved",label("Đã lưu","Saved"))+section("recent",label("Gần đây","Recent"))+
+          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>';
+        if (selected && el(selected)) el(selected).open=true;
+        shelf.querySelectorAll(":scope > details").forEach(item => item.ontoggle=()=>{{
+          if(item.open) shelf.querySelectorAll(":scope > details").forEach(other=>{{if(item!==other) other.open=false;}});
+        }});
+        el("surprise").onclick=()=>{{
+          const pool = repos.filter(r=>r.slug!==activeSlug);
+          const slug = pool[Math.floor(Math.random()*pool.length)].slug;
+          emit("lesson_open",{{repo:currentRepo(),destination:slug,origin:"random"}});
+          openRepoSpotlight(slug);
+        }};
+        if(el("clear-history")) el("clear-history").onclick=()=>{{
+          putList("recent",[]);renderShelf();el("shelf-recent").querySelector("summary").focus();
+        }};
+      }}
+      function bindLesson(r, box) {{
+        if (memory.recent[0]!==r.slug) putList("recent",[r.slug,...memory.recent.filter(s=>s!==r.slug)].slice(0,10));
+        renderShelf();
+        const save = el("save-lesson");
+        save.onclick=()=>{{
+          const saved = !memory.saved.includes(r.slug);
+          putList("saved",saved ? [r.slug,...memory.saved] : memory.saved.filter(s=>s!==r.slug));
+          save.textContent=savedLabel();
+          save.setAttribute("aria-pressed",String(saved));
+          emit("lesson_save",{{repo:r.slug,saved}});
+          renderShelf();
+        }};
+        box.querySelectorAll(".spot-answer").forEach(d=>d.ontoggle=()=>{{
+          if(d.open) emit("lesson_expand",{{repo:r.slug,part:d.dataset.part}});
+        }});
+      }}
+      document.addEventListener("click", e=>{{
+        const a=e.target.closest("a[data-guide]");
+        if (!a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+        e.preventDefault();
+        emit("lesson_open",{{repo:currentRepo(),destination:a.dataset.guide,origin:a.dataset.origin}});
+        openRepoSpotlight(a.dataset.guide);
+      }});
       function renderSpotlight() {{
         const box = el("spotlight");
         const intro = el("intro-box");
@@ -2155,10 +2285,7 @@ def build_html(payload: dict) -> str:
         const ogHtml = ogUrl
           ? `<a class="spot-og-wrap" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer" title="${{esc(r.repository)}} — GitHub preview"><picture><source media="(max-width:760px)" srcset="/awesome-engineering/assets/techcraft-logo.png"><img class="spot-og-img" src="${{esc(ogUrl)}}" alt="${{esc(r.repository)}} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></picture></a>`
           : "";
-        const discussion = r.discussion?.[lang];
-        const hint = discussion
-          ? `<details class="spot-answer"><summary>${{lang === "vi" ? "Xem gợi ý của TechCraft" : "See a suggested approach"}}</summary><p>${{esc(discussion)}}</p></details>`
-          : "";
+        const hint = lessonMarkup(r);
         const scenarioHtml = scenario
           ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${{ICO_IMP}}${{esc(t.spotScenarioH)}}</div><p>${{esc(scenario)}}</p>${{hint}}</div>`
           : "";
@@ -2197,22 +2324,27 @@ def build_html(payload: dict) -> str:
             ${{scenarioHtml}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
-              <button type="button" class="btn" id="spot-copy">${{esc(t.spotCopy)}}</button>
+              <div class="lesson-tools">
+                <button type="button" class="btn" id="save-lesson" aria-pressed="${{memory.saved.includes(r.slug)}}">${{savedLabel()}}</button>
+                <button type="button" class="btn" id="spot-copy">${{esc(t.spotCopy)}}</button>
+              </div>
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${{esc(t.spotCopy)}}" value="${{esc(shareUrl)}}">
             </div>
-            <section class="spot-next-step">
+            ${{pathMarkup(r)}}
+            ${{general ? "" : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
                   <strong>Dev Insider ↗</strong><small>${{esc(diLbl)}}${{free ? (lang === "vi" ? " · Đọc thử" : " · Preview") : ""}}</small>
                 </a>
-                <a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
+                ${{udHome ? "" : `<a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
                   <strong>Udemy ↗</strong><small>${{esc(udLbl)}}</small>
-                </a>
+                </a>`}}
               </div>
-            </section>
+            </section>`}}
           </div>
         `;
+        bindLesson(r,box);
         box.classList.add("open");
         el("spot-close").setAttribute("aria-label",lang === "vi" ? "Đóng hướng dẫn" : "Close guide");
         milestones.clear();
@@ -2230,12 +2362,14 @@ def build_html(payload: dict) -> str:
         el("spot-copy").addEventListener("click", async () => {{
           try {{
             await navigator.clipboard.writeText(shareUrl);
+            emit("lesson_share",{{repo:r.slug,method:"copy"}});
             showToast(t.copied);
           }} catch {{
             const input = el("manual-link");
             input.hidden = false;
             input.focus();
             input.select();
+            emit("lesson_share",{{repo:r.slug,method:"manual_prompt"}});
             showToast(lang === "vi" ? "Hãy sao chép đường dẫn đã chọn" : "Copy the selected URL");
           }}
         }});
@@ -2757,12 +2891,28 @@ def build_guides(payload, page):
             hint = esc(r.get("discussion", {}).get(lang, ""))
             prompt = "Xem gợi ý của TechCraft" if vi else "See a suggested approach"
             detail = f"<details><summary>{prompt}</summary><p>{hint}</p></details>" if hint else ""
+            for key, vi_text, en_text in (("mistake", "Lỗi dễ mắc", "Common pitfall"),
+                                          ("limit", "Khi nào cần đổi cách làm?", "When does this break down?"),
+                                          ("exercise", "Thử áp dụng", "Try it yourself")):
+                if key in r:
+                    detail += f"<details><summary>{vi_text if vi else en_text}</summary><p>{esc(r[key][lang])}</p></details>"
+            path = next(p for p in payload["paths"] if slug in p["slugs"])
+            order = path["slugs"]
+            i = order.index(slug)
+            related = " · ".join(f'<a href="{SITE_URL}repo/{s}/{"vi/" if vi else ""}">{s}</a>'
+                                  for s in (order[i+1:] + order[:i])[:3])
+            links = []
+            if r["funnel"]["di_key"] != "HOME":
+                links.append(f'<a href="{esc(r["funnel"]["di_url"])}">Dev Insider</a>')
+                if not r["funnel"]["ud_url"].endswith("#udemy"):
+                    links.append(f'<a href="{esc(r["funnel"]["ud_url"])}">Udemy</a>')
             article = f"""<section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>{title}</h1>
     <p><a href="{esc(r['url'])}">{repo}</a></p>
     <p><a href="{first}">{intro}</a></p>
     <p>{summary}</p><p>{scenario}</p>{detail}
-    <p><a href="{esc(r['funnel']['di_url'])}">Dev Insider</a> · <a href="{esc(r['funnel']['ud_url'])}">Udemy</a></p>
+    <nav><strong>{esc(path[lang])}</strong> · {related}</nav>
+    <p>{" · ".join(links)}</p>
   </div></section>"""
             content = body.replace('<section id="spotlight" class="spotlight" aria-live="polite"></section>', article)
             assert article in content
@@ -2781,6 +2931,11 @@ def build_guides(payload, page):
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="{"vi_VN" if vi else "en_US"}">
+  <meta property="og:image:alt" content="{repo} · GitHub">
+  <meta name="twitter:title" content="{title} | TechCraft">
+  <meta name="twitter:description" content="{summary}">
+  <meta name="twitter:image" content="{image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>{shell}</script>

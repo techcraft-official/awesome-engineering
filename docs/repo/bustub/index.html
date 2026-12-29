@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/bustub/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="cmu-db/bustub · GitHub">
+  <meta name="twitter:title" content="Learning database internals by implementing buffer pools and B+Trees | TechCraft">
+  <meta name="twitter:description" content="CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/cmu-db/bustub">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Learning database internals by implementing buffer pools and B+Trees</h1>
     <p><a href="https://github.com/cmu-db/bustub">cmu-db/bustub</a></p>
     <p><a href="https://github.com/cmu-db/bustub#cloning-this-repository">README.md -&gt; Cloning this Repository &amp; Architecture overview</a></p>
-    <p>CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.</p><p>When a query reads 1% of rows from a hot table, how does buffer-pool eviction decide which 8KB page stays in RAM and which triggers random disk I/O?</p><details><summary>See a suggested approach</summary><p>Model a buffer pool with just two frames. Fetch A and B, keep A pinned and request C. Which frame can be reused? If B is dirty, trace how its contents are preserved before reuse.</p></details>
+    <p>CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.</p><p>A two-frame pool holds pinned page A and dirty, unpinned page B. When C is requested, what happens to B’s bytes?</p><details><summary>See a suggested approach</summary><p>Select B. In a synchronous model, keep its frame stable until the write succeeds, then load C. Record the page-to-frame mapping after each step.</p></details><details><summary>Common pitfall</summary><p>Unpinning makes a page eligible for eviction. It does not prove durability. Simulate a failed write and read B again.</p></details><details><summary>When does this break down?</summary><p>When both pages are pinned, neither can be evicted. Check how the pool waits or reports exhaustion.</p></details>
+    <nav><strong>Database internals</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/">awesome-database-learning</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">awesome-postgres</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a></nav>
     <p><a href="https://www.patreon.com/collection/2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

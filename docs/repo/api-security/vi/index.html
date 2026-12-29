@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/api-security/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="OWASP/API-Security · GitHub">
+  <meta name="twitter:title" content="Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B? | TechCraft">
+  <meta name="twitter:description" content="Endpoint GET /orders/1052 kiểm tra JWT rất kỹ. Ai đăng nhập cũng gọi được. Rồi một hôm có người đổi số 1052 thành 1053 và… thấy nguyên thông tin đơn của khách khác.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/OWASP/API-Security">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B?</h1>
     <p><a href="https://github.com/OWASP/API-Security">OWASP/API-Security</a></p>
     <p><a href="https://github.com/OWASP/API-Security/tree/master/editions">docs/ + editions/ (OWASP API Security Top 10)</a></p>
-    <p>Endpoint GET /orders/1052 kiểm tra JWT rất kỹ. Ai đăng nhập cũng gọi được. Rồi một hôm có người đổi số 1052 thành 1053 và… thấy nguyên thông tin đơn của khách khác.</p><p>Khi kiểm tra phân quyền API, team bạn test tự động cho trường hợp truy cập chéo tài khoản hay vẫn kiểm tra tay?</p>
+    <p>Endpoint GET /orders/1052 kiểm tra JWT rất kỹ. Ai đăng nhập cũng gọi được. Rồi một hôm có người đổi số 1052 thành 1053 và… thấy nguyên thông tin đơn của khách khác.</p><p>Khi kiểm tra phân quyền API, team bạn test tự động cho trường hợp truy cập chéo tài khoản hay vẫn kiểm tra tay?</p><details><summary>Thử áp dụng</summary><p>Lập bảng quyền cho hai tài khoản thử và hai đơn hàng giả. Mỗi ô ghi ai được xem đơn nào. Dùng bảng làm tiêu chí nghiệm thu cho kiểm tra quyền sở hữu ở server.</p></details>
+    <nav><strong>Bảo vệ ứng dụng</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/api-security-checklist/vi/">api-security-checklist</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/cheatsheetseries/vi/">cheatsheetseries</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/wstg/vi/">wstg</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

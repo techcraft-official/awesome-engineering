@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/vi/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="donnemartin/system-design-primer · GitHub">
+  <meta name="twitter:title" content="Thêm Redis vào sơ đồ thì dễ. Bỏ nó đi thì sao? | TechCraft">
+  <meta name="twitter:description" content="Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/donnemartin/system-design-primer">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Thêm Redis vào sơ đồ thì dễ. Bỏ nó đi thì sao?</h1>
     <p><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a></p>
     <p><a href="https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md">Bài thiết kế Pastebin và Bit.ly</a></p>
-    <p>Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.</p><p>Bạn lưu đích đến của mỗi link trong Redis suốt 1 giờ. Nhưng khi chủ link bấm khóa, hệ thống chỉ có 10 giây để ngừng chuyển hướng. Bạn sẽ sửa thiết kế thế nào để vừa giữ được tốc độ, vừa khóa link kịp lúc?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Tách thời hạn lưu URL khỏi thời hạn xác nhận link còn hoạt động. Khi khóa, ghi trạng thái vào nguồn dữ liệu chính rồi gửi sự kiện xóa cache. Thử làm mất sự kiện này. Nếu không thể xác nhận trạng thái còn mới trong giới hạn 10 giây, hệ thống phải tạm ngừng chuyển hướng thay vì tiếp tục dùng bản cũ.</p></details>
+    <p>Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.</p><p>Một link được cache trong một giờ. Chủ link khóa nó lúc 09:00:00. Đến 09:00:10, mọi máy chủ phải dừng chuyển hướng, kể cả khi mất sự kiện xóa cache. Bạn kiểm tra điều gì ở mỗi lượt đọc?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Tách URL khỏi quyền chuyển hướng. Chỉ dùng xác nhận còn hiệu lực từ nguồn nhất quán trong một khoảng ngắn, chẳng hạn 8 giây tính từ lúc bắt đầu kiểm tra. Khi khóa, phát sự kiện xóa cache để rút ngắn độ trễ.</p></details><details><summary>Lỗi dễ mắc</summary><p>Nếu mỗi cache hit lại gia hạn quyền thêm 8 giây, một link phổ biến có thể tồn tại mãi. Thử gửi request mỗi giây và bỏ qua sự kiện khóa.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Khi hết hạn mà nguồn xác nhận chưa trả lời, phải tạm dừng chuyển hướng. Kiểm tra độ trễ và sai số thời gian có nằm trong 2 giây dự phòng không.</p></details>
+    <nav><strong>Thiết kế dịch vụ</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/vi/">awesome-redis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/vi/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/vi/">awesome-system-design-resources</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

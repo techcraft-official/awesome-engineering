@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/api-guidelines/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="microsoft/api-guidelines · GitHub">
+  <meta name="twitter:title" content="Keeping REST APIs predictable as teams and versions multiply | TechCraft">
+  <meta name="twitter:description" content="Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.">
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/microsoft/api-guidelines">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
@@ -85,7 +90,8 @@
   <div class="spot-body"><h1>Keeping REST APIs predictable as teams and versions multiply</h1>
     <p><a href="https://github.com/microsoft/api-guidelines">microsoft/api-guidelines</a></p>
     <p><a href="https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md">Azure REST API Guidelines (Errors, Pagination, Long-Running Operations)</a></p>
-    <p>Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.</p><p>If a client times out waiting for a POST /payments response and retries 3 seconds later, does your API contract guarantee at-most-once side effects?</p><details><summary>See a suggested approach</summary><p>Send the same invalid field to all three endpoints. Compare the HTTP status, stable error code and field path. Add a contract test so clients never have to parse a human-readable message.</p></details>
+    <p>Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.</p><p>Three endpoints reject the same email with a string, an array and an error code. How can the client highlight the field without parsing prose?</p><details><summary>See a suggested approach</summary><p>Agree on a stable error code and field path such as invalid_format and contact.email. Run the same invalid input through all three endpoints as a contract test.</p></details><details><summary>Common pitfall</summary><p>Branching on message text breaks on translation. Repeat the test with a different locale.</p></details><details><summary>When does this break down?</summary><p>Older clients may expect a string. Introduce fields gradually or version the API if the change breaks compatibility.</p></details>
+    <nav><strong>API operations</strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/public-apis/">public-apis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/nodebestpractices/">nodebestpractices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/">fastapi-best-practices</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
@@ -108,6 +114,7 @@
         </div>
       </section>
 
+      <div id="shelf"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">

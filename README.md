@@ -4,6 +4,8 @@
 
 **[Browse 101 guides on mobile · Search by topic](https://techcraft-official.github.io/awesome-engineering/)** · **[TechCraft Open-Source Org](https://github.com/techcraft-official)** · **[Contribute](./CONTRIBUTING.md)**
 
+**Try a lesson** · [Cache invalidation](https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/?utm_source=github) · [Buffer pool eviction](https://techcraft-official.github.io/awesome-engineering/repo/bustub/?utm_source=github) · [Tracing](https://techcraft-official.github.io/awesome-engineering/repo/opentelemetry-demo/?utm_source=github)
+
 ## Why another awesome list?
 
 - **Curated, not dumped:** Every entry earned its spot for practical engineering depth, not star-chasing noise.

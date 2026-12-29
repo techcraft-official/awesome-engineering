@@ -647,6 +647,33 @@
     }
     .toast.show { opacity: 1; }
 
+    .spot-answer summary { min-height:40px; line-height:1.5; padding:9px 0; }
+    .spot-answer + .spot-answer { margin-top:1px; padding-top:0; }
+    .spot-answer[open] p { padding-bottom:10px; }
+    .lesson-path { margin-top:14px; font-size:14px; }
+    .lesson-path span { color:var(--fg-muted); margin-left:8px; font-variant-numeric:tabular-nums; }
+    .lesson-path div,.lesson-tools,#shelf { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    .lesson-path div { margin-top:7px; }
+    .lesson-path a { padding:8px 11px; font-size:13px; border:1px solid var(--border-default); border-radius:6px; overflow-wrap:anywhere; }
+    .lesson-path a:hover,#save-lesson[aria-pressed=true] { background:var(--canvas-subtle); border-color:var(--accent-fg); color:var(--accent-fg); }
+    .lesson-tools .btn,.lesson-path a { min-height:40px; display:inline-flex; align-items:center; }
+    .spot-next-btns a:only-child { grid-column:1/-1; }
+    #shelf { margin:0 0 14px; padding:10px; border:1px solid var(--border-default); border-radius:8px; background:var(--canvas-subtle); font-size:14px; }
+    #shelf:empty,#shelf details:not([open]) > :not(summary) { display:none; }
+    #shelf #clear-history { white-space:normal; max-width:100%; }
+    #shelf summary { cursor:pointer; font-weight:600; padding:10px 6px; }
+    #shelf > details[open] { flex-basis:100%; order:1; border-top:1px solid var(--border-default); }
+    #shelf a { display:block; padding:10px 6px; overflow-wrap:anywhere; }
+    #shelf ol { padding-left:28px; }
+    #shelf .btn { min-height:40px; }
+    #surprise { margin-left:auto; }
+    @media(max-width:600px) {
+      #shelf { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+      #shelf > details[open] { grid-column:1/-1; }
+      #shelf summary,#shelf .btn { font-size:13px; padding:10px 4px; white-space:normal; }
+      #surprise { margin:0; }
+      .lesson-path a { font-size:12px; }
+    }
     /* Page-specific responsive rules (ALWAYS at the very bottom of <style>) */
     @media (max-width: 960px) {
       .gh-page { grid-template-columns: minmax(0, 1fr); padding: 14px 16px 40px; }
@@ -755,7 +782,7 @@
     .spot-next-meta #spot-copy { min-height:38px; }
     .spotlight .reading-path { color:var(--fg-default); text-decoration:underline; text-decoration-color:var(--fg-muted); text-underline-offset:3px; }
     .spotlight .reading-path:hover { color:var(--accent-fg); }
-    .gh-main:has(.spotlight.open) + .gh-sidebar .sb-products { display:none; }
+
     .spot-answer { border-top:1px solid var(--border-muted); margin-top:10px; padding-top:8px; }
     .spot-answer summary { cursor:pointer; color:var(--accent-fg); font-weight:600; font-size:14px; padding:4px 0; }
     .spot-answer[open] summary { margin-bottom:6px; }

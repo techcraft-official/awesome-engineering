@@ -31,6 +31,12 @@ check_menu(home)
 for script in (home, (DOCS / "assets/guide.js").read_text(encoding="utf8")):
     assert script.index('class="spot-next-meta"') < script.index('class="spot-next-step"')
     assert script.index('${scenarioHtml}') < script.index('class="spot-next-meta"')
+assert ".gh-sidebar .sb-products { display:none" not in (DOCS / "assets/guide.css").read_text(encoding="utf8")
+paths = live["paths"]
+slugs = [s for p in paths for s in p["slugs"]]
+assert len(paths) == 18 and len(slugs) == len(set(slugs)) == 101 and set(slugs) == set(routes)
+assert all(len(p["slugs"]) >= 4 and p["vi"] and p["en"] for p in paths)
+assert sum("mistake" in r for r in live["repos"]) == 10
 urls = set()
 for r in live["repos"]:
     slug = r["slug"]
@@ -47,11 +53,21 @@ for r in live["repos"]:
         urls.add(url)
         html = (DOCS / suffix / "index.html").read_text(encoding="utf8")
         check_menu(html)
+        assert 'id="sb-eco-h"' in html and 'id="sb-ud-links"' in html
+        for field in (["discussion", "mistake", "limit"] if "mistake" in r else ["exercise"]):
+            assert r[field][lang] and escape(r[field][lang]) in html
+        article = html.split('id="spotlight"', 1)[1].split("</section>", 1)[0]
+        related = re.findall(r'/repo/([a-z0-9-]+)/(?:vi/)?"', article)
+        assert len(set(related)) == 3 and slug not in related and set(related) <= set(routes)
+        assert ('>Dev Insider</a>' in article) == (r["funnel"]["di_key"] != "HOME")
+        assert ('>Udemy</a>' in article) == (not r["funnel"]["ud_url"].endswith("#udemy"))
+        for key, text in (("di_url","Dev Insider"), ("ud_url","Udemy")):
+            if f">{text}</a>" in article:
+                assert escape(r["funnel"][key]) in article
         for marker in [f'lang="{lang}"', f'rel="canonical" href="{url}"',
                        f'property="og:url" content="{url}"', 'property="og:image"',
                        escape(r["title_" + lang]), escape(r["read_first_" + lang]),
-                       escape(r["reading_url"]), escape(r["funnel"]["di_url"]),
-                       escape(r["funnel"]["ud_url"]), "/assets/guide.js"]:
+                       escape(r["reading_url"]), escape(r["scenario_" + lang]), "/assets/guide.js"]:
             assert marker in html, (slug, lang, marker)
 locs = {loc.text for loc in ET.parse(DOCS / "sitemap.xml").iterfind(".//{*}loc")}
 assert urls | {data["site_url"]} == locs
