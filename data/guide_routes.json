@@ -1,6 +1,10 @@
 {
   "system-design-primer": {
-    "series": "BE"
+    "series": "BE",
+    "discussion": {
+      "vi": "Tách thời hạn lưu URL khỏi thời hạn xác nhận link còn hoạt động. Khi khóa, ghi trạng thái vào nguồn dữ liệu chính rồi gửi sự kiện xóa cache. Thử làm mất sự kiện này. Nếu không thể xác nhận trạng thái còn mới trong giới hạn 10 giây, hệ thống phải tạm ngừng chuyển hướng thay vì tiếp tục dùng bản cũ.",
+      "en": "Cache the destination and the permission to redirect separately. Persist the revocation, then publish an invalidation. Test what happens if the event is lost. If the service cannot confirm a sufficiently recent active status within the ten-second budget, stop redirecting until it can."
+    }
   },
   "ui-ux-pro-max-skill": {
     "series": "HOME"
@@ -35,7 +39,11 @@
   },
   "developer-roadmap": {
     "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",
-    "series": "BE"
+    "series": "BE",
+    "discussion": {
+      "vi": "Lấy một lỗi gần đây làm điểm xuất phát. Ví dụ, nếu API hay timeout, hãy vẽ đường đi của một request, đo thời gian từng chặng rồi giải thích điểm nghẽn cho đồng đội. Đó là cách kiểm tra bạn đã hiểu chủ đề.",
+      "en": "Start from a recent failure. For a slow API, draw the request path, measure each hop and explain the bottleneck to a teammate. Use that explanation to test your understanding."
+    }
   },
   "system-design": {
     "reading_url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md",
@@ -49,7 +57,11 @@
   },
   "eng-practices": {
     "reading_url": "https://github.com/google/eng-practices/tree/master/review",
-    "series": "HOME"
+    "series": "HOME",
+    "discussion": {
+      "vi": "Thử gắn nhãn “cần sửa” cho lỗi ảnh hưởng đến hành vi và “gợi ý” cho lựa chọn cách viết. Với mỗi yêu cầu sửa, nêu một đầu vào khiến code hiện tại trả kết quả sai. Tác giả PR sẽ biết điều gì đang chặn merge.",
+      "en": "Separate blocking defects from optional style suggestions. For a behavioral defect, give an input that produces the wrong result. The author can then tell what actually blocks the merge."
+    }
   },
   "api-security": {
     "reading_url": "https://github.com/OWASP/API-Security/tree/master/editions",
@@ -61,7 +73,11 @@
   },
   "api-guidelines": {
     "reading_url": "https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md",
-    "series": "BE"
+    "series": "BE",
+    "discussion": {
+      "vi": "Thử gửi cùng một trường dữ liệu sai cho cả ba endpoint. So sánh HTTP status, mã lỗi ổn định và đường dẫn đến trường sai. Viết một kiểm thử hợp đồng để frontend có thể xử lý cả ba mà không phải phân tích câu thông báo.",
+      "en": "Send the same invalid field to all three endpoints. Compare the HTTP status, stable error code and field path. Add a contract test so clients never have to parse a human-readable message."
+    }
   },
   "kubernetes-the-hard-way": {
     "series": "HOME"
@@ -71,7 +87,11 @@
   },
   "bustub": {
     "reading_url": "https://github.com/cmu-db/bustub#cloning-this-repository",
-    "series": "DBI"
+    "series": "DBI",
+    "discussion": {
+      "vi": "Thử mô phỏng buffer pool chỉ có hai frame. Đọc A và B, giữ A đang được sử dụng rồi yêu cầu C. Frame nào được thay? Nếu B đã bị sửa, hãy chỉ ra thời điểm cần lưu nội dung của nó trước khi tái sử dụng frame.",
+      "en": "Model a buffer pool with just two frames. Fetch A and B, keep A pinned and request C. Which frame can be reused? If B is dirty, trace how its contents are preserved before reuse."
+    }
   },
   "talent-plan": {
     "series": "DBI"

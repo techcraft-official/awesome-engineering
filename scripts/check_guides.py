@@ -18,6 +18,19 @@ assert live == json.loads(bundled.split(" = ", 1)[1].strip().rstrip(";"))
 assert len(live["repos"]) == data["total_repos"] == 101
 assert len({r["slug"] for r in live["repos"]}) == 101
 assert set(routes) == {r["slug"] for r in live["repos"]}
+def check_menu(html):
+    insider = re.findall('<a class="gh-tab gh-tab-di"[^>]*>', html)
+    assert len(insider) == 1
+    assert 'href="https://www.patreon.com/cw/techcraft_official/membership"' in insider[0]
+    assert 'target="_blank"' in insider[0] and 'rel="noopener noreferrer"' in insider[0]
+    udemy = re.findall('<a class="gh-tab gh-tab-ud"[^>]*>', html)
+    assert len(udemy) == 1 and '#udemy"' in udemy[0] and 'target=' not in udemy[0]
+
+
+check_menu(home)
+for script in (home, (DOCS / "assets/guide.js").read_text(encoding="utf8")):
+    assert script.index('class="spot-next-meta"') < script.index('class="spot-next-step"')
+    assert script.index('${scenarioHtml}') < script.index('class="spot-next-meta"')
 urls = set()
 for r in live["repos"]:
     slug = r["slug"]
@@ -33,6 +46,7 @@ for r in live["repos"]:
         url = data["site_url"] + suffix
         urls.add(url)
         html = (DOCS / suffix / "index.html").read_text(encoding="utf8")
+        check_menu(html)
         for marker in [f'lang="{lang}"', f'rel="canonical" href="{url}"',
                        f'property="og:url" content="{url}"', 'property="og:image"',
                        escape(r["title_" + lang]), escape(r["read_first_" + lang]),

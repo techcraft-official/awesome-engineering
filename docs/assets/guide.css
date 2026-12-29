@@ -729,17 +729,13 @@
       .gh-tabs-inner .gh-tab { font-size:12px; }
     }
     @media(max-width:360px) {
-      .spotlight .spot-next-btns { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .spotlight .spot-next-btns .btn { padding:7px; }
-      .spotlight .spot-next-btns strong { font-size:13px; }
-      .spotlight .spot-next-btns small { font-size:12px; overflow-wrap:anywhere; }
       .spot-actions .btn { font-size:12.5px; }
       .spot-title { font-size:18px; }
       .spot-body { padding:10px; }
     }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 
-    #filters-toggle,.study-bar { display:none; }
+    #filters-toggle { display:none; }
     .spot-title { text-wrap:balance; overflow-wrap:anywhere; }
     .spot-actions .btn,.spot-next-btns .btn { min-height:42px; height:auto; white-space:normal; }
     .spot-next-step { border:1px solid var(--border-default); border-radius:10px; margin:15px 0; padding:16px; }
@@ -748,8 +744,32 @@
     .spot-next-btns strong { font-size:15px; }
     .spot-next-btns small { font-size:13px; font-weight:500; }
     .spot-next-meta { margin-top:15px; }
-    .spot-og-wrap { display:block; max-width:480px; margin:18px auto 0; }
-    .spot-hero-grid { display:block; }
+    .spot-hero-grid { grid-template-columns:minmax(0,1fr) minmax(225px,34%); align-items:center; }
+    .spot-og-wrap { width:100%; margin:0; }
+    .spot-hero-left .md-alert-tip { margin:12px 0 0; }
+    .spotlight .md-alert p { line-height:1.57; font-size:14px; }
+    .spotlight .spot-next-step { margin:16px 0 0; background:var(--canvas-subtle); padding:12px 14px; }
+    .spotlight .spot-next-btns .btn { padding:9px 12px; }
+    .spot-next-meta { justify-content:space-between; font-size:13px; }
+    .spot-related { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; min-width:0; overflow-wrap:anywhere; }
+    .spot-next-meta #spot-copy { min-height:38px; }
+    .spotlight .reading-path { color:var(--fg-default); text-decoration:underline; text-decoration-color:var(--fg-muted); text-underline-offset:3px; }
+    .spotlight .reading-path:hover { color:var(--accent-fg); }
+    .gh-main:has(.spotlight.open) + .gh-sidebar .sb-products { display:none; }
+    .spot-answer { border-top:1px solid var(--border-muted); margin-top:10px; padding-top:8px; }
+    .spot-answer summary { cursor:pointer; color:var(--accent-fg); font-weight:600; font-size:14px; padding:4px 0; }
+    .spot-answer[open] summary { margin-bottom:6px; }
+    .share-manual { width:100%; min-width:0; padding:9px; font-size:16px; background:var(--canvas-default); color:var(--fg-default); border:1px solid var(--border-default); border-radius:6px; }
+    @media(max-width:760px) {
+      .spot-hero-grid { grid-template-columns:minmax(0,1fr); }
+      .spot-og-wrap { display:none; }
+      .spot-next-meta { gap:6px; margin-top:8px; }
+      .spotlight .spot-next-step { padding:10px; margin-top:10px; }
+      .spotlight .spot-next-btns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .spotlight .spot-next-btns .btn { padding:8px; justify-content:flex-start; }
+      .spotlight .spot-next-btns strong { font-size:14px; }
+      .spotlight .spot-next-btns small { font-size:12px; overflow-wrap:anywhere; }
+    }
     .spotlight .md-alert p { overflow-wrap:anywhere; }
     .spot-head-left { row-gap:5px; }
     .spot-head-left .spot-repo-name { overflow-wrap:anywhere; }
@@ -771,14 +791,11 @@
       .spot-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
       .spot-actions .btn { width:100%; min-width:0; font-size:13px; padding:7px 4px; justify-content:center; }
       .spot-next-step { padding:10px; margin:12px 0; }
-      .spot-next-btns { grid-template-columns:1fr; gap:7px; }
+      .spot-next-btns { gap:7px; }
       .spot-next-btns .btn { padding:8px 12px; text-align:left; }
       .spot-next-head { margin-bottom:8px; }
       .spot-next-h { font-size:14px; }
       .spot-next-meta #spot-copy { min-height:40px; }
-      .study-bar.visible { position:fixed; bottom:0; left:0; right:0; z-index:9; display:grid; grid-template-columns:1fr 1fr; padding:7px 12px calc(7px + env(safe-area-inset-bottom)); gap:8px; background:var(--canvas-default); border-top:1px solid var(--border-default); }
-      .study-bar .btn { justify-content:center; height:42px; }
-      body:has(.study-bar.visible) { padding-bottom:calc(58px + env(safe-area-inset-bottom)); }
       .spot-body { padding:12px; }
       .spotlight .md-alert p { font-size:14px; }
     }

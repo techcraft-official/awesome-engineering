@@ -171,14 +171,14 @@
         window.dispatchEvent(new CustomEvent("techcraft:event", {detail: record}));
       };
       function product(a) {
-        if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
+        if (a.matches(".spot-actions a:nth-child(2),.reading-path")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if (/udemy/.test(a.href)) return "udemy";
         if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
         return "";
       }
       function placement(a) {
-        return a.closest(".study-bar") ? "bar" : a.closest(".spotlight") ? "guide" :
+        return a.closest(".spotlight") ? "guide" :
           a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
           a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
       }
@@ -263,7 +263,7 @@
           nextBadge: "TechCraft Deep Dive",
           nextH: "Keep learning in Vietnamese",
           nextD: "External repos give great breadth. TechCraft breaks down the underlying internals, real trade-offs, and failure labs step by step:",
-          nextCompanion: "Companion repo:",
+          nextCompanion: "Free TechCraft guide",
           nextOverview: "Overview & all 8 official channels →",
           copied: "Share link copied!",
           empty: "No repositories matched your filter. Try clearing the search or selecting another pillar.",
@@ -302,7 +302,7 @@
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
           tabUdemy: "Udemy",
-          heroTitle: `101 Repo Đáng Đọc Cho Production Engineer`,
+          heroTitle: `101 repo cho kỹ sư phần mềm`,
           heroDesc: `Mỗi repo có điểm bắt đầu, phân tích và một tình huống thực tế.`,
           p1: "Tuyển chọn, không nhồi link",
           p2: "Chỉ rõ mục đọc đầu tiên",
@@ -325,16 +325,16 @@
           openGuide: "Xem hướng dẫn",
           openGh: "GitHub ↗",
           verified: "Đã kiểm tra",
-          spotOpenGh: "Mở GitHub ↗",
-          spotOpenRead: "Đọc từ đây ↗",
+          spotOpenGh: "Mở repo gốc ↗",
+          spotOpenRead: "Mở bài đọc ↗",
           spotCopy: "Sao chép link",
           spotStartH: "Bắt đầu từ đâu?",
           spotLensH: "Góc nhìn từ TechCraft",
           spotScenarioH: "Tình huống thực tế",
           nextBadge: "Lộ trình chuyên sâu · TechCraft",
-          nextH: "Học tiếp cùng TechCraft",
+          nextH: "Muốn học sâu hơn?",
           nextD: "Repo ngoài giúp mở rộng góc nhìn. TechCraft đi sâu cơ chế bên dưới, số liệu thực tế và bài lab xử lý sự cố theo lộ trình:",
-          nextCompanion: "Repo gốc liên quan:",
+          nextCompanion: "Tài liệu miễn phí của TechCraft",
           nextOverview: "Tổng quan TechCraft & 8 kênh chính thức →",
           copied: "Đã sao chép link chia sẻ!",
           empty: "Không tìm thấy repo phù hợp. Thử xóa từ khóa hoặc chọn trụ cột khác.",
@@ -455,7 +455,6 @@
         el("tab-overview").href = hubUrl();
         el("sb-open-about").href = hubChannelsUrl();
         el("tab-udemy").href = hubUdemyUrl();
-        document.querySelector(".gh-tab-di").href = hubUrl() + "#dev-insider";
         el("ft-overview").href = hubUrl();
         el("ft-dir").href = siteUrl();
         el("ft-pillars").href = siteUrl("tab=pillars");
@@ -490,7 +489,6 @@
         el("directory-section").style.display = isDir ? "" : "none";
 
         if (isPil) {
-          stopBar();
           el("spotlight").classList.remove("open");
           el("intro-box").style.display = "none";
           el("invalid-repo-banner").classList.remove("open");
@@ -536,33 +534,7 @@
         banner.classList.add("open");
       }
 
-      let stopBar = () => {};
-      function setupStudyBar(box) {
-        const actions = box.querySelector(".spot-next-btns");
-        const bar = document.createElement("nav");
-        bar.className = "study-bar";
-        bar.setAttribute("aria-label", UI[lang].nextH);
-        for (const action of actions.children) {
-          const link = action.cloneNode(false);
-          link.textContent = action.querySelector("strong").textContent;
-          bar.append(link);
-        }
-        document.body.append(bar);
-        const update = () => {
-          const show = actions.getBoundingClientRect().bottom < 0 &&
-            box.getBoundingClientRect().bottom > 80 && !document.activeElement.matches("input,select,textarea");
-          bar.classList.toggle("visible",show);
-        };
-        const events = ["scroll","resize","focusin","focusout"];
-        events.forEach(name => window.addEventListener(name,update,{passive:true}));
-        stopBar = () => {
-          events.forEach(name => window.removeEventListener(name,update));
-          bar.remove();
-        };
-        update();
-      }
       function renderSpotlight() {
-        stopBar();
         const box = el("spotlight");
         const intro = el("intro-box");
         if (activeTab !== "directory") {
@@ -587,7 +559,7 @@
         const scenario = lang === "vi" ? r.scenario_vi : r.scenario_en;
         const shareUrl = payload.site_url + "repo/" + encodeURIComponent(r.slug) + "/" + (lang === "vi" ? "vi/" : "");
         const general = r.funnel.di_key === "HOME";
-        const diLbl = general ? (lang === "vi" ? "Chọn series đọc thử" : "Browse free previews")
+        const diLbl = general ? (lang === "vi" ? "Xem quyền lợi thành viên" : "View membership")
           : diText(r.funnel).replace(/^Dev Insider: /, "").replace(/ ?[(].*$/, "");
         const free = ["BE","DBI","DBO"].includes(r.funnel.di_key);
         const udHome = r.funnel.ud_url.endsWith("#udemy");
@@ -600,10 +572,14 @@
           : "";
         const ogUrl = r.repository ? `https://opengraph.githubassets.com/1/${r.repository}` : "";
         const ogHtml = ogUrl
-          ? `<a class="spot-og-wrap" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" title="${esc(r.repository)} — GitHub preview"><img class="spot-og-img" src="${esc(ogUrl)}" alt="${esc(r.repository)} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></a>`
+          ? `<a class="spot-og-wrap" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" title="${esc(r.repository)} — GitHub preview"><picture><source media="(max-width:760px)" srcset="/awesome-engineering/assets/techcraft-logo.png"><img class="spot-og-img" src="${esc(ogUrl)}" alt="${esc(r.repository)} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></picture></a>`
+          : "";
+        const discussion = r.discussion?.[lang];
+        const hint = discussion
+          ? `<details class="spot-answer"><summary>${lang === "vi" ? "Xem gợi ý của TechCraft" : "See a suggested approach"}</summary><p>${esc(discussion)}</p></details>`
           : "";
         const scenarioHtml = scenario
-          ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${ICO_IMP}${esc(t.spotScenarioH)}</div><p>${esc(scenario)}</p></div>`
+          ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${ICO_IMP}${esc(t.spotScenarioH)}</div><p>${esc(scenario)}</p>${hint}</div>`
           : "";
 
         box.innerHTML = `
@@ -626,11 +602,22 @@
                   <a class="btn btn-primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenGh)}</a>
                   ${readingBtn}
                 </div>
+                <div class="md-alert md-alert-tip">
+                  <div class="md-alert-title">${ICO_TIP}${esc(t.spotStartH)}</div>
+                  <p class="mono-path"><a class="reading-path" target="_blank" rel="noopener noreferrer" href="${esc(r.reading_url || r.url)}">${esc(readFirst)}&nbsp;↗</a></p>
+                </div>
               </div>
+              ${ogHtml}
             </div>
-            <div class="md-alert md-alert-tip">
-              <div class="md-alert-title">${ICO_TIP}${esc(t.spotStartH)}</div>
-              <p class="mono-path">${esc(readFirst)}</p>
+            <div class="md-alert md-alert-note">
+              <div class="md-alert-title">${ICO_NOTE}${esc(t.spotLensH)}</div>
+              <p>${esc(summary)}</p>
+            </div>
+            ${scenarioHtml}
+            <div class="spot-next-meta">
+              <span class="spot-related">${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)} ↗</a></span>
+              <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
+              <input class="share-manual" id="manual-link" readonly hidden aria-label="${esc(t.spotCopy)}" value="${esc(shareUrl)}">
             </div>
             <section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${esc(t.nextH)}</h2></div>
@@ -643,22 +630,10 @@
                 </a>
               </div>
             </section>
-            <div class="md-alert md-alert-note">
-              <div class="md-alert-title">${ICO_NOTE}${esc(t.spotLensH)}</div>
-              <p>${esc(summary)}</p>
-            </div>
-            ${scenarioHtml}
-            <div class="spot-next-meta">
-              <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
-              <span>${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)}</a></span>
-              <a href="${hubChannelsUrl()}" id="spot-overview-lnk">${esc(t.nextOverview)}</a>
-            </div>
-            ${ogHtml}
           </div>
         `;
         box.classList.add("open");
         el("spot-close").setAttribute("aria-label",lang === "vi" ? "Đóng hướng dẫn" : "Close guide");
-        setupStudyBar(box);
         milestones.clear();
         emit("spotlight_view",{repo:activeSlug});
         requestAnimationFrame(observeLinks);
@@ -671,11 +646,16 @@
           updateDocTitle();
           syncUrl(true);
         });
-        el("spot-copy").addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(() => showToast(t.copied)).catch(() => showToast(shareUrl));
-          } else {
-            showToast(shareUrl);
+        el("spot-copy").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            showToast(t.copied);
+          } catch {
+            const input = el("manual-link");
+            input.hidden = false;
+            input.focus();
+            input.select();
+            showToast(lang === "vi" ? "Hãy sao chép đường dẫn đã chọn" : "Copy the selected URL");
           }
         });
       }
