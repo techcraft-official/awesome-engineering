@@ -1,0 +1,222 @@
+{
+  "system-design-primer": {
+    "vi": {
+      "flow": "Trình duyệt → Cổng chuyển hướng → Kho quyền → Cache URL",
+      "baseline": "Xóa khóa Redis sau khi cập nhật trạng thái. Nếu một máy giữ URL trong bộ nhớ và bỏ lỡ sự kiện, nó có thể chuyển hướng thêm gần một giờ.",
+      "change": "Tách quyền khỏi đích đến. Lúc 08:59:59, máy A kiểm tra quyền với hạn 8 giây. Chủ khóa lúc 09:00:00. Từ 09:00:07 máy A phải xác minh lại hoặc từ chối. Không dùng redirect vĩnh viễn nếu cần thu hồi.",
+      "cost": "Hạn ngắn tăng số lần đọc kho quyền. Tắt kho quyền trong lab, kiểm tra máy A ngừng cấp redirect trước 09:00:10. Không thể thu hồi bản sao đã được client lưu độc lập.",
+      "question": "Quyền đã hết hạn, kho quyền mất kết nối. Làm gì?",
+      "correct": "Tạm dừng chuyển hướng",
+      "incorrect": "Dùng lại URL vì TTL còn 59 phút",
+      "reason": "TTL của URL không chứng minh quyền truy cập."
+    },
+    "en": {
+      "flow": "Browser → Redirect service → Permission store → URL cache",
+      "baseline": "Evict Redis on change. A server with a local copy can miss the event and redirect for nearly an hour.",
+      "change": "Check permission independently of the destination. A grant checked at 08:59:59 for eight seconds expires at 09:00:07. After revocation at 09:00:00, recheck or deny by expiry. Avoid permanent redirects if links can be revoked.",
+      "cost": "Short leases increase reads. Disconnect the permission store and verify no server issues a redirect after 09:00:10. Previously cached client redirects remain outside server control.",
+      "question": "Permission expired and the store is unavailable. What now?",
+      "correct": "Suspend redirects",
+      "incorrect": "Serve the URL for another 59 minutes",
+      "reason": "A cached URL proves nothing about permission."
+    }
+  },
+  "developer-roadmap": {
+    "vi": {
+      "flow": "API → Hàng chờ → Connection pool → SQL",
+      "baseline": "Nâng CPU database khi API chậm. Điều này ít giúp nếu kết nối bị giữ trong lúc chờ HTTP.",
+      "change": "Đặt ba mốc khi xin kết nối, nhận kết nối và trả lại. Nếu chờ 900 ms để chạy SQL 20 ms, kiểm tra mã đang giữ kết nối. Chuyển I/O độc lập ra khỏi giao dịch, phát lại cùng tải.",
+      "cost": "Thu hẹp giao dịch có thể thay đổi tính nhất quán. Đo p95 thời gian chờ cùng số kết nối bận trước và sau.",
+      "question": "Đoạn nào chiếm phần lớn trong 920 ms?",
+      "correct": "Chờ lấy kết nối",
+      "incorrect": "Thực thi SQL",
+      "reason": "900 trong 920 ms nằm trước truy vấn."
+    },
+    "en": {
+      "flow": "API → Queue → Connection pool → SQL",
+      "baseline": "Add database CPU. This may not help if connections sit idle during HTTP calls.",
+      "change": "Time acquisition, checkout and release. If waiting takes 900 ms and SQL takes 20 ms, inspect holders. Move independent I/O out of the transaction and replay the same workload.",
+      "cost": "Narrowing transactions can change consistency. Compare p95 wait and busy connections under equal load.",
+      "question": "What dominates the 920 ms?",
+      "correct": "Acquisition wait",
+      "incorrect": "SQL execution",
+      "reason": "900 of the 920 ms precede SQL execution."
+    }
+  },
+  "eng-practices": {
+    "vi": {
+      "flow": "Client → Tạo đơn → Ghi dữ liệu → Phản hồi",
+      "baseline": "Tạo đơn thành công nhưng client không nhận phản hồi. Retry mù có thể tạo đơn thứ hai.",
+      "change": "Gắn khóa yêu cầu theo khách và thao tác. Trong cùng giao dịch, ràng buộc duy nhất khóa này với đơn. Cùng khóa, cùng nội dung thì trả đơn cũ. Cùng khóa, khác nội dung thì từ chối.",
+      "cost": "Tốn chỗ lưu khóa và cần quy định hạn dùng. Thử hai request đồng thời và kiểm tra đúng một đơn, kể cả khi mất phản hồi.",
+      "question": "Nhận xét nào phải chặn merge?",
+      "correct": "Retry có thể ghi trùng",
+      "incorrect": "Đổi tên theo sở thích",
+      "reason": "Lỗi ghi trùng thay đổi dữ liệu nghiệp vụ."
+    },
+    "en": {
+      "flow": "Client → Create order → Commit → Response",
+      "baseline": "The order commits but the client misses the response. Blind retries can create another order.",
+      "change": "Scope a request key by customer and operation. Enforce its uniqueness with the order in one transaction. Return the existing order for matching content and reject conflicting payloads.",
+      "cost": "Define key retention and storage cost. Send two concurrent requests and simulate a lost response. Verify only one order exists.",
+      "question": "Which review comment blocks merge?",
+      "correct": "Retries can duplicate writes",
+      "incorrect": "A stylistic naming preference",
+      "reason": "Duplicate writes change business data."
+    }
+  },
+  "api-guidelines": {
+    "vi": {
+      "flow": "Form → API → Bộ kiểm tra → Lỗi theo trường",
+      "baseline": "Mỗi endpoint tự trả chuỗi. Khi dịch thông báo, logic frontend tách chuỗi để tìm ô email bị hỏng.",
+      "change": "Đưa mã lỗi và đường dẫn trường vào hợp đồng. Ví dụ invalid_format đi với contact.email, còn nội dung hiển thị được dịch riêng. Chạy cùng bộ kiểm thử hợp đồng trên ba endpoint.",
+      "cost": "Client cũ cần giai đoạn chuyển đổi. Kiểm tra thêm mảng có nhiều email và lỗi không gắn với ô nào.",
+      "question": "Frontend nên định vị ô bằng gì?",
+      "correct": "Đường dẫn trường ổn định",
+      "incorrect": "Câu báo lỗi tiếng Việt",
+      "reason": "Thông báo có thể thay đổi theo ngôn ngữ."
+    },
+    "en": {
+      "flow": "Form → API → Validator → Field errors",
+      "baseline": "Each endpoint returns custom text. Translation breaks clients that parse a message to locate the field.",
+      "change": "Use a stable code such as invalid_format and a field path such as contact.email. Localize the message independently. Test all endpoints against the same contract.",
+      "cost": "Plan migration for existing clients. Test an array of addresses and errors unrelated to any one field.",
+      "question": "What identifies the input?",
+      "correct": "A stable field path",
+      "incorrect": "Localized error prose",
+      "reason": "Prose changes across locales."
+    }
+  },
+  "kubernetes-the-hard-way": {
+    "vi": {
+      "flow": "kubectl → API server → etcd × 3",
+      "baseline": "Pod cũ còn trả 200 nên tưởng cluster hoạt động bình thường. Một request đến Pod không chứng minh control plane ghi được.",
+      "change": "Với ba thành viên, đa số là hai. Chia thành ba nhóm đơn lẻ khiến không nhóm nào ghi được qua đồng thuận. Trong cụm thử, đối chiếu phản hồi Pod với kết quả cập nhật một tài nguyên thử.",
+      "cost": "Readiness của ứng dụng và khả năng ghi của control plane cần hai phép đo riêng. Lặp lại khi hai nút liên lạc được và đã bầu leader.",
+      "question": "Cần ít nhất mấy phiếu trong cụm ba nút?",
+      "correct": "Hai",
+      "incorrect": "Một",
+      "reason": "Đa số là phần nguyên của 3/2 cộng một."
+    },
+    "en": {
+      "flow": "kubectl → API server → Three etcd members",
+      "baseline": "An existing Pod serves HTTP 200. That says little about the ability to commit control plane changes.",
+      "change": "Two of three votes form a majority. Three isolated members cannot commit new consensus writes. In a test cluster, compare a Pod response with an attempted test resource update.",
+      "cost": "Measure application readiness and control plane writes separately. Retest after two members reconnect and elect a leader.",
+      "question": "How many votes form a majority here?",
+      "correct": "Two",
+      "incorrect": "One",
+      "reason": "A majority requires more than half the votes."
+    }
+  },
+  "bustub": {
+    "vi": {
+      "flow": "Request C → Bộ thay trang → Ghi B → Nạp C",
+      "baseline": "Chọn A vì ít dùng dù A còn được giữ. Tái sử dụng frame đó có thể phá dữ liệu người đọc đang dùng.",
+      "change": "Đánh dấu B đang thay thế để tránh chọn trùng. Giữ bản B đã sửa cho đến khi ghi thành công rồi mới dùng lại frame cho C. Nếu ghi lỗi, giữ B và báo lỗi. Đây là phương án ghi đồng bộ đơn giản.",
+      "cost": "Ghi đồng bộ tăng độ trễ khi miss. Giả lập ghi lỗi và kiểm tra lần đọc B tiếp theo vẫn thấy thay đổi. Với WAL cần bảo đảm thứ tự ghi log.",
+      "question": "Khi nào có thể tái dùng frame B trong mô hình này?",
+      "correct": "Sau khi ghi B thành công",
+      "incorrect": "Ngay khi số người giữ về 0",
+      "reason": "Không ai giữ không có nghĩa là dữ liệu đã bền vững."
+    },
+    "en": {
+      "flow": "Request C → Replacer → Write B → Load C",
+      "baseline": "Evict the least recently accessed page A even though it is pinned. A reader could see its frame reused.",
+      "change": "Reserve B for eviction to prevent a second selection. Preserve dirty data until the write succeeds. Only then reuse its frame for C. On write failure keep B and report the error.",
+      "cost": "Synchronous writes slow misses. Inject a write failure and confirm the next read of B still observes the change. Respect log ordering with WAL.",
+      "question": "When can this simple model reuse B’s frame?",
+      "correct": "After a successful write",
+      "incorrect": "As soon as the pin count reaches zero",
+      "reason": "An unpinned page can still be dirty."
+    }
+  },
+  "rag-techniques": {
+    "vi": {
+      "flow": "Câu hỏi → Tìm đoạn → Ghép ngữ cảnh → Mô hình",
+      "baseline": "Đổi mô hình vì trả lời 7 ngày thay vì 14 ngày. Nếu đoạn mới chưa vào prompt, mô hình vẫn thiếu bằng chứng.",
+      "change": "Lưu ID phiên bản tài liệu ở từng bước. Giữ nguyên câu hỏi và mô hình, thay ngữ cảnh bằng đoạn đúng. Nếu câu trả lời đổi, kiểm tra xem đoạn mới mất ở xếp hạng hay bị cắt khi ghép.",
+      "cost": "Thêm nhiều đoạn làm tốn token và có thể đưa cả chính sách cũ vào. Đo tỷ lệ tìm đúng phiên bản và độ đúng câu trả lời riêng biệt.",
+      "question": "Đoạn đúng nằm trong top 5 nhưng vắng trong prompt. Xem bước nào?",
+      "correct": "Ghép ngữ cảnh",
+      "incorrect": "Huấn luyện lại mô hình",
+      "reason": "Đoạn được truy xuất nhưng biến mất trước khi sinh câu trả lời."
+    },
+    "en": {
+      "flow": "Question → Retrieval → Context assembly → Model",
+      "baseline": "Swap models when the bot answers seven days instead of fourteen. It may still lack the current policy.",
+      "change": "Track document versions at each step. Hold model and question constant, then supply the correct passage. If the answer changes, check ranking and truncation.",
+      "cost": "More passages cost tokens and may introduce obsolete versions. Score retrieval and answer correctness independently.",
+      "question": "The right passage ranks in the top five but is absent in the prompt. Inspect what first?",
+      "correct": "Context assembly",
+      "incorrect": "Model retraining",
+      "reason": "The evidence disappeared after retrieval."
+    }
+  },
+  "awesome-postgres": {
+    "vi": {
+      "flow": "Bản nền → WAL liên tục → Mốc 14:32 → Kiểm chứng",
+      "baseline": "Job backup báo xanh chỉ chứng minh tiến trình kết thúc. Một đoạn WAL bị thiếu có thể làm mốc khôi phục không đạt được.",
+      "change": "Tạo mốc kiểm chứng trước và sau 14:32 theo cùng múi giờ. Khôi phục trên máy tách biệt, dừng ở mốc đích. Kiểm tra có bản ghi trước mốc và không có bản ghi sau mốc.",
+      "cost": "Nếu tải bản nền mất 18 phút và phát WAL mất 9 phút thì chỉ còn 3 phút kiểm tra trong hạn 30 phút. Thử cả trường hợp kho WAL thiếu một đoạn.",
+      "question": "Thêm 5 phút kiểm chứng có đạt hạn?",
+      "correct": "Không, tổng là 32 phút",
+      "incorrect": "Có, phát WAL chỉ mất 9 phút",
+      "reason": "Tính từ lúc bắt đầu lấy dữ liệu đến khi ứng dụng dùng được."
+    },
+    "en": {
+      "flow": "Base backup → Continuous WAL → 14:32 → Verify",
+      "baseline": "A successful backup job cannot guarantee recovery through a missing WAL segment.",
+      "change": "Commit markers before and after 14:32 in the same time zone. Restore in isolation to the target. Verify the earlier marker exists and the later one does not.",
+      "cost": "Fetching the base in 18 minutes and replaying WAL in nine leaves three minutes for verification within a 30-minute objective. Test a missing segment too.",
+      "question": "Does five minutes of verification fit?",
+      "correct": "No, it totals 32 minutes",
+      "incorrect": "Yes, replay takes only nine minutes",
+      "reason": "Measure until the application can use the data."
+    }
+  },
+  "awesome-redis": {
+    "vi": {
+      "flow": "Request → Redis miss → Database → Nạp lại",
+      "baseline": "Cho 50.000 khóa cùng TTL và nạp cùng lúc khiến chúng cùng hết hạn. Khi nhu cầu cao, đỉnh truy vấn dồn vào database.",
+      "change": "Phân bố hạn hết hiệu lực đều trong 60 giây nếu nghiệp vụ cho phép. Trung bình khoảng 833 khóa hết hạn mỗi giây. Gộp các lần nạp cùng một khóa khi nhiều request đến đồng thời.",
+      "cost": "833 là trung bình số khóa hết hạn, không phải trần QPS. So sánh đỉnh truy vấn và p99 với cùng tải, có cả một khóa cực nóng.",
+      "question": "Jitter có xử lý triệt để một khóa cực nóng?",
+      "correct": "Không, cần gộp lần nạp",
+      "incorrect": "Có, vì đã chia đều 60 giây",
+      "reason": "Jitter phân tán giữa nhiều khóa, còn single-flight gộp request cho một khóa."
+    },
+    "en": {
+      "flow": "Request → Redis miss → Database → Refill",
+      "baseline": "Loading 50,000 keys at once with identical TTLs synchronizes expiry and can flood the database.",
+      "change": "If freshness permits, spread expirations evenly over 60 seconds. Expect about 833 expirations per second on average. Coalesce concurrent fills for the same key.",
+      "cost": "833 is an average expiration rate, not a database QPS cap. Compare peak queries and p99 under identical demand including a hot key.",
+      "question": "Does jitter alone solve a single hot key?",
+      "correct": "No, coalesce fills",
+      "incorrect": "Yes, spread expiry over 60 seconds",
+      "reason": "Jitter acts across keys. Single-flight acts within one key."
+    }
+  },
+  "opentelemetry-demo": {
+    "vi": {
+      "flow": "Checkout → Kho ∥ Thanh toán → Xác nhận",
+      "baseline": "Cộng hai span thành 1.500 ms rồi kết luận trace 1.200 ms bị lỗi. Hai lời gọi có thể chồng lên nhau.",
+      "change": "Đặt cả hai bắt đầu tại 100 ms. Kho kết thúc tại 900 ms, thanh toán tại 800 ms. Luồng chờ cả hai có thể tiếp tục ở 900 ms. Còn 100 ms đầu và 300 ms cuối cần phân tích.",
+      "cost": "Giảm thanh toán từ 700 xuống 500 ms chưa rút ngắn đường găng khi kho vẫn mất 800 ms. Kiểm tra thời điểm bắt đầu và phụ thuộc thực tế.",
+      "question": "Nếu chỉ rút thanh toán còn 500 ms, tiết kiệm bao nhiêu?",
+      "correct": "0 ms trong mô hình này",
+      "incorrect": "200 ms",
+      "reason": "Nhánh kho vẫn kết thúc sau cùng."
+    },
+    "en": {
+      "flow": "Checkout → Stock ∥ Payment → Confirm",
+      "baseline": "Adding spans gives 1,500 ms for a 1,200 ms trace. Overlapping calls explain this apparent discrepancy.",
+      "change": "Start both calls at 100 ms. Stock finishes at 900 ms and payment at 800 ms. A caller waiting for both resumes at 900 ms. Check the first 100 and last 300 ms.",
+      "cost": "Cutting payment from 700 to 500 ms leaves the critical path unchanged if stock takes 800 ms. Check real start times and dependencies.",
+      "question": "How much time does that payment change save?",
+      "correct": "Zero in this model",
+      "incorrect": "200 ms",
+      "reason": "Stock still finishes last."
+    }
+  }
+}

@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=daf977639b05">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -107,7 +107,7 @@
     <p><a href="https://github.com/google/eng-practices/tree/master/review">review/ directory + Terminology</a></p>
     <p>Documents how pragmatic teams review changes for correctness, maintainability, and design health — keeping reviews constructive rather than turning PRs into style bike-sheds.</p><p>A PR renames a variable and retries order creation. One reviewer dislikes the name, another fears duplicate orders. What blocks the merge?</p><details><summary>See a suggested approach</summary><p>Mark the duplicate-order risk as blocking. Ask for a test where the server saves an order but loses the response. Replay the request and assert there is one order.</p></details><details><summary>Common pitfall</summary><p>“Retries are dangerous” leaves the author guessing. Describe the lost response and the expected outcome.</p></details><details><summary>When does this break down?</summary><p>A naming preference can be optional. If a name confuses seconds with milliseconds, show the concrete failure it causes.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/testing-and-reviews/">Testing and reviews</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/javascript-testing-best-practices/">javascript-testing-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/howtheytest/">howtheytest</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/guide/">guide</a></nav>
-    <p></p>
+    <p><a href="https://www.patreon.com/posts/165083578?collection=2291707">Dev Insider</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -119,8 +119,8 @@
           <span class="meta" id="p4">Updated 2026-12-28</span>
         </div>
         <div class="intro-body">
-          <h1 id="hero-title">101 High-Signal Repos for Production Engineers</h1>
-          <p id="hero-desc">Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.</p>
+          <h1 id="hero-title">101 repositories for production engineers</h1>
+          <p id="hero-desc">Find original sources and tackle 101 production scenarios across 18 learning paths.</p>
           <ul class="intro-bullets">
             <li id="p1">Curated, not dumped</li>
             <li id="p2">Exact &ldquo;Start Here&rdquo; path</li>
@@ -130,12 +130,13 @@
       </section>
 
       <div id="shelf"></div>
+      <div class="query-tips" id="query-tips"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
             <div class="toolbar-search-wrap" title="Press / to search">
               <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
-              <input id="search" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
+              <input id="search" maxlength="120" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
               <span class="kbd-slash">/</span>
             </div>
             <button type="button" id="filters-toggle" class="btn" aria-expanded="false" aria-controls="level-filter sort-by view-list view-cards">Filters</button>
@@ -240,6 +241,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js"></script>
-  <script src="/awesome-engineering/assets/guide.js"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=daf977639b05"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=daf977639b05"></script>
 </body></html>

@@ -4,19 +4,37 @@
     "discussion": {
       "vi": "Tách thời hạn lưu URL khỏi thời hạn xác nhận link còn hoạt động. Khi khóa, ghi trạng thái vào nguồn dữ liệu chính rồi gửi sự kiện xóa cache. Thử làm mất sự kiện này. Nếu không thể xác nhận trạng thái còn mới trong giới hạn 10 giây, hệ thống phải tạm ngừng chuyển hướng thay vì tiếp tục dùng bản cũ.",
       "en": "Cache the destination and the permission to redirect separately. Persist the revocation, then publish an invalidation. Test what happens if the event is lost. If the service cannot confirm a sufficiently recent active status within the ten-second budget, stop redirecting until it can."
+    },
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155840766?collection=2114789",
+      "vi": "Khi nào cần cache?",
+      "en": "When to cache",
+      "part": 9
     }
   },
   "ui-ux-pro-max-skill": {
     "series": "HOME"
   },
   "system-design-101": {
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165083578?collection=2291707",
+      "vi": "Gửi lại không tạo đơn trùng",
+      "en": "Idempotent requests",
+      "part": 7
+    }
   },
   "tech-interview-handbook": {
     "series": "HOME"
   },
   "build-your-own-x": {
-    "series": "HOME"
+    "series": "DBI",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155839122?collection=2115129",
+      "vi": "Phục hồi với WAL",
+      "en": "Recovery with WAL",
+      "part": 8
+    }
   },
   "prompt-engineering-guide": {
     "series": "HOME"
@@ -26,13 +44,25 @@
   },
   "nodebestpractices": {
     "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/157341307?collection=2114789",
+      "vi": "Triển khai không gián đoạn",
+      "en": "Zero-downtime deployments",
+      "part": 20
+    }
   },
   "computer-science": {
     "series": "HOME"
   },
   "devops-exercises": {
-    "series": "HOME"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155836519?collection=2114789",
+      "vi": "CPU thấp nhưng server chậm",
+      "en": "Low CPU, slow server",
+      "part": 2
+    }
   },
   "spec-kit": {
     "series": "HOME"
@@ -43,24 +73,48 @@
     "discussion": {
       "vi": "Lấy một lỗi gần đây làm điểm xuất phát. Ví dụ, nếu API hay timeout, hãy vẽ đường đi của một request, đo thời gian từng chặng rồi giải thích điểm nghẽn cho đồng đội. Đó là cách kiểm tra bạn đã hiểu chủ đề.",
       "en": "Start from a recent failure. For a slow API, draw the request path, measure each hop and explain the bottleneck to a teammate. Use that explanation to test your understanding."
+    },
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155840301?collection=2114789",
+      "vi": "Quản lý connection pool",
+      "en": "Connection pools",
+      "part": 8
     }
   },
   "system-design": {
     "reading_url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155821288?collection=2114789",
+      "vi": "Đường đi của request",
+      "en": "Request lifecycle",
+      "part": 1
+    }
   },
   "awesome-scalability": {
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155841396?collection=2114789",
+      "vi": "Hàng đợi và tải đột biến",
+      "en": "Queueing requests",
+      "part": 13
+    }
   },
   "post-mortems": {
     "series": "BE"
   },
   "eng-practices": {
     "reading_url": "https://github.com/google/eng-practices/tree/master/review",
-    "series": "HOME",
+    "series": "API",
     "discussion": {
       "vi": "Thử gắn nhãn “cần sửa” cho lỗi ảnh hưởng đến hành vi và “gợi ý” cho lựa chọn cách viết. Với mỗi yêu cầu sửa, nêu một đầu vào khiến code hiện tại trả kết quả sai. Tác giả PR sẽ biết điều gì đang chặn merge.",
       "en": "Separate blocking defects from optional style suggestions. For a behavioral defect, give an input that produces the wrong result. The author can then tell what actually blocks the merge."
+    },
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165083578?collection=2291707",
+      "vi": "Gửi lại không tạo đơn trùng",
+      "en": "Idempotent requests",
+      "part": 7
     }
   },
   "api-security": {
@@ -77,13 +131,31 @@
     "discussion": {
       "vi": "Thử gửi cùng một trường dữ liệu sai cho cả ba endpoint. So sánh HTTP status, mã lỗi ổn định và đường dẫn đến trường sai. Viết một kiểm thử hợp đồng để frontend có thể xử lý cả ba mà không phải phân tích câu thông báo.",
       "en": "Send the same invalid field to all three endpoints. Compare the HTTP status, stable error code and field path. Add a contract test so clients never have to parse a human-readable message."
+    },
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165075659?collection=2291707",
+      "vi": "Thiết kế hợp đồng API",
+      "en": "API contracts",
+      "part": 2
     }
   },
   "kubernetes-the-hard-way": {
-    "series": "HOME"
+    "series": "DS",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166396873?collection=2318606",
+      "vi": "Đồng thuận và bầu leader",
+      "en": "Consensus and election",
+      "part": 16
+    }
   },
   "microservices-demo": {
-    "series": "ES"
+    "series": "ES",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166396243?collection=2318606",
+      "vi": "Xử lý sự kiện trùng",
+      "en": "Duplicate events",
+      "part": 11
+    }
   },
   "bustub": {
     "reading_url": "https://github.com/cmu-db/bustub#cloning-this-repository",
@@ -91,10 +163,22 @@
     "discussion": {
       "vi": "Thử mô phỏng buffer pool chỉ có hai frame. Đọc A và B, giữ A đang được sử dụng rồi yêu cầu C. Frame nào được thay? Nếu B đã bị sửa, hãy chỉ ra thời điểm cần lưu nội dung của nó trước khi tái sử dụng frame.",
       "en": "Model a buffer pool with just two frames. Fetch A and B, keep A pinned and request C. Which frame can be reused? If B is dirty, trace how its contents are preserved before reuse."
+    },
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155837694?collection=2115129",
+      "vi": "Cách database lưu dữ liệu",
+      "en": "Database storage",
+      "part": 1
     }
   },
   "talent-plan": {
-    "series": "DBI"
+    "series": "DBI",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/167988808?collection=2351128",
+      "vi": "Đọc sau khi ghi",
+      "en": "Read after write",
+      "part": 5
+    }
   },
   "the-art-of-command-line": {
     "series": "HOME"
@@ -138,7 +222,13 @@
   },
   "public-apis": {
     "reading_url": "https://github.com/public-apis/public-apis/blob/master/README.md",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166395339?collection=2318606",
+      "vi": "Retry an toàn",
+      "en": "Safer retries",
+      "part": 5
+    }
   },
   "free-programming-books": {
     "series": "HOME"
@@ -162,7 +252,13 @@
   },
   "awesome-distributed-systems": {
     "reading_url": "https://github.com/theanalyst/awesome-distributed-systems#bootcamp",
-    "series": "DA"
+    "series": "DA",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166396873?collection=2318606",
+      "vi": "Đồng thuận và bầu leader",
+      "en": "Consensus and election",
+      "part": 16
+    }
   },
   "awesome-sre": {
     "reading_url": "https://github.com/dastergon/awesome-sre#reliability",
@@ -174,11 +270,23 @@
   },
   "realworld": {
     "reading_url": "https://github.com/realworld-apps/realworld/tree/main/specs",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165082701?collection=2291707",
+      "vi": "Phân trang API",
+      "en": "API pagination",
+      "part": 4
+    }
   },
   "awesome-microservices": {
     "reading_url": "https://github.com/mfornos/awesome-microservices#infrastructure",
-    "series": "ES"
+    "series": "ES",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166395218?collection=2318606",
+      "vi": "Chọn timeout",
+      "en": "Choosing timeouts",
+      "part": 4
+    }
   },
   "guide": {
     "reading_url": "https://github.com/uber-go/guide/blob/master/style.md",
@@ -190,11 +298,23 @@
   },
   "fastapi-best-practices": {
     "reading_url": "https://github.com/zhanymkanov/fastapi-best-practices#project-structure",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155839591?collection=2114789",
+      "vi": "I/O chặn và bất đồng bộ",
+      "en": "Blocking vs non-blocking I/O",
+      "part": 4
+    }
   },
   "bulletproof-react": {
     "reading_url": "https://github.com/alan2207/bulletproof-react#introduction",
-    "series": "HOME"
+    "series": "API",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165075659?collection=2291707",
+      "vi": "Thiết kế hợp đồng API",
+      "en": "API contracts",
+      "part": 2
+    }
   },
   "clean-code-typescript": {
     "reading_url": "https://github.com/labs42io/clean-code-typescript#variables",
@@ -206,7 +326,13 @@
   },
   "awesome-postgres": {
     "reading_url": "https://github.com/dhamaniasad/awesome-postgres#high-availability",
-    "series": "DBO"
+    "series": "DBO",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155839122?collection=2115129",
+      "vi": "Phục hồi với WAL",
+      "en": "Recovery with WAL",
+      "part": 8
+    }
   },
   "awesome-db-tools": {
     "reading_url": "https://github.com/mgramin/awesome-db-tools#cli",
@@ -214,7 +340,13 @@
   },
   "awesome-mysql": {
     "reading_url": "https://github.com/shlomi-noach/awesome-mysql#analysis",
-    "series": "DBO"
+    "series": "DBO",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155838608?collection=2115129",
+      "vi": "Đọc execution plan",
+      "en": "Query execution plans",
+      "part": 5
+    }
   },
   "craftinginterpreters": {
     "reading_url": "https://github.com/munificent/craftinginterpreters/tree/main/c",
@@ -230,7 +362,13 @@
   },
   "awesome-kubernetes": {
     "reading_url": "https://github.com/ramitsurana/awesome-kubernetes#roadmap",
-    "series": "HOME"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/157179859?collection=2114789",
+      "vi": "Liveness và readiness",
+      "en": "Liveness vs readiness",
+      "part": 17
+    }
   },
   "awesome-sysadmin": {
     "reading_url": "https://github.com/awesome-foss/awesome-sysadmin#automation",
@@ -246,7 +384,13 @@
   },
   "what-happens-when": {
     "reading_url": "https://github.com/alex/what-happens-when#parse-url",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155821288?collection=2114789",
+      "vi": "Đường đi của request",
+      "en": "Request lifecycle",
+      "part": 1
+    }
   },
   "awesome-security": {
     "reading_url": "https://github.com/sbilly/awesome-security#monitoring--logging",
@@ -254,7 +398,13 @@
   },
   "javascript-testing-best-practices": {
     "reading_url": "https://github.com/goldbergyoni/javascript-testing-best-practices#section-0-the-golden-rule",
-    "series": "HOME"
+    "series": "API",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165075659?collection=2291707",
+      "vi": "Thiết kế hợp đồng API",
+      "en": "API contracts",
+      "part": 2
+    }
   },
   "design-patterns-for-humans": {
     "reading_url": "https://github.com/nilbuild/design-patterns-for-humans#introduction",
@@ -290,15 +440,33 @@
   },
   "awesome-system-design": {
     "reading_url": "https://github.com/madd86/awesome-system-design#articles",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155841396?collection=2114789",
+      "vi": "Hàng đợi và tải đột biến",
+      "en": "Queueing requests",
+      "part": 13
+    }
   },
   "awesome-software-architecture": {
     "reading_url": "https://github.com/mehdihadeli/awesome-software-architecture#explore-awesome-architecture",
-    "series": "HOME"
+    "series": "DS",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166387557?collection=2318606",
+      "vi": "Chi phí hệ phân tán",
+      "en": "Distributed system costs",
+      "part": 1
+    }
   },
   "12factor": {
     "reading_url": "https://github.com/heroku/12factor/tree/main/content",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/157342002?collection=2114789",
+      "vi": "Cấu hình dịch vụ",
+      "en": "Service configuration",
+      "part": 21
+    }
   },
   "styleguide": {
     "reading_url": "https://github.com/google/styleguide/blob/gh-pages/README.md",
@@ -326,7 +494,13 @@
   },
   "awesome-go": {
     "reading_url": "https://github.com/avelino/awesome-go/blob/main/README.md",
-    "series": "HOME"
+    "series": "DS",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166395218?collection=2318606",
+      "vi": "Chọn timeout",
+      "en": "Choosing timeouts",
+      "part": 4
+    }
   },
   "awesome-python": {
     "reading_url": "https://github.com/vinta/awesome-python#categories",
@@ -338,11 +512,23 @@
   },
   "awesome-redis": {
     "reading_url": "https://github.com/JamzyWang/awesome-redis#performance-monitoring",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155840977?collection=2114789",
+      "vi": "Cache stampede",
+      "en": "Cache stampede",
+      "part": 10
+    }
   },
   "awesome-database-learning": {
     "reading_url": "https://github.com/pingcap/awesome-database-learning#recommended-courses-books-and-talks",
-    "series": "DBI"
+    "series": "DBI",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155838491?collection=2115129",
+      "vi": "Vì sao truy vấn bỏ qua index?",
+      "en": "Why skip an index?",
+      "part": 4
+    }
   },
   "awesome-aws": {
     "reading_url": "https://github.com/donnemartin/awesome-aws#index",
@@ -354,7 +540,13 @@
   },
   "awesome-compose": {
     "reading_url": "https://github.com/docker/awesome-compose#samples-of-docker-compose-applications-with-multiple-integrated-services",
-    "series": "HOME"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/157179859?collection=2114789",
+      "vi": "Liveness và readiness",
+      "en": "Liveness vs readiness",
+      "part": 17
+    }
   },
   "tldr": {
     "reading_url": "https://github.com/tldr-pages/tldr#how-do-i-use-it",
@@ -366,7 +558,13 @@
   },
   "opentelemetry-demo": {
     "reading_url": "https://github.com/open-telemetry/opentelemetry-demo#quick-start",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/166395074?collection=2318606",
+      "vi": "Độ trễ trong hệ phân tán",
+      "en": "Distributed latency",
+      "part": 3
+    }
   },
   "api-security-checklist": {
     "reading_url": "https://github.com/shieldfy/API-Security-Checklist#authentication",
@@ -382,7 +580,13 @@
   },
   "system-design-interview": {
     "reading_url": "https://github.com/checkcheckzz/system-design-interview#-system-design-interview-tips",
-    "series": "BE"
+    "series": "BE",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155840766?collection=2114789",
+      "vi": "Khi nào cần cache?",
+      "en": "When to cache",
+      "part": 9
+    }
   },
   "claude-cookbooks": {
     "reading_url": "https://github.com/anthropics/claude-cookbooks/tree/main/evals/agentic_search",

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import html
+from hashlib import sha256
 import json
 import os
 import re
@@ -38,6 +39,8 @@ GH_ORG_URL = "https://github.com/techcraft-official"
 DI_CTA_URL = "https://dub.sh/cta-insider"
 
 DI_URLS = {
+    "API":  ("API Design Patterns", "https://www.patreon.com/collection/2291707"),
+    "DS":   ("Distributed Systems", "https://www.patreon.com/collection/2318606"),
     "HOME": ("TechCraft Dev Insider (Free P01–P05 previews)", DI_CTA_URL),
     "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2114789"),
     "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2115129"),
@@ -309,6 +312,7 @@ def apply_routes(payload):
     routes = json.loads((DATA_PATH.parent / "guide_routes.json").read_text(encoding="utf8"))
     curriculum = json.loads((DATA_PATH.parent / "lessons.json").read_text(encoding="utf8"))
     payload["paths"] = curriculum["paths"]
+    worked = json.loads((DATA_PATH.parent / "cases.json").read_text(encoding="utf8"))
     for repo in payload["repos"]:
         route = routes.get(repo["slug"], {})
         if route.get("reading_url"):
@@ -324,8 +328,13 @@ def apply_routes(payload):
         for part in ("hint", "mistake", "limit", "exercise"):
             if part in lesson:
                 repo["discussion" if part == "hint" else part] = lesson[part]
+        if repo["slug"] in worked:
+            repo["worked"] = worked[repo["slug"]]
         key = route.get("series", "HOME")
         label, url = DI_URLS[key]
+        if "follow_up" in route:
+            repo["follow_up"] = route["follow_up"]
+            url = route["follow_up"]["url"]
         course = {"DBO": "DBI", "DBI": "DBI", "PDD": "PDD", "BE": "BE"}.get(key)
         ud_label, ud_url = UD_URLS[course] if course else (
             "Udemy video courses (VI)", "https://techcraft-official.github.io/#udemy")
@@ -572,26 +581,38 @@ def build_readme(payload: dict) -> str:
     ])
     return "\n".join(lines)
 
-def build_html(payload: dict) -> str:
+def build_html(payload: dict, locale: str = "") -> str:
     safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     total = payload["total_repos"]
     cat_count = len(payload["categories"])
     hub_url = "https://techcraft-official.github.io/"
+    language = locale or "en"
+    page_url = SITE_URL + (locale + "/" if locale else "")
+    page_title = "101 bài tập thực tế từ GitHub · TechCraft" if language == "vi" else "101 GitHub engineering exercises · TechCraft"
+    description = "Tìm tài liệu gốc, thử giải 101 tình huống thực tế và khám phá 18 lộ trình kỹ thuật." if language == "vi" else "Find original sources and tackle 101 production scenarios across 18 learning paths."
+    card = SITE_URL + "assets/social/directory-" + language + ".jpg"
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{language}">
 <head>
   <meta charset="UTF-8" />
   {GTM_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>techcraft-official/awesome-engineering: {total} Curated GitHub Repos for Production Engineers</title>
-  <meta name="description" content="A production-first curated directory of {total} high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps & AI Engineers — with where-to-start guides and real-world scenarios by TechCraft." />
-  <link rel="canonical" href="{SITE_URL}" />
-  <meta property="og:title" content="techcraft-official/awesome-engineering — {total} Curated Repos" />
-  <meta property="og:description" content="Stop bookmarking giant repos without knowing where to start. Explore {total} vetted engineering repositories with start-here paths and production thought experiments." />
-  <meta property="og:image" content="{SITE_URL}assets/techcraft-logo.png" />
-  <meta property="og:url" content="{SITE_URL}" />
+  <title>{page_title}</title>
+  <meta name="description" content="{description}" />
+  <link rel="canonical" href="{page_url}" />
+  <link rel="alternate" hreflang="vi" href="{SITE_URL}vi/" />
+  <link rel="alternate" hreflang="en" href="{SITE_URL}en/" />
+  <link rel="alternate" hreflang="x-default" href="{SITE_URL}" />
+  <meta property="og:title" content="{page_title}" />
+  <meta property="og:description" content="{description}" />
+  <meta property="og:image" content="{card}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="{"vi_VN" if language == "vi" else "en_US"}" />
+  <meta property="og:url" content="{page_url}" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{card}" />
   <link rel="icon" type="image/png" href="/awesome-engineering/assets/techcraft-logo.png" />
   <script>(function(){{try{{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(_){{}}}})();</script>
   <style>
@@ -1255,6 +1276,9 @@ def build_html(payload: dict) -> str:
     .lesson-path a:hover,#save-lesson[aria-pressed=true] {{ background:var(--canvas-subtle); border-color:var(--accent-fg); color:var(--accent-fg); }}
     .lesson-tools .btn,.lesson-path a {{ min-height:40px; display:inline-flex; align-items:center; }}
     .spot-next-btns a:only-child {{ grid-column:1/-1; }}
+    #shelf {{ scroll-margin-top:12px; }}
+    .query-tips {{ display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px; }}
+    .query-tips button {{ font:inherit;font-size:13px;min-height:36px;color:var(--accent-fg);background:var(--canvas-subtle);padding:4px 10px;border-radius:18px;border:1px solid var(--border-default);cursor:pointer; }}
     #shelf {{ margin:0 0 14px; padding:10px; border:1px solid var(--border-default); border-radius:8px; background:var(--canvas-subtle); font-size:14px; }}
     #shelf:empty,#shelf details:not([open]) > :not(summary) {{ display:none; }}
     #shelf #clear-history {{ white-space:normal; max-width:100%; }}
@@ -1423,6 +1447,7 @@ def build_html(payload: dict) -> str:
       .spot-body {{ padding:12px; }}
       .spotlight .md-alert p {{ font-size:14px; }}
     }}
+    {(SCRIPT_DIR / "study.css").read_text(encoding="utf8").strip()}
   </style>
 </head>
 <body>
@@ -1501,8 +1526,8 @@ def build_html(payload: dict) -> str:
           <span class="meta" id="p4">Updated {payload["updated_at"]}</span>
         </div>
         <div class="intro-body">
-          <h1 id="hero-title">{total} High-Signal Repos for Production Engineers</h1>
-          <p id="hero-desc">Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.</p>
+          <h1 id="hero-title">{"101 repo cho kỹ sư phần mềm" if language == "vi" else "101 repositories for production engineers"}</h1>
+          <p id="hero-desc">{description}</p>
           <ul class="intro-bullets">
             <li id="p1">Curated, not dumped</li>
             <li id="p2">Exact &ldquo;Start Here&rdquo; path</li>
@@ -1512,12 +1537,13 @@ def build_html(payload: dict) -> str:
       </section>
 
       <div id="shelf"></div>
+      <div class="query-tips" id="query-tips"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
             <div class="toolbar-search-wrap" title="Press / to search">
               <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
-              <input id="search" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
+              <input id="search" maxlength="120" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
               <span class="kbd-slash">/</span>
             </div>
             <button type="button" id="filters-toggle" class="btn" aria-expanded="false" aria-controls="level-filter sort-by view-list view-cards">Filters</button>
@@ -1628,7 +1654,7 @@ def build_html(payload: dict) -> str:
       const SITE_URL = "{SITE_URL}";
 
       function resolveInitialLang() {{
-        const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        const q = (location.pathname.match(/^[/]awesome-engineering[/](vi|en)[/]?$/)?.[1] || new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
         if (q === "vi" || q === "en") {{
           try {{ localStorage.setItem("tc_lang", q); }} catch (_) {{}}
           return q;
@@ -1788,7 +1814,7 @@ def build_html(payload: dict) -> str:
       {ANALYTICS}
       function product(a) {{
         if (a.matches(".spot-related a")) return "companion";
-        if (a.matches(".spot-actions a:nth-child(2),.reading-path")) return "reading_guide";
+        if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if ((a.origin === location.origin && a.hash === "#udemy") ||
             (a.hostname === "dub.sh" && a.pathname.endsWith("-udemy")) ||
@@ -1982,7 +2008,7 @@ def build_html(payload: dict) -> str:
       const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
       const diText = (funnel) => (funnel && funnel.di_key && DI_LABELS_BY_KEY[funnel.di_key] && DI_LABELS_BY_KEY[funnel.di_key][lang]) || (funnel && funnel.di_label) || "";
 
-      const hubUrl = () => (lang === "vi" ? `${{HUB_URL}}?lang=vi` : HUB_URL);
+      const hubUrl = () => HUB_URL + lang + "/";
       const hubChannelsUrl = () => `${{hubUrl()}}#channels`;
       const hubUdemyUrl = () => `${{hubUrl()}}#udemy`;
       const siteUrl = (extra = "") => {{
@@ -2002,7 +2028,7 @@ def build_html(payload: dict) -> str:
       function readStateFromUrl() {{
         const p = new URLSearchParams(window.location.search);
         const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
-        const qLang = (route?.[2] || p.get("lang") || (route ? "en" : "")).toLowerCase();
+        const qLang = (route?.[2] || location.pathname.match(/^[/]awesome-engineering[/](vi|en)[/]?$/)?.[1] || p.get("lang") || (route ? "en" : "")).toLowerCase();
         if (qLang === "vi" || qLang === "en") {{
           lang = qLang;
           try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
@@ -2012,6 +2038,8 @@ def build_html(payload: dict) -> str:
             if (saved === "vi" || saved === "en") lang = saved;
           }} catch (_) {{}}
         }}
+        query = (p.get("q") || "").slice(0,120);
+        el("search").value = query;
         const tabRaw = (p.get("tab") || "").toLowerCase();
         if (tabRaw === "about") {{
           window.location.replace(hubUrl());
@@ -2041,9 +2069,10 @@ def build_html(payload: dict) -> str:
           p.set("tab", "pillars");
         }} else {{
           if (activeSlug) p.set("repo", activeSlug);
+          if (query.trim()) p.set("q", query.trim());
           if (activeCat !== "all") p.set("cat", activeCat);
         }}
-        if (lang === "vi") p.set("lang", "vi");
+        if (lang === "vi" && activeSlug) p.set("lang", "vi");
         const qs = p.toString();
         const path = new URL(SITE_URL).pathname;
         if (activeTab === "directory" && activeSlug && bySlug.has(activeSlug)) {{
@@ -2052,7 +2081,7 @@ def build_html(payload: dict) -> str:
           const explicitEn = location.pathname.replace(/[/]$/, "") === prefix + "en";
           return prefix + (lang === "vi" ? "vi/" : explicitEn ? "en/" : "") + cat;
         }}
-        return qs ? path + "?" + qs : path;
+        return path + lang + "/" + (qs ? "?" + qs : "");
       }}
 
       function syncUrl(push = false) {{
@@ -2080,7 +2109,7 @@ def build_html(payload: dict) -> str:
         trackView();
         const t = UI[lang];
         const page = activeSlug && bySlug.has(activeSlug) ? "repo/" + activeSlug + "/" + (lang === "vi" ? "vi/" : "") : "";
-        document.querySelector('link[rel="canonical"]').href = SITE_URL + page;
+        document.querySelector('link[rel="canonical"]').href = SITE_URL + (page || lang + "/");
         if (activeTab === "pillars") {{
           document.title = t.docTitlePillars;
         }} else if (activeSlug && bySlug.has(activeSlug)) {{
@@ -2104,6 +2133,9 @@ def build_html(payload: dict) -> str:
         el("pillars-view").classList.toggle("open", isPil);
         el("directory-section").style.display = isDir ? "" : "none";
         el("shelf").style.display = isDir ? "" : "none";
+        el("query-tips").style.display = isDir ? "" : "none";
+        el("query-tips").innerHTML = ["API timeout",label("Truy vấn chậm","Slow query"),"Redis",label("Hàng đợi","Queue")].map(t=>'<button type="button">'+t+'</button>').join("");
+        el("query-tips").onclick = e=>{{ if(e.target.tagName==="BUTTON") syncSearchInputs(e.target.textContent); }};
         if (isDir && !activeSlug) renderShelf();
 
         if (isPil) {{
@@ -2133,13 +2165,14 @@ def build_html(payload: dict) -> str:
       }}
 
       function syncSearchInputs(val) {{
-        query = val;
+        query = val.slice(0,120);
         visibleLimit = 20;
-        if (el("search").value !== val) el("search").value = val;
+        if (el("search").value !== query) el("search").value = query;
         if (activeTab !== "directory" && val.trim()) {{
           switchTab("directory", true, {{ noScroll: true }});
         }}
         renderList();
+        if (!activeSlug) syncUrl(false);
       }}
 
       function renderInvalidBanner() {{
@@ -2169,6 +2202,7 @@ def build_html(payload: dict) -> str:
       }}
       memory.saved = getList("saved");
       memory.recent = getList("recent");
+      {(SCRIPT_DIR / "study.js").read_text(encoding="utf8").strip()}
       function lessonMarkup(r) {{
         const blocks = [
           ["discussion", "Xem gợi ý của TechCraft", "See a suggested approach"],
@@ -2202,10 +2236,11 @@ def build_html(payload: dict) -> str:
           (key==="recent" && memory.recent.length ? '<button class="btn" id="clear-history">'+label("Xóa lịch sử trên máy","Clear history on this device")+'</button>' : "")+'</div></details>';
         shelf.innerHTML = '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
           '<a class="btn" href="'+topicUrl()+'">'+label("Cả 18 lộ trình →","All 18 paths →")+'</a>'+
-          payload.paths.map(path => '<details><summary>'+esc(path[lang])+'</summary><ol>'+
+          payload.paths.map(path => '<details><summary>'+esc(path[lang])+' · '+tally(path)+'/'+path.slugs.length+'</summary><ol>'+
             path.slugs.map(s => '<li>'+guideLink(s,"path")+'</li>').join("")+'</ol></details>').join("")+'</div></details>'+
           section("saved",label("Đã lưu","Saved"))+section("recent",label("Gần đây","Recent"))+
-          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>';
+          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>'+studyShelf();
+        bindShelf();
         if (selected && el(selected)) el(selected).open=true;
         shelf.querySelectorAll(":scope > details").forEach(item => item.ontoggle=()=>{{
           if(item.open) shelf.querySelectorAll(":scope > details").forEach(other=>{{if(item!==other) other.open=false;}});
@@ -2220,7 +2255,10 @@ def build_html(payload: dict) -> str:
           putList("recent",[]);renderShelf();el("shelf-recent").querySelector("summary").focus();
         }};
       }}
+      {(SCRIPT_DIR / "labs.js").read_text(encoding="utf8").strip()}
       function bindLesson(r, box) {{
+        mountLab(r,box);
+        bindStudy(r,box);
         if (memory.recent[0]!==r.slug) putList("recent",[r.slug,...memory.recent.filter(s=>s!==r.slug)].slice(0,10));
         renderShelf();
         const save = el("save-lesson");
@@ -2268,9 +2306,9 @@ def build_html(payload: dict) -> str:
         const scenario = lang === "vi" ? r.scenario_vi : r.scenario_en;
         const shareUrl = payload.site_url + "repo/" + encodeURIComponent(r.slug) + "/" + (lang === "vi" ? "vi/" : "");
         const general = r.funnel.di_key === "HOME";
-        const diLbl = general ? (lang === "vi" ? "Xem quyền lợi thành viên" : "View membership")
+        const diLbl = r.follow_up ? "P"+String(r.follow_up.part).padStart(2,"0")+" · "+r.follow_up[lang] : general ? (lang === "vi" ? "Xem quyền lợi thành viên" : "View membership")
           : diText(r.funnel).replace(/^Dev Insider: /, "").replace(/ ?[(].*$/, "");
-        const free = ["BE","DBI","DBO"].includes(r.funnel.di_key);
+        const free = !r.follow_up && ["BE","DBI","DBO"].includes(r.funnel.di_key);
         const udHome = r.funnel.ud_url.endsWith("#udemy");
         const udLink = udHome ? hubUdemyUrl() : r.funnel.ud_url;
         const udLbl = udHome ? (lang === "vi" ? "Xem 3 khóa video" : "Browse all 3 courses")
@@ -2310,7 +2348,7 @@ def build_html(payload: dict) -> str:
                 </div>
                 <div class="md-alert md-alert-tip">
                   <div class="md-alert-title">${{ICO_TIP}}${{esc(t.spotStartH)}}</div>
-                  <p class="mono-path"><a class="reading-path" target="_blank" rel="noopener noreferrer" href="${{esc(r.reading_url || r.url)}}">${{esc(readFirst)}}&nbsp;↗</a></p>
+                  <p class="mono-path">${{esc(readFirst)}}</p>
                 </div>
               </div>
               ${{ogHtml}}
@@ -2329,6 +2367,7 @@ def build_html(payload: dict) -> str:
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${{esc(t.spotCopy)}}" value="${{esc(shareUrl)}}">
             </div>
             ${{pathMarkup(r)}}
+            <p class="lab-note">${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked || payload.updated_at)}} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
             ${{general ? "" : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
               <div class="spot-next-btns">
@@ -2364,6 +2403,7 @@ def build_html(payload: dict) -> str:
             showToast(t.copied);
           }} catch {{
             const input = el("manual-link");
+            input.value = shareUrl;
             input.hidden = false;
             input.focus();
             input.select();
@@ -2431,21 +2471,40 @@ def build_html(payload: dict) -> str:
         renderList();
         updateDocTitle();
         syncUrl(true);
-        el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }});
+        el("shelf").scrollIntoView({{ behavior: "smooth", block: "start" }});
       }}
 
+      const glossary = [
+        ["database","co so du lieu","db"], ["postgresql","postgres"], ["k8s","kubernetes"],
+        ["cache","bo nho dem"], ["hang doi","queue"], ["truy van","query"], ["cham","slow"],
+        ["timeout","het thoi gian cho"], ["chi muc","index"],
+        ["replica","ban sao"], ["retry","thu lai"], ["ket noi","connection"]
+      ];
+      const searchable = text => norm(text).replace(/[^a-z0-9+#]+/g," ").trim();
+      const equivalents = [["hang doi","queue"],["truy van cham","slow query"],["co so du lieu","database"]];
+      const searchIndex = new Map(repos.map(r => {{
+        const path = payload.paths.find(p=>p.slugs.includes(r.slug));
+        const fields = ["title","summary","read_first","scenario","category_name"].flatMap(k=>[r[k+"_vi"],r[k+"_en"]]);
+        const notes = ["discussion","mistake","limit","exercise"].flatMap(k=>Object.values(r[k] || {{}}));
+        const title = searchable([r.repository, r.slug,r.title_vi,r.title_en].join(" "));
+        const body = searchable([title,...fields,...notes,r.level,path.vi,path.en].join(" "));
+        return [r.slug,{{title,body,expanded:body+" "+glossary.filter(g=>g.some(x=>(" "+body+" ").includes(" "+x+" "))).flat().join(" ")}}];
+      }}));
       function getFiltered() {{
-        const qn = norm(query.trim());
+        const qn = searchable(query), terms = qn.split(" ").filter(Boolean);
+        const scores = new Map();
         let list = repos.filter(r => {{
           if (activeCat !== "all" && r.category_id !== activeCat) return false;
           if (activeLevel !== "all" && r.level !== activeLevel) return false;
           if (!qn) return true;
-          const hay = norm([
-            r.repository, r.slug, r.title_en, r.summary_en, r.read_first_en,
-            r.title_vi, r.summary_vi, r.category_name_en, r.category_name_vi, r.level
-          ].join(" "));
-          return hay.includes(qn);
+          const {{title,body,expanded}} = searchIndex.get(r.slug);
+          const aliases = equivalents.find(pair=>pair.includes(qn));
+          if (aliases && !aliases.some(t=>(" "+body+" ").includes(" "+t+" "))) return false;
+          if (!terms.every(t=>t.length<=3 ? (" "+expanded+" ").includes(" "+t+" ") : expanded.includes(t))) return false;
+          scores.set(r,(title.includes(qn)?200:0)+(body.includes(qn)?100:0)+terms.reduce((n,t)=>n+(title.includes(t)?3:body.includes(t)?1:0),0));
+          return true;
         }});
+        if (qn && sortBy === "curated") list.sort((a,b)=>scores.get(b)-scores.get(a));
         if (sortBy === "stars") list = [...list].sort((a, b) => (b.stars_num || 0) - (a.stars_num || 0));
         else if (sortBy === "alpha") list = [...list].sort((a, b) => a.repository.localeCompare(b.repository));
         return list;
@@ -2553,6 +2612,7 @@ def build_html(payload: dict) -> str:
                   <span class="label-pill">${{esc(r.level.split("/")[0].replace("->", "→").trim())}}</span>
                 </div>
                 <p class="repo-desc">${{esc(title)}}</p>
+                  ${{query.trim() ? '<p class="repo-desc">'+esc(r["scenario_"+lang])+'</p>' : ""}}
                 <div class="pin-card-foot">
                   <div class="repo-meta-line">
                     <span class="repo-meta-item"><span class="pdot-lg" style="background:${{col}}"></span>${{esc(catName)}}</span>
@@ -2577,6 +2637,7 @@ def build_html(payload: dict) -> str:
                     <span class="label-pill">${{esc(r.level.replace("->", "→"))}}</span>
                   </div>
                   <p class="repo-desc">${{esc(title)}}</p>
+                  ${{query.trim() ? '<p class="repo-desc">'+esc(r["scenario_"+lang])+'</p>' : ""}}
                   <div class="repo-start-inline"><strong>${{esc(t.startHere)}}:</strong> ${{esc(readFirst)}}</div>
                   <div class="repo-meta-line">
                     <span class="repo-meta-item"><span class="pdot-lg" style="background:${{col}}"></span>${{esc(catName)}}</span>
@@ -2636,6 +2697,7 @@ def build_html(payload: dict) -> str:
         el("p4").textContent = t.p4;
         el("filters-toggle").textContent = lang === "vi" ? "Bộ lọc" : "Filters";
         el("search").placeholder = t.searchPh;
+        el("search").setAttribute("aria-label", label("Tìm trong bài học", "Search lessons"));
         el("level-filter").options[0].textContent = t.allLevels;
         el("sort-by").options[0].textContent = t.sortCurated;
         el("sort-by").options[1].textContent = t.sortStars;
@@ -2723,7 +2785,7 @@ def build_html(payload: dict) -> str:
       el("sb-topics").querySelectorAll(".topic-pill").forEach(btn => {{
         btn.addEventListener("click", () => {{
           syncSearchInputs(btn.dataset.q || "");
-          el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }});
+          el("shelf").scrollIntoView({{ behavior: "smooth", block: "start" }});
         }});
       }});
 
@@ -2741,8 +2803,8 @@ def build_html(payload: dict) -> str:
       }});
 
       function jumpToDirectoryIfNeeded() {{
-        if (!activeSlug && activeTab === "directory" && (activeCat !== "all" || window.location.hash === "#directory-section")) {{
-          el("directory-section").scrollIntoView({{ behavior: "auto", block: "start" }});
+        if (!activeSlug && activeTab === "directory" && (query.trim() || activeCat !== "all" || window.location.hash === "#directory-section")) {{
+          el("shelf").scrollIntoView({{ behavior: "instant", block: "start" }});
         }}
       }}
 
@@ -2858,13 +2920,14 @@ def build_guides(payload, page):
     save(assets / "guide.css", styles)
     save(assets / "guide.js", app.replace('JSON.parse(document.getElementById("repos-data").textContent)', "window.techcraftDirectory"))
     save(assets / "directory.js", "window.techcraftDirectory = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    revision = sha256((assets / "guide.js").read_bytes() + (assets / "guide.css").read_bytes()).hexdigest()[:12]
     body = page.split("<body>", 1)[1].split('<script id="repos-data"', 1)[0]
     body = body.replace('./assets/', '/awesome-engineering/assets/')
     body = body.replace('id="intro-box"', 'id="intro-box" style="display:none"')
     shell = page.split('<script>',1)[1].split('</script>',1)[0]
     esc = html.escape
     from topics import topic_id, build_topics
-    sitemap = [SITE_URL] + build_topics(payload, DOCS_DIR, SITE_URL, GTM_HEAD, GTM_FRAME, ANALYTICS, save)
+    sitemap = [SITE_URL, SITE_URL+"vi/", SITE_URL+"en/"] + build_topics(payload, DOCS_DIR, SITE_URL, GTM_HEAD, GTM_FRAME, ANALYTICS, save)
     for r in payload["repos"]:
         slug = r["slug"]
         if not re.fullmatch("[a-z0-9-]+", slug):
@@ -2939,10 +3002,10 @@ def build_guides(payload, page):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>{shell}</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v={revision}">
 </head><body>{content}
-  <script src="/awesome-engineering/assets/directory.js"></script>
-  <script src="/awesome-engineering/assets/guide.js"></script>
+  <script src="/awesome-engineering/assets/directory.js?v={revision}"></script>
+  <script src="/awesome-engineering/assets/guide.js?v={revision}"></script>
 </body></html>
 """)
             # Explicit /en/ also serves the English document. Keep one canonical URL.
@@ -3000,6 +3063,10 @@ def main():
     HTML_PATH.write_text(build_html(payload), encoding="utf-8", newline="\n")
     NOTFOUND_PATH = DOCS_DIR / "404.html"
     NOTFOUND_PATH.write_text(build_404_html(payload), encoding="utf-8", newline="\n")
+    for locale in ("vi", "en"):
+        dest = DOCS_DIR / locale
+        dest.mkdir(exist_ok=True)
+        (dest / "index.html").write_text(build_html(payload, locale), encoding="utf8", newline="\n")
     build_guides(payload, HTML_PATH.read_text(encoding="utf8"))
     NOJEKYLL_PATH.write_text("", encoding="utf-8")
 

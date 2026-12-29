@@ -47,7 +47,7 @@ def build_topics(data, docs, site, head, frame, analytics, save):
             folder = docs / "topics" / key / suffix
             folder.mkdir(parents=True, exist_ok=True)
             desc = e(repos[path["slugs"][0]]["scenario_" + lang]) if path else lead
-            image = site + ("assets/social/" + path["slugs"][0] + "-" + lang + ".jpg" if path else "assets/techcraft-logo.png")
+            image = site + "assets/social/" + ("path-" + topic_id(path) if path else "topics") + "-" + lang + ".jpg"
             save(folder / "index.html", f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8">
@@ -61,6 +61,8 @@ def build_topics(data, docs, site, head, frame, analytics, save):
 <meta property="og:title" content="{title} · TechCraft">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{image}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <style>

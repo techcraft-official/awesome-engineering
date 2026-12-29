@@ -37,6 +37,8 @@ slugs = [s for p in paths for s in p["slugs"]]
 assert len(paths) == 18 and len(slugs) == len(set(slugs)) == 101 and set(slugs) == set(routes)
 assert all(len(p["slugs"]) >= 4 and p["vi"] and p["en"] for p in paths)
 assert sum("mistake" in r for r in live["repos"]) == 101
+assert sum("worked" in r for r in live["repos"]) == 10
+assert len({r["follow_up"]["url"] for r in live["repos"] if "follow_up" in r}) == 24
 urls = set()
 for r in live["repos"]:
     slug = r["slug"]
@@ -45,7 +47,10 @@ for r in live["repos"]:
     assert urlparse(r["reading_url"]).scheme == "https", slug
     assert r["reading_url"] in readme, slug
     assert r["funnel"]["di_key"] == routes[slug]["series"]
-    if r["funnel"]["di_key"] != "HOME":
+    if "follow_up" in r:
+        assert r["funnel"]["di_url"] == routes[slug]["follow_up"]["url"]
+        assert re.fullmatch(r"https://www.patreon.com/posts/\d+\?collection=\d+", r["funnel"]["di_url"])
+    elif r["funnel"]["di_key"] != "HOME":
         assert r["funnel"]["di_url"].startswith("https://www.patreon.com/collection/"), slug
     for lang in ("en", "vi"):
         suffix = "repo/" + slug + "/" + ("vi/" if lang == "vi" else "")
@@ -88,5 +93,18 @@ for path in [None, *paths]:
         for link in re.findall('href="([^"]+)"', page):
             if link.startswith(data["site_url"]):
                 assert (DOCS / link[len(data["site_url"]):].split("?")[0] / "index.html").exists(), link
-assert len(topics) == 38 and urls | topics | {data["site_url"]} == locs
+assert len(topics) == 38 and urls | topics | {data["site_url"] + suffix for suffix in ("", "en/", "vi/")} == locs
 print(f"Verified {len(routes)} repositories, {len(urls)} guides, {len(locs)} sitemap entries")
+
+for lang in ("vi", "en"):
+    variant = (DOCS / lang / "index.html").read_text(encoding="utf8")
+    assert f'<html lang="{lang}">' in variant and f'assets/social/directory-{lang}.jpg' in variant
+    assert 'id="shelf"' in variant and 'id="query-tips"' in variant
+for route in topics:
+    page = (DOCS / route.removeprefix(data["site_url"]) / "index.html").read_text(encoding="utf8")
+    image = re.search(r'property="og:image" content="([^"]+)"', page)[1]
+    assert (DOCS / image.removeprefix(data["site_url"])).is_file()
+for item in live["repos"]:
+    if "worked" in item:
+        for lesson in item["worked"].values():
+            assert len(lesson) == 8 and all(lesson.values()) and lesson["correct"] != lesson["incorrect"]

@@ -34,7 +34,21 @@ const drawings = [
  </style><main><article><header><img src="data:image/png;base64,${brand}">TechCraft<span>Engineering Hub</span></header>
  <section><div id="topic"></div><h1></h1></section><footer></footer></article>
  <aside><b>GITHUB</b><svg viewBox="0 0 256 256"><path fill="none" stroke="#faf7f0" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/></svg><span></span></aside></main>`);
- const batch=process.argv.includes('--sample')?repos.slice(0,2):repos;
+ // --sections generates two Hub assets for the matching Hub release too.
+ const section=(slug,vi,en,viTag,enTag,stat,i)=>({
+   slug,title_vi:vi,title_en:en,category_name_vi:viTag,category_name_en:enTag,
+   repository:slug==='hub'?'techcraft-official.github.io':'techcraft-official / awesome-engineering',
+   stat,category_id:categories[i%categories.length].id
+ });
+ const {paths}=JSON.parse(fs.readFileSync(path.join(root,'data/lessons.json'),'utf8'));
+ const sections=[
+   section('hub','Học Backend và Database qua sự cố thực tế','Learn backend and databases through production incidents','Bài giải · Sơ đồ · Mô phỏng','Cases · Diagrams · Simulations','HUB',0),
+   section('directory','101 repo kỹ thuật đáng đọc. Bắt đầu từ đâu?','101 engineering repositories. Where should you start?','Tài liệu gốc · Bài tập · Gợi ý','Sources · Exercises · Hints','101',1),
+   section('topics','18 lộ trình học từ dự án mã nguồn mở','18 learning paths through open source','Tự học kỹ thuật phần mềm','Software engineering practice','18',2),
+   ...paths.map((p,i)=>section('path-'+p.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),p.vi,p.en,
+     p.slugs.length+' bài tập · Lộ trình kỹ thuật',p.slugs.length+' exercises · Learning path',String(i+1).padStart(2,'0')+' / 18',i))
+ ];
+ const batch=process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
  for(const r of batch)for(const lang of ['vi','en']){
    const slug=r.slug;
    if(!/^[a-z0-9-]+$/.test(slug)) throw Error(slug);
@@ -43,7 +57,7 @@ const drawings = [
     q('h1').textContent=r['title_'+lang];
     q('#topic').textContent=r['category_name_'+lang];
     q('footer').textContent=r.repository;
-    q('aside span').textContent=String(r.order).padStart(3,'0')+' / 101';
+    q('aside span').textContent=r.stat||String(r.order).padStart(3,'0')+' / 101';
     q('path').setAttribute('d',icon);
     for(const [selector,max,size] of [['h1',288,64],['footer',40,26]]){
       const e=q(selector);
@@ -52,7 +66,9 @@ const drawings = [
       if(e.scrollWidth>768||e.offsetHeight>max||e.getBoundingClientRect().bottom>590)throw Error(r.slug+' overflow');
     }
    },{r,lang,icon:drawings[categories.findIndex(c=>c.id===r.category_id)]});
-   await page.screenshot({type:'jpeg',quality:90,path:path.join(dir,slug+'-'+lang+'.jpg')});
+   const out=slug==='hub'?path.join(root,'..','techcraft-official.github.io','assets','social'):dir;
+   fs.mkdirSync(out,{recursive:true});
+   await page.screenshot({type:'jpeg',quality:90,path:path.join(out,slug+'-'+lang+'.jpg')});
  }
  console.log('Generated',batch.length*2,'cards');
  }finally{await browser.close()}

@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=daf977639b05">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -107,7 +107,7 @@
     <p><a href="https://github.com/zhanymkanov/fastapi-best-practices#project-structure">Project Structure → Async Routes → I/O vs CPU Intensive Tasks → Pydantic</a></p>
     <p>Cứ gắn từ khóa async def trước mọi endpoint FastAPI nhưng bên trong lại gọi thư viện đồng bộ blocking — kết quả là một request chậm làm đóng băng cả dàn request khác.</p><p>Trong ứng dụng thử, so sánh thời gian phản hồi của một endpoint nhẹ khi endpoint khác thực hiện I/O chặn và khi dùng thư viện bất đồng bộ.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Gửi đồng thời hai yêu cầu trên cùng worker.</p></details><details><summary>Lỗi dễ mắc</summary><p>Cho rằng async tự loại bỏ I/O chặn.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Tách công việc nặng CPU khỏi event loop.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/api-operations/vi/">API và vận hành</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/12factor/vi/">12factor</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/realworld/vi/">realworld</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/what-happens-when/vi/">what-happens-when</a></nav>
-    <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
+    <p><a href="https://www.patreon.com/posts/155839591?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -119,8 +119,8 @@
           <span class="meta" id="p4">Updated 2026-12-28</span>
         </div>
         <div class="intro-body">
-          <h1 id="hero-title">101 High-Signal Repos for Production Engineers</h1>
-          <p id="hero-desc">Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.</p>
+          <h1 id="hero-title">101 repositories for production engineers</h1>
+          <p id="hero-desc">Find original sources and tackle 101 production scenarios across 18 learning paths.</p>
           <ul class="intro-bullets">
             <li id="p1">Curated, not dumped</li>
             <li id="p2">Exact &ldquo;Start Here&rdquo; path</li>
@@ -130,12 +130,13 @@
       </section>
 
       <div id="shelf"></div>
+      <div class="query-tips" id="query-tips"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
             <div class="toolbar-search-wrap" title="Press / to search">
               <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
-              <input id="search" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
+              <input id="search" maxlength="120" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
               <span class="kbd-slash">/</span>
             </div>
             <button type="button" id="filters-toggle" class="btn" aria-expanded="false" aria-controls="level-filter sort-by view-list view-cards">Filters</button>
@@ -240,6 +241,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js"></script>
-  <script src="/awesome-engineering/assets/guide.js"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=daf977639b05"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=daf977639b05"></script>
 </body></html>

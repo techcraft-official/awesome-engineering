@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=daf977639b05">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -107,7 +107,7 @@
     <p><a href="https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md">Pastebin &amp; URL Shortener Design (solutions/system_design/pastebin/README.md)</a></p>
     <p>Turns abstract scalability buzzwords into step-by-step capacity math, trade-off tables, and concrete architecture walkthroughs. Best read actively by sketching your own baseline before opening the reference answer.</p><p>A link is cached for an hour and revoked at 09:00:00. Every server must stop redirecting by 09:00:10 even if it misses the invalidation. What must each read check?</p><details><summary>See a suggested approach</summary><p>Cache the URL separately from permission to redirect. Reuse a positive check from a consistent source for at most eight seconds from the start of the check. Publish an invalidation on revocation to shorten the delay.</p></details><details><summary>Common pitfall</summary><p>Refreshing permission on every hit could keep a popular link active forever. Test one request per second while dropping the invalidation.</p></details><details><summary>When does this break down?</summary><p>If the check expires while its source is unavailable, stop redirecting. Verify delays and timing errors fit the two-second margin.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/">Service design</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/">awesome-redis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/">awesome-system-design-resources</a></nav>
-    <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
+    <p><a href="https://www.patreon.com/posts/155840766?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -119,8 +119,8 @@
           <span class="meta" id="p4">Updated 2026-12-28</span>
         </div>
         <div class="intro-body">
-          <h1 id="hero-title">101 High-Signal Repos for Production Engineers</h1>
-          <p id="hero-desc">Stop bookmarking giant repositories without knowing where to start. Every entry pairs a concrete <strong>Start Here</strong> path with TechCraft&apos;s production lens and a real-world thought experiment.</p>
+          <h1 id="hero-title">101 repositories for production engineers</h1>
+          <p id="hero-desc">Find original sources and tackle 101 production scenarios across 18 learning paths.</p>
           <ul class="intro-bullets">
             <li id="p1">Curated, not dumped</li>
             <li id="p2">Exact &ldquo;Start Here&rdquo; path</li>
@@ -130,12 +130,13 @@
       </section>
 
       <div id="shelf"></div>
+      <div class="query-tips" id="query-tips"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
             <div class="toolbar-search-wrap" title="Press / to search">
               <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
-              <input id="search" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
+              <input id="search" maxlength="120" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
               <span class="kbd-slash">/</span>
             </div>
             <button type="button" id="filters-toggle" class="btn" aria-expanded="false" aria-controls="level-filter sort-by view-list view-cards">Filters</button>
@@ -240,6 +241,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js"></script>
-  <script src="/awesome-engineering/assets/guide.js"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=daf977639b05"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=daf977639b05"></script>
 </body></html>

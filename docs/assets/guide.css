@@ -658,6 +658,9 @@
     .lesson-path a:hover,#save-lesson[aria-pressed=true] { background:var(--canvas-subtle); border-color:var(--accent-fg); color:var(--accent-fg); }
     .lesson-tools .btn,.lesson-path a { min-height:40px; display:inline-flex; align-items:center; }
     .spot-next-btns a:only-child { grid-column:1/-1; }
+    #shelf { scroll-margin-top:12px; }
+    .query-tips { display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px; }
+    .query-tips button { font:inherit;font-size:13px;min-height:36px;color:var(--accent-fg);background:var(--canvas-subtle);padding:4px 10px;border-radius:18px;border:1px solid var(--border-default);cursor:pointer; }
     #shelf { margin:0 0 14px; padding:10px; border:1px solid var(--border-default); border-radius:8px; background:var(--canvas-subtle); font-size:14px; }
     #shelf:empty,#shelf details:not([open]) > :not(summary) { display:none; }
     #shelf #clear-history { white-space:normal; max-width:100%; }
@@ -826,3 +829,41 @@
       .spot-body { padding:12px; }
       .spotlight .md-alert p { font-size:14px; }
     }
+    .tc-lab,.study-card{margin:15px 0;border:1px solid var(--border-default);border-radius:10px;background:var(--canvas-subtle);overflow-wrap:anywhere}
+.tc-lab{border-left:4px solid #219b8c;scroll-margin-top:16px}
+.tc-lab summary,.study-card>summary{padding:14px;cursor:pointer;font-weight:600}
+.tc-lab summary small{color:var(--accent-fg);font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.09em}
+.tc-lab summary strong{display:block;font-size:17px;margin-top:3px}
+.lab-inner,.study-body{padding:0 15px 14px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start;gap:14px;margin:14px 0}
+.lab-result{background:var(--canvas-default);border:1px solid var(--border-default);border-radius:8px;padding:14px;--meter:#d97732}
+.lab-result[data-pass=true]{--meter:#249d88}
+.lab-axis,.lab-field,.lab-controls{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.lab-axis{margin-top:12px}
+.lab-field input{width:100%;height:36px;accent-color:#219b8c;cursor:pointer}
+.lab-check{display:flex;align-items:center;gap:8px;min-height:40px}
+.lab-check input{width:18px;height:18px;accent-color:#219b8c}
+.lab-track{background:var(--border-default);height:8px;border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.lab-track i{display:block;height:100%;background:var(--meter)}
+.lab-controls{justify-content:start;gap:8px}
+.lab-controls button{min-height:40px;white-space:normal}
+.lab-note{font-size:13px;color:var(--fg-muted);margin-top:12px;line-height:1.55}
+.tc-flow,.tc-group-box form,.study-progress{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tc-flow span{padding:6px 10px;border:1px solid var(--border-default);background:var(--canvas-default);color:var(--accent-fg);border-radius:7px;font-weight:600;font-size:13px}
+.study-body h3{font-size:15px;margin:14px 0 4px}
+.study-body p,.lab-inner p{font-size:14px;line-height:1.65;margin:4px 0}
+.study-body fieldset{min-width:0;border:1px solid var(--border-default);padding:12px;margin:20px 0 0;border-radius:8px}
+.study-body legend{font-weight:600;font-size:14px;max-width:100%}
+.study-body .btn,.tc-group-box button{white-space:normal;min-height:40px;max-width:100%;margin:4px 6px 4px 0}
+.study-body .btn[aria-pressed=true],#tc-complete[aria-pressed=true]{color:var(--accent-fg);border-color:var(--accent-fg)}
+.tc-group-box{margin:5px 0;font-size:14px;overflow-wrap:anywhere}
+.tc-group-box summary,#tc-groups label{display:block;cursor:pointer;padding:10px 0}
+.tc-group-box summary{display:list-item;color:var(--accent-fg)}
+.tc-group-box input:not([type=checkbox]){background:var(--canvas-default);color:var(--fg-default);padding:9px;font-size:16px;border-radius:6px;border:1px solid var(--border-default);min-width:0;max-width:100%}
+.study-progress{font-size:13px;color:var(--fg-muted);margin:10px 0}
+.study-progress progress{accent-color:#239580;max-width:40%;height:10px}
+#shelf-study{overflow-wrap:anywhere}
+#shelf-study>div{padding:8px;font-size:14px}
+#shelf-study p{color:var(--fg-muted);margin-bottom:10px}
+#shelf-study b{display:block;margin-top:12px}
+@media(max-width:550px){#shelf-study:not([open]){grid-column:1/-1}.tc-flow{flex-direction:column;gap:2px}.tc-flow i{transform:rotate(90deg)}.spot-next-btns{grid-template-columns:1fr}}
