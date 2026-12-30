@@ -28,17 +28,29 @@
 <meta property="og:type" content="website">
 <script>try{if(localStorage.getItem("tc_theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=48edc42de7f5">
-<style>.path-page{max-width:940px;padding:0 18px 48px;margin:auto}
+<style>.path-page{border:1px solid var(--border-default);border-radius:8px;background:var(--canvas-default)}
+.path-intro nav{border-bottom:1px solid var(--border-muted);padding:0 18px}
+.path-intro nav a{display:inline-flex;align-items:center;min-height:44px}
+.path-intro h1{margin:0;padding:18px 18px 0}
+.path-intro p{padding:0 18px}
+.path-layout [hidden]{display:none!important}
+.path-layout .sb-ud-link,.path-layout .sb-cta-box .btn{min-height:40px;white-space:normal}
+#path-progress progress{display:block;width:100%;height:9px;accent-color:var(--accent-fg)}
+#path-count{font:600 13px var(--mono);color:var(--fg-muted)}
+#progress-note{font-size:13px;color:var(--fg-muted);margin:10px 0 0}
+#continue-path{display:block;margin-top:12px;overflow-wrap:anywhere}
+#continue-path small{display:block;font-size:13px;font-weight:600}
+#continue-path strong{display:block;color:var(--fg-default);font-size:14px;line-height:1.45;margin-top:4px}
 .path-page nav{display:flex;gap:20px;align-items:center;min-height:50px;font-weight:600}
 .path-page h1{font-size:clamp(23px,4vw,30px);line-height:1.2;letter-spacing:-.02em}
 .path-page p{margin:7px 0 17px;color:var(--fg-muted);font-size:15px}
-.path-grid{display:grid;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:0;margin:0}
-.path-tile{border-radius:10px;border:1px solid var(--border-default);background:var(--canvas-subtle);min-width:0;overflow-wrap:anywhere}
-.path-main{display:block;padding:14px 16px 10px;color:var(--fg-default)}
+.path-grid{display:grid;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;padding:0 18px 18px;margin:0}
+.path-tile{display:flex;flex-direction:column;border-radius:8px;border:1px solid var(--border-default);background:var(--canvas-subtle);min-width:0;overflow-wrap:anywhere}
+.path-main{display:flex;flex:1;flex-direction:column;border-radius:8px 8px 0 0;padding:14px 16px 10px;color:var(--fg-default)}
 .path-main:hover{text-decoration:none;background:var(--btn-hover-bg)}
 .path-main h2{font-size:17px;line-height:1.35;margin:0}
 .path-main small{display:block;color:var(--fg-muted);font-size:14px;line-height:1.4;margin:4px 0}
-.path-go{display:block;margin-top:8px;color:var(--accent-fg);font-weight:600;font-size:14px}
+.path-go{display:block;padding-top:6px;margin-top:auto;color:var(--accent-fg);font-weight:600;font-size:14px}
 .path-tile summary,.step{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;border-top:1px solid var(--border-muted);padding:8px 16px}
 .path-tile summary{color:var(--fg-muted);list-style:none}
 .path-tile summary::-webkit-details-marker{display:none}
@@ -48,7 +60,10 @@
 .step:last-child{border-radius:0 0 10px 10px}
 .step span{flex:0 0 2ch;white-space:nowrap;font:13px var(--mono);color:var(--fg-muted)}
 .path-tile:has(.path-main:hover){border-color:var(--accent-fg)}
-.path-single{max-width:680px}
+.path-grid:has(details[open]){align-items:start}
+.path-single .path-go{padding:0;order:-1}
+.path-single .path-main small{font-size:17px;font-weight:600;color:var(--fg-default);margin:5px 0 0}
+.path-single .step:hover{background:var(--canvas-subtle)}
 .path-single .path-grid{display:block}
 .path-single .step{min-height:54px;font-size:15px}
 .path-single .path-main{padding:16px}
@@ -56,33 +71,126 @@
 .path-lang a[aria-current]{background:var(--accent-emphasis);color:white}
 .path-lang,#btn-theme{min-height:40px}
 #btn-theme{font-size:19px;cursor:pointer}
-@media(max-width:680px){.path-grid{grid-template-columns:1fr}.path-page{padding:0 12px 32px}.path-main{padding:12px 14px}.path-page nav{min-height:44px}.path-page p{margin-bottom:12px}}
 .path-page .step b{font-weight:500}
 .path-tile summary:hover,.path-tile summary:focus-visible{color:var(--accent-fg)}
 .path-tile .path-link{display:block;padding:12px 16px;min-height:44px;font-size:14px;border-top:1px solid var(--border-muted)}
 .path-lang a,#btn-theme{min-width:40px}
 #btn-theme[hidden]{display:none}
+
+@media(max-width:960px){
+  .gh-tabs{display:none}
+  .path-layout.gh-page{gap:0;padding-top:0}
+  .path-layout .gh-main,.path-layout .gh-sidebar{display:contents}
+  .path-intro{order:1}
+  .path-intro nav{border:0;padding:0;min-height:44px}
+  .path-intro h1,.path-intro p{padding:0}
+  .path-intro h1{margin-top:6px}
+  .path-intro p{font-size:14px;margin-bottom:12px}
+  #path-progress{order:2;padding:0 0 14px;border:0}
+  #path-progress:not(.has-history){display:none}
+  #path-progress h2{margin:0 0 6px}
+  #continue-path{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px}
+  #continue-path small{flex:none}
+  #continue-path strong{margin:0;font-weight:500}
+  .path-grid{order:3;padding:0}
+  .path-layout .sb-products{order:4;padding:20px 0 0}
+  .path-layout .sb-ud-link,.path-layout .sb-cta-box .btn{min-height:44px}
+}
+@media(max-width:680px){
+  .path-grid{grid-template-columns:1fr;gap:10px}
+  .path-main{padding:12px 14px}
+}
+@media(max-width:365px){.gh-header .gh-star-btn{display:none}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<header class="gh-header"><div class="gh-header-inner">
-  <div class="gh-crumb">
-    <a class="gh-brand-link" href="/en/">
-      <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft">techcraft-official
-    </a>
-  </div>
-  <div class="gh-header-right">
-    <button type="button" class="gh-theme-btn" id="btn-theme" hidden aria-label="Change theme">☼</button>
-    <nav class="seg-control path-lang" aria-label="Language"><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/" hreflang="en" aria-current="page">EN</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/" hreflang="vi">VI</a></nav>
-  </div>
-</div></header>
-<main class="path-page path-single">
-  <nav><a href="https://techcraft-official.github.io/awesome-engineering/topics/">← 18 learning paths</a></nav>
-  <h1>Database internals</h1><p>6 lessons</p>
-  <ol class="path-grid"><li class="path-tile"><a class="path-main" href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/"><small>Stop treating databases and runtimes like opaque black boxes</small><span class="path-go">Start · Lesson 1 →</span></a><a class="step" data-slug="build-your-own-x" href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/"><span>01</span><b>Stop treating databases and runtimes like opaque black boxes</b></a><a class="step" data-slug="bustub" href="https://techcraft-official.github.io/awesome-engineering/repo/bustub/"><span>02</span><b>Learning database internals by implementing buffer pools and B+Trees</b></a><a class="step" data-slug="awesome-database-learning" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/"><span>03</span><b>A university-grade roadmap into storage engines and SQL internals</b></a><a class="step" data-slug="awesome-postgres" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/"><span>04</span><b>A curated map of PostgreSQL extensions, HA, backups, and tuning</b></a><a class="step" data-slug="awesome-mysql" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/"><span>05</span><b>Production-grade MySQL references from an engineer who scaled it</b></a><a class="step" data-slug="awesome-db-tools" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/"><span>06</span><b>Practical CLI, schema diff, migration, and diagnostics tools for DBAs</b></a></li></ol>
+  <header class="gh-header">
+    <div class="gh-header-inner">
+      <div class="gh-crumb">
+        <a href="https://techcraft-official.github.io/en/" id="brand-home" class="gh-brand-link">
+          <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
+          <span>techcraft-official</span>
+        </a>
+        <span class="label-pill" id="hub-pill">Engineering Hub</span>
+      </div>
+      <div class="gh-header-right">
+        <button type="button" class="gh-theme-btn" id="btn-theme" hidden aria-label="Change theme"></button>
+<nav class="seg-control path-lang" aria-label="Language"><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/" hreflang="en" aria-current="page">EN</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/" hreflang="vi">VI</a></nav>
+        <a class="gh-star-btn" href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer" id="btn-star" aria-label="Star awesome-engineering on GitHub">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+          <span id="star-label">Star on GitHub ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gh-tabs" aria-label="TechCraft navigation">
+    <div class="gh-tabs-inner">
+      <a class="gh-tab" id="tab-overview" href="https://techcraft-official.github.io/en/">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"></path></svg>
+        <span id="tab-overview-lbl">Overview</span>
+      </a>
+      <a class="gh-tab active" id="tab-dir" href="https://techcraft-official.github.io/awesome-engineering/en/" aria-current="location">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+        <span id="tab-dir-lbl">Directory</span>
+        <span class="counter">101</span>
+      </a>
+      <a class="gh-tab" id="tab-pillars" href="https://techcraft-official.github.io/awesome-engineering/en/?tab=pillars">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5Z"></path></svg>
+        <span id="tab-pil-lbl">Pillars</span>
+        <span class="counter">8</span>
+      </a>
+      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        <span id="tab-org-lbl">GitHub Org ↗</span>
+      </a>
+      <a class="gh-tab gh-tab-di" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+        <span id="tab-di-lbl">Dev Insider ↗</span>
+      </a>
+      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="https://techcraft-official.github.io/en/#udemy">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
+        <span id="tab-udemy-lbl">Udemy</span>
+        <span class="counter">3</span>
+      </a>
+    </div>
+  </nav>
+<main class="gh-page path-layout">
+  <section class="gh-main path-page path-single" aria-labelledby="path-title">
+    <div class="path-intro">
+      <nav><a href="https://techcraft-official.github.io/awesome-engineering/topics/">← 18 learning paths</a></nav>
+      <h1 id="path-title">Database internals</h1><p>6 lessons</p>
+    </div>
+    <ol class="path-grid"><li class="path-tile"><a class="path-main" href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/"><small>Stop treating databases and runtimes like opaque black boxes</small><span class="path-go">Start · Lesson 1 →</span></a><a class="step" data-slug="build-your-own-x" href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/"><span>01</span><b>Stop treating databases and runtimes like opaque black boxes</b></a><a class="step" data-slug="bustub" href="https://techcraft-official.github.io/awesome-engineering/repo/bustub/"><span>02</span><b>Learning database internals by implementing buffer pools and B+Trees</b></a><a class="step" data-slug="awesome-database-learning" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/"><span>03</span><b>A university-grade roadmap into storage engines and SQL internals</b></a><a class="step" data-slug="awesome-postgres" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/"><span>04</span><b>A curated map of PostgreSQL extensions, HA, backups, and tuning</b></a><a class="step" data-slug="awesome-mysql" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/"><span>05</span><b>Production-grade MySQL references from an engineer who scaled it</b></a><a class="step" data-slug="awesome-db-tools" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/"><span>06</span><b>Practical CLI, schema diff, migration, and diagnostics tools for DBAs</b></a></li></ol>
+  </section>
+  <aside class="gh-sidebar" aria-label="Learning tools">
+    <section class="sb-section" id="path-progress" hidden>
+      <h2 class="sb-title">Your progress<span id="path-count"></span></h2>
+      <progress aria-label="Your progress" value="0" max="6"></progress>
+      <p id="progress-note">Mark lessons complete to save progress in this browser.</p>
+      <a id="continue-path" hidden><small></small><strong></strong></a>
+    </section>
+          <div class="sb-section sb-products">
+        <div class="sb-cta-box">
+          <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">3 courses</span></div>
+          <div class="sb-ud-list" id="sb-ud-links"><a class="sb-ud-link" href="https://dub.sh/backend-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Backend Engineering</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/database-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Database Internals</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/db-design-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Production DB Design</span><span>↗</span></a></div>
+          <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/en/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
+        </div>
+      </div>
+  </aside>
 </main>
 <script>
 (() => {
-const lang = "en", currentRepo = () => null, product = () => null, placement = () => "content";
+const lang = "en", currentRepo = () => null;
+function product(a) {
+  if (a.matches(".gh-tab-di, #sb-di-cta")) return "dev_insider";
+  if (a.matches("#tab-udemy, .sb-ud-link")) return "udemy";
+  return "";
+}
+function placement(a) {
+  return a.closest("aside") ? "sidebar" : a.closest(".gh-tabs") ? "nav" : "content";
+}
 // Inline at build time so that blocked tags never block navigation.
 // Only hand off a short-lived, non-identifying context on internal navigation.
 const params = new URLSearchParams(location.search);
@@ -217,6 +325,19 @@ function list(key) {
 function resume() {
   const done = new Set(list("done"));
   const recent = list("recent");
+  const all = [...document.querySelectorAll(".step")];
+  const progress = document.getElementById("path-progress");
+  const complete = all.filter(step => done.has(step.dataset.slug)).length;
+  document.getElementById("path-count").textContent = complete + " / " + all.length;
+  progress.querySelector("progress").value = complete;
+  const resumeLink = document.getElementById("continue-path");
+  const latest = recent.map(slug => all.find(step => step.dataset.slug === slug)).find(Boolean);
+  const activeCard = latest?.closest(".path-tile") ||
+    all.find(step => done.has(step.dataset.slug))?.closest(".path-tile");
+  progress.hidden = false;
+  progress.classList.toggle("has-history", !!activeCard);
+  resumeLink.hidden = true;
+  document.getElementById("progress-note").hidden = !!activeCard;
   for (const card of document.querySelectorAll(".path-tile")) {
     const main = card.querySelector(".path-main");
     const steps = [...card.querySelectorAll(".step")];
@@ -230,6 +351,12 @@ function resume() {
     main.querySelector("small").textContent = next.querySelector("b").textContent;
     main.querySelector(".path-go").textContent =
       action + " · " + (vi ? "Bài " : "Lesson ") + (steps.indexOf(next) + 1) + " →";
+    if (card === activeCard && !card.closest(".path-single")) {
+      resumeLink.href = next.href;
+      resumeLink.querySelector("small").textContent = main.querySelector(".path-go").textContent;
+      resumeLink.querySelector("strong").textContent = main.querySelector("h2").textContent;
+      resumeLink.hidden = false;
+    }
     steps.forEach((step, i) => {
       step.querySelector("span").textContent = done.has(step.dataset.slug) ? "✓" : String(i + 1).padStart(2, "0");
     });

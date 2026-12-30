@@ -89,6 +89,15 @@ for path in [None, *paths]:
         topics.add(target)
         page = (DOCS / route / "index.html").read_text(encoding="utf8")
         assert f'rel="canonical" href="{target}"' in page
+        locale = "vi" if suffix else "en"
+        hub = f"https://techcraft-official.github.io/{locale}/"
+        assert 'class="gh-header"' in page and 'class="gh-tabs"' in page
+        assert f'id="tab-udemy" href="{hub}#udemy"' in page
+        assert 'class="gh-tab gh-tab-di" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank"' in page
+        assert 'class="gh-page path-layout"' in page and 'class="gh-sidebar"' in page
+        assert page.index('id="path-progress"') < page.index('id="sb-eco-h"')
+        assert page.count('class="sb-ud-link"') == 3
+        assert ('Hệ sinh thái đào sâu' if suffix else 'Deep-Dive Ecosystem') in page
         cards = [path] if path else paths
         assert page.count('class="path-main"') == len(cards)
         assert page.count("<details>") == (0 if path else len(paths))

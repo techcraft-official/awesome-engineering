@@ -33,7 +33,7 @@ def render_card(path, repos, site, lang, single):
     return f'<li class="path-tile">{main}{menu}</li>'
 
 
-def build_topics(data, docs, site, head, frame, analytics, save):
+def build_topics(data, docs, site, head, frame, analytics, save, site_header, product_box):
     paths = data["paths"]
     repos = {r["slug"]: r for r in data["repos"]}
     base = site + "topics/"
@@ -46,6 +46,7 @@ def build_topics(data, docs, site, head, frame, analytics, save):
         for lang in ("vi", "en"):
             vi = lang == "vi"
             suffix = "vi/" if vi else ""
+            hub = f"https://techcraft-official.github.io/{lang}/"
             url = base + key + suffix
             urls.append(url)
             home = f"{len(paths)} lộ trình" if vi else f"{len(paths)} learning paths"
@@ -62,6 +63,8 @@ def build_topics(data, docs, site, head, frame, analytics, save):
             for locale, ending in (("en", ""), ("vi", "vi/")):
                 current = ' aria-current="page"' if locale == lang else ""
                 switches.append(f'<a href="{base}{key}{ending}" hreflang="{locale}"{current}>{locale.upper()}</a>')
+            header = site_header(hub, len(repos), len(data["categories"]), lang, "".join(switches))
+            progress_label = "Tiến độ học" if vi else "Your progress"
             folder = docs / "topics" / key / suffix
             folder.mkdir(parents=True, exist_ok=True)
             desc = e(repos[path["slugs"][0]]["scenario_" + lang]) if path else lead
@@ -87,25 +90,36 @@ def build_topics(data, docs, site, head, frame, analytics, save):
 <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v={revision}">
 <style>{styles}</style></head><body>
 {frame}
-<header class="gh-header"><div class="gh-header-inner">
-  <div class="gh-crumb">
-    <a class="gh-brand-link" href="/{lang}/">
-      <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft">techcraft-official
-    </a>
-  </div>
-  <div class="gh-header-right">
-    <button type="button" class="gh-theme-btn" id="btn-theme" hidden aria-label="{"Đổi giao diện" if vi else "Change theme"}">☼</button>
-    <nav class="seg-control path-lang" aria-label="{"Ngôn ngữ" if vi else "Language"}">{"".join(switches)}</nav>
-  </div>
-</div></header>
-<main class="path-page{" path-single" if path else ""}">
-  <nav><a href="{back}">← {home if path else label}</a></nav>
-  <h1>{title}</h1><p>{lead}</p>
-  <ol class="path-grid">{"".join(cards)}</ol>
+{header}
+<main class="gh-page path-layout">
+  <section class="gh-main path-page{" path-single" if path else ""}" aria-labelledby="path-title">
+    <div class="path-intro">
+      <nav><a href="{back}">← {home if path else label}</a></nav>
+      <h1 id="path-title">{title}</h1><p>{lead}</p>
+    </div>
+    <ol class="path-grid">{"".join(cards)}</ol>
+  </section>
+  <aside class="gh-sidebar" aria-label="{"Góc học tập" if vi else "Learning tools"}">
+    <section class="sb-section" id="path-progress" hidden>
+      <h2 class="sb-title">{progress_label}<span id="path-count"></span></h2>
+      <progress aria-label="{progress_label}" value="0" max="{n}"></progress>
+      <p id="progress-note">{"Đánh dấu đã học trong mỗi bài để lưu tiến độ trên trình duyệt này." if vi else "Mark lessons complete to save progress in this browser."}</p>
+      <a id="continue-path" hidden><small></small><strong></strong></a>
+    </section>
+    {product_box(hub, lang)}
+  </aside>
 </main>
 <script>
 (() => {{
-const lang = "{lang}", currentRepo = () => null, product = () => null, placement = () => "content";
+const lang = "{lang}", currentRepo = () => null;
+function product(a) {{
+  if (a.matches(".gh-tab-di, #sb-di-cta")) return "dev_insider";
+  if (a.matches("#tab-udemy, .sb-ud-link")) return "udemy";
+  return "";
+}}
+function placement(a) {{
+  return a.closest("aside") ? "sidebar" : a.closest(".gh-tabs") ? "nav" : "content";
+}}
 {analytics}
 {script}
 }})();

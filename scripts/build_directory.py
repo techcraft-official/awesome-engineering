@@ -581,7 +581,107 @@ def build_readme(payload: dict) -> str:
     ])
     return "\n".join(lines)
 
+COURSES = (
+    ('https://dub.sh/backend-udemy', 'Udemy: Backend Engineering', 'Udemy: Backend Engineering'),
+    ('https://dub.sh/database-udemy', 'Udemy: Database Internals', 'Udemy: Database Internals'),
+    ('https://dub.sh/db-design-udemy', 'Udemy: Production DB Design', 'Udemy: Prod DB Design'),
+)
+
+
+def site_header(hub_url, total, cat_count, lang="", switches=""):
+    """Directory controls run in place. Standalone learning paths use native links."""
+    vi = lang == "vi"
+    switcher = """        <div class="seg-control" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="active">EN</button>
+          <button type="button" id="btn-vi">VI</button>
+        </div>"""
+    theme_attrs = ' aria-label="Toggle theme" title="Toggle theme"'
+    tablist = ' role="tablist"'
+    tab_end = "</button>"
+    dir_open = '<button type="button" class="gh-tab active" id="tab-dir" role="tab" aria-selected="true" aria-controls="directory-section">'
+    pillars_open = '<button type="button" class="gh-tab" id="tab-pillars" role="tab" aria-selected="false" aria-controls="pillars-view">'
+    if lang:
+        switcher = f'<nav class="seg-control path-lang" aria-label="{"Ngôn ngữ" if vi else "Language"}">{switches}</nav>'
+        theme_attrs = ' hidden aria-label="Đổi giao diện"' if vi else ' hidden aria-label="Change theme"'
+        tablist = ""
+        tab_end = "</a>"
+        dir_open = f'<a class="gh-tab active" id="tab-dir" href="{SITE_URL}{lang}/" aria-current="location">'
+        pillars_open = f'<a class="gh-tab" id="tab-pillars" href="{SITE_URL}{lang}/?tab=pillars">'
+    return f"""  <header class="gh-header">
+    <div class="gh-header-inner">
+      <div class="gh-crumb">
+        <a href="{hub_url}" id="brand-home" class="gh-brand-link">
+          <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
+          <span>techcraft-official</span>
+        </a>
+        <span class="label-pill" id="hub-pill">Engineering Hub</span>
+      </div>
+      <div class="gh-header-right">
+        <button type="button" class="gh-theme-btn" id="btn-theme"{theme_attrs}></button>
+{switcher}
+        <a class="gh-star-btn" href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star" aria-label="Star awesome-engineering on GitHub">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+          <span id="star-label">{"Star trên GitHub ↗" if vi else "Star on GitHub ↗"}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gh-tabs" aria-label="TechCraft navigation">
+    <div class="gh-tabs-inner"{tablist}>
+      <a class="gh-tab" id="tab-overview" href="{hub_url}">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"></path></svg>
+        <span id="tab-overview-lbl">{"Tổng quan" if vi else "Overview"}</span>
+      </a>
+      {dir_open}
+        <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+        <span id="tab-dir-lbl">{"Danh bạ" if vi else "Directory"}</span>
+        <span class="counter">{total}</span>
+      {tab_end}
+      {pillars_open}
+        <svg class="ico" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5Z"></path></svg>
+        <span id="tab-pil-lbl">{"Trụ cột" if vi else "Pillars"}</span>
+        <span class="counter">{cat_count}</span>
+      {tab_end}
+      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        <span id="tab-org-lbl">GitHub Org ↗</span>
+      </a>
+      <a class="gh-tab gh-tab-di" href="{MEMBERSHIP_URL}" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+        <span id="tab-di-lbl">Dev Insider ↗</span>
+      </a>
+      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="{hub_url}#udemy">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
+        <span id="tab-udemy-lbl">{"Udemy" if lang else "Udemy Courses"}</span>
+        <span class="counter">3</span>
+      </a>
+    </div>
+  </nav>"""
+
+
+def product_box(hub_url, lang=""):
+    vi = lang == "vi"
+    links = "".join(
+        f'<a class="sb-ud-link" href="{url}" target="_blank" rel="noopener noreferrer">'
+        f'<span>{html.escape(vn if vi else en)}</span><span>↗</span></a>'
+        for url, en, vn in COURSES
+    ) if lang else ""
+    return f"""      <div class="sb-section sb-products">
+        <div class="sb-cta-box">
+          <h2 class="sb-title" id="sb-eco-h">{"Hệ sinh thái đào sâu" if vi else "Deep-Dive Ecosystem"}</h2>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">{"Đọc thử Dev Insider (P01–P05) ↗" if vi else "Preview Dev Insider (P01–P05) ↗"}</a>
+          <div class="sb-ud-head"><span id="sb-ud-h">{"Khóa học Udemy" if vi else "Udemy Courses"}</span><span class="label-pill label-pill-offer" id="sb-ud-offer">{"3 khóa học" if vi else "3 courses"}</span></div>
+          <div class="sb-ud-list" id="sb-ud-links">{links}</div>
+          <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">{"TechCraft · 8 kênh chính thức →" if vi else "TechCraft · 8 Official Channels →"}</a>
+        </div>
+      </div>"""
+
+
 def build_html(payload: dict, locale: str = "") -> str:
+    course_rows = "\n".join(
+        '        { url: "%s", en: "%s", vi: "%s" },' % course for course in COURSES
+    )
     safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     total = payload["total_repos"]
     cat_count = len(payload["categories"])
@@ -1452,60 +1552,7 @@ def build_html(payload: dict, locale: str = "") -> str:
 </head>
 <body>
   {GTM_FRAME}
-  <header class="gh-header">
-    <div class="gh-header-inner">
-      <div class="gh-crumb">
-        <a href="{hub_url}" id="brand-home" class="gh-brand-link">
-          <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
-          <span>techcraft-official</span>
-        </a>
-        <span class="label-pill" id="hub-pill">Engineering Hub</span>
-      </div>
-      <div class="gh-header-right">
-        <button type="button" class="gh-theme-btn" id="btn-theme" aria-label="Toggle theme" title="Toggle theme"></button>
-        <div class="seg-control" role="group" aria-label="Language switch">
-          <button type="button" id="btn-en" class="active">EN</button>
-          <button type="button" id="btn-vi">VI</button>
-        </div>
-        <a class="gh-star-btn" href="{GH_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star" aria-label="Star awesome-engineering on GitHub">
-          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-          <span id="star-label">Star on GitHub ↗</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <nav class="gh-tabs" aria-label="TechCraft navigation">
-    <div class="gh-tabs-inner" role="tablist">
-      <a class="gh-tab" id="tab-overview" href="{hub_url}">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"></path></svg>
-        <span id="tab-overview-lbl">Overview</span>
-      </a>
-      <button type="button" class="gh-tab active" id="tab-dir" role="tab" aria-selected="true" aria-controls="directory-section">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
-        <span id="tab-dir-lbl">Directory</span>
-        <span class="counter">{total}</span>
-      </button>
-      <button type="button" class="gh-tab" id="tab-pillars" role="tab" aria-selected="false" aria-controls="pillars-view">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5Z"></path></svg>
-        <span id="tab-pil-lbl">Pillars</span>
-        <span class="counter">{cat_count}</span>
-      </button>
-      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
-        <span id="tab-org-lbl">GitHub Org ↗</span>
-      </a>
-      <a class="gh-tab gh-tab-di" href="{MEMBERSHIP_URL}" target="_blank" rel="noopener noreferrer">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
-        <span id="tab-di-lbl">Dev Insider ↗</span>
-      </a>
-      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="https://techcraft-official.github.io/#udemy">
-        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
-        <span id="tab-udemy-lbl">Udemy Courses</span>
-        <span class="counter">3</span>
-      </a>
-    </div>
-  </nav>
+{site_header(hub_url, total, cat_count)}
 
   <!-- DIRECTORY + PILLARS VIEW (Unified 1280px 2-col layout) -->
   <main id="directory-view" class="gh-page">
@@ -1605,15 +1652,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         </div>
       </div>
 
-      <div class="sb-section sb-products">
-        <div class="sb-cta-box">
-          <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
-          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">3 courses</span></div>
-          <div class="sb-ud-list" id="sb-ud-links"></div>
-          <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
-        </div>
-      </div>
+{product_box(hub_url)}
 
       <div class="sb-section">
         <h2 class="sb-title" id="sb-pillars-h">Pillars</h2>
@@ -1783,9 +1822,7 @@ def build_html(payload: dict, locale: str = "") -> str:
 
 
       const SB_UD_LINKS = [
-        {{ url: "https://dub.sh/backend-udemy", en: "Udemy: Backend Engineering", vi: "Udemy: Backend Engineering" }},
-        {{ url: "https://dub.sh/database-udemy", en: "Udemy: Database Internals", vi: "Udemy: Database Internals" }},
-        {{ url: "https://dub.sh/db-design-udemy", en: "Udemy: Production DB Design", vi: "Udemy: Prod DB Design" }},
+{course_rows}
       ];
 
       const CORE_REPOS = [
@@ -2936,7 +2973,9 @@ def build_guides(payload, page):
     shell = page.split('<script>',1)[1].split('</script>',1)[0]
     esc = html.escape
     from topics import topic_id, build_topics
-    sitemap = [SITE_URL, SITE_URL+"vi/", SITE_URL+"en/"] + build_topics(payload, DOCS_DIR, SITE_URL, GTM_HEAD, GTM_FRAME, ANALYTICS, save)
+    sitemap = [SITE_URL, SITE_URL+"vi/", SITE_URL+"en/"] + build_topics(
+        payload, DOCS_DIR, SITE_URL, GTM_HEAD, GTM_FRAME, ANALYTICS, save, site_header, product_box
+    )
     for r in payload["repos"]:
         slug = r["slug"]
         if not re.fullmatch("[a-z0-9-]+", slug):

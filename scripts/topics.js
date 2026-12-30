@@ -28,6 +28,19 @@ function list(key) {
 function resume() {
   const done = new Set(list("done"));
   const recent = list("recent");
+  const all = [...document.querySelectorAll(".step")];
+  const progress = document.getElementById("path-progress");
+  const complete = all.filter(step => done.has(step.dataset.slug)).length;
+  document.getElementById("path-count").textContent = complete + " / " + all.length;
+  progress.querySelector("progress").value = complete;
+  const resumeLink = document.getElementById("continue-path");
+  const latest = recent.map(slug => all.find(step => step.dataset.slug === slug)).find(Boolean);
+  const activeCard = latest?.closest(".path-tile") ||
+    all.find(step => done.has(step.dataset.slug))?.closest(".path-tile");
+  progress.hidden = false;
+  progress.classList.toggle("has-history", !!activeCard);
+  resumeLink.hidden = true;
+  document.getElementById("progress-note").hidden = !!activeCard;
   for (const card of document.querySelectorAll(".path-tile")) {
     const main = card.querySelector(".path-main");
     const steps = [...card.querySelectorAll(".step")];
@@ -41,6 +54,12 @@ function resume() {
     main.querySelector("small").textContent = next.querySelector("b").textContent;
     main.querySelector(".path-go").textContent =
       action + " · " + (vi ? "Bài " : "Lesson ") + (steps.indexOf(next) + 1) + " →";
+    if (card === activeCard && !card.closest(".path-single")) {
+      resumeLink.href = next.href;
+      resumeLink.querySelector("small").textContent = main.querySelector(".path-go").textContent;
+      resumeLink.querySelector("strong").textContent = main.querySelector("h2").textContent;
+      resumeLink.hidden = false;
+    }
     steps.forEach((step, i) => {
       step.querySelector("span").textContent = done.has(step.dataset.slug) ? "✓" : String(i + 1).padStart(2, "0");
     });
