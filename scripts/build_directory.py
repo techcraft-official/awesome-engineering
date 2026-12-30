@@ -1536,8 +1536,6 @@ def build_html(payload: dict, locale: str = "") -> str:
         </div>
       </section>
 
-      <div id="shelf"></div>
-      <div class="query-tips" id="query-tips"></div>
       <section id="directory-section">
         <div class="repo-box-header">
           <div class="toolbar-row">
@@ -1564,6 +1562,8 @@ def build_html(payload: dict, locale: str = "") -> str:
             </div>
           </div>
           <div id="chips" class="chips"></div>
+          <div id="shelf"></div>
+          <div class="query-tips" id="query-tips"></div>
           <div class="toolbar-meta">
             <div class="toolbar-meta-left">
               <span id="result-count"></span>
@@ -1823,7 +1823,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         return "";
       }}
       function placement(a) {{
-        return a.closest(".spotlight") ? "guide" :
+        return a.closest("#lab") ? "playground" : a.closest(".spotlight") ? "guide" :
           a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
           a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
       }}
@@ -1893,7 +1893,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           openGuide: "Read guide",
           openGh: "GitHub ↗",
           verified: "Verified",
-          spotOpenGh: "GitHub ↗",
+          spotOpenGh: "Open repo ↗",
           spotOpenRead: "Start reading ↗",
           spotCopy: "Copy link",
           spotStartH: "Start here",
@@ -1961,7 +1961,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           clearFilters: "Bỏ lọc ×",
           propose: "Đề xuất thêm repo →",
           startHere: "Mở trước",
-          openGuide: "Xem hướng dẫn",
+          openGuide: "Xem bài học",
           openGh: "GitHub ↗",
           verified: "Đã kiểm tra",
           spotOpenGh: "Mở repo gốc ↗",
@@ -2084,9 +2084,9 @@ def build_html(payload: dict, locale: str = "") -> str:
         return path + lang + "/" + (qs ? "?" + qs : "");
       }}
 
-      function syncUrl(push = false) {{
-        const target = buildUrlString();
-        const current = window.location.pathname + window.location.search;
+      function syncUrl(push = false, lab = false) {{
+        const target = buildUrlString() + (lab ? "#lab" : "");
+        const current = window.location.pathname + window.location.search + location.hash;
         if (push && target !== current) {{
           history.pushState(null, "", target);
         }} else if (target !== current) {{
@@ -2136,9 +2136,10 @@ def build_html(payload: dict, locale: str = "") -> str:
         el("query-tips").style.display = isDir ? "" : "none";
         el("query-tips").innerHTML = ["API timeout",label("Truy vấn chậm","Slow query"),"Redis",label("Hàng đợi","Queue")].map(t=>'<button type="button">'+t+'</button>').join("");
         el("query-tips").onclick = e=>{{ if(e.target.tagName==="BUTTON") syncSearchInputs(e.target.textContent); }};
-        if (isDir && !activeSlug) renderShelf();
+        if (isDir && !activeSlug) {{ renderShelf(); renderList(); }}
 
         if (isPil) {{
+          document.body.classList.remove("is-guide","lab-mode");
           el("spotlight").classList.remove("open");
           el("intro-box").style.display = "none";
           el("invalid-repo-banner").classList.remove("open");
@@ -2168,7 +2169,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         query = val.slice(0,120);
         visibleLimit = 20;
         if (el("search").value !== query) el("search").value = query;
-        if (activeTab !== "directory" && val.trim()) {{
+        if ((activeSlug || activeTab !== "directory") && val.trim()) {{
           switchTab("directory", true, {{ noScroll: true }});
         }}
         renderList();
@@ -2205,13 +2206,13 @@ def build_html(payload: dict, locale: str = "") -> str:
       {(SCRIPT_DIR / "study.js").read_text(encoding="utf8").strip()}
       function lessonMarkup(r) {{
         const blocks = [
-          ["discussion", "Xem gợi ý của TechCraft", "See a suggested approach"],
+          ["discussion", "Cách tiếp cận", "Approach"],
           ["mistake", "Lỗi dễ mắc", "Common pitfall"],
           ["limit", "Khi nào cần đổi cách làm?", "When does this break down?"],
           ["exercise", "Thử áp dụng", "Try it yourself"]
         ];
-        return blocks.filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
-          '<details class="spot-answer" data-part="'+k+'"><summary>'+label(vi,en)+'</summary><p>'+esc(r[k][lang])+'</p></details>').join("");
+        return '<details class="spot-answer" data-part="discussion"><summary>'+label("Xem bài giải","Show solution")+'</summary>'+blocks.filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
+          '<h3>'+label(vi,en)+'</h3><p>'+esc(r[k][lang])+'</p>').join("")+'</details>';
       }}
       function guideLink(slug, origin, text) {{
         return '<a data-guide="'+slug+'" data-origin="'+origin+'" href="'+guideUrl(slug)+'">'+esc(text || bySlug.get(slug)["title_"+lang])+'</a>';
@@ -2229,22 +2230,24 @@ def build_html(payload: dict, locale: str = "") -> str:
         return memory.saved.includes(activeSlug) ? label("Đã lưu ✓","Saved ✓") : label("Lưu bài","Save");
       }}
       function renderShelf() {{
+        if (activeSlug) return;
         const shelf = el("shelf");
-        const selected = shelf.querySelector("details[open]")?.id;
+        const selected = Array.from(shelf.querySelectorAll("details[open]"),d=>d.id);
         const section = (key,name) => '<details id="shelf-'+key+'"><summary>'+name+' ('+memory[key].length+')</summary><div>'+
           (memory[key].map(s => guideLink(s,key)).join("") || label("Chưa có bài nào.","No lessons yet."))+
           (key==="recent" && memory.recent.length ? '<button class="btn" id="clear-history">'+label("Xóa lịch sử trên máy","Clear history on this device")+'</button>' : "")+'</div></details>';
-        shelf.innerHTML = '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
+        shelf.innerHTML = '<a href="'+topicUrl()+'">'+label("18 lộ trình","18 paths")+'</a>'+
+          '<a href="'+hubUrl()+'#labs">Playgrounds</a>'+
+          '<details id="library"><summary>'+label("Tủ sách của tôi","My library")+'</summary>'+
+          (memory.recent.length ? '<div>'+label("Đọc tiếp","Continue")+' · '+guideLink(memory.recent[0],"recent")+'</div>' : "")+
+          '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
           '<a class="btn" href="'+topicUrl()+'">'+label("Cả 18 lộ trình →","All 18 paths →")+'</a>'+
           payload.paths.map(path => '<details><summary>'+esc(path[lang])+' · '+tally(path)+'/'+path.slugs.length+'</summary><ol>'+
             path.slugs.map(s => '<li>'+guideLink(s,"path")+'</li>').join("")+'</ol></details>').join("")+'</div></details>'+
           section("saved",label("Đã lưu","Saved"))+section("recent",label("Gần đây","Recent"))+
-          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>'+studyShelf();
+          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>'+studyShelf()+'</details>';
         bindShelf();
-        if (selected && el(selected)) el(selected).open=true;
-        shelf.querySelectorAll(":scope > details").forEach(item => item.ontoggle=()=>{{
-          if(item.open) shelf.querySelectorAll(":scope > details").forEach(other=>{{if(item!==other) other.open=false;}});
-        }});
+        selected.forEach(id=>{{if(id && el(id)) el(id).open=true;}});
         el("surprise").onclick=()=>{{
           const pool = repos.filter(r=>r.slug!==activeSlug);
           const slug = pool[Math.floor(Math.random()*pool.length)].slug;
@@ -2258,9 +2261,9 @@ def build_html(payload: dict, locale: str = "") -> str:
       {(SCRIPT_DIR / "labs.js").read_text(encoding="utf8").strip()}
       function bindLesson(r, box) {{
         mountLab(r,box);
+        if (document.body.classList.contains("lab-mode")) return;
         bindStudy(r,box);
         if (memory.recent[0]!==r.slug) putList("recent",[r.slug,...memory.recent.filter(s=>s!==r.slug)].slice(0,10));
-        renderShelf();
         const save = el("save-lesson");
         save.onclick=()=>{{
           const saved = !memory.saved.includes(r.slug);
@@ -2282,6 +2285,8 @@ def build_html(payload: dict, locale: str = "") -> str:
         openRepoSpotlight(a.dataset.guide);
       }});
       function renderSpotlight() {{
+        document.body.classList.remove("lab-mode");
+        document.body.classList.toggle("is-guide", !!activeSlug && activeTab==="directory");
         const box = el("spotlight");
         const intro = el("intro-box");
         if (activeTab !== "directory") {{
@@ -2297,6 +2302,8 @@ def build_html(payload: dict, locale: str = "") -> str:
           return;
         }}
         intro.style.display = "none";
+        el("repo-container").replaceChildren();
+        el("shelf").replaceChildren();
         const t = UI[lang];
         const catName = lang === "vi" ? r.category_name_vi : r.category_name_en;
         const catColor = CAT_COLORS[r.category_id] || "#58a6ff";
@@ -2317,16 +2324,13 @@ def build_html(payload: dict, locale: str = "") -> str:
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
           : "";
-        const ogUrl = r.repository ? `https://opengraph.githubassets.com/1/${{r.repository}}` : "";
-        const ogHtml = ogUrl
-          ? `<a class="spot-og-wrap" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer" title="${{esc(r.repository)}} — GitHub preview"><picture><source media="(max-width:760px)" srcset="/awesome-engineering/assets/techcraft-logo.png"><img class="spot-og-img" src="${{esc(ogUrl)}}" alt="${{esc(r.repository)}} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></picture></a>`
-          : "";
         const hint = lessonMarkup(r);
         const scenarioHtml = scenario
           ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${{ICO_IMP}}${{esc(t.spotScenarioH)}}</div><p>${{esc(scenario)}}</p>${{hint}}</div>`
           : "";
 
         box.innerHTML = `
+          <button type="button" class="back-link" id="spot-close">← ${{label("Danh bạ","Directory")}}</button>
           <div class="spot-head">
             <div class="spot-head-left">
               ${{ICO_REPO}}
@@ -2336,7 +2340,6 @@ def build_html(payload: dict, locale: str = "") -> str:
               <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${{catColor}};margin-right:5px;"></span>${{esc(catName)}}</span>
               <span class="label-pill">${{esc(r.level.replace("->", "→"))}}</span>
             </div>
-            <button type="button" class="spot-close" id="spot-close" aria-label="Close">×</button>
           </div>
           <div class="spot-body">
             <div class="spot-hero-grid">
@@ -2351,7 +2354,6 @@ def build_html(payload: dict, locale: str = "") -> str:
                   <p class="mono-path">${{esc(readFirst)}}</p>
                 </div>
               </div>
-              ${{ogHtml}}
             </div>
             <div class="md-alert md-alert-note">
               <div class="md-alert-title">${{ICO_NOTE}}${{esc(t.spotLensH)}}</div>
@@ -2360,13 +2362,14 @@ def build_html(payload: dict, locale: str = "") -> str:
             ${{scenarioHtml}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
+              <details class="lesson-options"><summary>${{label("Lưu, chia sẻ và đánh dấu đã học","Save, share and track progress")}}</summary>
               <div class="lesson-tools">
                 <button type="button" class="btn" id="save-lesson" aria-pressed="${{memory.saved.includes(r.slug)}}">${{savedLabel()}}</button>
                 <button type="button" class="btn" id="spot-copy">${{esc(t.spotCopy)}}</button>
               </div>
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${{esc(t.spotCopy)}}" value="${{esc(shareUrl)}}">
+              </details>
             </div>
-            ${{pathMarkup(r)}}
             <p class="lab-note">${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked || payload.updated_at)}} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
             ${{general ? "" : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
@@ -2379,23 +2382,28 @@ def build_html(payload: dict, locale: str = "") -> str:
                 </a>`}}
               </div>
             </section>`}}
+            ${{pathMarkup(r)}}
+            <button type="button" class="back-link" id="back-end">← ${{label("Về danh bạ","Back to directory")}}</button>
           </div>
         `;
         bindLesson(r,box);
         box.classList.add("open");
-        el("spot-close").setAttribute("aria-label",lang === "vi" ? "Đóng hướng dẫn" : "Close guide");
+
         milestones.clear();
         emit("spotlight_view",{{repo:activeSlug}});
         requestAnimationFrame(observeLinks);
+        if (document.body.classList.contains("lab-mode")) return;
         el("spot-close").addEventListener("click", () => {{
           const previous = activeSlug;
           activeSlug = "";
           invalidSlug = "";
-          renderSpotlight();
+          syncTabUI();
+          window.scrollTo(0,0);
           (document.querySelector('[data-open="' + previous + '"]') || el("search")).focus();
           updateDocTitle();
           syncUrl(true);
         }});
+        el("back-end").onclick=()=>el("spot-close").click();
         el("spot-copy").addEventListener("click", async () => {{
           try {{
             await navigator.clipboard.writeText(shareUrl);
@@ -2471,7 +2479,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         renderList();
         updateDocTitle();
         syncUrl(true);
-        el("shelf").scrollIntoView({{ behavior: "smooth", block: "start" }});
+        el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }});
       }}
 
       const glossary = [
@@ -2588,6 +2596,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         const t = UI[lang];
         const list = getFiltered();
         const shown = list.slice(0, visibleLimit);
+        el("query-tips").hidden = !!list.length;
         el("result-count").textContent = t.showing(shown.length, list.length, repos.length);
         const clearBtn = el("btn-clear-filters");
         if (clearBtn) {{
@@ -2614,6 +2623,7 @@ def build_html(payload: dict, locale: str = "") -> str:
                 <p class="repo-desc">${{esc(title)}}</p>
                   ${{query.trim() ? '<p class="repo-desc">'+esc(r["scenario_"+lang])+'</p>' : ""}}
                 <div class="pin-card-foot">
+                  <button type="button" class="btn btn-sm" data-open="${{esc(r.slug)}}">${{esc(t.openGuide)}}</button>
                   <div class="repo-meta-line">
                     <span class="repo-meta-item"><span class="pdot-lg" style="background:${{col}}"></span>${{esc(catName)}}</span>
                     <span class="repo-meta-item">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
@@ -2723,7 +2733,6 @@ def build_html(payload: dict, locale: str = "") -> str:
         el("ft-udemy").textContent = t.ftUdemy;
         syncCrossSiteLinks();
         renderChipsAndSidebar();
-        renderList();
         syncTabUI();
         updateDocTitle();
         applyTheme();
@@ -2733,7 +2742,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         lang = next;
         try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
         applyLang();
-        syncUrl(true);
+        syncUrl(true, document.body.classList.contains("lab-mode"));
       }}
 
       el("btn-theme").addEventListener("click", () => {{ theme = theme === "dark" ? "light" : "dark"; try {{ localStorage.setItem("tc_theme", theme); }} catch (_) {{}} applyTheme(); }});
@@ -2785,14 +2794,14 @@ def build_html(payload: dict, locale: str = "") -> str:
       el("sb-topics").querySelectorAll(".topic-pill").forEach(btn => {{
         btn.addEventListener("click", () => {{
           syncSearchInputs(btn.dataset.q || "");
-          el("shelf").scrollIntoView({{ behavior: "smooth", block: "start" }});
+          el("directory-section").scrollIntoView({{ behavior: "smooth", block: "start" }});
         }});
       }});
 
       document.addEventListener("keydown", (e) => {{
         if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {{
           e.preventDefault();
-          if (activeTab !== "directory") switchTab("directory", true, {{ noScroll: true }});
+          if (activeSlug || activeTab !== "directory") switchTab("directory", true, {{ noScroll: true }});
           el("search").focus();
         }}
       }});
@@ -2804,7 +2813,7 @@ def build_html(payload: dict, locale: str = "") -> str:
 
       function jumpToDirectoryIfNeeded() {{
         if (!activeSlug && activeTab === "directory" && (query.trim() || activeCat !== "all" || window.location.hash === "#directory-section")) {{
-          el("shelf").scrollIntoView({{ behavior: "instant", block: "start" }});
+          el("directory-section").scrollIntoView({{ behavior: "instant", block: "start" }});
         }}
       }}
 

@@ -60,7 +60,7 @@ function bindStudy(r,box){
   const summary=document.createElement("p");
   summary.className="study-progress";out.after(summary);
   tools.insertAdjacentHTML("beforeend",'<button class="btn" id="tc-complete" type="button"></button>');
-  tools.parentNode.insertAdjacentHTML("afterend",'<details class="tc-group-box"><summary>'+L("Bộ sưu tập của tôi","My collections")+'</summary>'+
+  tools.insertAdjacentHTML("afterend",'<details class="tc-group-box"><summary>'+L("Bộ sưu tập của tôi","My collections")+'</summary>'+
     '<div id="tc-groups"></div><form id="group-form"><input maxlength="45" placeholder="'+L("Tên bộ sưu tập","Collection name")+'" aria-label="'+L("Tên bộ sưu tập","Collection name")+'" required>'+
     '<button class="btn">'+L("Tạo và thêm bài","Create and add")+'</button></form></details>');
   renderGroups();
@@ -101,15 +101,15 @@ function bindStudy(r,box){
   if(!r.worked)return;
   const c=r.worked[lang],choices=[c.correct,c.incorrect];
   if(r.order%2===0)choices.reverse();
-  const card=document.createElement("details");
+  const card=document.createElement("div");
   card.className="study-card";
-  card.innerHTML='<summary>'+L("Xem bài giải từng bước","Work through the example")+'</summary>'+
+  card.innerHTML='<h3>'+L("Ví dụ từng bước","Worked example")+'</h3>'+
     '<div class="study-body"><div class="tc-flow">'+c.flow.split(" → ").map(x=>'<span>'+esc(x)+'</span>').join('<i aria-hidden="true">→</i>')+'</div>'+
     [L("Cách làm ban đầu","First approach"),L("Điều chỉnh","Revised approach"),L("Đánh đổi và kiểm chứng","Trade-offs and checks")].map((title,i)=>
     '<h3>'+title+'</h3><p>'+esc([c.baseline,c.change,c.cost][i])+'</p>').join("")+
     '<fieldset><legend>'+esc(c.question)+'</legend>'+choices.map(x=>'<button class="btn" type="button">'+esc(x)+'</button>').join("")+
     '<p role="status"></p></fieldset></div>';
-  box.querySelector(".spot-next-meta").before(card);
+  box.querySelector(".spot-answer").append(card);
   card.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{
     const correct=choices[i]===c.correct;
     card.querySelector('[role="status"]').textContent=(correct?L("Đúng. ","Correct. "):L("Thử lại. ","Try again. "))+c.reason;

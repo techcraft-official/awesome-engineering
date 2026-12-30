@@ -275,7 +275,7 @@ document.addEventListener("auxclick", e => {
         return "";
       }
       function placement(a) {
-        return a.closest(".spotlight") ? "guide" :
+        return a.closest("#lab") ? "playground" : a.closest(".spotlight") ? "guide" :
           a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
           a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
       }
@@ -345,7 +345,7 @@ document.addEventListener("auxclick", e => {
           openGuide: "Read guide",
           openGh: "GitHub ↗",
           verified: "Verified",
-          spotOpenGh: "GitHub ↗",
+          spotOpenGh: "Open repo ↗",
           spotOpenRead: "Start reading ↗",
           spotCopy: "Copy link",
           spotStartH: "Start here",
@@ -413,7 +413,7 @@ document.addEventListener("auxclick", e => {
           clearFilters: "Bỏ lọc ×",
           propose: "Đề xuất thêm repo →",
           startHere: "Mở trước",
-          openGuide: "Xem hướng dẫn",
+          openGuide: "Xem bài học",
           openGh: "GitHub ↗",
           verified: "Đã kiểm tra",
           spotOpenGh: "Mở repo gốc ↗",
@@ -536,9 +536,9 @@ document.addEventListener("auxclick", e => {
         return path + lang + "/" + (qs ? "?" + qs : "");
       }
 
-      function syncUrl(push = false) {
-        const target = buildUrlString();
-        const current = window.location.pathname + window.location.search;
+      function syncUrl(push = false, lab = false) {
+        const target = buildUrlString() + (lab ? "#lab" : "");
+        const current = window.location.pathname + window.location.search + location.hash;
         if (push && target !== current) {
           history.pushState(null, "", target);
         } else if (target !== current) {
@@ -588,9 +588,10 @@ document.addEventListener("auxclick", e => {
         el("query-tips").style.display = isDir ? "" : "none";
         el("query-tips").innerHTML = ["API timeout",label("Truy vấn chậm","Slow query"),"Redis",label("Hàng đợi","Queue")].map(t=>'<button type="button">'+t+'</button>').join("");
         el("query-tips").onclick = e=>{ if(e.target.tagName==="BUTTON") syncSearchInputs(e.target.textContent); };
-        if (isDir && !activeSlug) renderShelf();
+        if (isDir && !activeSlug) { renderShelf(); renderList(); }
 
         if (isPil) {
+          document.body.classList.remove("is-guide","lab-mode");
           el("spotlight").classList.remove("open");
           el("intro-box").style.display = "none";
           el("invalid-repo-banner").classList.remove("open");
@@ -620,7 +621,7 @@ document.addEventListener("auxclick", e => {
         query = val.slice(0,120);
         visibleLimit = 20;
         if (el("search").value !== query) el("search").value = query;
-        if (activeTab !== "directory" && val.trim()) {
+        if ((activeSlug || activeTab !== "directory") && val.trim()) {
           switchTab("directory", true, { noScroll: true });
         }
         renderList();
@@ -716,7 +717,7 @@ function bindStudy(r,box){
   const summary=document.createElement("p");
   summary.className="study-progress";out.after(summary);
   tools.insertAdjacentHTML("beforeend",'<button class="btn" id="tc-complete" type="button"></button>');
-  tools.parentNode.insertAdjacentHTML("afterend",'<details class="tc-group-box"><summary>'+L("Bộ sưu tập của tôi","My collections")+'</summary>'+
+  tools.insertAdjacentHTML("afterend",'<details class="tc-group-box"><summary>'+L("Bộ sưu tập của tôi","My collections")+'</summary>'+
     '<div id="tc-groups"></div><form id="group-form"><input maxlength="45" placeholder="'+L("Tên bộ sưu tập","Collection name")+'" aria-label="'+L("Tên bộ sưu tập","Collection name")+'" required>'+
     '<button class="btn">'+L("Tạo và thêm bài","Create and add")+'</button></form></details>');
   renderGroups();
@@ -757,15 +758,15 @@ function bindStudy(r,box){
   if(!r.worked)return;
   const c=r.worked[lang],choices=[c.correct,c.incorrect];
   if(r.order%2===0)choices.reverse();
-  const card=document.createElement("details");
+  const card=document.createElement("div");
   card.className="study-card";
-  card.innerHTML='<summary>'+L("Xem bài giải từng bước","Work through the example")+'</summary>'+
+  card.innerHTML='<h3>'+L("Ví dụ từng bước","Worked example")+'</h3>'+
     '<div class="study-body"><div class="tc-flow">'+c.flow.split(" → ").map(x=>'<span>'+esc(x)+'</span>').join('<i aria-hidden="true">→</i>')+'</div>'+
     [L("Cách làm ban đầu","First approach"),L("Điều chỉnh","Revised approach"),L("Đánh đổi và kiểm chứng","Trade-offs and checks")].map((title,i)=>
     '<h3>'+title+'</h3><p>'+esc([c.baseline,c.change,c.cost][i])+'</p>').join("")+
     '<fieldset><legend>'+esc(c.question)+'</legend>'+choices.map(x=>'<button class="btn" type="button">'+esc(x)+'</button>').join("")+
     '<p role="status"></p></fieldset></div>';
-  box.querySelector(".spot-next-meta").before(card);
+  box.querySelector(".spot-answer").append(card);
   card.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{
     const correct=choices[i]===c.correct;
     card.querySelector('[role="status"]').textContent=(correct?L("Đúng. ","Correct. "):L("Thử lại. ","Try again. "))+c.reason;
@@ -774,13 +775,13 @@ function bindStudy(r,box){
 }
       function lessonMarkup(r) {
         const blocks = [
-          ["discussion", "Xem gợi ý của TechCraft", "See a suggested approach"],
+          ["discussion", "Cách tiếp cận", "Approach"],
           ["mistake", "Lỗi dễ mắc", "Common pitfall"],
           ["limit", "Khi nào cần đổi cách làm?", "When does this break down?"],
           ["exercise", "Thử áp dụng", "Try it yourself"]
         ];
-        return blocks.filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
-          '<details class="spot-answer" data-part="'+k+'"><summary>'+label(vi,en)+'</summary><p>'+esc(r[k][lang])+'</p></details>').join("");
+        return '<details class="spot-answer" data-part="discussion"><summary>'+label("Xem bài giải","Show solution")+'</summary>'+blocks.filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
+          '<h3>'+label(vi,en)+'</h3><p>'+esc(r[k][lang])+'</p>').join("")+'</details>';
       }
       function guideLink(slug, origin, text) {
         return '<a data-guide="'+slug+'" data-origin="'+origin+'" href="'+guideUrl(slug)+'">'+esc(text || bySlug.get(slug)["title_"+lang])+'</a>';
@@ -798,22 +799,24 @@ function bindStudy(r,box){
         return memory.saved.includes(activeSlug) ? label("Đã lưu ✓","Saved ✓") : label("Lưu bài","Save");
       }
       function renderShelf() {
+        if (activeSlug) return;
         const shelf = el("shelf");
-        const selected = shelf.querySelector("details[open]")?.id;
+        const selected = Array.from(shelf.querySelectorAll("details[open]"),d=>d.id);
         const section = (key,name) => '<details id="shelf-'+key+'"><summary>'+name+' ('+memory[key].length+')</summary><div>'+
           (memory[key].map(s => guideLink(s,key)).join("") || label("Chưa có bài nào.","No lessons yet."))+
           (key==="recent" && memory.recent.length ? '<button class="btn" id="clear-history">'+label("Xóa lịch sử trên máy","Clear history on this device")+'</button>' : "")+'</div></details>';
-        shelf.innerHTML = '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
+        shelf.innerHTML = '<a href="'+topicUrl()+'">'+label("18 lộ trình","18 paths")+'</a>'+
+          '<a href="'+hubUrl()+'#labs">Playgrounds</a>'+
+          '<details id="library"><summary>'+label("Tủ sách của tôi","My library")+'</summary>'+
+          (memory.recent.length ? '<div>'+label("Đọc tiếp","Continue")+' · '+guideLink(memory.recent[0],"recent")+'</div>' : "")+
+          '<details id="shelf-paths"><summary>'+label("Lộ trình","Paths")+'</summary><div>'+
           '<a class="btn" href="'+topicUrl()+'">'+label("Cả 18 lộ trình →","All 18 paths →")+'</a>'+
           payload.paths.map(path => '<details><summary>'+esc(path[lang])+' · '+tally(path)+'/'+path.slugs.length+'</summary><ol>'+
             path.slugs.map(s => '<li>'+guideLink(s,"path")+'</li>').join("")+'</ol></details>').join("")+'</div></details>'+
           section("saved",label("Đã lưu","Saved"))+section("recent",label("Gần đây","Recent"))+
-          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>'+studyShelf();
+          '<button class="btn" id="surprise">'+label("Bài ngẫu nhiên","Random lesson")+'</button>'+studyShelf()+'</details>';
         bindShelf();
-        if (selected && el(selected)) el(selected).open=true;
-        shelf.querySelectorAll(":scope > details").forEach(item => item.ontoggle=()=>{
-          if(item.open) shelf.querySelectorAll(":scope > details").forEach(other=>{if(item!==other) other.open=false;});
-        });
+        selected.forEach(id=>{if(id && el(id)) el(id).open=true;});
         el("surprise").onclick=()=>{
           const pool = repos.filter(r=>r.slug!==activeSlug);
           const slug = pool[Math.floor(Math.random()*pool.length)].slug;
@@ -829,6 +832,15 @@ const labKeys = {
   "system-design-primer":"cache", "developer-roadmap":"pool", "public-apis":"retry",
   "awesome-microservices":"retry", "eng-practices":"retry"
 };
+const challenges=["system-design-primer","developer-roadmap","public-apis"];
+function openLessonMode(slug,lab){
+  activeSlug=slug;
+  history.pushState(null,"",buildUrlString()+(lab?"#lab":""));
+  renderSpotlight();
+  updateDocTitle();
+  window.scrollTo({top:0,behavior:"instant"});
+  el("spotlight").querySelector("h1").focus({preventScroll:true});
+}
 function mountLab(r, box) {
   const key = labKeys[r.slug];
   if (!key) return;
@@ -836,8 +848,6 @@ function mountLab(r, box) {
   const spec={
     cache:{
       title:L("Khóa link trong 10 giây","Revoke a link in 10 seconds"),
-      task:L("URL lưu 1 giờ. Nếu mất sự kiện xóa, quyền chuyển hướng còn hiệu lực bao lâu?",
-        "The URL stays cached for an hour. How long can stale permission survive a lost invalidation?"),
       fields:[[L("TTL xác nhận quyền","Permission TTL"),1,60,1,30,sec],
         [L("Độ trễ gửi sự kiện","Delivery delay"),0,15,1,2,sec]],
       toggle:L("Mất sự kiện xóa cache","Lose invalidation event"),
@@ -847,17 +857,15 @@ function mountLab(r, box) {
       calc:([ttl,delay,lost])=>{
         const t=lost?ttl:Math.min(ttl,delay);
         return [t<=10,[[L("Cửa sổ dùng quyền cũ","Stale window"),t,60,sec],[L("Giới hạn","Limit"),10,60,sec]],
-          lost?L("Mất sự kiện nên chỉ TTL bảo vệ bạn. Thử giảm TTL xuống 8 giây.","Only the TTL protects you here. Try 8 seconds."):
+          lost?L("Khi sự kiện bị mất, TTL của quyền quyết định thời gian tối đa có thể dùng quyền cũ.","Only the permission TTL limits stale access here."):
           L("Quyền cũ hết hiệu lực ở mốc đến trước giữa TTL và sự kiện. Thử làm mất sự kiện.","The earlier of expiry and invalidation wins. Now lose the event.")];
       }
     },
     pool:{
-      title:L("Tìm chỗ nghẽn trong connection pool","Find a connection pool bottleneck"),
-      task:L("Một đợt request đến cùng lúc. Ít nhất 95% có hoàn tất trong 500 ms?",
-        "Requests arrive together. Can 95% finish within 500 ms?"),
+      title:L("Bao nhiêu kết nối là đủ?","How many connections are enough?"),
       fields:[[L("Request đồng thời","Concurrent requests"),10,200,10,100,""],
         [L("Số kết nối","Connections"),1,40,1,5,""],[L("Giữ kết nối","Hold time"),10,200,10,50,ms]],
-      preset:[100,5,20],
+      preset:[100,10,50],
       note:L("Pool rỗng khi bắt đầu. Mỗi request dùng một kết nối, mất cùng thời gian và được phục vụ theo thứ tự đến. Mô hình bỏ qua chi phí mạng và giới hạn CPU của database.",
         "Start with all connections available. FIFO, one connection per request, equal hold times. Network time and database CPU limits are excluded."),
       calc:([n,c,h])=>{
@@ -869,12 +877,10 @@ function mountLab(r, box) {
       }
     },
     retry:{
-      title:L("Retry có kịp deadline?","Can retries fit the deadline?"),
-      task:L("Dịch vụ phản hồi quá chậm. Tính thời gian tệ nhất cho một request có ngân sách 2 giây.",
-        "A slow service hits every timeout. Budget the worst case for a two-second request."),
+      title:L("Kịp thử lại trong 2 giây?","Can retries fit the deadline?"),
       fields:[[L("Timeout mỗi lần","Attempt timeout"),100,1200,50,600,ms],
-        [L("Số lần thử lại","Retries"),0,5,1,3,""],[L("Khoảng nghỉ cố định","Fixed backoff"),0,500,50,200,ms]],
-      preset:[450,2,200],
+        [L("Số lần thử lại","Retries"),0,5,1,2,""],[L("Khoảng nghỉ cố định","Fixed backoff"),0,500,50,200,ms]],
+      preset:[500,2,200],
       note:L("Tổng = (1 + số retry) × timeout + số retry × khoảng nghỉ. Chỉ thử lại khi thao tác an toàn để lặp và còn đủ ngân sách. Với HTTP 429, cần tôn trọng Retry-After. Không mô phỏng jitter.",
         "Total = (1 + retries) × timeout + retries × backoff. Retry only when safe and within the remaining budget. Respect Retry-After on HTTP 429. Jitter is excluded."),
       calc:([t,n,b])=>{
@@ -886,52 +892,133 @@ function mountLab(r, box) {
       }
     }
   }[key];
-  const lab=document.createElement("details");
+  const index=["cache","pool","retry"].indexOf(key);
+  const next=challenges[(index+1)%3];
+  const name=[L("Cache","Cache"),L("Connection pool","Connection pool"),L("Retry","Retry")];
+  const prompt=[
+    L("URL được lưu 1 giờ. Hãy kéo TTL xác nhận quyền để khóa link trong 10 giây, kể cả khi mất sự kiện xóa cache.",
+      "The URL is cached for an hour. Adjust the permission TTL to revoke it within 10 seconds even if invalidation is lost."),
+    L("100 request đến cùng lúc, mỗi lượt giữ kết nối 50 ms. Tìm số kết nối ít nhất để 95 request xong trong 500 ms.",
+      "100 requests arrive together and hold a connection for 50 ms each. Find the smallest pool that finishes 95 in 500 ms."),
+    L("Thử đặt 2 lần retry, mỗi lần nghỉ 200 ms. Kéo timeout để cả 3 lần gọi vừa trong 2 giây.",
+      "Try two retries with a 200 ms pause each. Adjust the timeout to fit all three attempts into two seconds.")
+  ][index];
+  const hints=[
+    L("Nếu máy chủ bỏ lỡ thông báo, thời gian gửi thông báo còn tác dụng không?","If the event never arrives, does delivery time matter?"),
+    L("Trong 500 ms, mỗi kết nối phục vụ được bao nhiêu lượt 50 ms?","How many 50 ms requests can one connection handle in 500 ms?"),
+    L("Trừ thời gian nghỉ khỏi 2.000 ms rồi chia cho tổng số lần gọi.","Subtract the pauses from 2,000 ms before dividing by the total number of attempts.")
+  ];
+  const answer=[
+    L("Giữ nguyên TTL của URL. Đặt TTL xác nhận quyền tối đa 10 giây, chẳng hạn 8 giây để chừa biên an toàn. Thời hạn càng ngắn càng phải kiểm tra quyền thường xuyên.",
+      "Keep the URL TTL. Limit the permission TTL to 10 seconds or less. Eight seconds leaves a margin at the cost of more checks."),
+    L("Với 100 request và 50 ms mỗi lượt, một kết nối xử lý 10 lượt trong 500 ms. 9 kết nối chỉ xong 90 request. Với 10 kết nối, request thứ 95 chờ 450 ms rồi chạy 50 ms.",
+      "At 50 ms per request each connection handles ten in 500 ms. Nine finish only 90. With ten, request 95 waits 450 ms and runs for 50 ms."),
+    L("Với 2 lần retry, trừ hai khoảng nghỉ 200 ms còn 1.600 ms cho 3 lần gọi. Mỗi lần tối đa khoảng 533 ms. Thanh trượt có bước 50 ms nên chọn 500 ms, tổng 1.900 ms.",
+      "With two retries, subtract two 200 ms pauses. That leaves 1,600 ms for three attempts, about 533 ms each. The largest 50 ms step that fits is 500 ms, totaling 1,900 ms.")
+  ][index];
+  if(location.hash!=="#lab"){
+    const a=document.createElement("a");
+    a.href=guideUrl(r.slug)+"#lab";a.className="lab-start";
+    a.innerHTML='<span>'+L("Mở Playground","Open playground")+'</span><span aria-hidden="true">→</span>';
+    a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openLessonMode(r.slug,true)}};
+    box.querySelector(".md-alert-important p").after(a);
+    return;
+  }
+  document.body.classList.add("lab-mode");
+  const lab=document.createElement("section");
   lab.id="lab";lab.className="tc-lab";
-  lab.innerHTML='<summary><small>ENGINEERING PLAYGROUND</small><strong>'+spec.title+'</strong></summary>'+
-    '<div class="lab-inner"><p>'+spec.task+'</p><div class="lab-grid"><div>'+
-    spec.fields.map(([name,min,max,step,value,unit],i)=>
-      '<label class="lab-field"><span>'+name+'</span><b></b><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join("")+
-    (spec.toggle?'<label class="lab-check"><input type="checkbox" checked> '+spec.toggle+'</label>':'')+
-    '</div><div class="lab-result" role="status"></div></div>'+
-    '<div class="lab-controls"><button type="button" class="btn btn-primary">'+L("Thử cấu hình khác","Try another setup")+'</button>'+
-    '<button type="button" class="btn">'+L("Đặt lại","Reset")+'</button></div>'+
-    '<p class="lab-note">'+spec.note+'</p></div>';
-  box.querySelector(".spot-next-meta").before(lab);
-  const controls=[...lab.querySelectorAll("input")];
+  const field=i=>{
+    const [title,min,max,step,value,unit]=spec.fields[i];
+    return '<label class="lab-field"><span>'+title+'</span><b></b><input aria-label="'+title+'" data-slot="'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
+  };
+  lab.innerHTML=`
+    <div class="lab-bar"><a id="lab-back" href="${guideUrl(r.slug)}">← ${L("Về bài học","Back to lesson")}</a>
+      <span>${name[index]} · 0${index+1} / 03</span></div>
+    <h1 tabindex="-1">${spec.title}</h1><p class="lab-task">${prompt}</p>
+    <div class="lab-grid">
+      <div class="lab-inputs">
+        <div class="lab-row"><strong>${L("Kéo để thử","Drag to try")}</strong><button type="button" id="lab-reset">↺ ${L("Đặt lại","Reset")}</button></div>
+        ${key==="cache"?field(0)+'<label class="lab-check"><input type="checkbox" checked> '+spec.toggle+'</label><div id="delivery" hidden>'+field(1)+'</div>':
+          key==="pool"?field(1)+'<details class="pool-extra"><summary>'+L("Đổi tải và thời gian giữ","Change load and hold time")+'</summary>'+field(0)+field(2)+'</details>':
+          field(1)+field(0)+field(2)}
+      </div>
+      <div class="lab-result" role="status" aria-atomic="true"></div>
+    </div>
+    <div id="lab-success" hidden></div>
+    <details class="lab-hint"><summary>${L("Xem gợi ý","Show hint")}</summary><p>${hints[index]}</p></details>
+    <details class="lab-answer"><summary>${L("Xem lời giải của TechCraft","TechCraft’s solution")}</summary>
+      <p>${answer}</p><p class="lab-why"></p><p class="lab-note">${spec.note}</p>
+      <button type="button" id="lab-example" class="btn">${L("Thử cấu hình mẫu","Try sample settings")}</button>
+    </details>
+    <a id="lab-next" href="${guideUrl(next)}#lab">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%3]} →</a>`;
+  const cta=box.querySelector(".spot-next-step");
+  if(cta){
+    const success=lab.querySelector("#lab-success");
+    const deep=cta.querySelector(".btn-insider-solid");
+    if(deep){
+      const question=[
+        L("Nếu giảm TTL xuống 1 giây, kho quyền sẽ chịu thêm bao nhiêu lượt đọc?","How many extra checks would a one-second TTL cause?"),
+        L("Tăng pool có thể khiến database chậm hơn khi nào?","When could more connections slow down the database?"),
+        L("Nếu thao tác ghi đã thành công trước timeout, retry có tạo bản ghi trùng?","What if the write already succeeded before a retry?")
+      ][index];
+      success.innerHTML='<p>'+question+'</p>';
+      deep.textContent=L("Học sâu hơn với Dev Insider ↗","Go deeper with Dev Insider ↗");
+      success.append(deep);
+    }
+  }
+  box.replaceChildren(lab);
+  const ranges=spec.fields.map((_,i)=>lab.querySelector('[data-slot="'+i+'"]'));
+  const lost=lab.querySelector("input[type=checkbox]");
   const result=lab.querySelector(".lab-result");
   function draw(){
-    const values=controls.map((input,i)=>{
-      if(input.type==="checkbox")return input.checked;
-      input.parentNode.querySelector("b").textContent=input.value+spec.fields[i][5];
-      input.setAttribute("aria-valuetext",input.value+spec.fields[i][5]);
+    const values=ranges.map((input,i)=>{
+      const display=input.value+spec.fields[i][5];
+      input.parentNode.querySelector("b").textContent=display;
+      input.setAttribute("aria-valuetext",display);
       return Number(input.value);
     });
-    const [ok,measures,why]=spec.calc(values);
+    if(lost){values.push(lost.checked);el("delivery").hidden=lost.checked;}
+    const [within,measures,why]=spec.calc(values);
+    const minimum=key==="pool"?Math.ceil(Math.ceil(.95*values[0])/Math.floor(500/values[2])):0;
+    const ok=within && (key==="pool" ? values[1]===minimum : key==="cache" ? values[0]<=10 : values[1]===2 && values[2]===200);
+    const feedback=!within ? L("Vượt giới hạn","Over budget") :
+      key==="pool" ? L("Thử giảm số kết nối","Try fewer connections") :
+      key==="cache" ? L("Thử khi mất sự kiện","Test a lost event") :
+      L("Đặt 2 lần retry, nghỉ 200 ms","Use 2 retries and 200 ms pauses");
+    const current=measures[key==="pool"?1:0][1],limit=[10,500,2000][index],unit=index===0?sec:ms;
     result.dataset.pass=String(ok);
-    result.innerHTML='<strong>'+(ok?L("✓ Đạt mục tiêu","✓ Within target"):L("× Vượt giới hạn","× Over budget"))+'</strong>'+
-      measures.map(([name,n,max,unit])=>'<div class="lab-axis"><span>'+name+'</span><b>'+n+unit+'</b></div><div class="lab-track"><i style="width:'+100*n/max+'%"></i></div>').join("")+
-      '<p>'+why+'</p>';
+    result.innerHTML='<strong>'+(ok?L("✓ Đạt mục tiêu","✓ Within target"):feedback)+'</strong>'+
+      '<div class="lab-reading"><b>'+current+unit+'</b> / '+limit+unit+'</div>'+
+      '<div class="lab-track" aria-hidden="true"><i style="width:'+Math.min(100,100*current/limit)+'%"></i></div>'+
+      '<p>'+measures[key==="pool"?1:0][0]+(key==="pool"?' · '+L("Chờ ","Wait ")+measures[0][1]+ms:"")+'</p>';
+    lab.querySelector(".lab-why").textContent=why;
+    el("lab-success").hidden=!ok;
   }
   lab.addEventListener("input",draw);
-  lab.querySelectorAll("button").forEach((b,index)=>b.onclick=()=>{
-    controls.forEach((c,i)=>{
-      if(c.type==="checkbox")c.checked=index?c.defaultChecked:spec.preset[i];
-      else c.value=index?c.defaultValue:spec.preset[i];
-    });
+  function configure(reset){
+    ranges.forEach((input,i)=>input.value=reset?input.defaultValue:spec.preset[i]);
+    if(lost)lost.checked=true;
     draw();
-  });
-  draw();
-  if(location.hash==="#lab"){
-    lab.open=true;
-    requestAnimationFrame(()=>lab.scrollIntoView({block:"start",behavior:"instant"}));
+    if(!reset)lab.querySelector(".lab-grid").scrollIntoView({block:"nearest"});
   }
+  el("lab-reset").onclick=()=>configure(true);
+  el("lab-example").onclick=()=>configure(false);
+  for(const [id,slug,mode] of [["lab-back",r.slug,false],["lab-next",next,true]]){
+    el(id).onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(mode)emit("lesson_open",{repo:r.slug,destination:slug,origin:"playground"});
+      openLessonMode(slug,mode);
+    };
+  }
+  draw();
+  window.scrollTo({top:0,behavior:"instant"});
 }
       function bindLesson(r, box) {
         mountLab(r,box);
+        if (document.body.classList.contains("lab-mode")) return;
         bindStudy(r,box);
         if (memory.recent[0]!==r.slug) putList("recent",[r.slug,...memory.recent.filter(s=>s!==r.slug)].slice(0,10));
-        renderShelf();
         const save = el("save-lesson");
         save.onclick=()=>{
           const saved = !memory.saved.includes(r.slug);
@@ -953,6 +1040,8 @@ function mountLab(r, box) {
         openRepoSpotlight(a.dataset.guide);
       });
       function renderSpotlight() {
+        document.body.classList.remove("lab-mode");
+        document.body.classList.toggle("is-guide", !!activeSlug && activeTab==="directory");
         const box = el("spotlight");
         const intro = el("intro-box");
         if (activeTab !== "directory") {
@@ -968,6 +1057,8 @@ function mountLab(r, box) {
           return;
         }
         intro.style.display = "none";
+        el("repo-container").replaceChildren();
+        el("shelf").replaceChildren();
         const t = UI[lang];
         const catName = lang === "vi" ? r.category_name_vi : r.category_name_en;
         const catColor = CAT_COLORS[r.category_id] || "#58a6ff";
@@ -988,16 +1079,13 @@ function mountLab(r, box) {
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
           : "";
-        const ogUrl = r.repository ? `https://opengraph.githubassets.com/1/${r.repository}` : "";
-        const ogHtml = ogUrl
-          ? `<a class="spot-og-wrap" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" title="${esc(r.repository)} — GitHub preview"><picture><source media="(max-width:760px)" srcset="/awesome-engineering/assets/techcraft-logo.png"><img class="spot-og-img" src="${esc(ogUrl)}" alt="${esc(r.repository)} preview" loading="lazy" decoding="async" onerror="const w=this.closest('.spot-og-wrap');const g=this.closest('.spot-hero-grid');if(w)w.remove();if(g)g.style.gridTemplateColumns='1fr';" /></picture></a>`
-          : "";
         const hint = lessonMarkup(r);
         const scenarioHtml = scenario
           ? `<div class="md-alert md-alert-important"><div class="md-alert-title">${ICO_IMP}${esc(t.spotScenarioH)}</div><p>${esc(scenario)}</p>${hint}</div>`
           : "";
 
         box.innerHTML = `
+          <button type="button" class="back-link" id="spot-close">← ${label("Danh bạ","Directory")}</button>
           <div class="spot-head">
             <div class="spot-head-left">
               ${ICO_REPO}
@@ -1007,7 +1095,6 @@ function mountLab(r, box) {
               <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${catColor};margin-right:5px;"></span>${esc(catName)}</span>
               <span class="label-pill">${esc(r.level.replace("->", "→"))}</span>
             </div>
-            <button type="button" class="spot-close" id="spot-close" aria-label="Close">×</button>
           </div>
           <div class="spot-body">
             <div class="spot-hero-grid">
@@ -1022,7 +1109,6 @@ function mountLab(r, box) {
                   <p class="mono-path">${esc(readFirst)}</p>
                 </div>
               </div>
-              ${ogHtml}
             </div>
             <div class="md-alert md-alert-note">
               <div class="md-alert-title">${ICO_NOTE}${esc(t.spotLensH)}</div>
@@ -1031,13 +1117,14 @@ function mountLab(r, box) {
             ${scenarioHtml}
             <div class="spot-next-meta">
               <span class="spot-related">${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)} ↗</a></span>
+              <details class="lesson-options"><summary>${label("Lưu, chia sẻ và đánh dấu đã học","Save, share and track progress")}</summary>
               <div class="lesson-tools">
                 <button type="button" class="btn" id="save-lesson" aria-pressed="${memory.saved.includes(r.slug)}">${savedLabel()}</button>
                 <button type="button" class="btn" id="spot-copy">${esc(t.spotCopy)}</button>
               </div>
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${esc(t.spotCopy)}" value="${esc(shareUrl)}">
+              </details>
             </div>
-            ${pathMarkup(r)}
             <p class="lab-note">${label("Kiểm tra nguồn","Source checked")} ${esc(r.checked || payload.updated_at)} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${label("Góp ý bài học","Suggest a correction")} ↗</a></p>
             ${general ? "" : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${esc(t.nextH)}</h2></div>
@@ -1050,23 +1137,28 @@ function mountLab(r, box) {
                 </a>`}
               </div>
             </section>`}
+            ${pathMarkup(r)}
+            <button type="button" class="back-link" id="back-end">← ${label("Về danh bạ","Back to directory")}</button>
           </div>
         `;
         bindLesson(r,box);
         box.classList.add("open");
-        el("spot-close").setAttribute("aria-label",lang === "vi" ? "Đóng hướng dẫn" : "Close guide");
+
         milestones.clear();
         emit("spotlight_view",{repo:activeSlug});
         requestAnimationFrame(observeLinks);
+        if (document.body.classList.contains("lab-mode")) return;
         el("spot-close").addEventListener("click", () => {
           const previous = activeSlug;
           activeSlug = "";
           invalidSlug = "";
-          renderSpotlight();
+          syncTabUI();
+          window.scrollTo(0,0);
           (document.querySelector('[data-open="' + previous + '"]') || el("search")).focus();
           updateDocTitle();
           syncUrl(true);
         });
+        el("back-end").onclick=()=>el("spot-close").click();
         el("spot-copy").addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(shareUrl);
@@ -1142,7 +1234,7 @@ function mountLab(r, box) {
         renderList();
         updateDocTitle();
         syncUrl(true);
-        el("shelf").scrollIntoView({ behavior: "smooth", block: "start" });
+        el("directory-section").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
       const glossary = [
@@ -1259,6 +1351,7 @@ function mountLab(r, box) {
         const t = UI[lang];
         const list = getFiltered();
         const shown = list.slice(0, visibleLimit);
+        el("query-tips").hidden = !!list.length;
         el("result-count").textContent = t.showing(shown.length, list.length, repos.length);
         const clearBtn = el("btn-clear-filters");
         if (clearBtn) {
@@ -1285,6 +1378,7 @@ function mountLab(r, box) {
                 <p class="repo-desc">${esc(title)}</p>
                   ${query.trim() ? '<p class="repo-desc">'+esc(r["scenario_"+lang])+'</p>' : ""}
                 <div class="pin-card-foot">
+                  <button type="button" class="btn btn-sm" data-open="${esc(r.slug)}">${esc(t.openGuide)}</button>
                   <div class="repo-meta-line">
                     <span class="repo-meta-item"><span class="pdot-lg" style="background:${col}"></span>${esc(catName)}</span>
                     <span class="repo-meta-item">${ICO_STAR}${esc(r.stars_display || "—")}</span>
@@ -1394,7 +1488,6 @@ function mountLab(r, box) {
         el("ft-udemy").textContent = t.ftUdemy;
         syncCrossSiteLinks();
         renderChipsAndSidebar();
-        renderList();
         syncTabUI();
         updateDocTitle();
         applyTheme();
@@ -1404,7 +1497,7 @@ function mountLab(r, box) {
         lang = next;
         try { localStorage.setItem("tc_lang", lang); } catch (_) {}
         applyLang();
-        syncUrl(true);
+        syncUrl(true, document.body.classList.contains("lab-mode"));
       }
 
       el("btn-theme").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("tc_theme", theme); } catch (_) {} applyTheme(); });
@@ -1456,14 +1549,14 @@ function mountLab(r, box) {
       el("sb-topics").querySelectorAll(".topic-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           syncSearchInputs(btn.dataset.q || "");
-          el("shelf").scrollIntoView({ behavior: "smooth", block: "start" });
+          el("directory-section").scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
           e.preventDefault();
-          if (activeTab !== "directory") switchTab("directory", true, { noScroll: true });
+          if (activeSlug || activeTab !== "directory") switchTab("directory", true, { noScroll: true });
           el("search").focus();
         }
       });
@@ -1475,7 +1568,7 @@ function mountLab(r, box) {
 
       function jumpToDirectoryIfNeeded() {
         if (!activeSlug && activeTab === "directory" && (query.trim() || activeCat !== "all" || window.location.hash === "#directory-section")) {
-          el("shelf").scrollIntoView({ behavior: "instant", block: "start" });
+          el("directory-section").scrollIntoView({ behavior: "instant", block: "start" });
         }
       }
 
