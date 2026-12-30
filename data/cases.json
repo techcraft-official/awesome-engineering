@@ -218,5 +218,93 @@
       "incorrect": "200 ms",
       "reason": "Stock still finishes last."
     }
+  },
+  "public-apis": {
+    "vi": {
+      "flow": "Client → HTTP 429 → Retry-After → Deadline",
+      "baseline": "API trả 429 sau 300 ms và yêu cầu chờ 2 giây. Deadline tính từ lúc gửi là 2 giây. Thử lại ngay làm tăng tải khi dịch vụ đang giới hạn lưu lượng.",
+      "change": "Còn 1.700 ms, ngắn hơn 2.000 ms phải chờ. Dừng lần gọi này. Chỉ lên lịch lại ngoài request nếu nghiệp vụ cho phép và thao tác an toàn để lặp.",
+      "cost": "Ghi số lần gặp 429 và thời gian còn lại. Nếu nhiều client cùng thức dậy, thêm độ trễ ngẫu nhiên sau mốc được phép.",
+      "question": "Có nên retry sau 1.700 ms?",
+      "correct": "Dừng và trả trạng thái phù hợp",
+      "incorrect": "Gọi lại ngay trước deadline",
+      "reason": "Chưa hết thời gian phải chờ và cũng không còn ngân sách cho phản hồi."
+    },
+    "en": {
+      "flow": "Client → HTTP 429 → Retry-After → Deadline",
+      "baseline": "An API returns 429 after 300 ms and asks you to wait two seconds. Your original deadline is two seconds. Retrying immediately adds load to a throttled service.",
+      "change": "Only 1,700 ms remain, less than the required 2,000 ms. End the request. Schedule later only when the operation can safely repeat and the business allows it.",
+      "cost": "Track throttled calls and remaining time. Add jitter after the allowed retry time so clients do not all wake together.",
+      "question": "Should you retry after 1,700 ms?",
+      "correct": "Stop and report the outcome",
+      "incorrect": "Retry just before the deadline",
+      "reason": "The minimum wait has not elapsed and there is no time for a response."
+    }
+  },
+  "system-design-101": {
+    "vi": {
+      "flow": "Thanh toán → Webhook → Đơn hàng → Giao diện",
+      "baseline": "Thanh toán thành công lúc giây 0. Webhook đến ở giây 4 nhưng trang chờ đã timeout ở giây 3. Người mua thấy lỗi dù tiền đã trừ.",
+      "change": "Giữ mã giao dịch ban đầu. Hiển thị trạng thái đang xác nhận, tra cứu lại ở giây 5 và xử lý webhook trùng theo mã sự kiện.",
+      "cost": "Polling mỗi 2 giây từ 1.000 màn hình có thể tạo trung bình 500 lượt đọc mỗi giây. Tăng khoảng nghỉ và dừng khi có kết quả.",
+      "question": "Đến giây 3 nên làm gì?",
+      "correct": "Tra cứu giao dịch cũ",
+      "incorrect": "Tạo thanh toán mới",
+      "reason": "Timeout chỉ cho biết giao diện chưa có kết quả. Giao dịch đầu có thể đã thành công."
+    },
+    "en": {
+      "flow": "Payment → Webhook → Order → UI",
+      "baseline": "Payment succeeds at second zero. The webhook arrives at second four, one second after the UI times out. The customer sees an error despite being charged.",
+      "change": "Keep the original transaction ID. Show a pending state, look up the order at second five and deduplicate webhook deliveries by event ID.",
+      "cost": "Polling every two seconds from 1,000 screens can average 500 reads per second. Back off and stop on a final state.",
+      "question": "What should happen at second three?",
+      "correct": "Check the original transaction",
+      "incorrect": "Create a new payment",
+      "reason": "A UI timeout leaves the payment outcome unknown. The first payment may have succeeded."
+    }
+  },
+  "awesome-scalability": {
+    "vi": {
+      "flow": "Tải vào → Hàng đợi → Worker → Đầu ra",
+      "baseline": "10 worker mất 100 ms mỗi việc. Khi luôn bận và bỏ qua chi phí phụ, cả nhóm làm được 100 việc mỗi giây.",
+      "change": "Gửi đều 120 việc mỗi giây trong 30 giây. Nếu hàng đợi ban đầu rỗng, đủ chỗ và không bỏ việc, số tồn tăng khoảng 600. Đo tuổi việc cũ nhất trước khi tăng worker.",
+      "cost": "Nếu database chỉ chịu 80 việc mỗi giây, thêm worker có thể làm tăng tranh chấp. Đo tốc độ hoàn tất ở từng bước.",
+      "question": "Tăng tải vào mà đầu ra đứng yên, xem gì trước?",
+      "correct": "Tốc độ tăng hàng đợi và thời gian chờ",
+      "incorrect": "Chỉ xem tổng số request",
+      "reason": "Lượng vào trừ lượng ra cho biết tốc độ tích lũy khi không có việc bị bỏ."
+    },
+    "en": {
+      "flow": "Arrivals → Queue → Workers → Completions",
+      "baseline": "Ten busy workers need 100 ms per job. Ignoring overhead they can complete 100 jobs per second.",
+      "change": "Send 120 jobs per second for 30 seconds. With an empty queue, enough space and no drops, the backlog grows by about 600. Measure the oldest job age before scaling.",
+      "cost": "If the database handles only 80 jobs per second, extra workers may increase contention. Measure completions per stage.",
+      "question": "Arrivals rise but completions stay flat. Check what first?",
+      "correct": "Queue growth and wait time",
+      "incorrect": "Only the request count",
+      "reason": "With no drops, arrivals minus completions determines backlog growth."
+    }
+  },
+  "devops-exercises": {
+    "vi": {
+      "flow": "Request → Endpoint → Phân vị → Trace",
+      "baseline": "Trong 100 request đã sắp theo độ trễ, 94 request mất 80 ms và 6 request mất 2 giây. Trung vị vẫn là 80 ms.",
+      "change": "Theo cách lấy hạng gần nhất làm tròn lên, p95 nằm ở vị trí 95 và bằng 2 giây. Tách nhóm theo endpoint rồi đọc trace chậm.",
+      "cost": "Với mẫu nhỏ, một request có thể làm phân vị thay đổi mạnh. Xem cả số mẫu và cửa sổ quan sát.",
+      "question": "Nếu chỉ còn 5 request chậm, p95 theo cách trên là bao nhiêu?",
+      "correct": "80 ms",
+      "incorrect": "2 giây",
+      "reason": "95 request đầu đã nhanh. Xem thêm p99 để theo dõi phần đuôi."
+    },
+    "en": {
+      "flow": "Request → Endpoint → Percentile → Trace",
+      "baseline": "Of 100 requests ordered by latency, 94 take 80 ms and six take two seconds. The median is still 80 ms.",
+      "change": "Using nearest rank, p95 is observation 95 at two seconds. Group by endpoint and inspect slow traces.",
+      "cost": "One request can shift a small sample dramatically. Check the sample size and time window.",
+      "question": "If only five remain slow, what is nearest-rank p95?",
+      "correct": "80 ms",
+      "incorrect": "Two seconds",
+      "reason": "The first 95 are fast. Also monitor p99 for the tail."
+    }
   }
 }

@@ -37,7 +37,7 @@ slugs = [s for p in paths for s in p["slugs"]]
 assert len(paths) == 18 and len(slugs) == len(set(slugs)) == 101 and set(slugs) == set(routes)
 assert all(len(p["slugs"]) >= 4 and p["vi"] and p["en"] for p in paths)
 assert sum("mistake" in r for r in live["repos"]) == 101
-assert sum("worked" in r for r in live["repos"]) == 10
+assert sum("worked" in r for r in live["repos"]) == 14
 assert len({r["follow_up"]["url"] for r in live["repos"] if "follow_up" in r}) == 24
 urls = set()
 for r in live["repos"]:
@@ -129,3 +129,12 @@ for item in live["repos"]:
     if "worked" in item:
         for lesson in item["worked"].values():
             assert len(lesson) == 8 and all(lesson.values()) and lesson["correct"] != lesson["incorrect"]
+
+labs = json.loads((ROOT / "data/playgrounds.json").read_text(encoding="utf8"))
+assert {item["id"] for item in labs} == {"cache", "connection-pool", "retry"}
+for item in labs:
+    repo = next(r for r in live["repos"] if r["slug"] == item["slug"])
+    assert repo["follow_up"] and not repo["funnel"]["ud_url"].endswith("#udemy")
+    for lang in ("vi", "en"):
+        assert item["title_"+lang] and item["summary_"+lang]
+        assert (DOCS / "assets/social" / f"lab-{item['id']}-{lang}.jpg").is_file()

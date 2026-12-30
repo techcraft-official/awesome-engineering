@@ -48,7 +48,9 @@ const drawings = [
    ...paths.map((p,i)=>section('path-'+p.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),p.vi,p.en,
      p.slugs.length+' bài tập · Lộ trình kỹ thuật',p.slugs.length+' exercises · Learning path',String(i+1).padStart(2,'0')+' / 18',i))
  ];
- const batch=process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
+ const labs=JSON.parse(fs.readFileSync(path.join(root,'data/playgrounds.json'),'utf8')).map((l,i)=>
+   section('lab-'+l.id,l.title_vi,l.title_en,'Thử thách 5 phút','5-minute challenge','0'+(i+1)+' / 03',[0,1,3][i]));
+ const batch=process.argv.includes('--labs')?labs:process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
  for(const r of batch)for(const lang of ['vi','en']){
    const slug=r.slug;
    if(!/^[a-z0-9-]+$/.test(slug)) throw Error(slug);
@@ -56,7 +58,8 @@ const drawings = [
     const q=s=>document.querySelector(s);
     q('h1').textContent=r['title_'+lang];
     q('#topic').textContent=r['category_name_'+lang];
-    q('footer').textContent=r.repository;
+    q('footer').textContent=r.slug.startsWith('lab-')?'TechCraft · Engineering Playgrounds':r.repository;
+    q('aside b').textContent=r.slug.startsWith('lab-')?'LAB':'GITHUB';
     q('aside span').textContent=r.stat||String(r.order).padStart(3,'0')+' / 101';
     q('path').setAttribute('d',icon);
     for(const [selector,max,size] of [['h1',288,64],['footer',40,26]]){

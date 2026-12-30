@@ -510,9 +510,11 @@ def build_readme(payload: dict) -> str:
     lines = [
         f"# Awesome Engineering — {len(repos)} High-Signal Repositories for Production Engineers",
         "",
+        f"**[Tiếng Việt · 101 bài thực hành]({SITE_URL}vi/?utm_source=github)** · **[English · 101 guides]({SITE_URL}en/?utm_source=github)**",
+        "",
         "> A curated, production-first directory of repositories worth your time — complete with **exact \"Start Here\" entry points** and **real-world thought experiments** from **TechCraft**.",
         "",
-        f"**[Browse 101 guides on mobile · Search by topic]({SITE_URL})** · **[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
+        f"**[Playgrounds · 5 min](https://techcraft-official.github.io/playgrounds/connection-pool/en/?utm_source=github)** · **[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
         "",
         f"**Try a lesson** · [Cache invalidation]({SITE_URL}repo/system-design-primer/?utm_source=github) · [Buffer pool eviction]({SITE_URL}repo/bustub/?utm_source=github) · [Tracing]({SITE_URL}repo/opentelemetry-demo/?utm_source=github)",
         "",
@@ -676,6 +678,9 @@ def product_box(hub_url, lang=""):
           <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">{"TechCraft · 8 kênh chính thức →" if vi else "TechCraft · 8 Official Channels →"}</a>
         </div>
       </div>"""
+
+
+PLAYGROUNDS = json.loads((DATA_PATH.parent / "playgrounds.json").read_text(encoding="utf8"))
 
 
 def build_html(payload: dict, locale: str = "") -> str:
@@ -1733,6 +1738,7 @@ def build_html(payload: dict, locale: str = "") -> str:
       const repos = payload.repos || [];
       const cats = payload.categories || [];
       const catIds = new Set(cats.map(c => c.id));
+      const labs = {json.dumps(PLAYGROUNDS,ensure_ascii=False)};
       const bySlug = new Map(repos.map(r => [r.slug, r]));
 
       const CAT_COLORS = {{
@@ -1869,6 +1875,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           if (entry.intersectionRatio < 0.5 || seen.has(entry.target)) continue;
           seen.add(entry.target);
           const a = entry.target;
+          if (a.closest("#lab-success")) report("tc_lab_offer_view",currentRepo(),{{click_target:product(a)}});
           emit("cta_impression", {{repo: currentRepo(), product:product(a), placement:placement(a)}});
           visible.unobserve(a);
         }}
@@ -2064,7 +2071,9 @@ def build_html(payload: dict, locale: str = "") -> str:
 
       function readStateFromUrl() {{
         const p = new URLSearchParams(window.location.search);
-        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
+        const direct = location.pathname.match(/^[/]playgrounds[/]([a-z0-9-]+)[/](vi|en)[/]?$/);
+        const lab = labs.find(l => l.id === direct?.[1]);
+        const route = lab ? [null,lab.slug,direct[2]] : location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
         const qLang = (route?.[2] || location.pathname.match(/^[/]awesome-engineering[/](vi|en)[/]?$/)?.[1] || p.get("lang") || (route ? "en" : "")).toLowerCase();
         if (qLang === "vi" || qLang === "en") {{
           lang = qLang;
@@ -2085,7 +2094,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         activeTab = tabRaw === "pillars" ? "pillars" : "directory";
         const catRaw = p.get("cat") || "all";
         activeCat = catIds.has(catRaw) ? catRaw : "all";
-        const repoRaw = p.get("repo") || route?.[1] || "";
+        const repoRaw = lab?.slug || p.get("repo") || route?.[1] || "";
         if (activeTab === "directory" && repoRaw) {{
           if (bySlug.has(repoRaw)) {{
             activeSlug = repoRaw;
@@ -2122,7 +2131,7 @@ def build_html(payload: dict, locale: str = "") -> str:
       }}
 
       function syncUrl(push = false, lab = false) {{
-        const target = buildUrlString() + (lab ? "#lab" : "");
+        const target = lab ? labUrl(activeSlug) : buildUrlString();
         const current = window.location.pathname + window.location.search + location.hash;
         if (push && target !== current) {{
           history.pushState(null, "", target);
@@ -2145,6 +2154,11 @@ def build_html(payload: dict, locale: str = "") -> str:
       function updateDocTitle() {{
         trackView();
         const t = UI[lang];
+        if (document.body.classList.contains("lab-mode")) {{
+          document.title = el("lab").querySelector("h1").textContent + " · TechCraft";
+          document.querySelector('link[rel="canonical"]').href = new URL(labUrl(activeSlug), SITE_URL).href;
+          return;
+        }}
         const page = activeSlug && bySlug.has(activeSlug) ? "repo/" + activeSlug + "/" + (lang === "vi" ? "vi/" : "") : "";
         document.querySelector('link[rel="canonical"]').href = SITE_URL + (page || lang + "/");
         if (activeTab === "pillars") {{
@@ -2532,9 +2546,16 @@ def build_html(payload: dict, locale: str = "") -> str:
         const fields = ["title","summary","read_first","scenario","category_name"].flatMap(k=>[r[k+"_vi"],r[k+"_en"]]);
         const notes = ["discussion","mistake","limit","exercise"].flatMap(k=>Object.values(r[k] || {{}}));
         const title = searchable([r.repository, r.slug,r.title_vi,r.title_en].join(" "));
-        const body = searchable([title,...fields,...notes,r.level,path.vi,path.en].join(" "));
+        const lab = labs.find(l=>l.slug===r.slug);
+        const extra = lab ? [...lab.terms,lab.title_vi,lab.title_en,lab.summary_vi,lab.summary_en] : [];
+        const body = searchable([title,...fields,...notes,...extra,r.follow_up?.vi,r.follow_up?.en,r.level,path.vi,path.en].join(" "));
         return [r.slug,{{title,body,expanded:body+" "+glossary.filter(g=>g.some(x=>(" "+body+" ").includes(" "+x+" "))).flat().join(" ")}}];
       }}));
+      function featuredResult(q) {{
+        if (!q) return;
+        return labs.find(l=>l.terms.some(t=>searchable(t)===q)) ||
+          (q==='cache stampede' ? {{slug:'awesome-redis',title_vi:'50.000 khóa cache cùng hết hạn',title_en:'50,000 cache keys expire at once'}} : null);
+      }}
       function getFiltered() {{
         const qn = searchable(query), terms = qn.split(" ").filter(Boolean);
         const scores = new Map();
@@ -2546,7 +2567,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           const aliases = equivalents.find(pair=>pair.includes(qn));
           if (aliases && !aliases.some(t=>(" "+body+" ").includes(" "+t+" "))) return false;
           if (!terms.every(t=>t.length<=3 ? (" "+expanded+" ").includes(" "+t+" ") : expanded.includes(t))) return false;
-          scores.set(r,(title.includes(qn)?200:0)+(body.includes(qn)?100:0)+terms.reduce((n,t)=>n+(title.includes(t)?3:body.includes(t)?1:0),0));
+          scores.set(r,(featuredResult(qn)?.slug===r.slug?500:0)+(title.includes(qn)?200:0)+(body.includes(qn)?100:0)+terms.reduce((n,t)=>n+(title.includes(t)?3:body.includes(t)?1:0),0));
           return true;
         }});
         if (qn && sortBy === "curated") list.sort((a,b)=>scores.get(b)-scores.get(a));
@@ -2701,6 +2722,13 @@ def build_html(payload: dict, locale: str = "") -> str:
           }}).join("");
         }}
 
+        const match = featuredResult(searchable(query));
+        if (match && list[0]?.slug===match.slug) {{
+          const url = match.id ? labUrl(match.slug) : guideUrl(match.slug);
+          const action = match.id ? label("Thử ngay","Try now") : label("Xem bài giải","Explore case");
+          html = '<a class="lab-start search-match" href="'+url+'"><span>'+esc(match["title_"+lang])+
+            '<small>'+esc(list[0].repository)+'</small></span><b>'+action+' →</b></a>'+html;
+        }}
         const remaining = list.length - shown.length;
         if (remaining > 0) {{
           const step = Math.min(20, remaining);
@@ -2856,6 +2884,7 @@ def build_html(payload: dict, locale: str = "") -> str:
 
       readStateFromUrl();
       applyLang();
+      if(query.trim() && !activeSlug) emit("directory_search",{{results:getFiltered().length}});
       requestAnimationFrame(jumpToDirectoryIfNeeded);
       window.addEventListener("load", () => requestAnimationFrame(jumpToDirectoryIfNeeded));
     }})();
@@ -2955,7 +2984,7 @@ def build_404_html(payload: dict) -> str:
 """
 
 
-def build_guides(payload, page):
+def build_guides(payload, page, hub=None):
     """Publish bilingual HTML with a usable first read even without JavaScript."""
     assets = DOCS_DIR / "assets"
     assets.mkdir(exist_ok=True)
@@ -3056,6 +3085,27 @@ def build_guides(payload, page):
   <script src="/awesome-engineering/assets/guide.js?v={revision}"></script>
 </body></html>
 """)
+            lab = next((item for item in PLAYGROUNDS if item["slug"] == slug), None)
+            if lab and hub:
+                lab_base = SITE_URL.split("/awesome-engineering/")[0] + "/playgrounds/" + lab["id"] + "/"
+                target = lab_base + lang + "/"
+                heading = esc(lab["title_" + lang])
+                desc = esc(lab["summary_" + lang])
+                poster = SITE_URL + f"assets/social/lab-{lab['id']}-{lang}.jpg"
+                fallback = (f'<section id="spotlight" class="spotlight open"><div class="spot-body"><h1>{heading}</h1>'
+                            f'<p>{desc}</p><p>{"Bật JavaScript để thử." if vi else "Enable JavaScript to try it."}</p>'
+                            f'<a href="{url}">{"Xem bài nền" if vi else "Background guide"}</a></div></section>')
+                page_html = (folder / "index.html").read_text(encoding="utf8").replace(article, fallback)
+                meta, rest = page_html.split("</head>", 1)
+                meta = (meta.replace(f"{title} | {repo}", heading).replace(summary, desc)
+                        .replace(f"{title} · TechCraft", f"{heading} · TechCraft").replace(image, poster)
+                        .replace(f'href="{base}vi/"', f'href="{lab_base}vi/"')
+                        .replace(f'hreflang="en" href="{base}"', f'hreflang="en" href="{lab_base}en/"')
+                        .replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{target}"')
+                        .replace(f'property="og:url" content="{url}"', f'property="og:url" content="{target}"'))
+                dest = hub / "playgrounds" / lab["id"] / lang
+                dest.mkdir(parents=True, exist_ok=True)
+                save(dest / "index.html", meta + "</head>" + rest)
             # Explicit /en/ also serves the English document. Keep one canonical URL.
             if not vi:
                 alias = folder / "en"
@@ -3097,7 +3147,10 @@ def build_comment_links_md(payload: dict) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--extract", action="store_true", help="Re-extract data/repos.json from local TechCraft toolbox")
+    parser.add_argument("--hub", type=Path, help="Export the six playground landing pages to the Hub checkout")
     args = parser.parse_args()
+    if args.hub and not (args.hub / "scripts/build_hub.py").is_file():
+        parser.error("Expected a TechCraft Hub checkout")
 
     if args.extract or not DATA_PATH.exists():
         payload = extract_all()
@@ -3115,7 +3168,7 @@ def main():
         dest = DOCS_DIR / locale
         dest.mkdir(exist_ok=True)
         (dest / "index.html").write_text(build_html(payload, locale), encoding="utf8", newline="\n")
-    build_guides(payload, HTML_PATH.read_text(encoding="utf8"))
+    build_guides(payload, HTML_PATH.read_text(encoding="utf8"), args.hub)
     NOJEKYLL_PATH.write_text("", encoding="utf-8")
 
     # Local comment helper saved OUTSIDE awesome-engineering repo (never pushed publicly)

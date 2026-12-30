@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cache",
+    "slug": "system-design-primer",
+    "title_vi": "Cache 1 giờ, khóa link trong 10 giây?",
+    "title_en": "Cached for an hour. Revoked in 10 seconds?",
+    "summary_vi": "Điều chỉnh TTL để khóa link ngay cả khi mất sự kiện xóa cache.",
+    "summary_en": "Tune the permission TTL to revoke a link even when invalidation is lost.",
+    "terms": [
+      "ttl cache",
+      "cache ttl",
+      "cache invalidation",
+      "khóa link",
+      "thu hồi quyền"
+    ]
+  },
+  {
+    "id": "connection-pool",
+    "slug": "developer-roadmap",
+    "title_vi": "100 request cần bao nhiêu kết nối?",
+    "title_en": "How many connections for 100 requests?",
+    "summary_vi": "Tìm số kết nối ít nhất để 95 request hoàn tất trong 500 ms.",
+    "summary_en": "Find the smallest pool that completes 95 of 100 requests within 500 ms.",
+    "terms": [
+      "connection pool",
+      "pool size",
+      "api timeout",
+      "timeout api",
+      "kết nối database",
+      "số kết nối",
+      "db pool"
+    ]
+  },
+  {
+    "id": "retry",
+    "slug": "public-apis",
+    "title_vi": "Retry 2 lần có kịp trong 2 giây?",
+    "title_en": "Can two retries fit in two seconds?",
+    "summary_vi": "Thử thay đổi timeout và thời gian nghỉ để ba lần gọi vừa trong 2 giây.",
+    "summary_en": "Fit three attempts into two seconds by adjusting timeout and backoff.",
+    "terms": [
+      "retry",
+      "retries",
+      "retry budget",
+      "backoff",
+      "thử lại"
+    ]
+  }
+]

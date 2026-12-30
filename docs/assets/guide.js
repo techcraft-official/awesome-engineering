@@ -43,6 +43,7 @@
       const repos = payload.repos || [];
       const cats = payload.categories || [];
       const catIds = new Set(cats.map(c => c.id));
+      const labs = [{"id": "cache", "slug": "system-design-primer", "title_vi": "Cache 1 giờ, khóa link trong 10 giây?", "title_en": "Cached for an hour. Revoked in 10 seconds?", "summary_vi": "Điều chỉnh TTL để khóa link ngay cả khi mất sự kiện xóa cache.", "summary_en": "Tune the permission TTL to revoke a link even when invalidation is lost.", "terms": ["ttl cache", "cache ttl", "cache invalidation", "khóa link", "thu hồi quyền"]}, {"id": "connection-pool", "slug": "developer-roadmap", "title_vi": "100 request cần bao nhiêu kết nối?", "title_en": "How many connections for 100 requests?", "summary_vi": "Tìm số kết nối ít nhất để 95 request hoàn tất trong 500 ms.", "summary_en": "Find the smallest pool that completes 95 of 100 requests within 500 ms.", "terms": ["connection pool", "pool size", "api timeout", "timeout api", "kết nối database", "số kết nối", "db pool"]}, {"id": "retry", "slug": "public-apis", "title_vi": "Retry 2 lần có kịp trong 2 giây?", "title_en": "Can two retries fit in two seconds?", "summary_vi": "Thử thay đổi timeout và thời gian nghỉ để ba lần gọi vừa trong 2 giây.", "summary_en": "Fit three attempts into two seconds by adjusting timeout and backoff.", "terms": ["retry", "retries", "retry budget", "backoff", "thử lại"]}];
       const bySlug = new Map(repos.map(r => [r.slug, r]));
 
       const CAT_COLORS = {
@@ -195,31 +196,46 @@ let entryRepo = prior?.entry || null;
 let lastView;
 const seen = new WeakSet();
 function report(name, repo, fields = {}) {
+  const lab=document.querySelector("body.lab-mode #lab");
+  const context=lab ? {lab_id:lab.dataset.labId, lab_method:lab.dataset.method,
+    cta_variant:lab.dataset.variant} : {};
   if (typeof window.gtag !== "function") return;
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
     tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
-    entry_repo: entryRepo || "none", page_kind: onHub ? "hub" : repo ? "guide" : "directory",
-    guide_lang: lang, ...fields
+    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : repo ? "guide" : "directory",
+    guide_lang: lang, ...context, ...fields
   });
 }
 function trackView() {
   const repo = currentRepo();
-  if (repo === lastView) return;
+  const lab=document.querySelector("body.lab-mode #lab");
+  const view=lab ? "lab/"+repo : repo;
+  if (view === lastView) return;
   const landing = lastView === undefined && !internal && !prior &&
     !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
-  lastView = repo;
+  lastView = view;
   if (!repo) return;
   if (landing) entryRepo = repo;
   report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
+  if(lab) report("tc_lab_view",repo);
 }
+document.addEventListener("submit", e=>{
+  if(e.target.id!=="quick")return;
+  const dest=new URL(e.target.action);
+  if(dest.origin!==location.origin)return;
+  try {
+    sessionStorage.setItem(handoffKey,JSON.stringify({time:Date.now(),path:dest.pathname,
+      source,kind:sourceKind,entry:entryRepo,repo:null}));
+  } catch {}
+},true);
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
   const toHub = isHubPath(a.pathname);
   const topicBase = "/awesome-engineering/topics/";
-  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  if (toHub === onHub && !a.closest(".search-match") && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
@@ -233,6 +249,7 @@ const emit = (event, fields = {}) => {
   const record = {event, source, lang, ...fields};
   if (window.dataLayer) window.dataLayer.push(record);
   window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
+  if(event==="directory_search") report("tc_search_results",null,{result_count:fields.results});
   if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
   if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
 };
@@ -284,6 +301,7 @@ document.addEventListener("auxclick", e => {
           if (entry.intersectionRatio < 0.5 || seen.has(entry.target)) continue;
           seen.add(entry.target);
           const a = entry.target;
+          if (a.closest("#lab-success")) report("tc_lab_offer_view",currentRepo(),{click_target:product(a)});
           emit("cta_impression", {repo: currentRepo(), product:product(a), placement:placement(a)});
           visible.unobserve(a);
         }
@@ -479,7 +497,9 @@ document.addEventListener("auxclick", e => {
 
       function readStateFromUrl() {
         const p = new URLSearchParams(window.location.search);
-        const route = location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
+        const direct = location.pathname.match(/^[/]playgrounds[/]([a-z0-9-]+)[/](vi|en)[/]?$/);
+        const lab = labs.find(l => l.id === direct?.[1]);
+        const route = lab ? [null,lab.slug,direct[2]] : location.pathname.match(/[/]repo[/]([a-z0-9-]+)[/](?:(vi|en)[/]?)?$/);
         const qLang = (route?.[2] || location.pathname.match(/^[/]awesome-engineering[/](vi|en)[/]?$/)?.[1] || p.get("lang") || (route ? "en" : "")).toLowerCase();
         if (qLang === "vi" || qLang === "en") {
           lang = qLang;
@@ -500,7 +520,7 @@ document.addEventListener("auxclick", e => {
         activeTab = tabRaw === "pillars" ? "pillars" : "directory";
         const catRaw = p.get("cat") || "all";
         activeCat = catIds.has(catRaw) ? catRaw : "all";
-        const repoRaw = p.get("repo") || route?.[1] || "";
+        const repoRaw = lab?.slug || p.get("repo") || route?.[1] || "";
         if (activeTab === "directory" && repoRaw) {
           if (bySlug.has(repoRaw)) {
             activeSlug = repoRaw;
@@ -537,7 +557,7 @@ document.addEventListener("auxclick", e => {
       }
 
       function syncUrl(push = false, lab = false) {
-        const target = buildUrlString() + (lab ? "#lab" : "");
+        const target = lab ? labUrl(activeSlug) : buildUrlString();
         const current = window.location.pathname + window.location.search + location.hash;
         if (push && target !== current) {
           history.pushState(null, "", target);
@@ -560,6 +580,11 @@ document.addEventListener("auxclick", e => {
       function updateDocTitle() {
         trackView();
         const t = UI[lang];
+        if (document.body.classList.contains("lab-mode")) {
+          document.title = el("lab").querySelector("h1").textContent + " · TechCraft";
+          document.querySelector('link[rel="canonical"]').href = new URL(labUrl(activeSlug), SITE_URL).href;
+          return;
+        }
         const page = activeSlug && bySlug.has(activeSlug) ? "repo/" + activeSlug + "/" + (lang === "vi" ? "vi/" : "") : "";
         document.querySelector('link[rel="canonical"]').href = SITE_URL + (page || lang + "/");
         if (activeTab === "pillars") {
@@ -833,13 +858,28 @@ const labKeys = {
   "awesome-microservices":"retry", "eng-practices":"retry"
 };
 const challenges=["system-design-primer","developer-roadmap","public-apis"];
+function labUrl(slug) {
+  const spec=labs.find(item=>item.slug===slug);
+  return spec ? "/playgrounds/"+spec.id+"/"+lang+"/" : guideUrl(slug)+"#lab";
+}
 function openLessonMode(slug,lab){
   activeSlug=slug;
-  history.pushState(null,"",buildUrlString()+(lab?"#lab":""));
+  history.pushState(null,"",lab ? labUrl(slug) : buildUrlString());
   renderSpotlight();
   updateDocTitle();
   window.scrollTo({top:0,behavior:"instant"});
   el("spotlight").querySelector("h1").focus({preventScroll:true});
+}
+// Preserve help usage and assignments across in-page language changes.
+const attempts=new Map();
+function labVariant(){
+  try {
+    const stored=sessionStorage.getItem("tc_lab_cta_v1");
+    if(["topic","action"].includes(stored))return stored;
+    const variant=Math.random()<0.5?"topic":"action";
+    sessionStorage.setItem("tc_lab_cta_v1",variant);
+    return variant;
+  } catch {return "topic"}
 }
 function mountLab(r, box) {
   const key = labKeys[r.slug];
@@ -866,7 +906,7 @@ function mountLab(r, box) {
       fields:[[L("Request đồng thời","Concurrent requests"),10,200,10,100,""],
         [L("Số kết nối","Connections"),1,40,1,5,""],[L("Giữ kết nối","Hold time"),10,200,10,50,ms]],
       preset:[100,10,50],
-      note:L("Pool rỗng khi bắt đầu. Mỗi request dùng một kết nối, mất cùng thời gian và được phục vụ theo thứ tự đến. Mô hình bỏ qua chi phí mạng và giới hạn CPU của database.",
+      note:L("Mọi kết nối đều sẵn sàng khi bắt đầu. Mỗi request dùng một kết nối, mất cùng thời gian và được phục vụ theo thứ tự đến. Mô hình bỏ qua chi phí mạng và giới hạn CPU của database.",
         "Start with all connections available. FIFO, one connection per request, equal hold times. Network time and database CPU limits are excluded."),
       calc:([n,c,h])=>{
         const wave=Math.ceil(Math.ceil(.95*n)/c), finish=wave*h;
@@ -900,8 +940,8 @@ function mountLab(r, box) {
       "The URL is cached for an hour. Adjust the permission TTL to revoke it within 10 seconds even if invalidation is lost."),
     L("100 request đến cùng lúc, mỗi lượt giữ kết nối 50 ms. Tìm số kết nối ít nhất để 95 request xong trong 500 ms.",
       "100 requests arrive together and hold a connection for 50 ms each. Find the smallest pool that finishes 95 in 500 ms."),
-    L("Thử đặt 2 lần retry, mỗi lần nghỉ 200 ms. Kéo timeout để cả 3 lần gọi vừa trong 2 giây.",
-      "Try two retries with a 200 ms pause each. Adjust the timeout to fit all three attempts into two seconds.")
+    L("Kéo timeout để 3 lần gọi và 2 khoảng nghỉ 200 ms vừa trong 2 giây.",
+      "Fit 3 calls and two 200 ms pauses into 2 seconds. Adjust the timeout.")
   ][index];
   const hints=[
     L("Nếu máy chủ bỏ lỡ thông báo, thời gian gửi thông báo còn tác dụng không?","If the event never arrives, does delivery time matter?"),
@@ -911,14 +951,13 @@ function mountLab(r, box) {
   const answer=[
     L("Giữ nguyên TTL của URL. Đặt TTL xác nhận quyền tối đa 10 giây, chẳng hạn 8 giây để chừa biên an toàn. Thời hạn càng ngắn càng phải kiểm tra quyền thường xuyên.",
       "Keep the URL TTL. Limit the permission TTL to 10 seconds or less. Eight seconds leaves a margin at the cost of more checks."),
-    L("Với 100 request và 50 ms mỗi lượt, một kết nối xử lý 10 lượt trong 500 ms. 9 kết nối chỉ xong 90 request. Với 10 kết nối, request thứ 95 chờ 450 ms rồi chạy 50 ms.",
-      "At 50 ms per request each connection handles ten in 500 ms. Nine finish only 90. With ten, request 95 waits 450 ms and runs for 50 ms."),
+    "", // The pool solution depends on the selected load and hold time.
     L("Với 2 lần retry, trừ hai khoảng nghỉ 200 ms còn 1.600 ms cho 3 lần gọi. Mỗi lần tối đa khoảng 533 ms. Thanh trượt có bước 50 ms nên chọn 500 ms, tổng 1.900 ms.",
       "With two retries, subtract two 200 ms pauses. That leaves 1,600 ms for three attempts, about 533 ms each. The largest 50 ms step that fits is 500 ms, totaling 1,900 ms.")
   ][index];
-  if(location.hash!=="#lab"){
+  if(location.hash!=="#lab" && !location.pathname.startsWith("/playgrounds/")){
     const a=document.createElement("a");
-    a.href=guideUrl(r.slug)+"#lab";a.className="lab-start";
+    a.href=labUrl(r.slug);a.className="lab-start";
     a.innerHTML='<span>'+L("Mở Playground","Open playground")+'</span><span aria-hidden="true">→</span>';
     a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openLessonMode(r.slug,true)}};
     box.querySelector(".md-alert-important p").after(a);
@@ -927,12 +966,28 @@ function mountLab(r, box) {
   document.body.classList.add("lab-mode");
   const lab=document.createElement("section");
   lab.id="lab";lab.className="tc-lab";
+  lab.dataset.labId=key==="pool"?"connection-pool":key;
+  if(!attempts.has(r.slug)) attempts.set(r.slug,{seen:new Set(),method:"self",variant:labVariant()});
+  const attempt=attempts.get(r.slug);
+  lab.dataset.variant=attempt.variant;
+  lab.dataset.method=attempt.method;
+  function once(action){
+    if(attempt.seen.has(action))return;
+    attempt.seen.add(action);
+    report("tc_lab_"+action,r.slug);
+  }
+  function assist(method){
+    const order=["self","hint","solution","sample"];
+    if(order.indexOf(method)>order.indexOf(attempt.method))attempt.method=method;
+    lab.dataset.method=attempt.method;
+    once(method);
+  }
   const field=i=>{
     const [title,min,max,step,value,unit]=spec.fields[i];
     return '<label class="lab-field"><span>'+title+'</span><b></b><input aria-label="'+title+'" data-slot="'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
   };
   lab.innerHTML=`
-    <div class="lab-bar"><a id="lab-back" href="${guideUrl(r.slug)}">← ${L("Về bài học","Back to lesson")}</a>
+    <div class="lab-bar"><a id="lab-back" href="${guideUrl(r.slug)}">← ${L("Xem bài nền","Background guide")}</a>
       <span>${name[index]} · 0${index+1} / 03</span></div>
     <h1 tabindex="-1">${spec.title}</h1><p class="lab-task">${prompt}</p>
     <div class="lab-grid">
@@ -940,7 +995,7 @@ function mountLab(r, box) {
         <div class="lab-row"><strong>${L("Kéo để thử","Drag to try")}</strong><button type="button" id="lab-reset">↺ ${L("Đặt lại","Reset")}</button></div>
         ${key==="cache"?field(0)+'<label class="lab-check"><input type="checkbox" checked> '+spec.toggle+'</label><div id="delivery" hidden>'+field(1)+'</div>':
           key==="pool"?field(1)+'<details class="pool-extra"><summary>'+L("Đổi tải và thời gian giữ","Change load and hold time")+'</summary>'+field(0)+field(2)+'</details>':
-          field(1)+field(0)+field(2)}
+          field(0)+'<details class="pool-extra"><summary>'+L("Đổi số lần thử và khoảng nghỉ","Change retries and backoff")+'</summary>'+field(1)+field(2)+'</details>'}
       </div>
       <div class="lab-result" role="status" aria-atomic="true"></div>
     </div>
@@ -948,29 +1003,38 @@ function mountLab(r, box) {
     <details class="lab-hint"><summary>${L("Xem gợi ý","Show hint")}</summary><p>${hints[index]}</p></details>
     <details class="lab-answer"><summary>${L("Xem lời giải của TechCraft","TechCraft’s solution")}</summary>
       <p>${answer}</p><p class="lab-why"></p><p class="lab-note">${spec.note}</p>
-      <button type="button" id="lab-example" class="btn">${L("Thử cấu hình mẫu","Try sample settings")}</button>
+      <button type="button" id="lab-example" class="btn">${L("Dùng cấu hình mẫu","Load sample settings")}</button>
     </details>
-    <a id="lab-next" href="${guideUrl(next)}#lab">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%3]} →</a>`;
+    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%3]} →</a>`;
   const cta=box.querySelector(".spot-next-step");
   if(cta){
     const success=lab.querySelector("#lab-success");
     const deep=cta.querySelector(".btn-insider-solid");
     if(deep){
       const question=[
-        L("Nếu giảm TTL xuống 1 giây, kho quyền sẽ chịu thêm bao nhiêu lượt đọc?","How many extra checks would a one-second TTL cause?"),
-        L("Tăng pool có thể khiến database chậm hơn khi nào?","When could more connections slow down the database?"),
-        L("Nếu thao tác ghi đã thành công trước timeout, retry có tạo bản ghi trùng?","What if the write already succeeded before a retry?")
+        L("TTL ngắn hơn làm tăng tải đọc ra sao?","What read load does a shorter TTL add?"),
+        L("Khi nào tăng pool lại làm database chậm hơn?","When does a larger pool slow the database down?"),
+        L("Ba tầng cùng retry có thể tạo tới 27 lần gọi. Vì sao?","How can three retry layers trigger up to 27 calls?")
       ][index];
-      success.innerHTML='<p>'+question+'</p>';
-      deep.textContent=L("Học sâu hơn với Dev Insider ↗","Go deeper with Dev Insider ↗");
+      const title = r.follow_up ? "P"+String(r.follow_up.part).padStart(2,"0")+" · "+r.follow_up[lang] : name[index];
+      success.innerHTML='<p class="lab-proof"></p><p>'+question+'</p>';
+      deep.textContent=attempt.variant==="action"
+        ? L("Đọc trên Dev Insider · ","Read on Dev Insider · ")+title+" ↗"
+        : title+" · Dev Insider ↗";
       success.append(deep);
+      const video=cta.querySelector(".btn-udemy-hl");
+      if(video){
+        video.className="lab-video";
+        video.textContent=L("Xem giáo trình Backend trên Udemy ↗","Backend syllabus on Udemy (VI) ↗");
+        success.append(video);
+      }
     }
   }
   box.replaceChildren(lab);
   const ranges=spec.fields.map((_,i)=>lab.querySelector('[data-slot="'+i+'"]'));
   const lost=lab.querySelector("input[type=checkbox]");
   const result=lab.querySelector(".lab-result");
-  function draw(){
+  function draw(interacted=false){
     const values=ranges.map((input,i)=>{
       const display=input.value+spec.fields[i][5];
       input.parentNode.querySelector("b").textContent=display;
@@ -981,7 +1045,8 @@ function mountLab(r, box) {
     const [within,measures,why]=spec.calc(values);
     const minimum=key==="pool"?Math.ceil(Math.ceil(.95*values[0])/Math.floor(500/values[2])):0;
     const ok=within && (key==="pool" ? values[1]===minimum : key==="cache" ? values[0]<=10 : values[1]===2 && values[2]===200);
-    const feedback=!within ? L("Vượt giới hạn","Over budget") :
+    const impossible=key==="pool" && minimum>Number(ranges[1].max);
+    const feedback=impossible ? L("Cần ít nhất "+minimum+" kết nối","At least "+minimum+" connections needed") : !within ? L("Vượt giới hạn","Over budget") :
       key==="pool" ? L("Thử giảm số kết nối","Try fewer connections") :
       key==="cache" ? L("Thử khi mất sự kiện","Test a lost event") :
       L("Đặt 2 lần retry, nghỉ 200 ms","Use 2 retries and 200 ms pauses");
@@ -991,17 +1056,55 @@ function mountLab(r, box) {
       '<div class="lab-reading"><b>'+current+unit+'</b> / '+limit+unit+'</div>'+
       '<div class="lab-track" aria-hidden="true"><i style="width:'+Math.min(100,100*current/limit)+'%"></i></div>'+
       '<p>'+measures[key==="pool"?1:0][0]+(key==="pool"?' · '+L("Chờ ","Wait ")+measures[0][1]+ms:"")+'</p>';
-    lab.querySelector(".lab-why").textContent=why;
+    let explanation=why;
+    if(key==="pool"){
+      const [n,,h]=values, need=Math.ceil(.95*n), slots=Math.floor(500/h), limit=Number(ranges[1].max);
+      const maxHold=Math.floor(500/Math.ceil(need/limit)/10)*10;
+      const task=L(n+" request đến cùng lúc, mỗi lượt giữ kết nối "+h+" ms. Tìm số kết nối ít nhất để "+need+" request xong trong 500 ms.",
+        n+" requests arrive together, each holding a connection for "+h+" ms. Find the smallest pool that finishes "+need+" in 500 ms.");
+      lab.querySelector(".lab-task").textContent=task;
+      lab.querySelector(".lab-hint p").textContent=L("Trong 500 ms, một kết nối xử lý được bao nhiêu lượt "+h+" ms?","How many "+h+" ms requests fit into 500 ms per connection?");
+      lab.querySelector(".lab-answer p").textContent=L(
+        "Mỗi kết nối phục vụ tối đa "+slots+" lượt trong 500 ms. Cần làm tròn lên "+need+" / "+slots+" = "+minimum+" kết nối. Với "+(minimum-1)+" kết nối chỉ xong "+((minimum-1)*slots)+" request.",
+        "Each connection can serve "+slots+" requests in 500 ms. Round "+need+" / "+slots+" up to "+minimum+" connections. With "+(minimum-1)+", only "+((minimum-1)*slots)+" finish.");
+      if(impossible){
+        explanation=L("Thanh kéo tối đa "+limit+" kết nối. Giảm thời gian giữ xuống "+maxHold+" ms hoặc giảm tải.",
+          "The slider stops at "+limit+". Reduce hold time to "+maxHold+" ms or lower the load.");
+        const tip=document.createElement("p");tip.className="lab-limit";tip.textContent=explanation;
+        result.append(tip);
+      }
+    }
+    lab.querySelector(".lab-why").textContent=explanation;
+    const proof=lab.querySelector(".lab-proof");
+    if(ok && proof){
+      proof.textContent=key==="pool" ? L(
+        "Mỗi kết nối xử lý được "+Math.floor(500/values[2])+" lượt. Bớt một kết nối chỉ xong "+((minimum-1)*Math.floor(500/values[2]))+" request trong 500 ms.",
+        "Each connection handles "+Math.floor(500/values[2])+" requests. One fewer completes only "+((minimum-1)*Math.floor(500/values[2]))+" in 500 ms.") :
+        key==="cache" ? L("Dù mất sự kiện, quyền cũ chỉ còn hiệu lực tối đa "+values[0]+" giây.","Even if the event is lost, stale access lasts at most "+values[0]+" seconds.") :
+        L("3 lần gọi và 2 khoảng nghỉ","3 attempts and 2 pauses")+" · 3 × "+values[0]+" + 2 × "+values[2]+" = "+current+" ms.";
+    }
     el("lab-success").hidden=!ok;
+    if(ok && interacted)once("complete");
+    attempt.values=ranges.map(e=>e.value);
+    attempt.lost=lost?.checked;
   }
-  lab.addEventListener("input",draw);
+  lab.addEventListener("input",()=>{once("start");draw(true)});
+  for(const [selector,method] of [[".lab-hint","hint"],[".lab-answer","solution"]]){
+    const panel=lab.querySelector(selector);
+    panel.ontoggle=()=>{if(panel.open && lab.isConnected)assist(method)};
+  }
+  if(attempt.values){
+    ranges.forEach((input,i)=>input.value=attempt.values[i]);
+    if(lost)lost.checked=attempt.lost;
+  }
   function configure(reset){
     ranges.forEach((input,i)=>input.value=reset?input.defaultValue:spec.preset[i]);
     if(lost)lost.checked=true;
-    draw();
+    if(!reset)assist("sample");
+    draw(!reset);
     if(!reset)lab.querySelector(".lab-grid").scrollIntoView({block:"nearest"});
   }
-  el("lab-reset").onclick=()=>configure(true);
+  el("lab-reset").onclick=()=>{report("tc_lab_reset",r.slug);configure(true)};
   el("lab-example").onclick=()=>configure(false);
   for(const [id,slug,mode] of [["lab-back",r.slug,false],["lab-next",next,true]]){
     el(id).onclick=e=>{
@@ -1012,6 +1115,7 @@ function mountLab(r, box) {
     };
   }
   draw();
+  requestAnimationFrame(observeLinks);
   window.scrollTo({top:0,behavior:"instant"});
 }
       function bindLesson(r, box) {
@@ -1250,9 +1354,16 @@ function mountLab(r, box) {
         const fields = ["title","summary","read_first","scenario","category_name"].flatMap(k=>[r[k+"_vi"],r[k+"_en"]]);
         const notes = ["discussion","mistake","limit","exercise"].flatMap(k=>Object.values(r[k] || {}));
         const title = searchable([r.repository, r.slug,r.title_vi,r.title_en].join(" "));
-        const body = searchable([title,...fields,...notes,r.level,path.vi,path.en].join(" "));
+        const lab = labs.find(l=>l.slug===r.slug);
+        const extra = lab ? [...lab.terms,lab.title_vi,lab.title_en,lab.summary_vi,lab.summary_en] : [];
+        const body = searchable([title,...fields,...notes,...extra,r.follow_up?.vi,r.follow_up?.en,r.level,path.vi,path.en].join(" "));
         return [r.slug,{title,body,expanded:body+" "+glossary.filter(g=>g.some(x=>(" "+body+" ").includes(" "+x+" "))).flat().join(" ")}];
       }));
+      function featuredResult(q) {
+        if (!q) return;
+        return labs.find(l=>l.terms.some(t=>searchable(t)===q)) ||
+          (q==='cache stampede' ? {slug:'awesome-redis',title_vi:'50.000 khóa cache cùng hết hạn',title_en:'50,000 cache keys expire at once'} : null);
+      }
       function getFiltered() {
         const qn = searchable(query), terms = qn.split(" ").filter(Boolean);
         const scores = new Map();
@@ -1264,7 +1375,7 @@ function mountLab(r, box) {
           const aliases = equivalents.find(pair=>pair.includes(qn));
           if (aliases && !aliases.some(t=>(" "+body+" ").includes(" "+t+" "))) return false;
           if (!terms.every(t=>t.length<=3 ? (" "+expanded+" ").includes(" "+t+" ") : expanded.includes(t))) return false;
-          scores.set(r,(title.includes(qn)?200:0)+(body.includes(qn)?100:0)+terms.reduce((n,t)=>n+(title.includes(t)?3:body.includes(t)?1:0),0));
+          scores.set(r,(featuredResult(qn)?.slug===r.slug?500:0)+(title.includes(qn)?200:0)+(body.includes(qn)?100:0)+terms.reduce((n,t)=>n+(title.includes(t)?3:body.includes(t)?1:0),0));
           return true;
         });
         if (qn && sortBy === "curated") list.sort((a,b)=>scores.get(b)-scores.get(a));
@@ -1419,6 +1530,13 @@ function mountLab(r, box) {
           }).join("");
         }
 
+        const match = featuredResult(searchable(query));
+        if (match && list[0]?.slug===match.slug) {
+          const url = match.id ? labUrl(match.slug) : guideUrl(match.slug);
+          const action = match.id ? label("Thử ngay","Try now") : label("Xem bài giải","Explore case");
+          html = '<a class="lab-start search-match" href="'+url+'"><span>'+esc(match["title_"+lang])+
+            '<small>'+esc(list[0].repository)+'</small></span><b>'+action+' →</b></a>'+html;
+        }
         const remaining = list.length - shown.length;
         if (remaining > 0) {
           const step = Math.min(20, remaining);
@@ -1574,6 +1692,7 @@ function mountLab(r, box) {
 
       readStateFromUrl();
       applyLang();
+      if(query.trim() && !activeSlug) emit("directory_search",{results:getFiltered().length});
       requestAnimationFrame(jumpToDirectoryIfNeeded);
       window.addEventListener("load", () => requestAnimationFrame(jumpToDirectoryIfNeeded));
     })();

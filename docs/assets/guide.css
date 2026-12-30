@@ -939,3 +939,20 @@
   #shelf>a,#library>summary,.gh-tabs .gh-tabs-inner .gh-tab{font-size:12px}
   .lab-bar span{font-size:11px}
 }
+
+.lab-limit{font-size:14px;color:var(--fg-default);margin-top:6px}
+.search-match{margin:12px;min-height:48px;overflow-wrap:anywhere}
+.search-match small{display:block;margin-top:4px;font-weight:400}
+.search-match b{flex-shrink:0}
+@media(max-width:400px){.search-match{align-items:flex-start;flex-direction:column}}
+
+#lab-success .lab-proof{color:var(--fg-default);margin:0 0 8px;font-weight:600}
+#lab-success .btn{display:flex;justify-content:center;text-align:center;padding:10px;line-height:1.4}
+#lab-success .lab-video{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--accent-fg);font-size:14px;margin-top:4px}
+@media(max-width:480px){
+  .lab-inputs,.lab-result,#lab-success{padding:8px 12px}
+  .tc-lab .lab-field{margin-top:2px}
+  .tc-lab .lab-field input{height:44px}
+  .tc-lab .lab-task{margin-bottom:8px}
+  .lab-result p{margin:4px 0}
+}

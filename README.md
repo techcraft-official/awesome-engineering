@@ -1,8 +1,10 @@
 # Awesome Engineering — 101 High-Signal Repositories for Production Engineers
 
+**[Tiếng Việt · 101 bài thực hành](https://techcraft-official.github.io/awesome-engineering/vi/?utm_source=github)** · **[English · 101 guides](https://techcraft-official.github.io/awesome-engineering/en/?utm_source=github)**
+
 > A curated, production-first directory of repositories worth your time — complete with **exact "Start Here" entry points** and **real-world thought experiments** from **TechCraft**.
 
-**[Browse 101 guides on mobile · Search by topic](https://techcraft-official.github.io/awesome-engineering/)** · **[TechCraft Open-Source Org](https://github.com/techcraft-official)** · **[Contribute](./CONTRIBUTING.md)**
+**[Playgrounds · 5 min](https://techcraft-official.github.io/playgrounds/connection-pool/en/?utm_source=github)** · **[TechCraft Open-Source Org](https://github.com/techcraft-official)** · **[Contribute](./CONTRIBUTING.md)**
 
 **Try a lesson** · [Cache invalidation](https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/?utm_source=github) · [Buffer pool eviction](https://techcraft-official.github.io/awesome-engineering/repo/bustub/?utm_source=github) · [Tracing](https://techcraft-official.github.io/awesome-engineering/repo/opentelemetry-demo/?utm_source=github)
 
