@@ -89,7 +89,19 @@ for path in [None, *paths]:
         topics.add(target)
         page = (DOCS / route / "index.html").read_text(encoding="utf8")
         assert f'rel="canonical" href="{target}"' in page
-        assert page.count("<li>") == (len(path["slugs"]) if path else len(paths))
+        cards = [path] if path else paths
+        assert page.count('class="path-main"') == len(cards)
+        assert page.count("<details>") == (0 if path else len(paths))
+        def lesson_href(slug):
+            return data["site_url"] + "repo/" + slug + "/" + suffix
+        assert re.findall(r'class="path-main" href="([^"]+)"', page) == [
+            lesson_href(card["slugs"][0]) for card in cards
+        ]
+        assert re.findall(r'class="step" data-slug="[^"]+" href="([^"]+)"', page) == [
+            lesson_href(slug) for card in cards for slug in card["slugs"]
+        ]
+        assert "assets/guide.css?v=" in page
+        assert page.count("GTM-TWMX5Q8W") == 2
         for link in re.findall('href="([^"]+)"', page):
             if link.startswith(data["site_url"]):
                 assert (DOCS / link[len(data["site_url"]):].split("?")[0] / "index.html").exists(), link

@@ -26,27 +26,60 @@
 <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/path-application-security-vi.jpg">
 <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/topics/application-security/vi/">
 <meta property="og:type" content="website">
-<style>
-:root {color-scheme:light dark;--bg:#f7f9fa;--card:white;--ink:#172838;--muted:#45596a;--accent:#00685d;--line:#d0dbe1}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#edf3f9;--muted:#b3c1ce;--accent:#62ddc8;--line:#303b49}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:950px;margin:auto;padding:0 5% 3rem}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;border-bottom:1px solid var(--line)}
-a{color:var(--accent);text-decoration:none;display:block;font-weight:650;padding:.9rem 0}
-nav a:first-child{margin-right:auto;color:var(--ink)}
-a:hover,a:focus-visible{text-decoration:underline}
-h1,h2{line-height:1.25;margin:.5em 0;text-wrap:balance}
-h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-top:1em}h2{font-size:1.16rem;color:var(--ink)}
-p{color:var(--muted);font-weight:400;margin:.25rem 0}
-ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));padding:0;gap:1rem;list-style:none;margin-top:1.7rem}
-li{border-radius:12px;border:1px solid var(--line);background:var(--card)}
-li:hover{border-color:var(--accent)}li a{box-sizing:border-box;padding:1.2rem;height:100%}
+<script>try{if(localStorage.getItem("tc_theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=48edc42de7f5">
+<style>.path-page{max-width:940px;padding:0 18px 48px;margin:auto}
+.path-page nav{display:flex;gap:20px;align-items:center;min-height:50px;font-weight:600}
+.path-page h1{font-size:clamp(23px,4vw,30px);line-height:1.2;letter-spacing:-.02em}
+.path-page p{margin:7px 0 17px;color:var(--fg-muted);font-size:15px}
+.path-grid{display:grid;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:0;margin:0}
+.path-tile{border-radius:10px;border:1px solid var(--border-default);background:var(--canvas-subtle);min-width:0;overflow-wrap:anywhere}
+.path-main{display:block;padding:14px 16px 10px;color:var(--fg-default)}
+.path-main:hover{text-decoration:none;background:var(--btn-hover-bg)}
+.path-main h2{font-size:17px;line-height:1.35;margin:0}
+.path-main small{display:block;color:var(--fg-muted);font-size:14px;line-height:1.4;margin:4px 0}
+.path-go{display:block;margin-top:8px;color:var(--accent-fg);font-weight:600;font-size:14px}
+.path-tile summary,.step{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;border-top:1px solid var(--border-muted);padding:8px 16px}
+.path-tile summary{color:var(--fg-muted);list-style:none}
+.path-tile summary::-webkit-details-marker{display:none}
+.path-tile summary:after{content:"+";margin-left:auto;font-size:18px}
+.path-tile details[open] summary:after{content:"−"}
+.step{background:var(--canvas-default);font-weight:500;line-height:1.45}
+.step:last-child{border-radius:0 0 10px 10px}
+.step span{flex:0 0 2ch;white-space:nowrap;font:13px var(--mono);color:var(--fg-muted)}
+.path-tile:has(.path-main:hover){border-color:var(--accent-fg)}
+.path-single{max-width:680px}
+.path-single .path-grid{display:block}
+.path-single .step{min-height:54px;font-size:15px}
+.path-single .path-main{padding:16px}
+.path-lang a{display:flex;align-items:center;justify-content:center;width:40px;color:var(--fg-muted);font-weight:600}
+.path-lang a[aria-current]{background:var(--accent-emphasis);color:white}
+.path-lang,#btn-theme{min-height:40px}
+#btn-theme{font-size:19px;cursor:pointer}
+@media(max-width:680px){.path-grid{grid-template-columns:1fr}.path-page{padding:0 12px 32px}.path-main{padding:12px 14px}.path-page nav{min-height:44px}.path-page p{margin-bottom:12px}}
+.path-page .step b{font-weight:500}
+.path-tile summary:hover,.path-tile summary:focus-visible{color:var(--accent-fg)}
+.path-tile .path-link{display:block;padding:12px 16px;min-height:44px;font-size:14px;border-top:1px solid var(--border-muted)}
+.path-lang a,#btn-theme{min-width:40px}
+#btn-theme[hidden]{display:none}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<main><nav><a href="/?lang=vi">TechCraft</a><a href="https://techcraft-official.github.io/awesome-engineering/?lang=vi">Danh bạ</a>
-<a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/">English</a></nav>
-<h1>Bảo vệ ứng dụng · 5 bài</h1><p>Thử tự giải từng tình huống, sau đó mở gợi ý và kiểm tra giới hạn của cách làm.</p>
-<ol><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/api-security/vi/"><small>01 · OWASP/API-Security</small><h2>Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B? →</h2><p>Lập bảng quyền cho hai tài khoản thử và hai đơn hàng giả. Mỗi ô ghi ai được xem đơn nào. Dùng bảng làm tiêu chí nghiệm thu cho kiểm tra quyền sở hữu ở server.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/api-security-checklist/vi/"><small>02 · shieldfy/API-Security-Checklist</small><h2>Checklist bảo mật API 1 trang trước khi mở endpoint mới ra Internet →</h2><p>Lập bảng cho từng endpoint với người được phép gọi, trường được trả về và lỗi dự kiến. Dùng dữ liệu giả để kiểm tra phản hồi có loại bỏ trường riêng tư không.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/cheatsheetseries/vi/"><small>03 · OWASP/CheatSheetSeries</small><h2>Đừng đọc sách bảo mật 600 trang ngay trước giờ deploy →</h2><p>Chọn một mục về ghi log. Dùng dữ liệu giả để viết mẫu log có mã yêu cầu và kết quả xử lý, rồi đánh dấu những trường riêng tư cần loại bỏ.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/wstg/vi/"><small>04 · OWASP/wstg</small><h2>Bộ cẩm nang kiểm thử bảo mật Web &amp; API bài bản từ OWASP →</h2><p>Chọn một yêu cầu quản lý phiên và chuyển nó thành tiêu chí nghiệm thu. Nêu hành vi mong đợi sau khi đăng xuất và bằng chứng cần ghi lại trong môi trường kiểm thử.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-security/vi/"><small>05 · sbilly/awesome-security</small><h2>Danh bạ tài nguyên Bảo mật từ Network, Logging tới SIEM để tra nhanh →</h2><p>Lập sơ đồ dữ liệu cho một biểu mẫu giả. Đánh dấu nơi dữ liệu được ghi log, thời hạn giữ và thành phần thực sự cần quyền đọc.</p></a></li></ol><a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">Lộ trình học ↑</a></main>
+<header class="gh-header"><div class="gh-header-inner">
+  <div class="gh-crumb">
+    <a class="gh-brand-link" href="/vi/">
+      <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft">techcraft-official
+    </a>
+  </div>
+  <div class="gh-header-right">
+    <button type="button" class="gh-theme-btn" id="btn-theme" hidden aria-label="Đổi giao diện">☼</button>
+    <nav class="seg-control path-lang" aria-label="Ngôn ngữ"><a href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/" hreflang="en">EN</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/application-security/vi/" hreflang="vi" aria-current="page">VI</a></nav>
+  </div>
+</div></header>
+<main class="path-page path-single">
+  <nav><a href="https://techcraft-official.github.io/awesome-engineering/topics/vi/">← 18 lộ trình</a></nav>
+  <h1>Bảo vệ ứng dụng</h1><p>5 bài</p>
+  <ol class="path-grid"><li class="path-tile"><a class="path-main" href="https://techcraft-official.github.io/awesome-engineering/repo/api-security/vi/"><small>Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B?</small><span class="path-go">Bắt đầu · Bài 1 →</span></a><a class="step" data-slug="api-security" href="https://techcraft-official.github.io/awesome-engineering/repo/api-security/vi/"><span>01</span><b>Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B?</b></a><a class="step" data-slug="api-security-checklist" href="https://techcraft-official.github.io/awesome-engineering/repo/api-security-checklist/vi/"><span>02</span><b>Checklist bảo mật API 1 trang trước khi mở endpoint mới ra Internet</b></a><a class="step" data-slug="cheatsheetseries" href="https://techcraft-official.github.io/awesome-engineering/repo/cheatsheetseries/vi/"><span>03</span><b>Đừng đọc sách bảo mật 600 trang ngay trước giờ deploy</b></a><a class="step" data-slug="wstg" href="https://techcraft-official.github.io/awesome-engineering/repo/wstg/vi/"><span>04</span><b>Bộ cẩm nang kiểm thử bảo mật Web &amp; API bài bản từ OWASP</b></a><a class="step" data-slug="awesome-security" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-security/vi/"><span>05</span><b>Danh bạ tài nguyên Bảo mật từ Network, Logging tới SIEM để tra nhanh</b></a></li></ol>
+</main>
 <script>
 (() => {
 const lang = "vi", currentRepo = () => null, product = () => null, placement = () => "content";
@@ -154,5 +187,63 @@ document.addEventListener("auxclick", e => {
   const a = e.target.closest("a[href]");
   if (a && e.button === 1) trackClick(a);
 },true);
+// The generated anchors work even when storage or JavaScript is unavailable.
+const vi = lang === "vi";
+const theme = document.getElementById("btn-theme");
+const root = document.documentElement;
+function paintTheme() {
+  theme.textContent = root.dataset.theme === "light" ? "☾" : "☼";
+}
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+theme.hidden = false;
+paintTheme();
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  remember("tc_theme", root.dataset.theme);
+  paintTheme();
+};
+for (const a of document.querySelectorAll(".path-lang a")) {
+  a.onclick = () => remember("tc_lang", a.hreflang);
+}
+
+function list(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem("tc_" + key));
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+function resume() {
+  const done = new Set(list("done"));
+  const recent = list("recent");
+  for (const card of document.querySelectorAll(".path-tile")) {
+    const main = card.querySelector(".path-main");
+    const steps = [...card.querySelectorAll(".step")];
+    const pending = steps.filter(step => !done.has(step.dataset.slug));
+    const last = recent.find(slug => pending.some(step => step.dataset.slug === slug));
+    const next = pending.find(step => step.dataset.slug === last) || pending[0] || steps[0];
+    const count = steps.length - pending.length;
+    const action = !pending.length ? (vi ? "Ôn lại" : "Review")
+      : last || count ? (vi ? "Học tiếp" : "Continue") : (vi ? "Bắt đầu" : "Start");
+    main.href = next.href;
+    main.querySelector("small").textContent = next.querySelector("b").textContent;
+    main.querySelector(".path-go").textContent =
+      action + " · " + (vi ? "Bài " : "Lesson ") + (steps.indexOf(next) + 1) + " →";
+    steps.forEach((step, i) => {
+      step.querySelector("span").textContent = done.has(step.dataset.slug) ? "✓" : String(i + 1).padStart(2, "0");
+    });
+    const status = card.querySelector("summary");
+    if (status) {
+      status.textContent = count ? (vi ? "Đã học " : "Completed ") + count + "/" + steps.length
+        : (vi ? "Xem " + steps.length + " bài" : "View " + steps.length + " lessons");
+    }
+  }
+}
+resume();
+window.addEventListener("pageshow", resume);
+window.addEventListener("storage", event => {
+  if (!event.key || ["tc_done", "tc_recent"].includes(event.key)) resume();
+});
 })();
 </script></body></html>

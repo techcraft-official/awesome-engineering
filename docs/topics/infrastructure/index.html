@@ -26,27 +26,60 @@
 <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/path-infrastructure-en.jpg">
 <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/topics/infrastructure/">
 <meta property="og:type" content="website">
-<style>
-:root {color-scheme:light dark;--bg:#f7f9fa;--card:white;--ink:#172838;--muted:#45596a;--accent:#00685d;--line:#d0dbe1}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#edf3f9;--muted:#b3c1ce;--accent:#62ddc8;--line:#303b49}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:950px;margin:auto;padding:0 5% 3rem}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;border-bottom:1px solid var(--line)}
-a{color:var(--accent);text-decoration:none;display:block;font-weight:650;padding:.9rem 0}
-nav a:first-child{margin-right:auto;color:var(--ink)}
-a:hover,a:focus-visible{text-decoration:underline}
-h1,h2{line-height:1.25;margin:.5em 0;text-wrap:balance}
-h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-top:1em}h2{font-size:1.16rem;color:var(--ink)}
-p{color:var(--muted);font-weight:400;margin:.25rem 0}
-ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));padding:0;gap:1rem;list-style:none;margin-top:1.7rem}
-li{border-radius:12px;border:1px solid var(--line);background:var(--card)}
-li:hover{border-color:var(--accent)}li a{box-sizing:border-box;padding:1.2rem;height:100%}
+<script>try{if(localStorage.getItem("tc_theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=48edc42de7f5">
+<style>.path-page{max-width:940px;padding:0 18px 48px;margin:auto}
+.path-page nav{display:flex;gap:20px;align-items:center;min-height:50px;font-weight:600}
+.path-page h1{font-size:clamp(23px,4vw,30px);line-height:1.2;letter-spacing:-.02em}
+.path-page p{margin:7px 0 17px;color:var(--fg-muted);font-size:15px}
+.path-grid{display:grid;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:0;margin:0}
+.path-tile{border-radius:10px;border:1px solid var(--border-default);background:var(--canvas-subtle);min-width:0;overflow-wrap:anywhere}
+.path-main{display:block;padding:14px 16px 10px;color:var(--fg-default)}
+.path-main:hover{text-decoration:none;background:var(--btn-hover-bg)}
+.path-main h2{font-size:17px;line-height:1.35;margin:0}
+.path-main small{display:block;color:var(--fg-muted);font-size:14px;line-height:1.4;margin:4px 0}
+.path-go{display:block;margin-top:8px;color:var(--accent-fg);font-weight:600;font-size:14px}
+.path-tile summary,.step{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;border-top:1px solid var(--border-muted);padding:8px 16px}
+.path-tile summary{color:var(--fg-muted);list-style:none}
+.path-tile summary::-webkit-details-marker{display:none}
+.path-tile summary:after{content:"+";margin-left:auto;font-size:18px}
+.path-tile details[open] summary:after{content:"−"}
+.step{background:var(--canvas-default);font-weight:500;line-height:1.45}
+.step:last-child{border-radius:0 0 10px 10px}
+.step span{flex:0 0 2ch;white-space:nowrap;font:13px var(--mono);color:var(--fg-muted)}
+.path-tile:has(.path-main:hover){border-color:var(--accent-fg)}
+.path-single{max-width:680px}
+.path-single .path-grid{display:block}
+.path-single .step{min-height:54px;font-size:15px}
+.path-single .path-main{padding:16px}
+.path-lang a{display:flex;align-items:center;justify-content:center;width:40px;color:var(--fg-muted);font-weight:600}
+.path-lang a[aria-current]{background:var(--accent-emphasis);color:white}
+.path-lang,#btn-theme{min-height:40px}
+#btn-theme{font-size:19px;cursor:pointer}
+@media(max-width:680px){.path-grid{grid-template-columns:1fr}.path-page{padding:0 12px 32px}.path-main{padding:12px 14px}.path-page nav{min-height:44px}.path-page p{margin-bottom:12px}}
+.path-page .step b{font-weight:500}
+.path-tile summary:hover,.path-tile summary:focus-visible{color:var(--accent-fg)}
+.path-tile .path-link{display:block;padding:12px 16px;min-height:44px;font-size:14px;border-top:1px solid var(--border-muted)}
+.path-lang a,#btn-theme{min-width:40px}
+#btn-theme[hidden]{display:none}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<main><nav><a href="/?lang=en">TechCraft</a><a href="https://techcraft-official.github.io/awesome-engineering/?lang=en">Directory</a>
-<a href="https://techcraft-official.github.io/awesome-engineering/topics/">Learning paths</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/infrastructure/vi/">Tiếng Việt</a></nav>
-<h1>Infrastructure · 7 lessons</h1><p>Try each scenario first, then compare your answer with a suggested approach and its limits.</p>
-<ol><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-compose/"><small>01 · docker/awesome-compose</small><h2>Ready-to-run local multi-service stacks straight from Docker →</h2><p>Assume the database starts 20 seconds after the app. Distinguish a running container from a ready service and sketch connection retries.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-docker/"><small>02 · veggiemonk/awesome-docker</small><h2>Building smaller, safer, faster-booting container images →</h2><p>Change one source line and rebuild a sample image. Find the first cache miss. Separate dependency installation from frequently edited sources and measure again.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-kubernetes/"><small>03 · ramitsurana/awesome-kubernetes</small><h2>Structured Kubernetes ecosystem map without getting lost in CNCF →</h2><p>Trace a Service through endpoints to a Pod. Explain what changes when a process is alive but its Pod is not ready.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/kubernetes-the-hard-way/"><small>04 · kelseyhightower/kubernetes-the-hard-way</small><h2>Understanding Kubernetes by wiring every control-plane piece yourself →</h2><p>Three etcd members lose contact with each other. Existing pods still return HTTP 200. Is the cluster healthy?</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-tf/"><small>05 · shuaibiyy/awesome-tf</small><h2>Keeping Terraform state, modules, and drift under production control →</h2><p>Read a sample plan and separate in-place updates from replacements. Describe data impact for one replacement before deployment.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-aws/"><small>06 · donnemartin/awesome-aws</small><h2>Practical AWS architecture guides, security checks, and field notes →</h2><p>Sketch backup across two hypothetical regions. Estimate storage, transfer and read requests for one recovery.</p></a></li><li><a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-selfhosted/"><small>07 · awesome-selfhosted/awesome-selfhosted</small><h2>Evaluating mature open-source alternatives to pricey SaaS stacks →</h2><p>Estimate a year of hosting, on-call time, backups and recovery drills. Recalculate for twice as many users.</p></a></li></ol><a href="https://techcraft-official.github.io/awesome-engineering/topics/">Learning paths ↑</a></main>
+<header class="gh-header"><div class="gh-header-inner">
+  <div class="gh-crumb">
+    <a class="gh-brand-link" href="/en/">
+      <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft">techcraft-official
+    </a>
+  </div>
+  <div class="gh-header-right">
+    <button type="button" class="gh-theme-btn" id="btn-theme" hidden aria-label="Change theme">☼</button>
+    <nav class="seg-control path-lang" aria-label="Language"><a href="https://techcraft-official.github.io/awesome-engineering/topics/infrastructure/" hreflang="en" aria-current="page">EN</a><a href="https://techcraft-official.github.io/awesome-engineering/topics/infrastructure/vi/" hreflang="vi">VI</a></nav>
+  </div>
+</div></header>
+<main class="path-page path-single">
+  <nav><a href="https://techcraft-official.github.io/awesome-engineering/topics/">← 18 learning paths</a></nav>
+  <h1>Infrastructure</h1><p>7 lessons</p>
+  <ol class="path-grid"><li class="path-tile"><a class="path-main" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-compose/"><small>Ready-to-run local multi-service stacks straight from Docker</small><span class="path-go">Start · Lesson 1 →</span></a><a class="step" data-slug="awesome-compose" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-compose/"><span>01</span><b>Ready-to-run local multi-service stacks straight from Docker</b></a><a class="step" data-slug="awesome-docker" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-docker/"><span>02</span><b>Building smaller, safer, faster-booting container images</b></a><a class="step" data-slug="awesome-kubernetes" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-kubernetes/"><span>03</span><b>Structured Kubernetes ecosystem map without getting lost in CNCF</b></a><a class="step" data-slug="kubernetes-the-hard-way" href="https://techcraft-official.github.io/awesome-engineering/repo/kubernetes-the-hard-way/"><span>04</span><b>Understanding Kubernetes by wiring every control-plane piece yourself</b></a><a class="step" data-slug="awesome-tf" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-tf/"><span>05</span><b>Keeping Terraform state, modules, and drift under production control</b></a><a class="step" data-slug="awesome-aws" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-aws/"><span>06</span><b>Practical AWS architecture guides, security checks, and field notes</b></a><a class="step" data-slug="awesome-selfhosted" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-selfhosted/"><span>07</span><b>Evaluating mature open-source alternatives to pricey SaaS stacks</b></a></li></ol>
+</main>
 <script>
 (() => {
 const lang = "en", currentRepo = () => null, product = () => null, placement = () => "content";
@@ -154,5 +187,63 @@ document.addEventListener("auxclick", e => {
   const a = e.target.closest("a[href]");
   if (a && e.button === 1) trackClick(a);
 },true);
+// The generated anchors work even when storage or JavaScript is unavailable.
+const vi = lang === "vi";
+const theme = document.getElementById("btn-theme");
+const root = document.documentElement;
+function paintTheme() {
+  theme.textContent = root.dataset.theme === "light" ? "☾" : "☼";
+}
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+theme.hidden = false;
+paintTheme();
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  remember("tc_theme", root.dataset.theme);
+  paintTheme();
+};
+for (const a of document.querySelectorAll(".path-lang a")) {
+  a.onclick = () => remember("tc_lang", a.hreflang);
+}
+
+function list(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem("tc_" + key));
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+function resume() {
+  const done = new Set(list("done"));
+  const recent = list("recent");
+  for (const card of document.querySelectorAll(".path-tile")) {
+    const main = card.querySelector(".path-main");
+    const steps = [...card.querySelectorAll(".step")];
+    const pending = steps.filter(step => !done.has(step.dataset.slug));
+    const last = recent.find(slug => pending.some(step => step.dataset.slug === slug));
+    const next = pending.find(step => step.dataset.slug === last) || pending[0] || steps[0];
+    const count = steps.length - pending.length;
+    const action = !pending.length ? (vi ? "Ôn lại" : "Review")
+      : last || count ? (vi ? "Học tiếp" : "Continue") : (vi ? "Bắt đầu" : "Start");
+    main.href = next.href;
+    main.querySelector("small").textContent = next.querySelector("b").textContent;
+    main.querySelector(".path-go").textContent =
+      action + " · " + (vi ? "Bài " : "Lesson ") + (steps.indexOf(next) + 1) + " →";
+    steps.forEach((step, i) => {
+      step.querySelector("span").textContent = done.has(step.dataset.slug) ? "✓" : String(i + 1).padStart(2, "0");
+    });
+    const status = card.querySelector("summary");
+    if (status) {
+      status.textContent = count ? (vi ? "Đã học " : "Completed ") + count + "/" + steps.length
+        : (vi ? "Xem " + steps.length + " bài" : "View " + steps.length + " lessons");
+    }
+  }
+}
+resume();
+window.addEventListener("pageshow", resume);
+window.addEventListener("storage", event => {
+  if (!event.key || ["tc_done", "tc_recent"].includes(event.key)) resume();
+});
 })();
 </script></body></html>
