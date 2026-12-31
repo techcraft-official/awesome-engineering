@@ -907,7 +907,6 @@
   .is-guide .spotlight{background:none;border:0}
   .spotlight .spot-head{border:none;border-radius:8px}
   .spotlight .spot-body{padding:14px 2px}
-  .spotlight .spot-head-left .label-pill:last-child{display:inline-flex}
   .spotlight .spot-title{font-size:22px;margin-bottom:14px}
   .spotlight .md-alert p{font-size:15px}
   .spotlight .spot-next-btns{grid-template-columns:1fr}
@@ -944,3 +943,32 @@
 }
 .star-invite{display:flex;align-items:center;min-height:44px;font-size:13px;line-height:1.5;color:var(--fg-muted);padding:6px 0}
 #lab-success .star-invite{border-top:1px solid var(--border-muted)}
+.spot-source-info{display:none}
+.spot-source #spot-close{gap:4px}
+.spotlight .spot-body>.md-alert-tip{margin:12px 0}
+@media(max-width:960px){
+  .spot-source{display:flex;align-items:center;min-width:0;gap:6px}
+  .spot-source #spot-close{flex:none;min-width:44px;justify-content:center;font-size:20px}
+  .spot-source #spot-close span,.spot-source .spot-head-left>.label-pill,.spot-source .spot-head-left>.ico{display:none}
+  .spot-source .spot-head{flex:1;min-width:0;padding:7px 10px}
+  .spot-source .spot-head-left{flex:1;flex-wrap:nowrap;justify-content:space-between;gap:6px}
+  .spot-source .spot-repo-name{width:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .spot-source .spot-star-tag{flex:none}
+  .spotlight .spot-source-info{display:block;color:var(--fg-muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere;margin:8px 0 12px}
+  .spotlight .spot-body{padding:8px 2px 14px}
+  .spotlight .spot-hero-grid{margin-bottom:12px}
+  .spotlight .spot-title{font-size:clamp(20px,5.6vw,22px);margin-bottom:10px;line-height:1.25}
+  .spotlight .md-alert-important{padding:10px 12px 0;margin-top:0}
+  .spotlight .md-alert-important p{line-height:1.45}
+  .spotlight .md-alert-important .spot-answer{margin-top:8px}
+  .spotlight .spot-answer summary{min-height:44px}
+  .spotlight .spot-answer[open]{padding-bottom:10px}
+}
+@media(max-width:550px){
+  .spot-source .spot-owner{display:none}
+  .spot-source .spot-repo-name{font-size:12px}
+  .spot-source .spot-head{padding-inline:8px}
+  .spot-source .spot-star-tag{font-size:11px}
+}
+.spot-next-step .step-reason{font-size:14px;line-height:1.55;margin:0 0 12px;overflow-wrap:anywhere}
+.spot-next-step .membership-link{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 -8px;font-size:14px}

@@ -14,29 +14,29 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The AI demo worked. Why did a reworded request break it?", "description": "Your model recognizes “I want a refund.” Try three ways to say the same thing, then leave out a key detail. When should it ask a question?", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/prompt-engineering-guide-en.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
-  <title>The AI demo worked. Why did a reworded request break it? | dair-ai/Prompt-Engineering-Guide · TechCraft</title>
-  <meta name="description" content="Your model recognizes “I want a refund.” Try three ways to say the same thing, then leave out a key detail. When should it ask a question?">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The AI demo worked. Why did a paraphrase break it?", "description": "If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier.", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/prompt-engineering-guide-en.jpg?v=ffb5f5c20210", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
+  <title>The AI demo worked. Why did a paraphrase break it? | dair-ai/Prompt-Engineering-Guide · TechCraft</title>
+  <meta name="description" content="If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/">
   <link rel="alternate" hreflang="vi" href="https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/vi/">
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/">
-  <meta property="og:title" content="The AI demo worked. Why did a reworded request break it? | dair-ai/Prompt-Engineering-Guide">
-  <meta property="og:description" content="Your model recognizes “I want a refund.” Try three ways to say the same thing, then leave out a key detail. When should it ask a question?">
-  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/prompt-engineering-guide-en.jpg">
+  <meta property="og:title" content="The AI demo worked. Why did a paraphrase break it?">
+  <meta property="og:description" content="“I want a refund” and “Can I get my money back?” mean the same thing. Does your classifier agree?">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/prompt-engineering-guide-en.jpg?v=ffb5f5c20210">
   <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechCraft">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:alt" content="The AI demo worked. Why did a reworded request break it? · TechCraft">
+  <meta property="og:image:alt" content="The AI demo worked. Why did a paraphrase break it? · TechCraft">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:title" content="The AI demo worked. Why did a reworded request break it? | TechCraft">
-  <meta name="twitter:description" content="Your model recognizes “I want a refund.” Try three ways to say the same thing, then leave out a key detail. When should it ask a question?">
-  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/prompt-engineering-guide-en.jpg">
+  <meta name="twitter:title" content="The AI demo worked. Why did a paraphrase break it? | TechCraft">
+  <meta name="twitter:description" content="“I want a refund” and “Can I get my money back?” mean the same thing. Does your classifier agree?">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/prompt-engineering-guide-en.jpg?v=ffb5f5c20210">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -103,12 +103,12 @@
       </div>
 
       <section id="spotlight" class="spotlight open" aria-live="polite">
-  <div class="spot-body"><h1>The AI demo worked. Why did a reworded request break it?</h1>
+  <div class="spot-body"><h1>The AI demo worked. Why did a paraphrase break it?</h1>
     <p><a href="https://github.com/dair-ai/Prompt-Engineering-Guide">dair-ai/Prompt-Engineering-Guide</a></p>
-    <p><a href="https://www.promptingguide.ai/techniques/fewshot">Few-Shot Prompting</a></p>
-    <p>Your model recognizes “I want a refund.” Try three ways to say the same thing, then leave out a key detail. When should it ask a question?</p><p>Paraphrase one request three ways and add an underspecified version. Define success before editing the prompt, including when to ask for clarification.</p><details><summary>See a suggested approach</summary><p>Score correctness and clarification separately.</p></details><details><summary>Common pitfall</summary><p>Changing criteria after seeing answers.</p></details><details><summary>When does this break down?</summary><p>Hold out new paraphrases.</p></details><details><summary>Dev Insider · Does the answer survive a paraphrase?</summary><p>Hold out queries you never use for tuning. Include typos, abbreviations and missing context. Score correct answers and appropriate requests for clarification separately.</p></details>
+    <p>Paraphrase one request three ways and add an underspecified version. Define success before editing the prompt, including when to ask for clarification.</p><details><summary>See a suggested approach</summary><p>Score correctness and clarification separately.</p></details><details><summary>Common pitfall</summary><p>Changing criteria after seeing answers.</p></details><details><summary>When does this break down?</summary><p>Hold out new paraphrases.</p></details>
+    <p>If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier.</p><p><a href="https://www.promptingguide.ai/techniques/fewshot">Few-Shot Prompting</a></p><details><summary>Dev Insider · Does the answer survive a paraphrase?</summary><p>Hold out queries you never use for tuning. Include typos, abbreviations and missing context. Score correct answers and appropriate requests for clarification separately.</p></details><h2>Did your new prompt break a case that used to work?</h2><p>Set aside a few refund requests and compare both prompts against them to catch regressions.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/ai-evaluation/">AI evaluation</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/rag-techniques/">rag-techniques</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/openai-cookbook/">openai-cookbook</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/generative-ai-for-beginners/">generative-ai-for-beginners</a></nav>
-    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a></p>
+    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

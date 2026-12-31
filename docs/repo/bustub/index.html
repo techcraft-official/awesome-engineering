@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Learning database internals by implementing buffer pools and B+Trees</h1>
     <p><a href="https://github.com/cmu-db/bustub">cmu-db/bustub</a></p>
-    <p><a href="https://github.com/cmu-db/bustub#cloning-this-repository">README.md -&gt; Cloning this Repository &amp; Architecture overview</a></p>
-    <p>CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.</p><p>A two-frame pool holds pinned page A and dirty, unpinned page B. When C is requested, what happens to B’s bytes?</p><details><summary>See a suggested approach</summary><p>Select B. In a synchronous model, keep its frame stable until the write succeeds, then load C. Record the page-to-frame mapping after each step.</p></details><details><summary>Common pitfall</summary><p>Unpinning makes a page eligible for eviction. It does not prove durability. Simulate a failed write and read B again.</p></details><details><summary>When does this break down?</summary><p>When both pages are pinned, neither can be evicted. Check how the pool waits or reports exhaustion.</p></details><details><summary>Dev Insider · Can an 8 KiB page hold exactly 64 rows of 128 bytes?</summary><p>The rows alone fill 8,192 bytes. With a 24-byte header and four bytes per slot, this model fits only 61 rows. Include bookkeeping before estimating page count.</p></details>
+    <p>A two-frame pool holds pinned page A and dirty, unpinned page B. When C is requested, what happens to B’s bytes?</p><details><summary>See a suggested approach</summary><p>Select B. In a synchronous model, keep its frame stable until the write succeeds, then load C. Record the page-to-frame mapping after each step.</p></details><details><summary>Common pitfall</summary><p>Unpinning makes a page eligible for eviction. It does not prove durability. Simulate a failed write and read B again.</p></details><details><summary>When does this break down?</summary><p>When both pages are pinned, neither can be evicted. Check how the pool waits or reports exhaustion.</p></details>
+    <p>CMU&#x27;s teaching relational database written in C++. Even browsing its architecture reveals why disk page management, latching, and MVCC dominate real query performance.</p><p><a href="https://github.com/cmu-db/bustub#cloning-this-repository">README.md -&gt; Cloning this Repository &amp; Architecture overview</a></p><details><summary>Dev Insider · Can an 8 KiB page hold exactly 64 rows of 128 bytes?</summary><p>The rows alone fill 8,192 bytes. With a 24-byte header and four bytes per slot, this model fits only 61 rows. Include bookkeeping before estimating page count.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">Database internals</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/">awesome-database-learning</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">awesome-postgres</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a></nav>
     <p><a href="https://www.patreon.com/posts/155837694?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

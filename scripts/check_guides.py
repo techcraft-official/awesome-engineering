@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import re
 import xml.etree.ElementTree as ET
+from hashlib import sha256
 from html import escape
 from urllib.parse import urlparse
 from check_locales import check as check_locales
@@ -32,7 +33,7 @@ def check_menu(html):
 check_menu(home)
 for script in (home, (DOCS / "assets/guide.js").read_text(encoding="utf8")):
     assert script.index('${scenarioHtml}') < script.index('class="spot-next-step"') < script.index('class="spot-next-meta"')
-    assert script.index('${scenarioHtml}') < script.index('class="spot-next-meta"')
+    assert script.index('class="spot-actions"') < script.index('${scenarioHtml}') < script.index('class="md-alert md-alert-note"') < script.index('class="md-alert md-alert-tip"')
 assert ".gh-sidebar .sb-products { display:none" not in (DOCS / "assets/guide.css").read_text(encoding="utf8")
 paths = live["paths"]
 slugs = [s for p in paths for s in p["slugs"]]
@@ -63,6 +64,17 @@ for r in live["repos"]:
             assert html == (DOCS / suffix / "en/index.html").read_text(encoding="utf8")
         image = f"assets/social/{slug}-{lang}.jpg"
         assert (DOCS / image).is_file()
+        if "social" in routes[slug]:
+            title, description = routes[slug]["social"][lang]
+            assert title == r["title_" + lang] and len(title) <= 65
+            assert f'property="og:title" content="{escape(title)}"' in html
+            assert f'property="og:description" content="{escape(description)}"' in html
+            image += "?v=" + sha256((DOCS / image).read_bytes()).hexdigest()[:12]
+            if "practice" in r:
+                assert "next_step" not in r
+            else:
+                assert all(escape(text) in html for text in r["next_step"][lang])
+                assert "membership" in html
         assert f'property="og:image" content="{data["site_url"]}{image}"' in html
         check_menu(html)
         assert 'id="sb-eco-h"' in html and 'id="sb-ud-links"' in html

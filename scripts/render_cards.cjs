@@ -4,6 +4,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const { repos, categories } = JSON.parse(fs.readFileSync(path.join(root,'data/repos.json'),'utf8'));
+const routes=JSON.parse(fs.readFileSync(path.join(root,'data/guide_routes.json'),'utf8'));
+for(const r of repos){
+ const social=routes[r.slug]?.social;
+ if(social) for(const lang of ['vi','en']) r['title_'+lang]=social[lang][0];
+}
 const dir = path.join(root,'docs/assets/social');
 fs.mkdirSync(dir,{recursive:true});
 const brand = fs.readFileSync(path.join(root,'docs/assets/techcraft-logo.png')).toString('base64');

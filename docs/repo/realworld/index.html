@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Comparing identical production specs across stacks side by side</h1>
     <p><a href="https://github.com/realworld-apps/realworld">realworld-apps/realworld</a></p>
-    <p><a href="https://github.com/realworld-apps/realworld/tree/main/specs">specs/ + Spec-compliant implementations</a></p>
-    <p>Implements the exact same full-stack application contract (auth, CRUD, feeds, errors) in dozens of backends and frontends — far richer than isolated Todo demos.</p><p>Apply the same pagination case to two implementations. Compare tie-breaking for identical timestamps and behavior on the final page.</p><details><summary>See a suggested approach</summary><p>Break ties with a unique ID.</p></details><details><summary>Common pitfall</summary><p>Checking page length alone.</p></details><details><summary>When does this break down?</summary><p>Insert a record between reads.</p></details><details><summary>Dev Insider · Does page two repeat the last item?</summary><p>Insert a new post between reads. Try a stable cursor ordered by timestamp and ID, then check for duplicates.</p></details>
+    <p>Apply the same pagination case to two implementations. Compare tie-breaking for identical timestamps and behavior on the final page.</p><details><summary>See a suggested approach</summary><p>Break ties with a unique ID.</p></details><details><summary>Common pitfall</summary><p>Checking page length alone.</p></details><details><summary>When does this break down?</summary><p>Insert a record between reads.</p></details>
+    <p>Implements the exact same full-stack application contract (auth, CRUD, feeds, errors) in dozens of backends and frontends — far richer than isolated Todo demos.</p><p><a href="https://github.com/realworld-apps/realworld/tree/main/specs">specs/ + Spec-compliant implementations</a></p><details><summary>Dev Insider · Does page two repeat the last item?</summary><p>Insert a new post between reads. Try a stable cursor ordered by timestamp and ID, then check for duplicates.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/api-operations/">API operations</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/what-happens-when/">what-happens-when</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/api-guidelines/">api-guidelines</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/public-apis/">public-apis</a></nav>
     <p><a href="https://www.patreon.com/posts/165082701?collection=2291707">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

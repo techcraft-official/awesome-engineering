@@ -25,6 +25,25 @@
         "Open the free mobile UI checklist",
         "https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.en.md"
       ]
+    },
+    "reading_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md#pre-delivery-checklist-canonical--the-only-one",
+    "reading_label": {
+      "vi": "Checklist trước khi bàn giao giao diện",
+      "en": "Pre-Delivery Checklist"
+    },
+    "social": {
+      "vi": [
+        "AI dựng UI đẹp, sao tên sản phẩm dài là vỡ?",
+        "Thử tên dài 80 ký tự trên màn hình 320 px. Khách còn thấy giá và bấm mua được không?"
+      ],
+      "en": [
+        "Why does one long name break an AI-built checkout?",
+        "Try an 80-character product name on a 320 px screen. Can a shopper still see the price and tap Buy?"
+      ]
+    },
+    "perspective": {
+      "vi": "Ảnh có thể tải chậm, tên hàng có thể dài. Điểm cần giữ ổn định là vị trí nút mua để khách không chạm nhầm khi ảnh vừa hiện.",
+      "en": "A late image can move the Buy button under a shopper’s finger. Use the checklist to catch layout shifts as well as clipped text."
     }
   },
   "system-design-101": {
@@ -38,7 +57,36 @@
     "udemy": "PAY"
   },
   "tech-interview-handbook": {
-    "series": "INT"
+    "series": "INT",
+    "reading_url": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md",
+    "reading_label": {
+      "vi": "Bộ câu hỏi phỏng vấn hành vi",
+      "en": "Behavioral interview questions"
+    },
+    "social": {
+      "vi": [
+        "Team giảm 50% latency. Bạn đã làm gì?",
+        "Bạn có 90 giây để kể quyết định của mình, cách đo độ trễ API và phần đồng đội đã làm."
+      ],
+      "en": [
+        "Your team halved API latency. What did you do?",
+        "Take 90 seconds to explain your decision, how you measured the result and what your teammates did."
+      ]
+    },
+    "next_step": {
+      "vi": [
+        "Nếu giữ nguyên chi phí thì sao?",
+        "Thử giải thích vì sao bạn chọn cách giảm độ trễ đó, phương án nào bị loại và bạn đã đo kết quả ra sao."
+      ],
+      "en": [
+        "What if the budget stayed flat?",
+        "Practice explaining how you cut latency, which alternative you ruled out and how you measured the result."
+      ]
+    },
+    "perspective": {
+      "vi": "“Em bỏ một truy vấn lặp” cho thấy quyết định của bạn. Thêm số đo trước và sau ở cùng mức tải để người nghe đánh giá tác động.",
+      "en": "“I removed a redundant query” makes your decision concrete. Add before-and-after measurements at the same load so the interviewer can judge its impact."
+    }
   },
   "build-your-own-x": {
     "series": "DBI",
@@ -51,10 +99,58 @@
     "companion": "database-internals"
   },
   "prompt-engineering-guide": {
-    "series": "AI"
+    "series": "AI",
+    "social": {
+      "vi": [
+        "AI demo đúng, sao khách hỏi lại sai?",
+        "“Tôi muốn hoàn tiền” và “Cho mình xin lại tiền đơn này” có cùng ý. AI có phân loại giống nhau không?"
+      ],
+      "en": [
+        "The AI demo worked. Why did a paraphrase break it?",
+        "“I want a refund” and “Can I get my money back?” mean the same thing. Does your classifier agree?"
+      ]
+    },
+    "next_step": {
+      "vi": [
+        "Đổi prompt có làm hỏng câu từng đúng?",
+        "Thử giữ riêng một nhóm yêu cầu hoàn tiền để so sánh hai phiên bản và phát hiện lỗi mới."
+      ],
+      "en": [
+        "Did your new prompt break a case that used to work?",
+        "Set aside a few refund requests and compare both prompts against them to catch regressions."
+      ]
+    },
+    "perspective": {
+      "vi": "Nếu mọi ví dụ có chữ “hoàn” đều được gắn nhãn hoàn tiền, hãy thử câu “Đơn đã hoàn thành chưa?”. Chỉ một chữ trùng cũng có thể làm lộ quy tắc sai.",
+      "en": "If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier."
+    }
   },
   "papers-we-love": {
-    "series": "AI"
+    "series": "AI",
+    "social": {
+      "vi": [
+        "AI bảo nhanh gấp 10 lần. Nhanh hơn cái gì?",
+        "Trước khi tin kết quả AI tóm tắt, hãy tìm mốc so sánh, dữ liệu và phần cứng trong bài báo gốc."
+      ],
+      "en": [
+        "AI says it’s 10× faster. Faster than what?",
+        "Check the baseline, dataset and hardware in the original paper before you trust the AI summary."
+      ]
+    },
+    "next_step": {
+      "vi": [
+        "Bạn có tin con số nhanh gấp 10 lần?",
+        "Trước khi dùng kết quả AI tóm tắt để chọn công nghệ, hãy thử đổi kích thước dữ liệu và kiểm tra xem lợi thế còn giữ được không."
+      ],
+      "en": [
+        "Would you trust a 10× speedup?",
+        "Before choosing a tool based on an AI summary, change the dataset size and see whether the advantage holds."
+      ]
+    },
+    "perspective": {
+      "vi": "Một phép đo với dữ liệu nằm gọn trong RAM có thể cho kết quả rất khác khi phải đọc đĩa. Tìm giới hạn đó trước khi áp dụng kết luận cho hệ thống của bạn.",
+      "en": "A benchmark that fits in memory can change dramatically once it needs disk reads. Look for that boundary before applying the paper’s result to your workload."
+    }
   },
   "nodebestpractices": {
     "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
@@ -79,6 +175,20 @@
         "Explore the free engineering path",
         "https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/"
       ]
+    },
+    "social": {
+      "vi": [
+        "Mỗi tối có một tiếng, học lại CS thế nào?",
+        "Tối nay, thử dự đoán hai tác vụ sẽ chạy theo thứ tự nào. Buổi sau, đo thử và xem bạn đoán sai ở đâu."
+      ],
+      "en": [
+        "One hour a night. How do you get back into CS?",
+        "Predict which of two tasks will run first. In your next session, measure the result and explain any surprises."
+      ]
+    },
+    "perspective": {
+      "vi": "Ghi riêng thời gian chờ I/O và thời gian dùng CPU. Một tác vụ kết thúc muộn chưa chắc đã chiếm CPU lâu hơn.",
+      "en": "Separate time waiting for I/O from time spent on the CPU. The task that finishes last may have used less CPU time."
     }
   },
   "devops-exercises": {
@@ -91,7 +201,31 @@
     }
   },
   "spec-kit": {
-    "series": "AI"
+    "series": "AI",
+    "social": {
+      "vi": [
+        "AI viết xong rồi. Đơn đã đóng gói có được hủy?",
+        "Chốt hai trường hợp được hủy và một trường hợp phải từ chối trước khi nhờ AI viết tính năng."
+      ],
+      "en": [
+        "AI wrote the code. Can a packed order be canceled?",
+        "Write two cases where cancellation is allowed and one where it must be refused before asking AI to build it."
+      ]
+    },
+    "next_step": {
+      "vi": [
+        "Nếu kho đóng gói đúng lúc khách bấm hủy?",
+        "Thử viết tiêu chí chấp nhận cho hai thao tác xảy ra cùng lúc, rồi kiểm tra mã AI tạo ra có giữ đúng quy tắc không."
+      ],
+      "en": [
+        "What if packing and cancellation happen at once?",
+        "Define which action wins, then test whether the AI-generated code enforces that rule."
+      ]
+    },
+    "perspective": {
+      "vi": "Câu “cho phép hủy trước khi giao” vẫn mơ hồ. Kho bàn giao cho hãng vận chuyển hay khách nhận được hàng mới là mốc chốt?",
+      "en": "“Allow cancellation before delivery” leaves a decision open. Is the cutoff the carrier handoff or the moment the customer receives the package?"
+    }
   },
   "developer-roadmap": {
     "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",

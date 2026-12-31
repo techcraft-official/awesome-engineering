@@ -394,7 +394,7 @@ document.addEventListener("auxclick", e => {
           spotOpenRead: "Start reading ↗",
           spotCopy: "Copy link",
           spotStartH: "Start here",
-          spotLensH: "Why we chose it",
+          spotLensH: "TechCraft’s take",
           spotScenarioH: "Production scenario",
           nextBadge: "TechCraft Deep Dive",
           nextH: "Keep learning",
@@ -1296,6 +1296,8 @@ function mountLab(r, box) {
           : r.funnel.ud_url === "https://dub.sh/payment-udemy" ? label("Payment System", "Payment System · English")
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
+        const nextStep = r.next_step?.[lang];
+        const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${label("Xem quyền lợi hội viên","View membership benefits")} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
           : "";
@@ -1305,15 +1307,17 @@ function mountLab(r, box) {
           : "";
 
         box.innerHTML = `
-          <button type="button" class="back-link" id="spot-close">← ${label("Danh bạ","Directory")}</button>
-          <div class="spot-head">
-            <div class="spot-head-left">
-              ${ICO_REPO}
-              <span class="spot-repo-name">${esc(r.repository)}</span>
-              <span class="label-pill spot-public-pill">Public</span>
-              <span class="spot-star-tag">${ICO_STAR}${esc(r.stars_display || "—")}</span>
-              <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${catColor};margin-right:5px;"></span>${esc(catName)}</span>
-              <span class="label-pill">${esc(r.level.replace("->", "→"))}</span>
+          <div class="spot-source">
+            <button type="button" class="back-link" id="spot-close" aria-label="${label('Về danh bạ','Back to directory')}">←<span> ${label("Danh bạ","Directory")}</span></button>
+            <div class="spot-head">
+              <div class="spot-head-left">
+                ${ICO_REPO}
+                <span class="spot-repo-name" title="${esc(r.repository)}"><span class="spot-owner">${esc(r.repository.split("/")[0])}/</span>${esc(r.repository.split("/").pop())}</span>
+                <span class="label-pill spot-public-pill">Public</span>
+                <span class="spot-star-tag">${ICO_STAR}${esc(r.stars_display || "—")}</span>
+                <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${catColor};margin-right:5px;"></span>${esc(catName)}</span>
+                <span class="label-pill">${esc(r.level.replace("->", "→"))}</span>
+              </div>
             </div>
           </div>
           <div class="spot-body">
@@ -1324,33 +1328,38 @@ function mountLab(r, box) {
                   <a class="btn btn-primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenGh)}</a>
                   ${readingBtn}
                 </div>
-                <div class="md-alert md-alert-tip">
-                  <div class="md-alert-title">${ICO_TIP}${esc(t.spotStartH)}</div>
-                  <p class="mono-path">${esc(readFirst)}</p>
-                </div>
               </div>
             </div>
+            ${scenarioHtml}
             <div class="md-alert md-alert-note">
               <div class="md-alert-title">${ICO_NOTE}${esc(t.spotLensH)}</div>
               <p>${esc(summary)}</p>
             </div>
-            ${scenarioHtml}
+            <div class="md-alert md-alert-tip">
+              <div class="md-alert-title">${ICO_TIP}${esc(t.spotStartH)}</div>
+              <p class="mono-path">${esc(readFirst)}</p>
+            </div>
+            <p class="spot-source-info">${esc(r.repository)} · ${esc(catName)} · ${esc(r.level.replace("->","→"))}</p>
             ${r.practice ? `<div class="practice"><p>${esc(r.practice[lang][0])}</p><a class="btn" href="${esc(r.practice[lang][2])}">${esc(r.practice[lang][1])} →</a></div>` : ""}
             ${r.preview ? `<details class="spot-answer insight-preview" data-part="insider_preview">
               <summary><small>${label("Ví dụ miễn phí từ TechCraft","Free worked example by TechCraft")}</small><br>${esc(r.preview[lang][0])}</summary>
               <p>${esc(r.preview[lang][1])}</p>
-              <a href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${label("Xem quyền lợi hội viên","View membership benefits")} ↗</a>
+              ${nextStep ? "" : memberLink}
             </details>` : ""}
             ${general ? "" : `<section class="spot-next-step">
-              <div class="spot-next-head"><h2 class="spot-next-h">${esc(t.nextH)}</h2></div>
+              <div class="spot-next-head"><h2 class="spot-next-h">${esc(nextStep ? nextStep[0] : t.nextH)}</h2></div>
+              ${nextStep ? `<p class="step-reason">${esc(nextStep[1])}</p>` : ""}
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${esc(r.funnel.di_url)}" target="_blank" rel="noopener noreferrer">
-                  <strong>Dev Insider · ${esc(destination)} ↗</strong><small>${esc(diLbl)}</small>
+                  ${nextStep
+                    ? `<strong>${label("Khám phá","Explore")} ${esc(diLbl)} ↗</strong><small>Dev Insider · ${label("Bộ bài trên Patreon","In Vietnamese on Patreon")}</small>`
+                    : `<strong>Dev Insider · ${esc(destination)} ↗</strong><small>${esc(diLbl)}</small>`}
                 </a>
                 ${udHome ? "" : `<a class="btn btn-udemy-hl" href="${esc(udLink)}" target="_blank" rel="noopener noreferrer">
                   <strong>Udemy · ${label("Xem giáo trình","View syllabus")} ↗</strong><small>${esc(udLbl)}</small>
                 </a>`}
               </div>
+              ${nextStep ? memberLink : ""}
             </section>`}
             <div class="spot-next-meta">
               <span class="spot-related">${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)} ↗</a></span>

@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Operational Redis references focused on latency, memory, and safety</h1>
     <p><a href="https://github.com/JamzyWang/awesome-redis">JamzyWang/awesome-redis</a></p>
-    <p><a href="https://github.com/JamzyWang/awesome-redis#performance-monitoring">Performance Monitoring -&gt; Debugging &amp; Best Practices</a></p>
-    <p>Curates deep-dives on persistence, eviction, pipelining, monitoring, and debugging production Redis clusters — far more operational than basic GET/SET tutorials.</p><p>Every minute 50,000 cache keys expire together. Redis CPU stays low while the database overloads. What do you inspect first?</p><details><summary>See a suggested approach</summary><p>Graph misses per second beside database queries. Replay the same load with staggered expirations and compare peak queries.</p></details><details><summary>Common pitfall</summary><p>An hourly hit rate can hide a one-second spike. Zoom in around the expiration boundary.</p></details><details><summary>When does this break down?</summary><p>If a single hot key dominates, staggering different keys helps little. Coalesce concurrent reloads for that key.</p></details><details><summary>Dev Insider · 10,000 overlapping misses for one key hit eight hosts. What does local coalescing buy?</summary><p>If each host runs at most one fill and all requests overlap, the burst triggers at most eight origin reads. Bound waiter time and spread retries if the origin fails.</p></details>
+    <p>Every minute 50,000 cache keys expire together. Redis CPU stays low while the database overloads. What do you inspect first?</p><details><summary>See a suggested approach</summary><p>Graph misses per second beside database queries. Replay the same load with staggered expirations and compare peak queries.</p></details><details><summary>Common pitfall</summary><p>An hourly hit rate can hide a one-second spike. Zoom in around the expiration boundary.</p></details><details><summary>When does this break down?</summary><p>If a single hot key dominates, staggering different keys helps little. Coalesce concurrent reloads for that key.</p></details>
+    <p>Curates deep-dives on persistence, eviction, pipelining, monitoring, and debugging production Redis clusters — far more operational than basic GET/SET tutorials.</p><p><a href="https://github.com/JamzyWang/awesome-redis#performance-monitoring">Performance Monitoring -&gt; Debugging &amp; Best Practices</a></p><details><summary>Dev Insider · 10,000 overlapping misses for one key hit eight hosts. What does local coalescing buy?</summary><p>If each host runs at most one fill and all requests overlap, the burst triggers at most eight origin reads. Bound waiter time and spread retries if the origin fails.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/">Service design</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/">awesome-system-design-resources</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design/">awesome-system-design</a></nav>
     <p><a href="https://www.patreon.com/posts/155840977?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

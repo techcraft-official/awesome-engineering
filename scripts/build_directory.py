@@ -323,6 +323,10 @@ def apply_routes(payload):
         if repo["slug"] in previews:
             assert route.get("series", "HOME") != "HOME"
             repo["preview"] = previews[repo["slug"]]
+        for locale, text in route.get("perspective", {}).items():
+            repo["summary_" + locale] = text
+        if "next_step" in route:
+            repo["next_step"] = route["next_step"]
         if "practice" in route:
             repo["practice"] = route["practice"]
         if route.get("companion"):
@@ -330,6 +334,11 @@ def apply_routes(payload):
             repo["related_tc_repo"] = dict(name=name, url="https://github.com/techcraft-official/" + name)
         if route.get("reading_url"):
             repo["reading_url"] = route["reading_url"]
+        for locale, (headline, _) in route.get("social", {}).items():
+            repo["title_" + locale] = headline
+        if "reading_label" in route:
+            for locale in ("vi", "en"):
+                repo["read_first_" + locale] = route["reading_label"][locale]
         if "discussion" in route:
             repo["discussion"] = route["discussion"]
         if repo["slug"] == "api-guidelines":
@@ -1963,7 +1972,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           spotOpenRead: "Start reading ↗",
           spotCopy: "Copy link",
           spotStartH: "Start here",
-          spotLensH: "Why we chose it",
+          spotLensH: "TechCraft’s take",
           spotScenarioH: "Production scenario",
           nextBadge: "TechCraft Deep Dive",
           nextH: "Keep learning",
@@ -2399,6 +2408,8 @@ def build_html(payload: dict, locale: str = "") -> str:
           : r.funnel.ud_url === "{UD_URLS['PAY'][1]}" ? label("Payment System", "Payment System · English")
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
+        const nextStep = r.next_step?.[lang];
+        const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
           : "";
@@ -2408,15 +2419,17 @@ def build_html(payload: dict, locale: str = "") -> str:
           : "";
 
         box.innerHTML = `
-          <button type="button" class="back-link" id="spot-close">← ${{label("Danh bạ","Directory")}}</button>
-          <div class="spot-head">
-            <div class="spot-head-left">
-              ${{ICO_REPO}}
-              <span class="spot-repo-name">${{esc(r.repository)}}</span>
-              <span class="label-pill spot-public-pill">Public</span>
-              <span class="spot-star-tag">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
-              <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${{catColor}};margin-right:5px;"></span>${{esc(catName)}}</span>
-              <span class="label-pill">${{esc(r.level.replace("->", "→"))}}</span>
+          <div class="spot-source">
+            <button type="button" class="back-link" id="spot-close" aria-label="${{label('Về danh bạ','Back to directory')}}">←<span> ${{label("Danh bạ","Directory")}}</span></button>
+            <div class="spot-head">
+              <div class="spot-head-left">
+                ${{ICO_REPO}}
+                <span class="spot-repo-name" title="${{esc(r.repository)}}"><span class="spot-owner">${{esc(r.repository.split("/")[0])}}/</span>${{esc(r.repository.split("/").pop())}}</span>
+                <span class="label-pill spot-public-pill">Public</span>
+                <span class="spot-star-tag">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
+                <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${{catColor}};margin-right:5px;"></span>${{esc(catName)}}</span>
+                <span class="label-pill">${{esc(r.level.replace("->", "→"))}}</span>
+              </div>
             </div>
           </div>
           <div class="spot-body">
@@ -2427,33 +2440,38 @@ def build_html(payload: dict, locale: str = "") -> str:
                   <a class="btn btn-primary" href="${{esc(r.url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenGh)}}</a>
                   ${{readingBtn}}
                 </div>
-                <div class="md-alert md-alert-tip">
-                  <div class="md-alert-title">${{ICO_TIP}}${{esc(t.spotStartH)}}</div>
-                  <p class="mono-path">${{esc(readFirst)}}</p>
-                </div>
               </div>
             </div>
+            ${{scenarioHtml}}
             <div class="md-alert md-alert-note">
               <div class="md-alert-title">${{ICO_NOTE}}${{esc(t.spotLensH)}}</div>
               <p>${{esc(summary)}}</p>
             </div>
-            ${{scenarioHtml}}
+            <div class="md-alert md-alert-tip">
+              <div class="md-alert-title">${{ICO_TIP}}${{esc(t.spotStartH)}}</div>
+              <p class="mono-path">${{esc(readFirst)}}</p>
+            </div>
+            <p class="spot-source-info">${{esc(r.repository)}} · ${{esc(catName)}} · ${{esc(r.level.replace("->","→"))}}</p>
             ${{r.practice ? `<div class="practice"><p>${{esc(r.practice[lang][0])}}</p><a class="btn" href="${{esc(r.practice[lang][2])}}">${{esc(r.practice[lang][1])}} →</a></div>` : ""}}
             ${{r.preview ? `<details class="spot-answer insight-preview" data-part="insider_preview">
               <summary><small>${{label("Ví dụ miễn phí từ TechCraft","Free worked example by TechCraft")}}</small><br>${{esc(r.preview[lang][0])}}</summary>
               <p>${{esc(r.preview[lang][1])}}</p>
-              <a href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>
+              ${{nextStep ? "" : memberLink}}
             </details>` : ""}}
             ${{general ? "" : `<section class="spot-next-step">
-              <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
+              <div class="spot-next-head"><h2 class="spot-next-h">${{esc(nextStep ? nextStep[0] : t.nextH)}}</h2></div>
+              ${{nextStep ? `<p class="step-reason">${{esc(nextStep[1])}}</p>` : ""}}
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
-                  <strong>Dev Insider · ${{esc(destination)}} ↗</strong><small>${{esc(diLbl)}}</small>
+                  ${{nextStep
+                    ? `<strong>${{label("Khám phá","Explore")}} ${{esc(diLbl)}} ↗</strong><small>Dev Insider · ${{label("Bộ bài trên Patreon","In Vietnamese on Patreon")}}</small>`
+                    : `<strong>Dev Insider · ${{esc(destination)}} ↗</strong><small>${{esc(diLbl)}}</small>`}}
                 </a>
                 ${{udHome ? "" : `<a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
                   <strong>Udemy · ${{label("Xem giáo trình","View syllabus")}} ↗</strong><small>${{esc(udLbl)}}</small>
                 </a>`}}
               </div>
+              ${{nextStep ? memberLink : ""}}
             </section>`}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
@@ -3058,7 +3076,7 @@ def build_guides(payload, page, hub=None):
     save(assets / "guide.css", styles)
     save(assets / "guide.js", app.replace('JSON.parse(document.getElementById("repos-data").textContent)', "window.techcraftDirectory"))
     save(assets / "directory.js", "window.techcraftDirectory = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    revision = sha256((assets / "guide.js").read_bytes() + (assets / "guide.css").read_bytes()).hexdigest()[:12]
+    revision = sha256(b"".join((assets / file).read_bytes() for file in ("guide.js", "guide.css", "directory.js"))).hexdigest()[:12]
     body = page.split("<body>", 1)[1].split('<script id="repos-data"', 1)[0]
     body = body.replace('./assets/', '/awesome-engineering/assets/')
     body = body.replace('id="intro-box"', 'id="intro-box" style="display:none"')
@@ -3068,6 +3086,7 @@ def build_guides(payload, page, hub=None):
     sitemap = [SITE_URL, SITE_URL+"vi/", SITE_URL+"en/"] + build_topics(
         payload, DOCS_DIR, SITE_URL, GTM_HEAD, GTM_FRAME, ANALYTICS, save, site_header, product_box
     )
+    routes = json.loads((DATA_PATH.parent / "guide_routes.json").read_text(encoding="utf8"))
     for r in payload["repos"]:
         slug = r["slug"]
         if not re.fullmatch("[a-z0-9-]+", slug):
@@ -3087,6 +3106,12 @@ def build_guides(payload, page, hub=None):
             intro = esc(r["read_first_" + lang])
             scenario = esc(r["scenario_" + lang])
             image = SITE_URL + f"assets/social/{slug}-{lang}.jpg"
+            social = routes[slug].get("social", {}).get(lang)
+            share_title = title if social else f"{title} | {repo}"
+            share_desc = esc(social[1]) if social else summary
+            if social:
+                card = assets / "social" / f"{slug}-{lang}.jpg"
+                image += "?v=" + sha256(card.read_bytes()).hexdigest()[:12]
             first = esc(r.get("reading_url") or r["url"])
             hint = esc(r.get("discussion", {}).get(lang, ""))
             prompt = "Xem gợi ý của TechCraft" if vi else "See a suggested approach"
@@ -3110,17 +3135,23 @@ def build_guides(payload, page, hub=None):
                         course_name = "Udemy · Payment System" if vi else "Udemy · Payment System (English)"
                     links.append(f'<a href="{esc(course_url(r["funnel"]["ud_url"], lang))}">{course_name}</a>')
             schema = learning_metadata(r["title_"+lang],r["summary_"+lang],url,image,lang,"exercise")
+            extras = ""
             if "practice" in r:
                 note, action, dest = r["practice"][lang]
-                detail += f'<p>{esc(note)} <a href="{esc(dest)}">{esc(action)}</a></p>'
+                extras += f'<p>{esc(note)} <a href="{esc(dest)}">{esc(action)}</a></p>'
             if "preview" in r:
                 q, a = r["preview"][lang]
-                detail += f'<details><summary>Dev Insider · {esc(q)}</summary><p>{esc(a)}</p></details>'
+                extras += f'<details><summary>Dev Insider · {esc(q)}</summary><p>{esc(a)}</p></details>'
+            if "next_step" in r:
+                question, reason = r["next_step"][lang]
+                extras += f"<h2>{esc(question)}</h2><p>{esc(reason)}</p>"
+                links.append('<a href="https://www.patreon.com/cw/techcraft_official/membership">' +
+                             ("Xem quyền lợi hội viên" if vi else "View membership benefits") + "</a>")
             article = f"""<section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>{title}</h1>
     <p><a href="{esc(r['url'])}">{repo}</a></p>
-    <p><a href="{first}">{intro}</a></p>
-    <p>{summary}</p><p>{scenario}</p>{detail}
+    <p>{scenario}</p>{detail}
+    <p>{summary}</p><p><a href="{first}">{intro}</a></p>{extras}
     <nav><strong><a href="{SITE_URL}topics/{topic_id(path)}/{"vi/" if vi else ""}">{esc(path[lang])}</a></strong> · {related}</nav>
     <p>{" · ".join(links)}</p>
   </div></section>"""
@@ -3137,8 +3168,8 @@ def build_guides(payload, page, hub=None):
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="vi" href="{base}vi/">
   <link rel="alternate" hreflang="en" href="{base}">
-  <meta property="og:title" content="{title} | {repo}">
-  <meta property="og:description" content="{summary}">
+  <meta property="og:title" content="{share_title}">
+  <meta property="og:description" content="{share_desc}">
   <meta property="og:image" content="{image}">
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="article">
@@ -3148,7 +3179,7 @@ def build_guides(payload, page, hub=None):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="{title} | TechCraft">
-  <meta name="twitter:description" content="{summary}">
+  <meta name="twitter:description" content="{share_desc}">
   <meta name="twitter:image" content="{image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">

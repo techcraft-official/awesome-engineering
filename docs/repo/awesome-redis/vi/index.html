@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Không chỉ GET/SET — soi các tool giám sát &amp; Use Cases của Redis</h1>
     <p><a href="https://github.com/JamzyWang/awesome-redis">JamzyWang/awesome-redis</a></p>
-    <p><a href="https://github.com/JamzyWang/awesome-redis#performance-monitoring">Performance Monitoring → Debugging or Profiling → Use Cases</a></p>
-    <p>Rất nhiều đội dùng Redis chỉ để lưu JSON tạm với GET/SET, tới lúc RAM vọt 90% hoặc latency spike thì không biết bật công cụ nào để soi key nóng và lệnh chậm.</p><p>Mỗi phút, 50.000 khóa cache cùng hết hạn. CPU Redis vẫn thấp nhưng database quá tải. Bạn nhìn vào chỉ số nào trước?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Đặt số cache miss mỗi giây cạnh số truy vấn database. Trong thử nghiệm với cùng tải, phân tán thời điểm hết hạn giữa các khóa rồi so sánh đỉnh truy vấn.</p></details><details><summary>Lỗi dễ mắc</summary><p>Tỷ lệ hit trung bình cả giờ có thể che mất một giây quá tải. Thu hẹp cửa sổ đo quanh mốc hết hạn.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu chỉ một khóa nóng gây tải, phân tán TTL giữa nhiều khóa ít tác dụng. Thử gộp các lần nạp lại đồng thời cho cùng một khóa.</p></details><details><summary>Dev Insider · 10.000 lượt cùng trượt cache cho một khóa trên 8 máy. Gộp trong từng máy giảm còn bao nhiêu?</summary><p>Nếu mọi lượt chồng nhau và mỗi máy chỉ chạy một lần nạp, tối đa 8 lần đọc nguồn trong đợt này. Khi nguồn lỗi, cần giới hạn thời gian chờ để các lượt thử lại không đồng loạt quay về.</p></details>
+    <p>Mỗi phút, 50.000 khóa cache cùng hết hạn. CPU Redis vẫn thấp nhưng database quá tải. Bạn nhìn vào chỉ số nào trước?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Đặt số cache miss mỗi giây cạnh số truy vấn database. Trong thử nghiệm với cùng tải, phân tán thời điểm hết hạn giữa các khóa rồi so sánh đỉnh truy vấn.</p></details><details><summary>Lỗi dễ mắc</summary><p>Tỷ lệ hit trung bình cả giờ có thể che mất một giây quá tải. Thu hẹp cửa sổ đo quanh mốc hết hạn.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu chỉ một khóa nóng gây tải, phân tán TTL giữa nhiều khóa ít tác dụng. Thử gộp các lần nạp lại đồng thời cho cùng một khóa.</p></details>
+    <p>Rất nhiều đội dùng Redis chỉ để lưu JSON tạm với GET/SET, tới lúc RAM vọt 90% hoặc latency spike thì không biết bật công cụ nào để soi key nóng và lệnh chậm.</p><p><a href="https://github.com/JamzyWang/awesome-redis#performance-monitoring">Performance Monitoring → Debugging or Profiling → Use Cases</a></p><details><summary>Dev Insider · 10.000 lượt cùng trượt cache cho một khóa trên 8 máy. Gộp trong từng máy giảm còn bao nhiêu?</summary><p>Nếu mọi lượt chồng nhau và mỗi máy chỉ chạy một lần nạp, tối đa 8 lần đọc nguồn trong đợt này. Khi nguồn lỗi, cần giới hạn thời gian chờ để các lượt thử lại không đồng loạt quay về.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/vi/">Thiết kế dịch vụ</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/vi/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/vi/">awesome-system-design-resources</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design/vi/">awesome-system-design</a></nav>
     <p><a href="https://www.patreon.com/posts/155840977?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

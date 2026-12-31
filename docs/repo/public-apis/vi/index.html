@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Muốn luyện tích hợp API, retry, timeout thật mà ngại tự dựng backend giả?</h1>
     <p><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a></p>
-    <p><a href="https://github.com/public-apis/public-apis/blob/master/README.md">README.md → Index (Authentication, Currency Exchange, Data Validation, MCP Servers)</a></p>
-    <p>Viết app demo toàn dữ liệu JSON cứng thì lúc nào chẳng chạy mượt. Nhưng vừa ghép với API thật bên ngoài, đủ thứ chuyện xuất hiện: rate limit, API trả chậm, format ngày lạ, token hết hạn giữa chừng.</p><p>Dùng API giả lập trả 429 kèm Retry-After rồi trả thành công. Kiểm tra client tôn trọng thời gian chờ, giới hạn số lần thử và tổng thời gian xử lý.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Chỉ thử lại nếu còn đủ thời gian chờ và gửi.</p></details><details><summary>Lỗi dễ mắc</summary><p>Đặt lại ngân sách sau mỗi lần thử.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Với thao tác ghi cần bảo đảm không thực hiện hai lần.</p></details><details><summary>Dev Insider · Còn 350 ms. Có nên đợi 150 ms rồi thử lại với timeout 300 ms?</summary><p>Lịch này cần tối đa 450 ms. Sau khi chờ, chỉ còn 200 ms kể cả thời gian trả lời. Đặt deadline chung và chỉ thử lại khi thao tác an toàn, còn đủ thời gian và lỗi có khả năng tự hết.</p></details>
+    <p>Dùng API giả lập trả 429 kèm Retry-After rồi trả thành công. Kiểm tra client tôn trọng thời gian chờ, giới hạn số lần thử và tổng thời gian xử lý.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Chỉ thử lại nếu còn đủ thời gian chờ và gửi.</p></details><details><summary>Lỗi dễ mắc</summary><p>Đặt lại ngân sách sau mỗi lần thử.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Với thao tác ghi cần bảo đảm không thực hiện hai lần.</p></details>
+    <p>Viết app demo toàn dữ liệu JSON cứng thì lúc nào chẳng chạy mượt. Nhưng vừa ghép với API thật bên ngoài, đủ thứ chuyện xuất hiện: rate limit, API trả chậm, format ngày lạ, token hết hạn giữa chừng.</p><p><a href="https://github.com/public-apis/public-apis/blob/master/README.md">README.md → Index (Authentication, Currency Exchange, Data Validation, MCP Servers)</a></p><details><summary>Dev Insider · Còn 350 ms. Có nên đợi 150 ms rồi thử lại với timeout 300 ms?</summary><p>Lịch này cần tối đa 450 ms. Sau khi chờ, chỉ còn 200 ms kể cả thời gian trả lời. Đặt deadline chung và chỉ thử lại khi thao tác an toàn, còn đủ thời gian và lỗi có khả năng tự hết.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/api-operations/vi/">API và vận hành</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/nodebestpractices/vi/">nodebestpractices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/vi/">fastapi-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/12factor/vi/">12factor</a></nav>
     <p><a href="https://www.patreon.com/posts/166395339?collection=2318606">Dev Insider</a> · <a href="https://dub.sh/payment-udemy">Udemy · Payment System</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

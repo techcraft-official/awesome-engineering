@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Concise Go idioms for concurrency, stability, and synchronization</h1>
     <p><a href="https://github.com/tmrts/go-patterns">tmrts/go-patterns</a></p>
-    <p><a href="https://github.com/tmrts/go-patterns/tree/master/concurrency">concurrency/ + synchronization/ + stability/</a></p>
-    <p>Clean reference examples showing worker pools, fan-in/fan-out, semaphores, circuit breakers, and pipelines directly in idiomatic Go.</p><p>For a Go worker example, mark who creates, sends and closes the channel. Explain how each goroutine exits when the receiver stops early.</p><details><summary>See a suggested approach</summary><p>Have a coordinator close the channel after all senders finish.</p></details><details><summary>Common pitfall</summary><p>Closing while a sender is active.</p></details><details><summary>When does this break down?</summary><p>Select on cancellation for blocking sends.</p></details><details><summary>Dev Insider · Who stops work when the client leaves?</summary><p>Trace cancellation from the handler to child work. Cancel a test request and verify no sender remains blocked.</p></details>
+    <p>For a Go worker example, mark who creates, sends and closes the channel. Explain how each goroutine exits when the receiver stops early.</p><details><summary>See a suggested approach</summary><p>Have a coordinator close the channel after all senders finish.</p></details><details><summary>Common pitfall</summary><p>Closing while a sender is active.</p></details><details><summary>When does this break down?</summary><p>Select on cancellation for blocking sends.</p></details>
+    <p>Clean reference examples showing worker pools, fan-in/fan-out, semaphores, circuit breakers, and pipelines directly in idiomatic Go.</p><p><a href="https://github.com/tmrts/go-patterns/tree/master/concurrency">concurrency/ + synchronization/ + stability/</a></p><details><summary>Dev Insider · Who stops work when the client leaves?</summary><p>Trace cancellation from the handler to child work. Cancel a test request and verify no sender remains blocked.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/go-and-rust/">Go and Rust</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-go/">awesome-go</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/rustlings/">rustlings</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-rust/">awesome-rust</a></nav>
     <p><a href="https://www.patreon.com/collection/2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>

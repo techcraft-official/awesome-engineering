@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=98e9e932b201">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>A live distributed-tracing playground with built-in failure injection</h1>
     <p><a href="https://github.com/open-telemetry/opentelemetry-demo">open-telemetry/opentelemetry-demo</a></p>
-    <p><a href="https://github.com/open-telemetry/opentelemetry-demo#quick-start">Quick start -&gt; Documentation -&gt; Feature Flag failure scenarios</a></p>
-    <p>Complete microservices demo pre-wired with OpenTelemetry traces, metrics, logs, Jaeger, and Grafana — letting you practice real debugging via feature flags.</p><p>Checkout takes 1.2 seconds. Parallel inventory and payment calls last 800 and 700 ms. Can they account for 1.5 seconds of elapsed time?</p><details><summary>See a suggested approach</summary><p>Align the spans. If both start together and both must finish, the wait is 800 ms. Look for the remaining 400 ms before or after that interval.</p></details><details><summary>Common pitfall</summary><p>Adding nested durations double counts work. Mark overlapping intervals before summing.</p></details><details><summary>When does this break down?</summary><p>When a trace breaks at a queue, inspect context propagation between producer and consumer before blaming the network.</p></details><details><summary>Dev Insider · Which span delays the response?</summary><p>Map overlapping spans and find the branch blocking the response. Summing all span durations can double-count elapsed time.</p></details>
+    <p>Checkout takes 1.2 seconds. Parallel inventory and payment calls last 800 and 700 ms. Can they account for 1.5 seconds of elapsed time?</p><details><summary>See a suggested approach</summary><p>Align the spans. If both start together and both must finish, the wait is 800 ms. Look for the remaining 400 ms before or after that interval.</p></details><details><summary>Common pitfall</summary><p>Adding nested durations double counts work. Mark overlapping intervals before summing.</p></details><details><summary>When does this break down?</summary><p>When a trace breaks at a queue, inspect context propagation between producer and consumer before blaming the network.</p></details>
+    <p>Complete microservices demo pre-wired with OpenTelemetry traces, metrics, logs, Jaeger, and Grafana — letting you practice real debugging via feature flags.</p><p><a href="https://github.com/open-telemetry/opentelemetry-demo#quick-start">Quick start -&gt; Documentation -&gt; Feature Flag failure scenarios</a></p><details><summary>Dev Insider · Which span delays the response?</summary><p>Map overlapping spans and find the branch blocking the response. Summing all span durations can double-count elapsed time.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/incident-response/">Incident response</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/post-mortems/">post-mortems</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-sre/">awesome-sre</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/howtheysre/">howtheysre</a></nav>
     <p><a href="https://www.patreon.com/posts/166395074?collection=2318606">Dev Insider</a> · <a href="https://dub.sh/payment-udemy-en">Udemy · Payment System (English)</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=98e9e932b201"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=98e9e932b201"></script>
 </body></html>
