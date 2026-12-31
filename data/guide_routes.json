@@ -13,7 +13,19 @@
     }
   },
   "ui-ux-pro-max-skill": {
-    "series": "HOME"
+    "series": "HOME",
+    "practice": {
+      "vi": [
+        "Thử tên sản phẩm dài, tăng cỡ chữ rồi kiểm tra nút mua trên màn hình 320 px.",
+        "Mở checklist kiểm thử giao diện miễn phí",
+        "https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.md"
+      ],
+      "en": [
+        "Try a long product name and larger text. Check the buy button at 320 px.",
+        "Open the free mobile UI checklist",
+        "https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.en.md"
+      ]
+    }
   },
   "system-design-101": {
     "series": "BE",
@@ -26,22 +38,23 @@
     "udemy": "PAY"
   },
   "tech-interview-handbook": {
-    "series": "HOME"
+    "series": "INT"
   },
   "build-your-own-x": {
     "series": "DBI",
     "follow_up": {
-      "url": "https://www.patreon.com/posts/155839360?collection=2115129",
+      "url": "https://www.patreon.com/posts/155839122?collection=2115129",
       "vi": "Phục hồi với WAL",
       "en": "Recovery with WAL",
-      "part": 10
-    }
+      "part": 8
+    },
+    "companion": "database-internals"
   },
   "prompt-engineering-guide": {
-    "series": "HOME"
+    "series": "AI"
   },
   "papers-we-love": {
-    "series": "HOME"
+    "series": "AI"
   },
   "nodebestpractices": {
     "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
@@ -54,7 +67,19 @@
     }
   },
   "computer-science": {
-    "series": "HOME"
+    "series": "HOME",
+    "practice": {
+      "vi": [
+        "Tuần này bạn có hai giờ? Chọn một bài, tự giải rồi đối chiếu với gợi ý.",
+        "Học miễn phí theo lộ trình kỹ sư",
+        "https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/vi/"
+      ],
+      "en": [
+        "Two hours this week? Try one exercise and compare your reasoning with the hint.",
+        "Explore the free engineering path",
+        "https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/"
+      ]
+    }
   },
   "devops-exercises": {
     "series": "BE",
@@ -66,7 +91,7 @@
     }
   },
   "spec-kit": {
-    "series": "HOME"
+    "series": "AI"
   },
   "developer-roadmap": {
     "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",
@@ -135,10 +160,10 @@
       "en": "Send the same invalid field to all three endpoints. Compare the HTTP status, stable error code and field path. Add a contract test so clients never have to parse a human-readable message."
     },
     "follow_up": {
-      "url": "https://www.patreon.com/posts/165075659?collection=2291707",
+      "part": 2,
       "vi": "Thiết kế hợp đồng API",
-      "en": "API contracts",
-      "part": 2
+      "en": "API contract design",
+      "url": "https://www.patreon.com/posts/165075659?collection=2291707"
     }
   },
   "kubernetes-the-hard-way": {
@@ -335,10 +360,10 @@
     "reading_url": "https://github.com/dhamaniasad/awesome-postgres#high-availability",
     "series": "DBO",
     "follow_up": {
-      "url": "https://www.patreon.com/posts/155839360?collection=2115129",
+      "url": "https://www.patreon.com/posts/155839122?collection=2115129",
       "vi": "Phục hồi với WAL",
       "en": "Recovery with WAL",
-      "part": 10
+      "part": 8
     }
   },
   "awesome-db-tools": {

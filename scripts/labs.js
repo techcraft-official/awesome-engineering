@@ -190,21 +190,21 @@ function mountLab(r, box) {
     const success=lab.querySelector("#lab-success");
     const deep=cta.querySelector(".btn-insider-solid");
     if(deep){
-      const question=extra?L("Thử thay đổi giả định rồi tính lại.","Change an assumption and recalculate."):[
-        L("TTL ngắn hơn làm tăng tải đọc ra sao?","What read load does a shorter TTL add?"),
-        L("Khi nào tăng pool lại làm database chậm hơn?","When does a larger pool slow the database down?"),
-        L("Ba tầng cùng retry có thể tạo tới 27 lần gọi. Vì sao?","How can three retry layers trigger up to 27 calls?")
-      ][index];
-      const title = r.follow_up ? "P"+String(r.follow_up.part).padStart(2,"0")+" · "+r.follow_up[lang] : name[index];
-      success.innerHTML='<p class="lab-proof"></p><p>'+question+'</p>';
+      const current=labs.find(item=>item.id===lab.dataset.labId);
+      const question=current.next_question[lang];
+      const follow=current.follow_up || r.follow_up;
+      if(current.follow_up)deep.href=follow.url;
+      const title = "P"+String(follow.part).padStart(2,"0")+" · "+follow[lang];
+      success.innerHTML='<p class="lab-proof"></p><p class="lab-question"></p>';
+      success.querySelector(".lab-question").textContent=question;
       deep.textContent=attempt.variant==="action"
-        ? L("Đọc trên Dev Insider · ","Read on Dev Insider · ")+title+" ↗"
-        : title+" · Dev Insider ↗";
+        ? L("Đọc trên Dev Insider · ","Read in Vietnamese · Dev Insider · ")+title+" ↗"
+        : title+L(" · Dev Insider ↗"," · Dev Insider (VI) ↗");
       success.append(deep);
       const video=cta.querySelector(".btn-udemy-hl");
       if(video){
         video.className="lab-video";
-        video.textContent="Udemy · "+(video.querySelector("small")?.textContent || L("Xem giáo trình","View syllabus (VI)"))+" ↗";
+        video.textContent=L("Udemy · Xem giáo trình · ","Udemy · View syllabus · ")+(video.querySelector("small")?.textContent || L("Xem giáo trình","View syllabus (VI)"))+" ↗";
         success.append(video);
       }
     }
@@ -288,6 +288,7 @@ function mountLab(r, box) {
     el("lab-success").hidden=!ok;
     if(ok && interacted){
       once("complete");
+      if(attempt.method!=="sample") inviteStar(el("lab-success"),"playground");
       try{
         const prior=JSON.parse(localStorage.getItem("tc_lab_done")||"[]");
         const list=Array.isArray(prior)?prior.filter(id=>labs.some(l=>l.id===id)):[];

@@ -1,0 +1,212 @@
+{
+  "system-design-primer": {
+    "post": "155840766",
+    "collection": "2114789",
+    "part": 9,
+    "title": "⚙️ P09 — Caching — Vì Sao Server Không Query Database Mỗi Lần"
+  },
+  "system-design-101": {
+    "post": "165083578",
+    "collection": "2291707",
+    "part": 7,
+    "title": "🌐 P07 — Idempotency Patterns — bảo vệ business khi request bị gửi lại"
+  },
+  "build-your-own-x": {
+    "post": "155839122",
+    "collection": "2115129",
+    "part": 8,
+    "title": "🗄️ P08 — WAL: Vì Sao Database Không Mất Data Khi Crash?"
+  },
+  "nodebestpractices": {
+    "post": "157341307",
+    "collection": "2114789",
+    "part": 20,
+    "title": "⚙️ P20 — Làm Sao Deploy Không Downtime? (Blue-Green & Canary)"
+  },
+  "devops-exercises": {
+    "post": "155836519",
+    "collection": "2114789",
+    "part": 2,
+    "title": "⚙️ P02 — Server chậm dù CPU thấp? Sự thật về Thread vs Event Loop"
+  },
+  "developer-roadmap": {
+    "post": "155840301",
+    "collection": "2114789",
+    "part": 8,
+    "title": "⚙️ P08 — Connection Pool — Vì Sao Server Không Tạo Kết Nối Mỗi Lần Gọi DB"
+  },
+  "system-design": {
+    "post": "155821288",
+    "collection": "2114789",
+    "part": 1,
+    "title": "⚙️ P01 — Request Đi Qua Server Như Thế Nào"
+  },
+  "awesome-scalability": {
+    "post": "155841396",
+    "collection": "2114789",
+    "part": 13,
+    "title": "⚙️ P13 — Queue — Vì Sao Hệ Thống Không Xử Lý Request Ngay Lập Tức"
+  },
+  "eng-practices": {
+    "post": "165083578",
+    "collection": "2291707",
+    "part": 7,
+    "title": "🌐 P07 — Idempotency Patterns — bảo vệ business khi request bị gửi lại"
+  },
+  "api-guidelines": {
+    "post": "165075659",
+    "collection": "2291707",
+    "part": 2,
+    "title": "🌐 P02 — API Contract First Design — thiết kế cam kết trước khi viết endpoint"
+  },
+  "kubernetes-the-hard-way": {
+    "post": "166396873",
+    "collection": "2318606",
+    "part": 16,
+    "title": "🌐 P16 — Consensus & Leader Election — ai quyết định sự thật tiếp theo?"
+  },
+  "microservices-demo": {
+    "post": "166396243",
+    "collection": "2318606",
+    "part": 11,
+    "title": "🌐 P11 — Idempotency In Distributed Systems — duplicate không được phép tạo hậu quả"
+  },
+  "bustub": {
+    "post": "155837694",
+    "collection": "2115129",
+    "part": 1,
+    "title": "🗄️ P01 — Database Thực Sự Lưu Data Như Thế Nào?"
+  },
+  "talent-plan": {
+    "post": "167988808",
+    "collection": "2351128",
+    "part": 5,
+    "title": "🔄 P05 — Read-After-Write: khi consistency trở thành cam kết với người dùng"
+  },
+  "public-apis": {
+    "post": "166395339",
+    "collection": "2318606",
+    "part": 5,
+    "title": "🌐 P05 — Retry Patterns — retry có thể cứu hệ thống hoặc giết hệ thống"
+  },
+  "awesome-distributed-systems": {
+    "post": "166396873",
+    "collection": "2318606",
+    "part": 16,
+    "title": "🌐 P16 — Consensus & Leader Election — ai quyết định sự thật tiếp theo?"
+  },
+  "realworld": {
+    "post": "165082701",
+    "collection": "2291707",
+    "part": 4,
+    "title": "🌐 P04 — Pagination Patterns — kiểm soát query cost và data consistency"
+  },
+  "awesome-microservices": {
+    "post": "166395218",
+    "collection": "2318606",
+    "part": 4,
+    "title": "🌐 P04 — Timeout Patterns — khi nào nên từ bỏ một request?"
+  },
+  "fastapi-best-practices": {
+    "post": "155839591",
+    "collection": "2114789",
+    "part": 4,
+    "title": "⚙️ P04 — Blocking vs Non-Blocking — Thread Đang Làm Gì Khi Chờ I/O"
+  },
+  "bulletproof-react": {
+    "post": "165075659",
+    "collection": "2291707",
+    "part": 2,
+    "title": "🌐 P02 — API Contract First Design — thiết kế cam kết trước khi viết endpoint"
+  },
+  "awesome-postgres": {
+    "post": "155839122",
+    "collection": "2115129",
+    "part": 8,
+    "title": "🗄️ P08 — WAL: Vì Sao Database Không Mất Data Khi Crash?"
+  },
+  "awesome-mysql": {
+    "post": "155838608",
+    "collection": "2115129",
+    "part": 5,
+    "title": "🗄️ P05 — Query Execution Plan: Database Quyết Định Chạy Query Ra Sao?"
+  },
+  "awesome-kubernetes": {
+    "post": "157179859",
+    "collection": "2114789",
+    "part": 17,
+    "title": "⚙️ P17 — Liveness vs Readiness: Hệ Thống Biết Service Còn Sống Bằng Cách Nào?"
+  },
+  "what-happens-when": {
+    "post": "155821288",
+    "collection": "2114789",
+    "part": 1,
+    "title": "⚙️ P01 — Request Đi Qua Server Như Thế Nào"
+  },
+  "javascript-testing-best-practices": {
+    "post": "165075659",
+    "collection": "2291707",
+    "part": 2,
+    "title": "🌐 P02 — API Contract First Design — thiết kế cam kết trước khi viết endpoint"
+  },
+  "awesome-system-design": {
+    "post": "155841396",
+    "collection": "2114789",
+    "part": 13,
+    "title": "⚙️ P13 — Queue — Vì Sao Hệ Thống Không Xử Lý Request Ngay Lập Tức"
+  },
+  "awesome-software-architecture": {
+    "post": "166387557",
+    "collection": "2318606",
+    "part": 1,
+    "title": "🌐 P01 — Vì sao Distributed Systems khó?"
+  },
+  "12factor": {
+    "post": "157342002",
+    "collection": "2114789",
+    "part": 21,
+    "title": "⚙️ P21 — Vì Sao Cấu Hình (Config) Lại Làm Sập Hệ Thống Của Bạn?"
+  },
+  "awesome-go": {
+    "post": "166395218",
+    "collection": "2318606",
+    "part": 4,
+    "title": "🌐 P04 — Timeout Patterns — khi nào nên từ bỏ một request?"
+  },
+  "awesome-redis": {
+    "post": "155840977",
+    "collection": "2114789",
+    "part": 10,
+    "title": "⚙️ P10 — Cache Stampede — Khi Cache Gây Sập Hệ Thống"
+  },
+  "awesome-database-learning": {
+    "post": "155838491",
+    "collection": "2115129",
+    "part": 4,
+    "title": "🗄️ P04 — Vì Sao Query Không Dùng Index Dù Bạn Đã Tạo?"
+  },
+  "awesome-compose": {
+    "post": "157179859",
+    "collection": "2114789",
+    "part": 17,
+    "title": "⚙️ P17 — Liveness vs Readiness: Hệ Thống Biết Service Còn Sống Bằng Cách Nào?"
+  },
+  "opentelemetry-demo": {
+    "post": "166395074",
+    "collection": "2318606",
+    "part": 3,
+    "title": "🌐 P03 — Latency Changes Everything — một request chậm có thể làm sập hệ thống"
+  },
+  "system-design-interview": {
+    "post": "155840766",
+    "collection": "2114789",
+    "part": 9,
+    "title": "⚙️ P09 — Caching — Vì Sao Server Không Query Database Mỗi Lần"
+  },
+  "lab:rate-limit": {
+    "post": "165845473",
+    "collection": "2291707",
+    "part": 12,
+    "title": "🌐 P12 — Rate Limiting — bảo vệ hệ thống, client và chi phí production"
+  }
+}

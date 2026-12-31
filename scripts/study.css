@@ -122,3 +122,5 @@
   .tc-lab .lab-task{margin-bottom:8px}
   .lab-result p{margin:4px 0}
 }
+.star-invite{display:flex;align-items:center;min-height:44px;font-size:13px;line-height:1.5;color:var(--fg-muted);padding:6px 0}
+#lab-success .star-invite{border-top:1px solid var(--border-muted)}

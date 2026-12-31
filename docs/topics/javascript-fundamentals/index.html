@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://techcraft-official.github.io/awesome-engineering/topics/javascript-fundamentals/">
 <meta property="og:type" content="website">
 <script>try{if(localStorage.getItem("tc_theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
-<link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=5f2068561c0a">
+<link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=d7fa383a9b70">
 <style>.path-page{border:1px solid var(--border-default);border-radius:8px;background:var(--canvas-default)}
 .path-intro nav{border-bottom:1px solid var(--border-muted);padding:0 18px}
 .path-intro nav a{display:inline-flex;align-items:center;min-height:44px}
@@ -170,7 +170,7 @@
           <div class="sb-section sb-products">
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read Backend P01 (VI) ↗</a>
           <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">4 courses</span></div>
           <div class="sb-ud-list" id="sb-ud-links"><a class="sb-ud-link" href="https://dub.sh/backend-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Backend Engineering (VI)</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/database-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Database Internals (VI)</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/db-design-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Production DB Design (VI)</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/payment-udemy-en" target="_blank" rel="noopener noreferrer"><span>Udemy: Payment System (EN)</span><span>↗</span></a></div>
           <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/en/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
@@ -233,7 +233,7 @@ function report(name, repo, fields = {}) {
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
     tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
-    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : repo ? "guide" : "directory",
+    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
     guide_lang: lang, ...context, ...fields
   });
 }
@@ -283,6 +283,27 @@ const emit = (event, fields = {}) => {
   if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
   if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
 };
+function offerFields(a, kind, browse) {
+  if (browse) return {click_target:"catalog", offer_kind:"catalog"};
+  if (kind === "udemy") {
+    const course = a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
+    return {click_target:course, offer_kind:"course", course_lang:course==="payment" && a.pathname.endsWith("-en") ? "en":"vi"};
+  }
+  const series = a.pathname.match(/^\/collection\/(\d+)\/?$/);
+  const post = a.pathname.match(/^\/posts\/(\d+)/);
+  if (post) return {click_target:"post_"+post[1],offer_kind:post[1]==="155821288" ? "free_sample":"article"};
+  if (series) return {click_target:"series_"+series[1],offer_kind:"collection"};
+  if (a.pathname.endsWith("/collections")) return {click_target:"collections",offer_kind:"catalog"};
+  return {click_target:"membership",offer_kind:"membership"};
+}
+function trackOfferView(a) {
+  const kind = product(a);
+  if (kind!=="dev_insider" && kind!=="udemy") return;
+  const browse = a.origin===location.origin && ["#udemy","#dev-insider"].includes(a.hash);
+  report("tc_offer_view",currentRepo(),{
+    offer_product:kind, cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
+  });
+}
 function trackClick(a) {
   const kind = product(a);
   if (!kind) return;
@@ -296,13 +317,7 @@ function trackClick(a) {
   if (kind === "reading_guide" || kind === "github_repo") {
     report("tc_" + kind + "_click",repo,fields);
   } else if (kind === "dev_insider" || kind === "udemy") {
-    const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
-    const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
-    fields.click_target = browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
-      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
-    if (kind === "udemy" && fields.click_target === "payment" && a.hostname === "dub.sh") {
-      fields.course_lang = a.pathname.endsWith("-en") ? "en" : "vi";
-    }
+    Object.assign(fields, offerFields(a, kind, browse));
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
   }
 }
@@ -314,6 +329,15 @@ document.addEventListener("auxclick", e => {
   const a = e.target.closest("a[href]");
   if (a && e.button === 1) trackClick(a);
 },true);
+if (typeof IntersectionObserver === "function") {
+  const view = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.intersectionRatio >= .5) {
+      trackOfferView(entry.target);
+      view.unobserve(entry.target);
+    }
+  }, {threshold:.5});
+  for (const a of document.querySelectorAll("a[href]")) if(product(a)) view.observe(a);
+}
 // The generated anchors work even when storage or JavaScript is unavailable.
 const vi = lang === "vi";
 const theme = document.getElementById("btn-theme");

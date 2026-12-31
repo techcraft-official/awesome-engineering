@@ -84,6 +84,10 @@ function bindStudy(r,box){
   done.onclick=()=>{
     putList("done",memory.done.includes(r.slug)?memory.done.filter(s=>s!==r.slug):[r.slug,...memory.done]);
     refresh();renderShelf();
+    if(tally(path)===path.slugs.length){
+      report("tc_path_complete",r.slug,{path_size:path.slugs.length});
+      inviteStar(out.parentElement,"path");
+    }
   };
   const share=document.createElement("button");
   share.type="button";share.className="btn";share.textContent=L("Chia sẻ tình huống","Share scenario");
@@ -115,4 +119,20 @@ function bindStudy(r,box){
     card.querySelector('[role="status"]').textContent=(correct?L("Đúng. ","Correct. "):L("Thử lại. ","Try again. "))+c.reason;
     card.querySelectorAll("button").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));
   });
+}
+
+function inviteStar(parent, milestone){
+  if(!parent || parent.querySelector(".star-invite"))return;
+  try{
+    const key="tc_star_prompt_v1";
+    if(localStorage.getItem(key))return;
+    localStorage.setItem(key,milestone);
+  }catch{return}
+  const a=document.createElement("a");
+  a.className="star-invite";
+  a.href="https://github.com/techcraft-official/awesome-engineering";
+  a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent=label("Hữu ích với bạn? Lưu repo bằng Star trên GitHub ↗","Useful? Star the GitHub repo to save it ↗");
+  a.addEventListener("click",()=>report("tc_star_prompt_click",currentRepo(),{milestone}));
+  parent.append(a);
 }

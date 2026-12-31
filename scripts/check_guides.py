@@ -29,7 +29,7 @@ def check_menu(html):
 
 check_menu(home)
 for script in (home, (DOCS / "assets/guide.js").read_text(encoding="utf8")):
-    assert script.index('class="spot-next-meta"') < script.index('class="spot-next-step"')
+    assert script.index('${scenarioHtml}') < script.index('class="spot-next-step"') < script.index('class="spot-next-meta"')
     assert script.index('${scenarioHtml}') < script.index('class="spot-next-meta"')
 assert ".gh-sidebar .sb-products { display:none" not in (DOCS / "assets/guide.css").read_text(encoding="utf8")
 paths = live["paths"]
@@ -146,11 +146,11 @@ for item in labs:
         assert (DOCS / "assets/social" / f"lab-{item['id']}-{lang}.jpg").is_file()
 
 previews = json.loads((ROOT / "data/previews.json").read_text(encoding="utf8"))
-assert len(previews) == 15
+assert set(previews) == {slug for slug, route in routes.items() if route["series"] != "HOME"}
 for slug, preview in previews.items():
     item = next(r for r in live["repos"] if r["slug"] == slug)
     assert preview == item["preview"]
-    assert item["follow_up"]["url"] == item["funnel"]["di_url"]
+    assert item["funnel"]["di_url"].startswith("https://www.patreon.com/")
     for lang in ("vi", "en"):
         question, explanation = preview[lang]
         assert question and explanation
@@ -162,7 +162,7 @@ for lab in labs:
         lo, hi, step, initial = lab["range"]
         assert all(lo <= n <= hi and (n-lo) % step == 0 for n in (initial, lab["sample"]))
         assert initial != lab["sample"]
-print("Verified 15 bilingual previews and 10 playground definitions")
+print(f"Verified {len(previews)} bilingual previews and 10 playground definitions")
 
 # Only explicitly selected lessons may switch their recommendation to Payment.
 payment_url = "https://dub.sh/payment-udemy"
@@ -177,3 +177,37 @@ for lang in ("vi", "en"):
         assert '<span class="counter">4</span>' in menu
         assert payment_url + ("-en" if lang == "en" else "") in html
 print(f"Verified 4 courses and {len(targets)} contextual Payment links")
+
+
+# Public Patreon post IDs and titles reviewed together. An HTTP 200 alone is insufficient.
+verified = json.loads((ROOT / "data/verified_posts.json").read_text(encoding="utf8"))
+targets_by_slug = {**routes, **{"lab:" + l["id"]: l for l in labs}}
+assert set(verified) == {k for k, v in targets_by_slug.items() if "follow_up" in v}
+for slug, record in verified.items():
+    ref = targets_by_slug[slug]["follow_up"]
+    assert ref["url"] == f'https://www.patreon.com/posts/{record["post"]}?collection={record["collection"]}', slug
+    assert ref["part"] == record["part"] and f'P{ref["part"]:02d} ' in record["title"], slug
+    for term in ("WAL", "Rate limiting"):
+        if term.lower() in ref["en"].lower():
+            assert term.lower() in record["title"].lower(), slug
+for slug in ("build-your-own-x", "awesome-postgres"):
+    assert verified[slug]["post"] == "155839122"
+for slug in ("computer-science", "ui-ux-pro-max-skill"):
+    for lang in ("vi", "en"):
+        assert routes[slug]["practice"][lang][2] in (DOCS / "repo" / slug / lang / "index.html").read_text(encoding="utf8")
+print(f"Verified post identities for {len(verified)} links")
+
+# Optional online comparison for a release that adds or changes Patreon targets.
+import sys
+if "--check-patreon" in sys.argv:
+    import html
+    import requests  # Optional dependency for live checks only
+    import time
+    for url, expected in {targets_by_slug[k]["follow_up"]["url"]: v["title"] for k,v in verified.items()}.items():
+        page = requests.get(url, timeout=25)
+        page.raise_for_status()
+        markup = page.content.decode("utf-8")
+        title = re.search(r"<title[^>]*>(.*?)</title>", markup, re.S | re.I)
+        assert title and html.unescape(title[1]).split(" | TechCraft")[0].strip() == expected, url
+        print("Matched", url, flush=True)
+        time.sleep(1)

@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=bac584dc9e04">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,9 +106,9 @@
   <div class="spot-body"><h1>A curated map of PostgreSQL extensions, HA, backups, and tuning</h1>
     <p><a href="https://github.com/dhamaniasad/awesome-postgres">dhamaniasad/awesome-postgres</a></p>
     <p><a href="https://github.com/dhamaniasad/awesome-postgres#high-availability">Contents -&gt; High-Availability / Backups / Monitoring</a></p>
-    <p>Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.</p><p>Nightly PostgreSQL backups succeed. Operations needs recovery to 14:32 in under 30 minutes. How would you prove it?</p><details><summary>See a suggested approach</summary><p>In isolation, restore an earlier base backup and replay WAL to the target time. Measure from the first download until the application can read a known record.</p></details><details><summary>Common pitfall</summary><p>Timing decompression misses transfer and replay. Insert test records on either side of 14:32 and check which one survives.</p></details><details><summary>When does this break down?</summary><p>A missing required WAL segment can leave a usable base backup unable to reach the target. Alert on gaps in the archive.</p></details>
+    <p>Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.</p><p>Nightly PostgreSQL backups succeed. Operations needs recovery to 14:32 in under 30 minutes. How would you prove it?</p><details><summary>See a suggested approach</summary><p>In isolation, restore an earlier base backup and replay WAL to the target time. Measure from the first download until the application can read a known record.</p></details><details><summary>Common pitfall</summary><p>Timing decompression misses transfer and replay. Insert test records on either side of 14:32 and check which one survives.</p></details><details><summary>When does this break down?</summary><p>A missing required WAL segment can leave a usable base backup unable to reach the target. Alert on gaps in the archive.</p></details><details><summary>Dev Insider · Is a base backup enough?</summary><p>Restore to a time after the base backup. Check WAL continuity through the target time and verify a known transaction.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">Database internals</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/">awesome-db-tools</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/">build-your-own-x</a></nav>
-    <p><a href="https://www.patreon.com/posts/155839360?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
+    <p><a href="https://www.patreon.com/posts/155839122?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -202,7 +202,7 @@
       <div class="sb-section sb-products">
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read Backend P01 (VI) ↗</a>
           <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">4 courses</span></div>
           <div class="sb-ud-list" id="sb-ud-links"></div>
           <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=bac584dc9e04"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=bac584dc9e04"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
 </body></html>

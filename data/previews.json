@@ -148,5 +148,335 @@
       "The database slows for 30 seconds. Should all pods restart?",
       "If the processes are healthy, database-dependent liveness checks can trigger mass restarts. Check process health separately. Withdraw traffic only when a pod cannot serve it and test the case where all pods lose the same dependency."
     ]
+  },
+  "tech-interview-handbook": {
+    "vi": [
+      "Bạn đã quyết định gì trong dự án?",
+      "Thử thay câu “nhóm em thêm cache” bằng một quyết định cụ thể. Ví dụ, bạn chỉ cache danh mục, giữ tồn kho đọc từ nguồn và đo lại số lượt truy vấn. Khi phỏng vấn, nêu rõ điều bạn đã đo và điều còn chưa biết."
+    ],
+    "en": [
+      "Which decision was yours?",
+      "Replace “we added caching” with one decision. For example, cache the catalog, read stock from the source, and measure query volume again. Separate what you measured from what remains unknown."
+    ]
+  },
+  "spec-kit": {
+    "vi": [
+      "Nếu bỏ tính năng này, ai gặp khó khăn?",
+      "Trước khi nhờ AI viết code, mô tả một người dùng, thao tác đang bị cản trở và điều kiện để coi là đã giải quyết. Đưa thêm một trường hợp nằm ngoài phạm vi để cả nhóm thống nhất lúc nào nên dừng."
+    ],
+    "en": [
+      "Who would miss this feature?",
+      "Before asking AI for code, name one user, the blocked action and a test for success. Include one out-of-scope case so the team knows when to stop."
+    ]
+  },
+  "prompt-engineering-guide": {
+    "vi": [
+      "Đổi cách hỏi, kết quả còn đúng không?",
+      "Giữ riêng một nhóm câu hỏi chưa dùng để chỉnh prompt. Thêm lỗi gõ, cách nói tắt và câu thiếu dữ kiện. Chấm riêng câu trả lời đúng và trường hợp cần hỏi lại."
+    ],
+    "en": [
+      "Does the answer survive a paraphrase?",
+      "Hold out queries you never use for tuning. Include typos, abbreviations and missing context. Score correct answers and appropriate requests for clarification separately."
+    ]
+  },
+  "papers-we-love": {
+    "vi": [
+      "Nhanh gấp 10 lần trên tải nào?",
+      "Giữ cùng tập dữ liệu, phần cứng và mức đồng thời. Ghi cả độ trễ p95 và tỷ lệ lỗi. Nếu kết quả chỉ đúng khi dữ liệu nằm hết trong RAM, hãy nêu điều kiện ấy khi đề xuất áp dụng."
+    ],
+    "en": [
+      "Ten times faster under which workload?",
+      "Match the dataset, hardware and concurrency. Record p95 latency and error rate. If the gain only holds when the data fits in RAM, say so in your recommendation."
+    ]
+  },
+  "system-design": {
+    "vi": [
+      "Request chậm trước hay sau khi vào ứng dụng?",
+      "Ghi thời gian tại proxy và lúc handler bắt đầu với cùng request ID. So sánh trên các đồng hồ đã đồng bộ trước khi kết luận ứng dụng chậm."
+    ],
+    "en": [
+      "Did the delay start before the handler?",
+      "Correlate the proxy and handler timestamps with a request ID. Check clock alignment before blaming application code."
+    ]
+  },
+  "post-mortems": {
+    "vi": [
+      "Vì sao cảnh báo đến sau khách hàng?",
+      "Đặt thời điểm lỗi đầu tiên, lúc phát hiện và lúc khôi phục lên cùng trục thời gian. Viết một kiểm thử tái hiện tín hiệu bị bỏ sót."
+    ],
+    "en": [
+      "Why did a customer spot it first?",
+      "Line up the first failure, detection and recovery. Add a test that reproduces the missed signal."
+    ]
+  },
+  "eng-practices": {
+    "vi": [
+      "Hai request đến cùng lúc có tạo hai đơn?",
+      "Trong review, tìm khoảng trống giữa kiểm tra và ghi. Chạy hai yêu cầu cùng khóa song song rồi đếm số đơn thực tế trong database."
+    ],
+    "en": [
+      "Can concurrent requests create two orders?",
+      "Review the gap between checking and writing. Submit two requests with one key concurrently and count persisted orders."
+    ]
+  },
+  "api-security": {
+    "vi": [
+      "Đăng nhập thành công đã đủ để đọc hóa đơn?",
+      "Dùng hai tài khoản thử nghiệm trong môi trường nội bộ. Xác nhận API chỉ trả hóa đơn thuộc tài khoản đang được phép xem."
+    ],
+    "en": [
+      "Is a signed-in user allowed to read this invoice?",
+      "Use two test accounts in a local fixture. Verify that the API only returns invoices the caller is authorized to view."
+    ]
+  },
+  "cheatsheetseries": {
+    "vi": [
+      "Dữ liệu nào không nên xuất hiện trong log?",
+      "Tạo bản ghi giả có thông tin nhạy cảm. Kiểm tra cả nhánh lỗi và log của proxy sau khi áp dụng bộ lọc."
+    ],
+    "en": [
+      "Which fields should stay out of logs?",
+      "Use synthetic sensitive fields. Check error paths and proxy logs as well as normal application output."
+    ]
+  },
+  "kubernetes-the-hard-way": {
+    "vi": [
+      "Ba nút mất một nút, còn ghi được không?",
+      "Với nhóm đồng thuận ba thành viên, hai nút còn lại cần liên lạc được và có leader hợp lệ. Số máy đang chạy chưa cho biết đã có quorum."
+    ],
+    "en": [
+      "Can three nodes lose one and still write?",
+      "The remaining two voters must communicate and have a valid leader. A count of running machines alone cannot establish quorum."
+    ]
+  },
+  "awesome-system-design-resources": {
+    "vi": [
+      "Hàng đợi đầy sau bao lâu?",
+      "Nếu mỗi giây vào 120 việc và xử lý 100, sau một phút tồn thêm 1.200 việc. Hãy tính thời gian xử lý hết khi tải giảm."
+    ],
+    "en": [
+      "How fast will the queue fill?",
+      "At 120 arrivals and 100 completions per second, 1,200 extra jobs accumulate in a minute. Calculate the drain time once arrivals drop."
+    ]
+  },
+  "awesome-distributed-systems": {
+    "vi": [
+      "Leader cũ trở lại thì sao?",
+      "Gắn nhiệm kỳ vào lệnh ghi và kiểm tra tại nơi nhận. Mô phỏng một lệnh bị trễ từ nhiệm kỳ cũ sau khi leader mới đã ghi thành công."
+    ],
+    "en": [
+      "What if the old leader comes back?",
+      "Fence writes at the receiver with a monotonically increasing term. Delay an old write until the new leader has already written."
+    ]
+  },
+  "awesome-sre": {
+    "vi": [
+      "CPU thấp có loại trừ nghẽn dịch vụ?",
+      "Tách thời gian chờ connection khỏi thời gian truy vấn. Pool cạn có thể khiến request xếp hàng khi CPU vẫn còn nhàn."
+    ],
+    "en": [
+      "Can low CPU rule out saturation?",
+      "Separate pool wait time from query execution. A full pool can queue work while the CPU is idle."
+    ]
+  },
+  "modular-monolith-with-ddd": {
+    "vi": [
+      "Hai module có thể tự cập nhật cùng một đơn?",
+      "Chỉ định module sở hữu trạng thái đơn. Module khác gửi yêu cầu thay đổi qua giao diện công khai và phản ứng với sự kiện đã xác nhận."
+    ],
+    "en": [
+      "Should two modules update one order?",
+      "Assign ownership of order state. Other modules request changes through the public interface and react to confirmed events."
+    ]
+  },
+  "realworld": {
+    "vi": [
+      "Trang hai có lặp bài cuối trang một?",
+      "Chèn một bài mới giữa hai lần đọc. Thử phân trang theo cặp thời gian và ID với thứ tự ổn định, rồi kiểm tra trùng lặp."
+    ],
+    "en": [
+      "Does page two repeat the last item?",
+      "Insert a new post between reads. Try a stable cursor ordered by timestamp and ID, then check for duplicates."
+    ]
+  },
+  "awesome-microservices": {
+    "vi": [
+      "Còn 200 ms, có nên gọi dịch vụ mất 300 ms?",
+      "Truyền deadline xuống các tầng. Trừ thời gian chờ và phần dành cho phản hồi trước khi bắt đầu một lần gọi mới."
+    ],
+    "en": [
+      "Should a 300 ms call start with 200 ms left?",
+      "Propagate a deadline. Subtract time already spent waiting and reserve time for the response before starting a downstream call."
+    ]
+  },
+  "fastapi-best-practices": {
+    "vi": [
+      "Vì sao hàm async vẫn làm chậm request khác?",
+      "Ghi độ trễ event loop trong lúc chạy một lệnh I/O đồng bộ. Thử thư viện bất đồng bộ hoặc chuyển việc chặn sang nhóm luồng có giới hạn."
+    ],
+    "en": [
+      "Why can an async handler delay other requests?",
+      "Measure event-loop lag during synchronous I/O. Compare an async client with a bounded worker pool for blocking work."
+    ]
+  },
+  "bulletproof-react": {
+    "vi": [
+      "Giá trị null có giống trường bị thiếu?",
+      "Tạo hai phản hồi mẫu. Một phản hồi bỏ trường, một phản hồi trả null. Ghi rõ ý nghĩa của từng trường hợp trong hợp đồng API."
+    ],
+    "en": [
+      "Is null the same as missing?",
+      "Test one response without the field and one with an explicit null. Document how the UI should interpret each."
+    ]
+  },
+  "awesome-postgres": {
+    "vi": [
+      "Đã có backup, có cần WAL?",
+      "Thử khôi phục tới một thời điểm sau bản sao nền. Kiểm tra chuỗi WAL có liên tục đến mốc đó và xác minh dữ liệu bằng một giao dịch mẫu."
+    ],
+    "en": [
+      "Is a base backup enough?",
+      "Restore to a time after the base backup. Check WAL continuity through the target time and verify a known transaction."
+    ]
+  },
+  "awesome-mysql": {
+    "vi": [
+      "Dòng ước lượng và dòng thực tế lệch bao nhiêu?",
+      "Trên dữ liệu thử, so số dòng dự kiến với số dòng thực tế từng bước. Xem bước đầu tiên có sai lệch lớn trước khi thêm index."
+    ],
+    "en": [
+      "Where does the estimate diverge?",
+      "On test data, compare estimated and actual rows operator by operator. Locate the first large divergence before adding an index."
+    ]
+  },
+  "what-happens-when": {
+    "vi": [
+      "Lần tải thứ hai tiết kiệm bước nào?",
+      "So sánh hai lần tải với cùng URL. Tách cache nội dung, DNS và tái sử dụng kết nối để biết bước nào thực sự biến mất."
+    ],
+    "en": [
+      "What did the second load skip?",
+      "Compare requests to the same URL. Distinguish cached content, DNS caching and connection reuse."
+    ]
+  },
+  "javascript-testing-best-practices": {
+    "vi": [
+      "Mock xanh nhưng production lỗi vì sao?",
+      "Dùng phản hồi mẫu đã ẩn dữ liệu cá nhân để kiểm tra schema của mock. Thêm ca có trường tùy chọn bị thiếu."
+    ],
+    "en": [
+      "Why can a passing mock hide a failure?",
+      "Validate the mock against a sanitized response schema. Add a case where an optional field is absent."
+    ]
+  },
+  "howtheysre": {
+    "vi": [
+      "Khi nào nên dừng rollout?",
+      "So sánh tỷ lệ lỗi và p95 giữa bản mới và nhóm đối chứng với tải tương đương. Đặt trước ngưỡng dừng và thời gian quan sát."
+    ],
+    "en": [
+      "When should a rollout stop?",
+      "Compare error rate and p95 with a control under similar load. Set a stop threshold and observation period in advance."
+    ]
+  },
+  "awesome-system-design": {
+    "vi": [
+      "Tăng worker mà backlog vẫn tăng?",
+      "Đo tốc độ hoàn tất thay vì số việc đã lấy từ hàng đợi. Khi database đã bão hòa, thêm worker có thể chỉ làm tăng thời gian chờ."
+    ],
+    "en": [
+      "Why is the backlog still growing?",
+      "Measure completions rather than dequeues. Once the database saturates, extra workers may only add waiting."
+    ]
+  },
+  "awesome-software-architecture": {
+    "vi": [
+      "Tách dịch vụ khiến thao tác nào khó phục hồi hơn?",
+      "Vẽ lại một giao dịch khi chuyển từ một database sang hai dịch vụ. Đánh dấu điểm có thể ghi thành công ở một bên rồi mất phản hồi."
+    ],
+    "en": [
+      "Which operation becomes harder to recover?",
+      "Redraw one transaction across two services. Mark where one side can commit and lose its reply."
+    ]
+  },
+  "12factor": {
+    "vi": [
+      "Một biến môi trường sai có thể làm hỏng cả cụm?",
+      "Kiểm tra kiểu, miền giá trị và quan hệ giữa các timeout trước khi nhận traffic. Triển khai cấu hình theo từng nhóm nhỏ."
+    ],
+    "en": [
+      "Can one setting break the fleet?",
+      "Validate types, ranges and timeout relationships before accepting traffic. Roll out configuration to a small group first."
+    ]
+  },
+  "go-patterns": {
+    "vi": [
+      "Ai dừng goroutine khi client rời đi?",
+      "Theo dõi context từ handler đến tác vụ con. Trong bài test, hủy request và xác nhận tác vụ không còn chờ gửi vào channel."
+    ],
+    "en": [
+      "Who stops work when the client leaves?",
+      "Trace cancellation from the handler to child work. Cancel a test request and verify no sender remains blocked."
+    ]
+  },
+  "awesome-go": {
+    "vi": [
+      "Hết hạn ở client thì truy vấn có dừng?",
+      "Truyền context xuống driver và quan sát truy vấn đang chạy khi hủy. Kiểm tra driver xử lý hủy thế nào trước khi kết luận."
+    ],
+    "en": [
+      "Does a client timeout stop a query?",
+      "Propagate context to the driver. Observe the running query on cancellation and check how the driver handles it."
+    ]
+  },
+  "awesome-compose": {
+    "vi": [
+      "Container đã chạy nghĩa là đã sẵn sàng?",
+      "Cho database khởi động chậm trong môi trường thử. Đo từ lúc tiến trình chạy đến lần đầu ứng dụng thực hiện truy vấn thành công."
+    ],
+    "en": [
+      "Does running mean ready?",
+      "Delay the test database startup. Measure from process start to the first successful application query."
+    ]
+  },
+  "opentelemetry-demo": {
+    "vi": [
+      "Span dài nhất có quyết định độ trễ tổng?",
+      "Vẽ các nhánh chạy song song và tìm nhánh chặn phản hồi. Cộng tất cả thời lượng span có thể đếm trùng thời gian."
+    ],
+    "en": [
+      "Which span delays the response?",
+      "Map overlapping spans and find the branch blocking the response. Summing all span durations can double-count elapsed time."
+    ]
+  },
+  "api-security-checklist": {
+    "vi": [
+      "Đổi quyền xong, dữ liệu cache còn đọc được?",
+      "Trong bài kiểm thử, thu hồi quyền rồi lặp lại một lần đọc đã được cache. Xác nhận kiểm tra quyền vẫn diễn ra trên đường đọc nhanh."
+    ],
+    "en": [
+      "Does a cached read honor revoked access?",
+      "In a test fixture, revoke permission and repeat a previously cached read. Ensure the fast path still enforces access checks."
+    ]
+  },
+  "system-design-interview": {
+    "vi": [
+      "Khi nào bạn sẽ bỏ cache khỏi thiết kế?",
+      "Nêu dữ liệu có thể cũ bao lâu và chi phí đọc trực tiếp. Nếu nguồn đáp ứng đủ tải, hãy giải thích vì sao độ phức tạp của cache chưa cần thiết."
+    ],
+    "en": [
+      "When would you remove the cache?",
+      "State the acceptable staleness and cost of a direct read. If the source handles the load, justify whether caching earns its complexity."
+    ]
+  },
+  "awesome-db-tools": {
+    "vi": [
+      "Một lần migration giữ lock trong bao lâu?",
+      "Chạy thử trên bản sao có kích thước gần thực tế. Đo riêng thời gian chờ lock và thời gian giữ lock, rồi thử điều kiện dừng."
+    ],
+    "en": [
+      "How long does a migration hold its lock?",
+      "Rehearse on a representative copy. Measure lock wait and hold time separately and test your stop condition."
+    ]
   }
 }

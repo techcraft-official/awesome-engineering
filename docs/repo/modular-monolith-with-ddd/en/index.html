@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=bac584dc9e04">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,7 +106,7 @@
   <div class="spot-body"><h1>A real-world blueprint proving you do not need microservices on day one</h1>
     <p><a href="https://github.com/kgrzybek/modular-monolith-with-ddd">kgrzybek/modular-monolith-with-ddd</a></p>
     <p><a href="https://github.com/kgrzybek/modular-monolith-with-ddd#1-introduction">README (1. Introduction) + src/ + docker-compose</a></p>
-    <p>Full production-style modular monolith featuring bounded contexts, internal module boundaries, outbox messaging, and clean CQRS separation without distributed network tax.</p><p>Draw the boundary between orders and inventory. Highlight direct reads across module tables and replace one with a public interface.</p><details><summary>See a suggested approach</summary><p>Expose available quantity through inventory.</p></details><details><summary>Common pitfall</summary><p>Exposing the entire table through the interface.</p></details><details><summary>When does this break down?</summary><p>Reservations need an atomic operation.</p></details>
+    <p>Full production-style modular monolith featuring bounded contexts, internal module boundaries, outbox messaging, and clean CQRS separation without distributed network tax.</p><p>Draw the boundary between orders and inventory. Highlight direct reads across module tables and replace one with a public interface.</p><details><summary>See a suggested approach</summary><p>Expose available quantity through inventory.</p></details><details><summary>Common pitfall</summary><p>Exposing the entire table through the interface.</p></details><details><summary>When does this break down?</summary><p>Reservations need an atomic operation.</p></details><details><summary>Dev Insider · Should two modules update one order?</summary><p>Assign ownership of order state. Other modules request changes through the public interface and react to confirmed events.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/distributed-architecture/">Distributed architecture</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/microservices-demo/">microservices-demo</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-microservices/">awesome-microservices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-distributed-systems/">awesome-distributed-systems</a></nav>
     <p><a href="https://www.patreon.com/collection/2388709">Dev Insider</a> · <a href="https://dub.sh/payment-udemy-en">Udemy · Payment System (English)</a></p>
   </div></section>
@@ -202,7 +202,7 @@
       <div class="sb-section sb-products">
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read Backend P01 (VI) ↗</a>
           <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">4 courses</span></div>
           <div class="sb-ud-list" id="sb-ud-links"></div>
           <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=bac584dc9e04"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=bac584dc9e04"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
 </body></html>

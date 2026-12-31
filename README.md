@@ -8,6 +8,8 @@
 
 **Try a lesson** · [Cache invalidation](https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/?utm_source=github) · [Buffer pool eviction](https://techcraft-official.github.io/awesome-engineering/repo/bustub/?utm_source=github) · [Tracing](https://techcraft-official.github.io/awesome-engineering/repo/opentelemetry-demo/?utm_source=github)
 
+[Cách chọn repo và 7 mẫu miễn phí](./REVIEW.md) · [Review method and 7 free templates](./REVIEW.en.md)
+
 ## Why another awesome list?
 
 - **Curated, not dumped:** Every entry earned its spot for practical engineering depth, not star-chasing noise.
@@ -215,8 +217,8 @@ This directory points you to great external references. When you want structured
 
 ### Structured Deep-Dive Series & Video Courses
 
-- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [TechCraft Dev Insider (Free P01–P05 previews)](https://dub.sh/cta-insider) · [Backend Internals](https://www.patreon.com/collection/2114789) · [Database Internals](https://www.patreon.com/collection/2115129) · [Database Optimization](https://www.patreon.com/collection/2555584)
-- **Video Courses on Udemy:** [Backend Engineering for Production (Udemy, VI)](https://dub.sh/backend-udemy) · [Database Internals (Udemy, VI · Free P01–P02)](https://dub.sh/database-udemy) · [Production Database Design (Udemy, VI · Free P01–P02)](https://dub.sh/db-design-udemy) · Payment System [EN](https://dub.sh/payment-udemy-en) / [VI](https://dub.sh/payment-udemy)
+- **TechCraft Dev Insider (Patreon · articles in Vietnamese):** [TechCraft Dev Insider (Backend P01 · VI)](https://www.patreon.com/posts/155821288?collection=2114789) · [Backend Internals](https://www.patreon.com/collection/2114789) · [Database Internals](https://www.patreon.com/collection/2115129) · [Database Optimization](https://www.patreon.com/collection/2555584)
+- **Video Courses on Udemy:** [Backend Engineering for Production (Udemy, VI)](https://dub.sh/backend-udemy) · [Database Internals (Udemy, VI)](https://dub.sh/database-udemy) · [Production Database Design (Udemy, VI)](https://dub.sh/db-design-udemy) · Payment System [EN](https://dub.sh/payment-udemy-en) / [VI](https://dub.sh/payment-udemy)
 
 ### Community & Contributions
 

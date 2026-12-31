@@ -36,16 +36,18 @@ GH_REPO_URL = "https://github.com/techcraft-official/awesome-engineering"
 MEMBERSHIP_URL = "https://www.patreon.com/cw/techcraft_official/membership"
 GH_ORG_URL = "https://github.com/techcraft-official"
 
-DI_CTA_URL = "https://dub.sh/cta-insider"
+DI_CTA_URL = "https://www.patreon.com/posts/155821288?collection=2114789"
 
 DI_URLS = {
+    "AI": ("AI-Proof Engineer", "https://www.patreon.com/collection/2160616"),
+    "INT": ("System Design Interview", "https://www.patreon.com/collection/2126081"),
     "API":  ("API Design Patterns", "https://www.patreon.com/collection/2291707"),
     "DS":   ("Distributed Systems", "https://www.patreon.com/collection/2318606"),
-    "HOME": ("TechCraft Dev Insider (Free P01–P05 previews)", DI_CTA_URL),
-    "BE":   ("Backend Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2114789"),
-    "DBI":  ("Database Internals (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2115129"),
+    "HOME": ("TechCraft Dev Insider (Backend P01 · VI)", DI_CTA_URL),
+    "BE":   ("Backend Internals (Dev Insider)", "https://www.patreon.com/collection/2114789"),
+    "DBI":  ("Database Internals (Dev Insider)", "https://www.patreon.com/collection/2115129"),
     "PDD":  ("Production Database Design (Dev Insider · P1–P35)", "https://www.patreon.com/collection/2489303"),
-    "DBO":  ("Database Optimization (Dev Insider · Free P01–P05)", "https://www.patreon.com/collection/2555584"),
+    "DBO":  ("Database Optimization (Dev Insider)", "https://www.patreon.com/collection/2555584"),
     "ES":   ("Event Sourcing & CQRS (Dev Insider · P1–P30)", "https://www.patreon.com/collection/2388709"),
     "DA":   ("Data Architecture (Dev Insider · P1–P20)", "https://www.patreon.com/collection/2451327"),
 }
@@ -54,8 +56,8 @@ PAYMENT_EN = "https://dub.sh/payment-udemy-en"
 UD_URLS = {
     "PAY": ("Payment System (Udemy)", "https://dub.sh/payment-udemy"),
     "BE":  ("Backend Engineering for Production (Udemy, VI)", "https://dub.sh/backend-udemy"),
-    "DBI": ("Database Internals (Udemy, VI · Free P01–P02)", "https://dub.sh/database-udemy"),
-    "PDD": ("Production Database Design (Udemy, VI · Free P01–P02)", "https://dub.sh/db-design-udemy"),
+    "DBI": ("Database Internals (Udemy, VI)", "https://dub.sh/database-udemy"),
+    "PDD": ("Production Database Design (Udemy, VI)", "https://dub.sh/db-design-udemy"),
 }
 
 TC_REPOS = {
@@ -319,8 +321,13 @@ def apply_routes(payload):
     for repo in payload["repos"]:
         route = routes.get(repo["slug"], {})
         if repo["slug"] in previews:
-            assert route.get("follow_up")
+            assert route.get("series", "HOME") != "HOME"
             repo["preview"] = previews[repo["slug"]]
+        if "practice" in route:
+            repo["practice"] = route["practice"]
+        if route.get("companion"):
+            name = route["companion"]
+            repo["related_tc_repo"] = dict(name=name, url="https://github.com/techcraft-official/" + name)
         if route.get("reading_url"):
             repo["reading_url"] = route["reading_url"]
         if "discussion" in route:
@@ -525,6 +532,8 @@ def build_readme(payload: dict) -> str:
         "",
         f"**Try a lesson** · [Cache invalidation]({SITE_URL}repo/system-design-primer/?utm_source=github) · [Buffer pool eviction]({SITE_URL}repo/bustub/?utm_source=github) · [Tracing]({SITE_URL}repo/opentelemetry-demo/?utm_source=github)",
         "",
+        "[Cách chọn repo và 7 mẫu miễn phí](./REVIEW.md) · [Review method and 7 free templates](./REVIEW.en.md)",
+        "",
         "## Why another awesome list?",
         "",
         "- **Curated, not dumped:** Every entry earned its spot for practical engineering depth, not star-chasing noise.",
@@ -578,7 +587,7 @@ def build_readme(payload: dict) -> str:
         "",
         "### Structured Deep-Dive Series & Video Courses",
         "",
-        f"- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [{DI_URLS['HOME'][0]}]({DI_URLS['HOME'][1]}) · [Backend Internals]({DI_URLS['BE'][1]}) · [Database Internals]({DI_URLS['DBI'][1]}) · [Database Optimization]({DI_URLS['DBO'][1]})",
+        f"- **TechCraft Dev Insider (Patreon · articles in Vietnamese):** [{DI_URLS['HOME'][0]}]({DI_URLS['HOME'][1]}) · [Backend Internals]({DI_URLS['BE'][1]}) · [Database Internals]({DI_URLS['DBI'][1]}) · [Database Optimization]({DI_URLS['DBO'][1]})",
         f"- **Video Courses on Udemy:** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]}) · Payment System [EN]({PAYMENT_EN}) / [VI]({UD_URLS['PAY'][1]})",
         "",
         "### Community & Contributions",
@@ -684,7 +693,7 @@ def product_box(hub_url, lang=""):
     return f"""      <div class="sb-section sb-products">
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">{"Hệ sinh thái đào sâu" if vi else "Deep-Dive Ecosystem"}</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">{"Đọc thử Dev Insider (P01–P05) ↗" if vi else "Preview Dev Insider (P01–P05) ↗"}</a>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">{"Đọc miễn phí · Backend P01 ↗" if vi else "Read Backend P01 (VI) ↗"}</a>
           <div class="sb-ud-head"><span id="sb-ud-h">{"Khóa học Udemy" if vi else "Udemy Courses"}</span><span class="label-pill label-pill-offer" id="sb-ud-offer">{len(COURSES)} {"khóa học" if vi else "courses"}</span></div>
           <div class="sb-ud-list" id="sb-ud-links">{links}</div>
           <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">{"TechCraft · 8 kênh chính thức →" if vi else "TechCraft · 8 Official Channels →"}</a>
@@ -1351,6 +1360,10 @@ def build_html(payload: dict, locale: str = "") -> str:
     .toast.show {{ opacity: 1; }}
 
     .spot-answer summary {{ min-height:40px; line-height:1.5; padding:9px 0; }}
+    .practice {{ margin:12px 0; padding:12px; border:1px solid var(--border-default); border-radius:8px; line-height:1.5 }}
+    .practice .btn,.insight-preview a {{ display:inline-flex; align-items:center; min-height:44px; white-space:normal; height:auto }}
+    #spotlight .spot-next-btns .btn {{white-space:normal;height:auto;min-height:54px;overflow-wrap:anywhere;line-height:1.45}}
+    #spotlight .spot-next-btns .btn:only-child {{grid-column:1/-1}}
     details.insight-preview {{ border:1px solid var(--border-default); border-radius:9px; padding:4px 14px; margin:14px 0; background:var(--canvas-subtle); line-height:1.55 }}
     details.insight-preview summary {{ color:var(--fg-default); min-height:52px; padding:10px 0; font-size:15px }}
     details.insight-preview summary small {{ color:var(--accent-fg); font-size:13px }}
@@ -1794,20 +1807,20 @@ def build_html(payload: dict, locale: str = "") -> str:
 
       const DI_LABELS_BY_KEY = {{
         "HOME": {{
-          en: "TechCraft Dev Insider (Free P01–P05 previews)",
-          vi: "TechCraft Dev Insider (Mở đọc thử P01–P05)",
+          en: "TechCraft Dev Insider (Backend P01 · VI)",
+          vi: "TechCraft Dev Insider (Đọc thử Backend P01)",
         }},
         "BE": {{
-          en: "Dev Insider: Backend Internals (Free P01–P05)",
-          vi: "Dev Insider: Backend Internals (Miễn phí P01–P05)",
+          en: "Dev Insider: Backend Internals",
+          vi: "Dev Insider: Backend Internals",
         }},
         "DBI": {{
-          en: "Dev Insider: Database Internals (Free P01–P05)",
-          vi: "Dev Insider: Database Internals (Miễn phí P01–P05)",
+          en: "Dev Insider: Database Internals",
+          vi: "Dev Insider: Database Internals",
         }},
         "DBO": {{
-          en: "Dev Insider: Database Optimization (Free P01–P05)",
-          vi: "Dev Insider: Tối ưu Database (Miễn phí P01–P05)",
+          en: "Dev Insider: Database Optimization",
+          vi: "Dev Insider: Tối ưu Database",
         }},
         "PDD": {{
           en: "Dev Insider: Production Database Design (P1–P35)",
@@ -1863,6 +1876,11 @@ def build_html(payload: dict, locale: str = "") -> str:
         return "";
       }}
       function placement(a) {{
+        if (a.closest(".insight-preview")) return "preview";
+        if (a.closest(".spot-next-step")) return "guide_end";
+        if (a.closest("#di-items")) return "collection_list";
+        if (a.closest("#udemy-list")) return "course_list";
+        if (a.closest("#dev-insider")) return "hub_insider";
         return a.closest("#lab") ? "playground" : a.closest(".spotlight") ? "guide" :
           a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
           a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
@@ -1873,6 +1891,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           seen.add(entry.target);
           const a = entry.target;
           if (a.closest("#lab-success")) report("tc_lab_offer_view",currentRepo(),{{click_target:product(a)}});
+          trackOfferView(a);
           emit("cta_impression", {{repo: currentRepo(), product:product(a), placement:placement(a)}});
           visible.unobserve(a);
         }}
@@ -1962,7 +1981,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           sbPillars: "Pillars",
           sbRepos: "TechCraft Core Repos",
           sbEco: "Deep-Dive Ecosystem",
-          sbDiCta: "Preview Dev Insider (P01–P05) ↗",
+          sbDiCta: "Read Backend P01 (VI) ↗",
           sbUdH: "Udemy Courses",
           sbUdOffer: "{len(COURSES)} courses",
           sbOpenOverview: "TechCraft · 8 Official Channels →",
@@ -2012,7 +2031,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           spotLensH: "Góc nhìn từ TechCraft",
           spotScenarioH: "Tình huống thực tế",
           nextBadge: "Lộ trình chuyên sâu · TechCraft",
-          nextH: "Muốn học sâu hơn?",
+          nextH: "Học tiếp theo chủ đề",
           nextD: "Repo ngoài giúp mở rộng góc nhìn. TechCraft đi sâu cơ chế bên dưới, số liệu thực tế và bài lab xử lý sự cố theo lộ trình:",
           nextCompanion: "Tài liệu miễn phí của TechCraft",
           nextOverview: "Tổng quan TechCraft & 8 kênh chính thức →",
@@ -2033,7 +2052,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           sbPillars: "8 Trụ cột",
           sbRepos: "6 Repo gốc của TechCraft",
           sbEco: "Hệ sinh thái đào sâu",
-          sbDiCta: "Đọc thử Dev Insider (P01–P05) ↗",
+          sbDiCta: "Đọc miễn phí · Backend P01 ↗",
           sbUdH: "Khóa học Udemy",
           sbUdOffer: "{len(COURSES)} khóa học",
           sbOpenOverview: "TechCraft · 8 kênh chính thức →",
@@ -2364,11 +2383,14 @@ def build_html(payload: dict, locale: str = "") -> str:
         const general = r.funnel.di_key === "HOME";
         const diLbl = r.follow_up ? "P"+String(r.follow_up.part).padStart(2,"0")+" · "+r.follow_up[lang] : general ? (lang === "vi" ? "Xem quyền lợi thành viên" : "View membership")
           : diText(r.funnel).replace(/^Dev Insider: /, "").replace(/ ?[(].*$/, "");
-        const free = !r.follow_up && ["BE","DBI","DBO"].includes(r.funnel.di_key);
+        const free = r.funnel.di_url === "{DI_CTA_URL}";
+        const destination = free ? label("Đọc miễn phí","Free lesson in Vietnamese")
+          : r.follow_up ? label("Mở bài trên Patreon","Read in Vietnamese on Patreon")
+          : label("Xem bộ bài trên Patreon","Browse collection in Vietnamese");
         const udHome = r.funnel.ud_url.endsWith("#udemy");
         const udLink = udHome ? hubUdemyUrl() : courseUrl(r.funnel.ud_url);
         const udLbl = udHome ? (lang === "vi" ? "Xem {len(COURSES)} khóa video" : "Browse all {len(COURSES)} courses")
-          : r.funnel.ud_url === "{UD_URLS['PAY'][1]}" ? label("Payment System · Xem giáo trình", "Payment System · English")
+          : r.funnel.ud_url === "{UD_URLS['PAY'][1]}" ? label("Payment System", "Payment System · English")
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const readingBtn = r.reading_url
@@ -2410,11 +2432,23 @@ def build_html(payload: dict, locale: str = "") -> str:
               <p>${{esc(summary)}}</p>
             </div>
             ${{scenarioHtml}}
+            ${{r.practice ? `<div class="practice"><p>${{esc(r.practice[lang][0])}}</p><a class="btn" href="${{esc(r.practice[lang][2])}}">${{esc(r.practice[lang][1])}} →</a></div>` : ""}}
             ${{r.preview ? `<details class="spot-answer insight-preview" data-part="insider_preview">
-              <summary><small>Dev Insider · ${{label("Đọc thử miễn phí","Free preview")}}</small><br>${{esc(r.preview[lang][0])}}</summary>
+              <summary><small>${{label("Ví dụ miễn phí từ TechCraft","Free worked example by TechCraft")}}</small><br>${{esc(r.preview[lang][0])}}</summary>
               <p>${{esc(r.preview[lang][1])}}</p>
-              <a href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">${{label("Đọc tiếp","Continue in Vietnamese")}} · ${{esc(diLbl)}} ↗</a>
+              <a href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>
             </details>` : ""}}
+            ${{general ? "" : `<section class="spot-next-step">
+              <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
+              <div class="spot-next-btns">
+                <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
+                  <strong>Dev Insider · ${{esc(destination)}} ↗</strong><small>${{esc(diLbl)}}</small>
+                </a>
+                ${{udHome ? "" : `<a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
+                  <strong>Udemy · ${{label("Xem giáo trình","View syllabus")}} ↗</strong><small>${{esc(udLbl)}}</small>
+                </a>`}}
+              </div>
+            </section>`}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
               <details class="lesson-options"><summary>${{label("Lưu, chia sẻ và đánh dấu đã học","Save, share and track progress")}}</summary>
@@ -2426,17 +2460,6 @@ def build_html(payload: dict, locale: str = "") -> str:
               </details>
             </div>
             <p class="lab-note">${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked || payload.updated_at)}} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
-            ${{general ? "" : `<section class="spot-next-step">
-              <div class="spot-next-head"><h2 class="spot-next-h">${{esc(t.nextH)}}</h2></div>
-              <div class="spot-next-btns">
-                <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
-                  <strong>Dev Insider ↗</strong><small>${{esc(diLbl)}}${{free ? (lang === "vi" ? " · Đọc thử" : " · Preview") : ""}}</small>
-                </a>
-                ${{udHome ? "" : `<a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
-                  <strong>Udemy ↗</strong><small>${{esc(udLbl)}}</small>
-                </a>`}}
-              </div>
-            </section>`}}
             ${{pathMarkup(r)}}
             <button type="button" class="back-link" id="back-end">← ${{label("Về danh bạ","Back to directory")}}</button>
           </div>
@@ -3060,6 +3083,9 @@ def build_guides(payload, page, hub=None):
                         course_name = "Udemy · Payment System" if vi else "Udemy · Payment System (English)"
                     links.append(f'<a href="{esc(course_url(r["funnel"]["ud_url"], lang))}">{course_name}</a>')
             schema = learning_metadata(r["title_"+lang],r["summary_"+lang],url,image,lang,"exercise")
+            if "practice" in r:
+                note, action, dest = r["practice"][lang]
+                detail += f'<p>{esc(note)} <a href="{esc(dest)}">{esc(action)}</a></p>'
             if "preview" in r:
                 q, a = r["preview"][lang]
                 detail += f'<details><summary>Dev Insider · {esc(q)}</summary><p>{esc(a)}</p></details>'

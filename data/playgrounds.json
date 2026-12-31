@@ -12,7 +12,11 @@
       "cache invalidation",
       "khóa link",
       "thu hồi quyền"
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu kho dữ liệu tạm ngừng, bạn còn khóa được link trong 10 giây không?",
+      "en": "If the store is down, can you still enforce a ten-second revocation window?"
+    }
   },
   {
     "id": "connection-pool",
@@ -29,7 +33,11 @@
       "kết nối database",
       "số kết nối",
       "db pool"
-    ]
+    ],
+    "next_question": {
+      "vi": "Khi nào tăng số kết nối lại khiến database chậm hơn?",
+      "en": "When would adding connections slow down the database?"
+    }
   },
   {
     "id": "retry",
@@ -44,7 +52,11 @@
       "retry budget",
       "backoff",
       "thử lại"
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu lần gọi đầu đã trừ tiền nhưng mất phản hồi, có nên thử lại ngay?",
+      "en": "If the first charge succeeded but the reply was lost, is it safe to retry?"
+    }
   },
   {
     "id": "stampede",
@@ -84,7 +96,11 @@
     "assumption": [
       "Giả sử mọi lượt đều đến cùng lúc và không có lỗi nạp. Nhóm là mô hình lý tưởng cho việc gộp request.",
       "All misses overlap and fills succeed. Batches model ideal request coalescing."
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu máy đang nạp lại cache bị treo, các request còn lại chờ bao lâu?",
+      "en": "How long should other requests wait if the cache loader stalls?"
+    }
   },
   {
     "id": "index-scan",
@@ -124,7 +140,11 @@
     "assumption": [
       "Chi phí giả định, không tính cache. Thay đổi số trang tương ứng với thay đổi độ chọn lọc của truy vấn.",
       "Illustrative costs without caching. Page count models changing query selectivity."
-    ]
+    ],
+    "next_question": {
+      "vi": "Khi nào đọc cả bảng lại nhanh hơn dùng index?",
+      "en": "When would a full scan beat an index?"
+    }
   },
   {
     "id": "replica-lag",
@@ -164,7 +184,11 @@
     "assumption": [
       "Độ trễ cố định chỉ dùng cho bài tập. Chờ một khoảng cố định không bảo đảm nhất quán ngoài thực tế.",
       "This exercise fixes replication lag. A fixed sleep cannot guarantee consistency in production."
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu replica vẫn chậm sau thời gian chờ, bạn đọc ở đâu để người mua thấy đơn mới?",
+      "en": "If the replica is still behind, where can the buyer read the new order?"
+    }
   },
   {
     "id": "rate-limit",
@@ -204,7 +228,17 @@
     "assumption": [
       "Cửa sổ một giây cố định. Chưa tính burst giữa hai cửa sổ hoặc thay đổi số khách.",
       "Fixed one-second windows, ignoring boundary bursts and changes in client count."
-    ]
+    ],
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/165845473?collection=2291707",
+      "vi": "Giới hạn tốc độ gọi API",
+      "en": "Rate limiting",
+      "part": 12
+    },
+    "next_question": {
+      "vi": "Một khách gửi request qua ba máy chủ. Giới hạn chung được tính ở đâu?",
+      "en": "One client hits three servers. Where is its shared limit enforced?"
+    }
   },
   {
     "id": "queue",
@@ -244,7 +278,11 @@
     "assumption": [
       "Giả sử dòng việc đều và worker độc lập. Nếu cùng chờ database, hiệu năng có thể không tăng tuyến tính.",
       "Constant arrivals and independent workers. A shared database can limit scaling."
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu worker chết sau khi ghi đơn nhưng chưa xác nhận message, lần xử lý tiếp theo có tạo đơn trùng?",
+      "en": "A worker commits an order and dies before acknowledging the message. Will redelivery duplicate the order?"
+    }
   },
   {
     "id": "load-balancer",
@@ -284,7 +322,11 @@
     "assumption": [
       "Cân bằng tải hoàn hảo, bỏ qua giới hạn dịch vụ phía sau và thời gian làm nóng.",
       "Ideal load balancing, ignoring downstream bottlenecks and warm-up time."
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu chỉ một máy bị chậm, bạn phát hiện nó ở bước nào trên đường đi của request?",
+      "en": "Where along the request path would you detect a slow instance?"
+    }
   },
   {
     "id": "idempotency",
@@ -324,6 +366,10 @@
     "assumption": [
       "Giả sử đã ghi khóa và kết quả cùng giao dịch. Hệ thật cần bao phủ cả cửa sổ phát lại và đối soát bên ngoài.",
       "Atomic key and result storage. Cover the entire replay window and reconcile external transactions in production."
-    ]
+    ],
+    "next_question": {
+      "vi": "Nếu retry đến sau khi khóa hết hạn, làm sao biết giao dịch đầu đã trừ tiền?",
+      "en": "After the key expires, how can you tell whether the first charge succeeded?"
+    }
   }
 ]

@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=bac584dc9e04">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,7 +106,7 @@
   <div class="spot-body"><h1>Code review standards focused on clarity, velocity, and respect</h1>
     <p><a href="https://github.com/google/eng-practices">google/eng-practices</a></p>
     <p><a href="https://github.com/google/eng-practices/tree/master/review">review/ directory + Terminology</a></p>
-    <p>Documents how pragmatic teams review changes for correctness, maintainability, and design health — keeping reviews constructive rather than turning PRs into style bike-sheds.</p><p>A PR renames a variable and retries order creation. One reviewer dislikes the name, another fears duplicate orders. What blocks the merge?</p><details><summary>See a suggested approach</summary><p>Mark the duplicate-order risk as blocking. Ask for a test where the server saves an order but loses the response. Replay the request and assert there is one order.</p></details><details><summary>Common pitfall</summary><p>“Retries are dangerous” leaves the author guessing. Describe the lost response and the expected outcome.</p></details><details><summary>When does this break down?</summary><p>A naming preference can be optional. If a name confuses seconds with milliseconds, show the concrete failure it causes.</p></details>
+    <p>Documents how pragmatic teams review changes for correctness, maintainability, and design health — keeping reviews constructive rather than turning PRs into style bike-sheds.</p><p>A PR renames a variable and retries order creation. One reviewer dislikes the name, another fears duplicate orders. What blocks the merge?</p><details><summary>See a suggested approach</summary><p>Mark the duplicate-order risk as blocking. Ask for a test where the server saves an order but loses the response. Replay the request and assert there is one order.</p></details><details><summary>Common pitfall</summary><p>“Retries are dangerous” leaves the author guessing. Describe the lost response and the expected outcome.</p></details><details><summary>When does this break down?</summary><p>A naming preference can be optional. If a name confuses seconds with milliseconds, show the concrete failure it causes.</p></details><details><summary>Dev Insider · Can concurrent requests create two orders?</summary><p>Review the gap between checking and writing. Submit two requests with one key concurrently and count persisted orders.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/testing-and-reviews/">Testing and reviews</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/javascript-testing-best-practices/">javascript-testing-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/howtheytest/">howtheytest</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/guide/">guide</a></nav>
     <p><a href="https://www.patreon.com/posts/165083578?collection=2291707">Dev Insider</a> · <a href="https://dub.sh/payment-udemy-en">Udemy · Payment System (English)</a></p>
   </div></section>
@@ -202,7 +202,7 @@
       <div class="sb-section sb-products">
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read Backend P01 (VI) ↗</a>
           <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">4 courses</span></div>
           <div class="sb-ud-list" id="sb-ud-links"></div>
           <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=bac584dc9e04"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=bac584dc9e04"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
 </body></html>

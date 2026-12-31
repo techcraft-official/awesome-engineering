@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=bac584dc9e04">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=4d78d8b97dc4">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,7 +106,7 @@
   <div class="spot-body"><h1>Understanding Kubernetes by wiring every control-plane piece yourself</h1>
     <p><a href="https://github.com/kelseyhightower/kubernetes-the-hard-way">kelseyhightower/kubernetes-the-hard-way</a></p>
     <p><a href="https://github.com/kelseyhightower/kubernetes-the-hard-way#labs">README.md -&gt; Target Audience &amp; Cluster Design</a></p>
-    <p>No managed cloud shortcuts, no one-click installers — just TLS certs, etcd, API server, kubelet, and routing built manually until cluster magic turns into plain Linux networking.</p><p>Three etcd members lose contact with each other. Existing pods still return HTTP 200. Is the cluster healthy?</p><details><summary>See a suggested approach</summary><p>Separate serving requests from committing state. Running pods may still serve while the cluster lacks a write quorum. In a lab, compare an application request with a test object update.</p></details><details><summary>Common pitfall</summary><p>An application health check misses the ability to schedule replacements. Monitor API server write errors too.</p></details><details><summary>When does this break down?</summary><p>Two connected members still form a majority. Sketch surviving connections before diagnosing quorum loss.</p></details>
+    <p>No managed cloud shortcuts, no one-click installers — just TLS certs, etcd, API server, kubelet, and routing built manually until cluster magic turns into plain Linux networking.</p><p>Three etcd members lose contact with each other. Existing pods still return HTTP 200. Is the cluster healthy?</p><details><summary>See a suggested approach</summary><p>Separate serving requests from committing state. Running pods may still serve while the cluster lacks a write quorum. In a lab, compare an application request with a test object update.</p></details><details><summary>Common pitfall</summary><p>An application health check misses the ability to schedule replacements. Monitor API server write errors too.</p></details><details><summary>When does this break down?</summary><p>Two connected members still form a majority. Sketch surviving connections before diagnosing quorum loss.</p></details><details><summary>Dev Insider · Can three nodes lose one and still write?</summary><p>The remaining two voters must communicate and have a valid leader. A count of running machines alone cannot establish quorum.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/infrastructure/">Infrastructure</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-tf/">awesome-tf</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-aws/">awesome-aws</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-selfhosted/">awesome-selfhosted</a></nav>
     <p><a href="https://www.patreon.com/posts/166396873?collection=2318606">Dev Insider</a></p>
   </div></section>
@@ -202,7 +202,7 @@
       <div class="sb-section sb-products">
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
-          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read Backend P01 (VI) ↗</a>
           <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">4 courses</span></div>
           <div class="sb-ud-list" id="sb-ud-links"></div>
           <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=bac584dc9e04"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=bac584dc9e04"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=4d78d8b97dc4"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=4d78d8b97dc4"></script>
 </body></html>

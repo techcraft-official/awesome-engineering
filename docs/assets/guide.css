@@ -616,6 +616,10 @@
     .toast.show { opacity: 1; }
 
     .spot-answer summary { min-height:40px; line-height:1.5; padding:9px 0; }
+    .practice { margin:12px 0; padding:12px; border:1px solid var(--border-default); border-radius:8px; line-height:1.5 }
+    .practice .btn,.insight-preview a { display:inline-flex; align-items:center; min-height:44px; white-space:normal; height:auto }
+    #spotlight .spot-next-btns .btn {white-space:normal;height:auto;min-height:54px;overflow-wrap:anywhere;line-height:1.45}
+    #spotlight .spot-next-btns .btn:only-child {grid-column:1/-1}
     details.insight-preview { border:1px solid var(--border-default); border-radius:9px; padding:4px 14px; margin:14px 0; background:var(--canvas-subtle); line-height:1.55 }
     details.insight-preview summary { color:var(--fg-default); min-height:52px; padding:10px 0; font-size:15px }
     details.insight-preview summary small { color:var(--accent-fg); font-size:13px }
@@ -938,3 +942,5 @@
   .tc-lab .lab-task{margin-bottom:8px}
   .lab-result p{margin:4px 0}
 }
+.star-invite{display:flex;align-items:center;min-height:44px;font-size:13px;line-height:1.5;color:var(--fg-muted);padding:6px 0}
+#lab-success .star-invite{border-top:1px solid var(--border-muted)}

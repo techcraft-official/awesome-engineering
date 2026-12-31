@@ -121,6 +121,15 @@ function placement(a) {{
   return a.closest("aside") ? "sidebar" : a.closest(".gh-tabs") ? "nav" : "content";
 }}
 {analytics}
+if (typeof IntersectionObserver === "function") {{
+  const view = new IntersectionObserver(entries => {{
+    for (const entry of entries) if (entry.intersectionRatio >= .5) {{
+      trackOfferView(entry.target);
+      view.unobserve(entry.target);
+    }}
+  }}, {{threshold:.5}});
+  for (const a of document.querySelectorAll("a[href]")) if(product(a)) view.observe(a);
+}}
 {script}
 }})();
 </script></body></html>""")
