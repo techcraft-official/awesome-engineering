@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from html import escape
 from urllib.parse import urlparse
+from check_locales import check as check_locales
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -15,6 +16,7 @@ home = (DOCS / "index.html").read_text(encoding="utf8")
 bundled = (DOCS / "assets/directory.js").read_text(encoding="utf8")
 live = json.loads(home.split('id="repos-data" type="application/json">')[1].split("</script>")[0])
 assert live == json.loads(bundled.split(" = ", 1)[1].strip().rstrip(";"))
+check_locales(None, None)
 assert len(live["repos"]) == data["total_repos"] == 101
 assert len({r["slug"] for r in live["repos"]}) == 101
 assert set(routes) == {r["slug"] for r in live["repos"]}
@@ -137,7 +139,7 @@ for item in live["repos"]:
             assert len(lesson) == 8 and all(lesson.values()) and lesson["correct"] != lesson["incorrect"]
 
 labs = json.loads((ROOT / "data/playgrounds.json").read_text(encoding="utf8"))
-assert {item["id"] for item in labs} == {'connection-pool', 'cache', 'queue', 'load-balancer', 'replica-lag', 'rate-limit', 'idempotency', 'index-scan', 'retry', 'stampede'}
+assert {item["id"] for item in labs} >= {'connection-pool', 'cache', 'queue', 'load-balancer', 'replica-lag', 'rate-limit', 'idempotency', 'index-scan', 'retry', 'stampede'}
 for item in labs:
     repo = next(r for r in live["repos"] if r["slug"] == item["slug"])
     assert repo["follow_up"] and not repo["funnel"]["ud_url"].endswith("#udemy")
@@ -156,13 +158,13 @@ for slug, preview in previews.items():
         assert question and explanation
         html = (DOCS / "repo" / slug / lang / "index.html").read_text(encoding="utf8")
         assert escape(question) in html and escape(explanation) in html
-assert len(labs) == len({lab["slug"] for lab in labs}) == 10
+assert len(labs) == len({lab["slug"] for lab in labs}) == len({lab["id"] for lab in labs})
 for lab in labs:
     if "range" in lab:
         lo, hi, step, initial = lab["range"]
         assert all(lo <= n <= hi and (n-lo) % step == 0 for n in (initial, lab["sample"]))
         assert initial != lab["sample"]
-print(f"Verified {len(previews)} bilingual previews and 10 playground definitions")
+print(f"Verified {len(previews)} bilingual previews and {len(labs)} playground definitions")
 
 # Only explicitly selected lessons may switch their recommendation to Payment.
 payment_url = "https://dub.sh/payment-udemy"

@@ -436,6 +436,8 @@ def extract_all() -> dict:
             pc_p = folder / "pinned_comment.txt"
             pc = pc_p.read_text(encoding="utf-8") if pc_p.is_file() else (m.get("pinned_comment") or "")
             summary_vi, scenario_vi = extract_vi_summary_and_scenario(cap, pc, repo)
+            if key.lower() == "github/spec-kit":
+                summary_vi = "Khách muốn hủy đơn. Đơn đã đóng gói có được hủy không? Trước khi nhờ AI viết code, hãy chốt hai trường hợp cho phép và một trường hợp phải từ chối."
             title_vi = clean_emoji((m.get("title") or "").strip()) or title_en
 
             # Override per-repo DB funnel links cleanly for Redis/DB/Migration topics
@@ -528,7 +530,11 @@ def build_readme(payload: dict) -> str:
         "",
         "> A curated, production-first directory of repositories worth your time — complete with **exact \"Start Here\" entry points** and **real-world thought experiments** from **TechCraft**.",
         "",
-        f"**[Playgrounds · 5 min](https://techcraft-official.github.io/playgrounds/connection-pool/en/?utm_source=github)** · **[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
+        f"**[Thử {len(PLAYGROUNDS)} bài tương tác](https://techcraft-official.github.io/vi/?utm_source=github#labs)** · **[Explore {len(PLAYGROUNDS)} interactive challenges](https://techcraft-official.github.io/en/?utm_source=github#labs)**",
+        "",
+        "**[Try one in 5 minutes · Connection pool](https://techcraft-official.github.io/playgrounds/connection-pool/en/?utm_source=github)**",
+        "",
+        f"**[TechCraft Open-Source Org]({GH_ORG_URL})** · **[Contribute](./CONTRIBUTING.md)**",
         "",
         f"**Try a lesson** · [Cache invalidation]({SITE_URL}repo/system-design-primer/?utm_source=github) · [Buffer pool eviction]({SITE_URL}repo/bustub/?utm_source=github) · [Tracing]({SITE_URL}repo/opentelemetry-demo/?utm_source=github)",
         "",
@@ -2978,9 +2984,10 @@ def build_404_html(payload: dict) -> str:
     .code {{ font-family: var(--mono); font-size: 40px; font-weight: 700; color: var(--fg-muted); line-height: 1; margin: 0 0 10px; }}
     h1 {{ margin: 0 0 8px; font-size: 20px; font-weight: 600; }}
     p {{ margin: 0 0 20px; font-size: 14px; color: var(--fg-muted); line-height: 1.5; }}
+    .head {{ overflow-wrap: anywhere; }}
     .actions {{ display: flex; flex-wrap: wrap; gap: 10px; }}
     .btn {{
-      display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 14px;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px;
       border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none;
       border: 1px solid var(--border-default); background: #21262d; color: var(--fg-default);
     }}
@@ -2997,13 +3004,33 @@ def build_404_html(payload: dict) -> str:
     </div>
     <div class="body">
       <p class="code">404</p>
-      <h1>This page doesn&apos;t exist</h1>
-      <p>The link may be outdated or mistyped. Head back to the curated directory of {total} engineering repositories or explore the main TechCraft Hub.</p>
+      <h1 data-vi="Không tìm thấy trang" data-en="Page not found">Page not found</h1>
+      <p data-vi="Liên kết có thể đã cũ. Bạn có thể tìm bài theo tên repo hoặc chủ đề." data-en="This link may be outdated. Search by repository name or topic.">This link may be outdated. Search by repository name or topic.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{SITE_URL}">← Back to Directory ({total} Repos)</a>
-        <a class="btn" href="{hub_url}">TechCraft Hub</a>
-        <a class="btn" href="{GH_ORG_URL}">GitHub Org ↗</a>
+        <a class="btn btn-primary" href="{SITE_URL}en/" data-vi="Mở danh bạ" data-en="Browse the directory">Browse the directory</a>
+        <a class="btn" href="{hub_url}en/" data-vi="Về TechCraft Hub" data-en="Back to TechCraft Hub">Back to TechCraft Hub</a>
+        <a class="btn" href="{GH_ORG_URL}">GitHub ↗</a>
       </div>
+      <button type="button" class="btn" id="language" style="margin-top:16px;cursor:pointer">Tiếng Việt</button>
+      <script>
+        const toggle = document.getElementById('language');
+        const supported = lang => ['vi','en'].includes(lang);
+        const explicit = location.pathname.split('/').filter(Boolean).pop();
+        let lang = supported(explicit) ? explicit : new URLSearchParams(location.search).get('lang');
+        if (!supported(lang)) try {{ lang = localStorage.getItem('tc_lang'); }} catch {{}}
+        if (!supported(lang)) lang = navigator.language.startsWith('vi') ? 'vi' : 'en';
+        function render() {{
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-vi]').forEach(node => {{
+            node.textContent = node.dataset[lang];
+            if (node.tagName === 'A') node.href = node.href.slice(0, -3) + lang + '/';
+          }});
+          document.title = document.querySelector('h1').textContent + ' · TechCraft';
+          toggle.textContent = lang === 'vi' ? 'English' : 'Tiếng Việt';
+        }}
+        toggle.onclick = () => {{ lang = lang === 'vi' ? 'en' : 'vi'; render(); }};
+        render();
+      </script>
     </div>
   </main>
 </body>
@@ -3196,6 +3223,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--extract", action="store_true", help="Re-extract data/repos.json from local TechCraft toolbox")
     parser.add_argument("--hub", type=Path, help="Export the bilingual playground landing pages to the Hub checkout")
+    parser.add_argument("--profile", type=Path, help="Optional directory with the organization profile README")
     args = parser.parse_args()
     if args.hub and not (args.hub / "scripts/build_hub.py").is_file():
         parser.error("Expected a TechCraft Hub checkout")
@@ -3207,6 +3235,15 @@ def main():
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 
     apply_routes(payload)
+    for checkout in (args.hub, args.profile):
+        if checkout:
+            destination = checkout / "README.md"
+            content = destination.read_text(encoding="utf8")
+            for prefix, suffix in [("Thử ", " bài tương tác"), ("Explore ", " interactive challenges")]:
+                content, count = re.subn(r"\[" + prefix + r"\d+" + suffix + r"\]", f"[{prefix}{len(PLAYGROUNDS)}{suffix}]", content)
+                if count != 1:
+                    parser.error(f"Expected one challenge link in {destination} for {prefix}")
+            destination.write_text(content, encoding="utf8", newline="\n")
     if args.hub:
         learning = {"paths": payload["paths"],
                     "labs": [{"id": lab["id"], **{k:lab["title_"+k] for k in ("vi","en")}} for lab in PLAYGROUNDS],

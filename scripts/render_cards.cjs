@@ -46,21 +46,25 @@ const drawings = [
    section('directory','101 repo kỹ thuật đáng đọc. Bắt đầu từ đâu?','101 engineering repositories. Where should you start?','Tài liệu gốc · Bài tập · Gợi ý','Sources · Exercises · Hints','101',1),
    section('topics','18 lộ trình học từ dự án mã nguồn mở','18 learning paths through open source','Tự học kỹ thuật phần mềm','Software engineering practice','18',2),
    ...paths.map((p,i)=>section('path-'+p.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),p.vi,p.en,
-     p.slugs.length+' bài tập · Lộ trình kỹ thuật',p.slugs.length+' exercises · Learning path',String(i+1).padStart(2,'0')+' / 18',i))
+     p.slugs.length+' bài tập · Lộ trình kỹ thuật',p.slugs.length+' exercises · Learning path',String(i+1).padStart(2,'0')+' / '+paths.length,i))
  ];
- const labs=JSON.parse(fs.readFileSync(path.join(root,'data/playgrounds.json'),'utf8')).map((l,i)=>
-   section('lab-'+l.id,l.title_vi,l.title_en,'Thử thách 5 phút','5-minute challenge',String(i+1).padStart(2,'0')+' / 10',[0,1,3][i]??i));
+ const labs=JSON.parse(fs.readFileSync(path.join(root,'data/playgrounds.json'),'utf8')).map((l,i,all)=>
+   section('lab-'+l.id,l.title_vi,l.title_en,'Thử thách 5 phút','5-minute challenge',String(i+1).padStart(2,'0')+' / '+all.length,[0,1,3][i]??i));
  const batch=process.argv.includes('--labs')?labs:process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
- for(const r of batch)for(const lang of ['vi','en']){
+ const only=process.argv.find(a=>a.startsWith('--only='))?.slice(7).split(',');
+ if(only?.some(slug=>!batch.some(r=>r.slug===slug))) throw Error('Unknown card slug');
+ const selected=only?batch.filter(r=>only.includes(r.slug)):batch;
+ const locales=process.argv.includes('--en-only')?['en']:['vi','en'];
+ for(const r of selected)for(const lang of locales){
    const slug=r.slug;
    if(!/^[a-z0-9-]+$/.test(slug)) throw Error(slug);
-   await page.evaluate(({r,lang,icon})=>{
+   await page.evaluate(({r,lang,icon,total})=>{
     const q=s=>document.querySelector(s);
     q('h1').textContent=r['title_'+lang];
     q('#topic').textContent=r['category_name_'+lang];
     q('footer').textContent=r.slug.startsWith('lab-')?'TechCraft · Engineering Playgrounds':r.repository;
     q('aside b').textContent=r.slug.startsWith('lab-')?'LAB':'GITHUB';
-    q('aside span').textContent=r.stat||String(r.order).padStart(3,'0')+' / 101';
+    q('aside span').textContent=r.stat||String(r.order).padStart(3,'0')+' / '+total;
     q('path').setAttribute('d',icon);
     for(const [selector,max,size] of [['h1',288,64],['footer',40,26]]){
       const e=q(selector);
@@ -68,11 +72,11 @@ const drawings = [
       do{e.style.fontSize=px--+'px'}while(px>=18&&(e.scrollWidth>768||e.offsetHeight>max));
       if(e.scrollWidth>768||e.offsetHeight>max||e.getBoundingClientRect().bottom>590)throw Error(r.slug+' overflow');
     }
-   },{r,lang,icon:drawings[categories.findIndex(c=>c.id===r.category_id)]});
+   },{r,lang,total:repos.length,icon:drawings[categories.findIndex(c=>c.id===r.category_id)]});
    const out=slug==='hub'?path.join(root,'..','techcraft-official.github.io','assets','social'):dir;
    fs.mkdirSync(out,{recursive:true});
    await page.screenshot({type:'jpeg',quality:90,path:path.join(out,slug+'-'+lang+'.jpg')});
  }
- console.log('Generated',batch.length*2,'cards');
+ console.log('Generated',selected.length*locales.length,'cards');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

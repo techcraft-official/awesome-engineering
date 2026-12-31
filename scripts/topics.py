@@ -85,6 +85,8 @@ def build_topics(data, docs, site, head, frame, analytics, save, site_header, pr
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
 <meta property="og:url" content="{url}">
+<meta property="og:locale" content="{'vi_VN' if vi else 'en_US'}">
+<meta property="og:locale:alternate" content="{'en_US' if vi else 'vi_VN'}">
 <meta property="og:type" content="website">
 <script>try{{if(localStorage.getItem("tc_theme")==="light")document.documentElement.dataset.theme="light"}}catch{{}}</script>
 <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v={revision}">
