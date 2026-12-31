@@ -965,38 +965,6 @@ def build_html(payload: dict, locale: str = "") -> str:
     @media (max-width: 960px) {{
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
     }}
-    @media (max-width: 760px) {{
-      .gh-tabs::after {{ display: none; }}
-      .gh-tabs-inner {{
-        height: auto; flex-wrap: wrap; overflow-x: visible;
-        padding: 6px 10px; gap: 5px;
-      }}
-      .gh-tab {{
-        height: 31px; padding: 0 7px; font-size: 11.5px; gap: 4px;
-        border: 1px solid var(--border-default); border-radius: 6px;
-        background: var(--canvas-default);
-      }}
-      .gh-tab .ico {{ width: 13px; height: 13px; }}
-      .gh-tab .counter {{ font-size: 10px; line-height: 14px; padding: 0 4px; }}
-      .gh-tab.active {{
-        border-color: var(--done-underline); background: var(--canvas-subtle);
-        border-bottom-width: 2px; border-radius: 6px;
-      }}
-      .gh-tab-di {{
-        order: 4; border-color: var(--insider-border); background: var(--insider-bg);
-        color: var(--insider-fg); font-weight: 600;
-      }}
-      .gh-tab-di .ico {{ color: var(--insider-fg); }}
-      .gh-tab-ud {{
-        order: 5; border-color: var(--udemy-hl-border); background: var(--udemy-hl-bg);
-        color: var(--udemy-hl-fg); font-weight: 600;
-      }}
-      .gh-tab-ud .ico {{ color: var(--udemy-hl-fg); }}
-      .gh-tab-org {{ order: 6; }}
-      #tab-overview {{ order: 1; }}
-      #tab-dir {{ order: 2; }}
-      #tab-pillars {{ order: 3; }}
-    }}
     @media (max-width: 640px) {{
       .gh-header-inner {{ padding: 8px 12px; min-height: 0; gap: 6px; flex-wrap: nowrap; }}
       .gh-crumb {{ flex: 1; min-width: 0; flex-wrap: nowrap; font-size: 13px; gap: 6px; }}
@@ -1476,31 +1444,39 @@ def build_html(payload: dict, locale: str = "") -> str:
       .gh-theme-btn, .gh-star-btn {{ width: 32px; height: 32px; min-width: 32px; padding: 0 7px; }}
       .seg-control {{ height: 32px; }}
       .seg-control button {{ padding: 0 7px; font-size: 11.5px; }}
-      .gh-tabs-inner {{ padding: 6px 8px; gap: 4px; }}
-      .gh-tab {{ height: 30px; padding: 0 6px; font-size: 11px; gap: 3px; }}
-      .gh-tab .counter {{ font-size: 9.5px; line-height: 14px; padding: 0 4px; }}
       .spot-actions .btn, .spot-actions .btn-primary {{ font-size: 12.5px; padding: 8px 10px; }}
     }}
 
     :focus-visible {{ outline: 3px solid var(--accent-fg); outline-offset: 2px; }}
     .btn-insider-solid:hover {{ background: #125bc4; }}
-    @media (max-width: 960px) {{
-      .gh-tabs-inner {{ display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; padding: 6px 12px; overflow: visible; height: auto; }}
-      .gh-tabs-inner .gh-tab {{ grid-column:span 2; min-width:0; padding:0 3px; height:38px; font-size:13px; justify-content:center; gap:4px; border-radius:7px; }}
-      .gh-tabs-inner .gh-tab-org {{ display:none; }}
-      .gh-tabs-inner .gh-tab-di,.gh-tabs-inner .gh-tab-ud {{ grid-column:span 3; height:42px; font-weight:600; }}
-      .gh-tabs-inner .gh-tab-di {{ background:var(--insider-bg); color:var(--insider-fg); border:1px solid var(--insider-border); }}
-      .gh-tabs-inner .gh-tab-ud {{ background:var(--udemy-hl-bg); color:var(--udemy-hl-fg); border:1px solid var(--udemy-hl-border); }}
-      .gh-tab .ico {{ color:inherit; }}
-      .gh-tabs-inner .gh-tab-ud .cnt {{ display:none; }}
+    @media (max-width:960px) {{
+      .gh-tabs-inner {{
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch;
+        gap:0 4px; height:auto; padding:0 8px; overflow:visible;
+      }}
+      .gh-tabs-inner .gh-tab {{
+        min-width:0; height:auto; min-height:44px; justify-content:center; gap:5px;
+        padding:4px 2px; font-size:13px; line-height:1.25; text-align:center; white-space:normal;
+        overflow-wrap:anywhere; border-radius:0;
+      }}
+      .gh-tabs-inner .gh-tab.active {{color:var(--accent-fg); background:var(--canvas-subtle)}}
+      .gh-tab .counter {{font-size:11px; line-height:16px; padding:0 5px; flex:none}}
+      .gh-tab .ico {{width:14px; height:14px; flex:none}}
+      .gh-tab-di, .gh-tab-ud {{font-weight:600}}
+      .gh-tab-di,.gh-tab-di .ico {{color:var(--insider-fg)}}
+      .gh-tab-ud,.gh-tab-ud .ico {{color:var(--udemy-hl-fg)}}
     }}
-    @media (max-width:420px) {{
-      .gh-tabs-inner .gh-tab {{ font-size:12.5px; }}
-      .gh-tabs-inner .gh-tab:not(.gh-tab-ud):not(.gh-tab-di) .ico {{ display:none; }}
+    @media (min-width:760px) and (max-width:960px) {{
+      .gh-tabs-inner {{grid-template-columns:repeat(6,minmax(0,1fr))}}
     }}
-    @media (max-width:360px) {{
-      .gh-tabs-inner .gh-tab .ico, .gh-tabs-inner .gh-tab-ud > :last-child:not(#tab-udemy-lbl) {{ display:none; }}
-      .gh-tabs-inner .gh-tab {{ font-size:12px; }}
+    @media (max-width:399px) {{
+      .gh-tabs-inner {{padding:0 4px;gap:0 2px}}
+      .gh-tabs-inner .gh-tab {{gap:3px;font-size:12px}}
+      .gh-tab .counter {{font-size:10px;padding:0 4px}}
+      .gh-tab .ico {{width:12px;height:12px}}
+    }}
+    @media (max-width:359px) {{
+      .gh-tabs-inner .gh-tab .ico {{display:none}}
     }}
     @media(max-width:360px) {{
       .spot-actions .btn {{ font-size:12.5px; }}

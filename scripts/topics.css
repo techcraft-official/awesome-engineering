@@ -48,7 +48,6 @@
 #btn-theme[hidden]{display:none}
 
 @media(max-width:960px){
-  .gh-tabs{display:none}
   .path-layout.gh-page{gap:0;padding-top:0}
   .path-layout .gh-main,.path-layout .gh-sidebar{display:contents}
   .path-intro{order:1}
@@ -70,4 +69,3 @@
   .path-grid{grid-template-columns:1fr;gap:10px}
   .path-main{padding:12px 14px}
 }
-@media(max-width:365px){.gh-header .gh-star-btn{display:none}}

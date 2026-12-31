@@ -29,7 +29,7 @@
 @media(max-width:550px){#shelf-study:not([open]){grid-column:1/-1}.tc-flow{flex-direction:column;gap:2px}.tc-flow i{transform:rotate(90deg)}.spot-next-btns{grid-template-columns:1fr}}
 
 /* A shared lesson and its simulator each have a single reading surface. */
-.is-guide #directory-section,.lab-mode :is(.gh-sidebar,.gh-tabs,.gh-footer,.gh-star-btn),#query-tips[hidden],.spot-public-pill{display:none!important}
+.is-guide #directory-section,.lab-mode :is(.gh-sidebar,.gh-footer),#query-tips[hidden],.spot-public-pill{display:none!important}
 .lab-mode .gh-page{display:block;max-width:820px}
 .lab-mode #spotlight{background:none;border:0;overflow:visible}
 .tc-lab{scroll-margin-top:90px;overflow-wrap:anywhere}
@@ -81,10 +81,7 @@
 #repo-container .btn[data-open]{background:var(--accent-fg);color:var(--canvas-default);font-weight:600}
 .pin-card-foot{flex-wrap:wrap}
 @media(max-width:960px){
-  .is-guide .gh-tabs,.is-guide .gh-sidebar,#tab-overview,.gh-tabs-inner .gh-tab .ico,.gh-tabs-inner .gh-tab .counter{display:none}
-  .gh-tabs .gh-tabs-inner{display:flex;justify-content:space-evenly;gap:0;padding:0 6px}
-  .gh-tabs .gh-tabs-inner .gh-tab{background:none;border:0;font-size:13px;color:var(--fg-default);height:44px;border-radius:0}
-  .gh-tabs .gh-tabs-inner .gh-tab.active{color:var(--accent-fg);border-bottom:2px solid currentColor}
+  .is-guide .gh-sidebar{display:none}
   .gh-header-inner .seg-control,.gh-header-inner .gh-theme-btn{height:38px}
   .is-guide .gh-page{padding-top:6px}
   .is-guide .spotlight{background:none;border:0}
@@ -105,7 +102,7 @@
   #shelf>a,#library>summary{font-size:13px}
 }
 @media(max-width:370px){
-  #shelf>a,#library>summary,.gh-tabs .gh-tabs-inner .gh-tab{font-size:12px}
+  #shelf>a,#library>summary{font-size:12px}
   .lab-bar span{font-size:11px}
 }
 
