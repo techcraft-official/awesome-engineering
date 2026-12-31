@@ -216,7 +216,7 @@ This directory points you to great external references. When you want structured
 ### Structured Deep-Dive Series & Video Courses
 
 - **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [TechCraft Dev Insider (Free P01–P05 previews)](https://dub.sh/cta-insider) · [Backend Internals](https://www.patreon.com/collection/2114789) · [Database Internals](https://www.patreon.com/collection/2115129) · [Database Optimization](https://www.patreon.com/collection/2555584)
-- **Video Courses on Udemy (Vietnamese):** [Backend Engineering for Production (Udemy, VI)](https://dub.sh/backend-udemy) · [Database Internals (Udemy, VI · Free P01–P02)](https://dub.sh/database-udemy) · [Production Database Design (Udemy, VI · Free P01–P02)](https://dub.sh/db-design-udemy)
+- **Video Courses on Udemy:** [Backend Engineering for Production (Udemy, VI)](https://dub.sh/backend-udemy) · [Database Internals (Udemy, VI · Free P01–P02)](https://dub.sh/database-udemy) · [Production Database Design (Udemy, VI · Free P01–P02)](https://dub.sh/db-design-udemy) · Payment System [EN](https://dub.sh/payment-udemy-en) / [VI](https://dub.sh/payment-udemy)
 
 ### Community & Contributions
 

@@ -133,9 +133,10 @@
 
 
       const SB_UD_LINKS = [
-        { url: "https://dub.sh/backend-udemy", en: "Udemy: Backend Engineering", vi: "Udemy: Backend Engineering" },
-        { url: "https://dub.sh/database-udemy", en: "Udemy: Database Internals", vi: "Udemy: Database Internals" },
-        { url: "https://dub.sh/db-design-udemy", en: "Udemy: Production DB Design", vi: "Udemy: Prod DB Design" },
+        { url: "https://dub.sh/backend-udemy", en: "Udemy: Backend Engineering (VI)", vi: "Udemy: Backend Engineering" },
+        { url: "https://dub.sh/database-udemy", en: "Udemy: Database Internals (VI)", vi: "Udemy: Database Internals" },
+        { url: "https://dub.sh/db-design-udemy", en: "Udemy: Production DB Design (VI)", vi: "Udemy: Prod DB Design" },
+        { url: "https://dub.sh/payment-udemy", en: "Udemy: Payment System (EN)", vi: "Udemy: Payment System" },
       ];
 
       const CORE_REPOS = [
@@ -271,7 +272,10 @@ function trackClick(a) {
     const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
     const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
     fields.click_target = browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
-      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
+      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
+    if (kind === "udemy" && fields.click_target === "payment" && a.hostname === "dub.sh") {
+      fields.course_lang = a.pathname.endsWith("-en") ? "en" : "vi";
+    }
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
   }
 }
@@ -288,7 +292,7 @@ document.addEventListener("auxclick", e => {
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if ((a.origin === location.origin && a.hash === "#udemy") ||
-            (a.hostname === "dub.sh" && a.pathname.endsWith("-udemy")) ||
+            (a.hostname === "dub.sh" && (a.pathname.endsWith("-udemy") || a.pathname === "/payment-udemy-en")) ||
             a.hostname === "www.udemy.com") return "udemy";
         if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
         return "";
@@ -372,7 +376,7 @@ document.addEventListener("auxclick", e => {
           spotLensH: "Why we chose it",
           spotScenarioH: "Production scenario",
           nextBadge: "TechCraft Deep Dive",
-          nextH: "Keep learning in Vietnamese",
+          nextH: "Keep learning",
           nextD: "External repos give great breadth. TechCraft breaks down the underlying internals, real trade-offs, and failure labs step by step:",
           nextCompanion: "Free TechCraft guide",
           nextOverview: "Overview & all 8 official channels →",
@@ -395,7 +399,7 @@ document.addEventListener("auxclick", e => {
           sbEco: "Deep-Dive Ecosystem",
           sbDiCta: "Preview Dev Insider (P01–P05) ↗",
           sbUdH: "Udemy Courses",
-          sbUdOffer: "3 courses",
+          sbUdOffer: "4 courses",
           sbOpenOverview: "TechCraft · 8 Official Channels →",
           ftOverview: "Overview",
           ftDir: "Directory",
@@ -466,7 +470,7 @@ document.addEventListener("auxclick", e => {
           sbEco: "Hệ sinh thái đào sâu",
           sbDiCta: "Đọc thử Dev Insider (P01–P05) ↗",
           sbUdH: "Khóa học Udemy",
-          sbUdOffer: "3 khóa học",
+          sbUdOffer: "4 khóa học",
           sbOpenOverview: "TechCraft · 8 kênh chính thức →",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
@@ -482,6 +486,7 @@ document.addEventListener("auxclick", e => {
 
       const hubUrl = () => HUB_URL + lang + "/";
       const hubChannelsUrl = () => `${hubUrl()}#channels`;
+      const courseUrl = url => lang === "en" && url === "https://dub.sh/payment-udemy" ? "https://dub.sh/payment-udemy-en" : url;
       const hubUdemyUrl = () => `${hubUrl()}#udemy`;
       const siteUrl = (extra = "") => {
         const parts = [];
@@ -1241,9 +1246,10 @@ function mountLab(r, box) {
           : diText(r.funnel).replace(/^Dev Insider: /, "").replace(/ ?[(].*$/, "");
         const free = !r.follow_up && ["BE","DBI","DBO"].includes(r.funnel.di_key);
         const udHome = r.funnel.ud_url.endsWith("#udemy");
-        const udLink = udHome ? hubUdemyUrl() : r.funnel.ud_url;
-        const udLbl = udHome ? (lang === "vi" ? "Xem 3 khóa video" : "Browse all 3 courses")
-          : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production");
+        const udLink = udHome ? hubUdemyUrl() : courseUrl(r.funnel.ud_url);
+        const udLbl = udHome ? (lang === "vi" ? "Xem 4 khóa video" : "Browse all 4 courses")
+          : r.funnel.ud_url === "https://dub.sh/payment-udemy" ? label("Payment System · Xem giáo trình", "Payment System · English")
+          : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
@@ -1393,7 +1399,7 @@ function mountLab(r, box) {
         el("sb-core-repos").innerHTML = CORE_REPOS.map(cr => `<li><a href="${esc(cr.url)}" target="_blank" rel="noopener noreferrer">${ICO_REPO}<span>${esc(cr.name)}</span></a></li>`).join("");
 
         el("sb-ud-links").innerHTML = SB_UD_LINKS.map(u =>
-          `<a class="sb-ud-link" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(lang === "vi" ? u.vi : u.en)}</span><span>↗</span></a>`
+          `<a class="sb-ud-link" href="${esc(courseUrl(u.url))}" target="_blank" rel="noopener noreferrer"><span>${esc(lang === "vi" ? u.vi : u.en)}</span><span>↗</span></a>`
         ).join("");
       }
 

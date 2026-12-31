@@ -22,7 +22,8 @@
       "vi": "Gửi lại không tạo đơn trùng",
       "en": "Idempotent requests",
       "part": 7
-    }
+    },
+    "udemy": "PAY"
   },
   "tech-interview-handbook": {
     "series": "HOME"
@@ -115,7 +116,8 @@
       "vi": "Gửi lại không tạo đơn trùng",
       "en": "Idempotent requests",
       "part": 7
-    }
+    },
+    "udemy": "PAY"
   },
   "api-security": {
     "reading_url": "https://github.com/OWASP/API-Security/tree/master/editions",
@@ -155,7 +157,8 @@
       "vi": "Xử lý sự kiện trùng",
       "en": "Duplicate events",
       "part": 11
-    }
+    },
+    "udemy": "PAY"
   },
   "bustub": {
     "reading_url": "https://github.com/cmu-db/bustub#cloning-this-repository",
@@ -228,7 +231,8 @@
       "vi": "Retry an toàn",
       "en": "Safer retries",
       "part": 5
-    }
+    },
+    "udemy": "PAY"
   },
   "free-programming-books": {
     "series": "HOME"
@@ -258,7 +262,8 @@
       "vi": "Đồng thuận và bầu leader",
       "en": "Consensus and election",
       "part": 16
-    }
+    },
+    "udemy": "PAY"
   },
   "awesome-sre": {
     "reading_url": "https://github.com/dastergon/awesome-sre#reliability",
@@ -266,7 +271,8 @@
   },
   "modular-monolith-with-ddd": {
     "reading_url": "https://github.com/kgrzybek/modular-monolith-with-ddd#1-introduction",
-    "series": "ES"
+    "series": "ES",
+    "udemy": "PAY"
   },
   "realworld": {
     "reading_url": "https://github.com/realworld-apps/realworld/tree/main/specs",
@@ -286,7 +292,8 @@
       "vi": "Chọn timeout",
       "en": "Choosing timeouts",
       "part": 4
-    }
+    },
+    "udemy": "PAY"
   },
   "guide": {
     "reading_url": "https://github.com/uber-go/guide/blob/master/style.md",
@@ -456,7 +463,8 @@
       "vi": "Chi phí hệ phân tán",
       "en": "Distributed system costs",
       "part": 1
-    }
+    },
+    "udemy": "PAY"
   },
   "12factor": {
     "reading_url": "https://github.com/heroku/12factor/tree/main/content",
@@ -564,7 +572,8 @@
       "vi": "Độ trễ trong hệ phân tán",
       "en": "Distributed latency",
       "part": 3
-    }
+    },
+    "udemy": "PAY"
   },
   "api-security-checklist": {
     "reading_url": "https://github.com/shieldfy/API-Security-Checklist#authentication",

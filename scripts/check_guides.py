@@ -70,7 +70,11 @@ for r in live["repos"]:
         related = re.findall(r'/repo/([a-z0-9-]+)/(?:vi/)?"', article)
         assert len(set(related)) == 3 and slug not in related and set(related) <= set(routes)
         assert ('>Dev Insider</a>' in article) == (r["funnel"]["di_key"] != "HOME")
-        assert ('>Udemy</a>' in article) == (not r["funnel"]["ud_url"].endswith("#udemy"))
+        course_links = re.findall(r'<a href="([^"]+)">Udemy(?: · [^<]*)?</a>', article)
+        course_url = r["funnel"]["ud_url"]
+        if lang == "en" and course_url == "https://dub.sh/payment-udemy":
+            course_url += "-en"
+        assert course_links == ([] if course_url.endswith("#udemy") else [escape(course_url)])
         for key, text in (("di_url","Dev Insider"), ("ud_url","Udemy")):
             if f">{text}</a>" in article:
                 assert escape(r["funnel"][key]) in article
@@ -96,7 +100,9 @@ for path in [None, *paths]:
         assert 'class="gh-tab gh-tab-di" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank"' in page
         assert 'class="gh-page path-layout"' in page and 'class="gh-sidebar"' in page
         assert page.index('id="path-progress"') < page.index('id="sb-eco-h"')
-        assert page.count('class="sb-ud-link"') == 3
+        assert page.count('class="sb-ud-link"') == 4
+        expected = "https://dub.sh/payment-udemy" + ("-en" if locale == "en" else "")
+        assert f'href="{expected}"' in page
         assert ('Hệ sinh thái đào sâu' if suffix else 'Deep-Dive Ecosystem') in page
         cards = [path] if path else paths
         assert page.count('class="path-main"') == len(cards)
@@ -157,3 +163,17 @@ for lab in labs:
         assert all(lo <= n <= hi and (n-lo) % step == 0 for n in (initial, lab["sample"]))
         assert initial != lab["sample"]
 print("Verified 15 bilingual previews and 10 playground definitions")
+
+# Only explicitly selected lessons may switch their recommendation to Payment.
+payment_url = "https://dub.sh/payment-udemy"
+targets = {slug for slug, route in routes.items() if route.get("udemy") == "PAY"}
+assert {"public-apis", "system-design-101", "microservices-demo", "eng-practices"} <= targets
+assert {r["slug"] for r in live["repos"] if r["funnel"]["ud_url"] == payment_url} == targets
+assert readme.count(f"({payment_url})") == readme.count(f"({payment_url}-en)") == 1
+for lang in ("vi", "en"):
+    for page in [(DOCS / lang / "index.html"), DOCS / "repo" / "system-design-101" / lang / "index.html"]:
+        html = page.read_text(encoding="utf8")
+        menu = html.split('id="tab-udemy"', 1)[1].split("</a>", 1)[0]
+        assert '<span class="counter">4</span>' in menu
+        assert payment_url + ("-en" if lang == "en" else "") in html
+print(f"Verified 4 courses and {len(targets)} contextual Payment links")

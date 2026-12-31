@@ -50,7 +50,9 @@ DI_URLS = {
     "DA":   ("Data Architecture (Dev Insider · P1–P20)", "https://www.patreon.com/collection/2451327"),
 }
 
+PAYMENT_EN = "https://dub.sh/payment-udemy-en"
 UD_URLS = {
+    "PAY": ("Payment System (Udemy)", "https://dub.sh/payment-udemy"),
     "BE":  ("Backend Engineering for Production (Udemy, VI)", "https://dub.sh/backend-udemy"),
     "DBI": ("Database Internals (Udemy, VI · Free P01–P02)", "https://dub.sh/database-udemy"),
     "PDD": ("Production Database Design (Udemy, VI · Free P01–P02)", "https://dub.sh/db-design-udemy"),
@@ -339,9 +341,10 @@ def apply_routes(payload):
         if "follow_up" in route:
             repo["follow_up"] = route["follow_up"]
             url = route["follow_up"]["url"]
-        course = {"DBO": "DBI", "DBI": "DBI", "PDD": "PDD", "BE": "BE"}.get(key)
+        # A lesson may point to a more specific course without changing its Dev Insider series.
+        course = route.get("udemy") or {"DBO": "DBI", "DBI": "DBI", "PDD": "PDD", "BE": "BE"}.get(key)
         ud_label, ud_url = UD_URLS[course] if course else (
-            "Udemy video courses (VI)", "https://techcraft-official.github.io/#udemy")
+            "Udemy video courses", "https://techcraft-official.github.io/#udemy")
         repo["funnel"].update(di_key=key, di_label=label, di_url=url, ud_label=ud_label, ud_url=ud_url)
     return payload
 
@@ -576,7 +579,7 @@ def build_readme(payload: dict) -> str:
         "### Structured Deep-Dive Series & Video Courses",
         "",
         f"- **TechCraft Dev Insider (Patreon · free P01–P05 previews in core series):** [{DI_URLS['HOME'][0]}]({DI_URLS['HOME'][1]}) · [Backend Internals]({DI_URLS['BE'][1]}) · [Database Internals]({DI_URLS['DBI'][1]}) · [Database Optimization]({DI_URLS['DBO'][1]})",
-        f"- **Video Courses on Udemy (Vietnamese):** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]})",
+        f"- **Video Courses on Udemy:** [{UD_URLS['BE'][0]}]({UD_URLS['BE'][1]}) · [{UD_URLS['DBI'][0]}]({UD_URLS['DBI'][1]}) · [{UD_URLS['PDD'][0]}]({UD_URLS['PDD'][1]}) · Payment System [EN]({PAYMENT_EN}) / [VI]({UD_URLS['PAY'][1]})",
         "",
         "### Community & Contributions",
         "",
@@ -588,9 +591,10 @@ def build_readme(payload: dict) -> str:
     return "\n".join(lines)
 
 COURSES = (
-    ('https://dub.sh/backend-udemy', 'Udemy: Backend Engineering', 'Udemy: Backend Engineering'),
-    ('https://dub.sh/database-udemy', 'Udemy: Database Internals', 'Udemy: Database Internals'),
-    ('https://dub.sh/db-design-udemy', 'Udemy: Production DB Design', 'Udemy: Prod DB Design'),
+    ('https://dub.sh/backend-udemy', 'Udemy: Backend Engineering (VI)', 'Udemy: Backend Engineering'),
+    ('https://dub.sh/database-udemy', 'Udemy: Database Internals (VI)', 'Udemy: Database Internals'),
+    ('https://dub.sh/db-design-udemy', 'Udemy: Production DB Design (VI)', 'Udemy: Prod DB Design'),
+    (UD_URLS["PAY"][1], 'Udemy: Payment System (EN)', 'Udemy: Payment System'),
 )
 
 
@@ -660,16 +664,20 @@ def site_header(hub_url, total, cat_count, lang="", switches=""):
       <a class="gh-tab gh-tab-ud" id="tab-udemy" href="{hub_url}#udemy">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
         <span id="tab-udemy-lbl">{"Udemy" if lang else "Udemy Courses"}</span>
-        <span class="counter">3</span>
+        <span class="counter">{len(COURSES)}</span>
       </a>
     </div>
   </nav>"""
 
 
+def course_url(url, lang):
+    return PAYMENT_EN if lang == "en" and url == UD_URLS["PAY"][1] else url
+
+
 def product_box(hub_url, lang=""):
     vi = lang == "vi"
     links = "".join(
-        f'<a class="sb-ud-link" href="{url}" target="_blank" rel="noopener noreferrer">'
+        f'<a class="sb-ud-link" href="{course_url(url, lang)}" target="_blank" rel="noopener noreferrer">'
         f'<span>{html.escape(vn if vi else en)}</span><span>↗</span></a>'
         for url, en, vn in COURSES
     ) if lang else ""
@@ -677,7 +685,7 @@ def product_box(hub_url, lang=""):
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">{"Hệ sinh thái đào sâu" if vi else "Deep-Dive Ecosystem"}</h2>
           <a class="btn btn-insider-solid" id="sb-di-cta" href="{DI_CTA_URL}" target="_blank" rel="noopener noreferrer">{"Đọc thử Dev Insider (P01–P05) ↗" if vi else "Preview Dev Insider (P01–P05) ↗"}</a>
-          <div class="sb-ud-head"><span id="sb-ud-h">{"Khóa học Udemy" if vi else "Udemy Courses"}</span><span class="label-pill label-pill-offer" id="sb-ud-offer">{"3 khóa học" if vi else "3 courses"}</span></div>
+          <div class="sb-ud-head"><span id="sb-ud-h">{"Khóa học Udemy" if vi else "Udemy Courses"}</span><span class="label-pill label-pill-offer" id="sb-ud-offer">{len(COURSES)} {"khóa học" if vi else "courses"}</span></div>
           <div class="sb-ud-list" id="sb-ud-links">{links}</div>
           <a class="btn btn-sm" id="sb-open-about" href="{hub_url}#channels" style="width:100%;">{"TechCraft · 8 kênh chính thức →" if vi else "TechCraft · 8 Official Channels →"}</a>
         </div>
@@ -1873,7 +1881,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if ((a.origin === location.origin && a.hash === "#udemy") ||
-            (a.hostname === "dub.sh" && a.pathname.endsWith("-udemy")) ||
+            (a.hostname === "dub.sh" && (a.pathname.endsWith("-udemy") || a.pathname === "/payment-udemy-en")) ||
             a.hostname === "www.udemy.com") return "udemy";
         if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
         return "";
@@ -1957,7 +1965,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           spotLensH: "Why we chose it",
           spotScenarioH: "Production scenario",
           nextBadge: "TechCraft Deep Dive",
-          nextH: "Keep learning in Vietnamese",
+          nextH: "Keep learning",
           nextD: "External repos give great breadth. TechCraft breaks down the underlying internals, real trade-offs, and failure labs step by step:",
           nextCompanion: "Free TechCraft guide",
           nextOverview: "Overview & all 8 official channels →",
@@ -1980,7 +1988,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           sbEco: "Deep-Dive Ecosystem",
           sbDiCta: "Preview Dev Insider (P01–P05) ↗",
           sbUdH: "Udemy Courses",
-          sbUdOffer: "3 courses",
+          sbUdOffer: "{len(COURSES)} courses",
           sbOpenOverview: "TechCraft · 8 Official Channels →",
           ftOverview: "Overview",
           ftDir: "Directory",
@@ -2051,7 +2059,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           sbEco: "Hệ sinh thái đào sâu",
           sbDiCta: "Đọc thử Dev Insider (P01–P05) ↗",
           sbUdH: "Khóa học Udemy",
-          sbUdOffer: "3 khóa học",
+          sbUdOffer: "{len(COURSES)} khóa học",
           sbOpenOverview: "TechCraft · 8 kênh chính thức →",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
@@ -2067,6 +2075,7 @@ def build_html(payload: dict, locale: str = "") -> str:
 
       const hubUrl = () => HUB_URL + lang + "/";
       const hubChannelsUrl = () => `${{hubUrl()}}#channels`;
+      const courseUrl = url => lang === "en" && url === "{UD_URLS['PAY'][1]}" ? "{PAYMENT_EN}" : url;
       const hubUdemyUrl = () => `${{hubUrl()}}#udemy`;
       const siteUrl = (extra = "") => {{
         const parts = [];
@@ -2381,9 +2390,10 @@ def build_html(payload: dict, locale: str = "") -> str:
           : diText(r.funnel).replace(/^Dev Insider: /, "").replace(/ ?[(].*$/, "");
         const free = !r.follow_up && ["BE","DBI","DBO"].includes(r.funnel.di_key);
         const udHome = r.funnel.ud_url.endsWith("#udemy");
-        const udLink = udHome ? hubUdemyUrl() : r.funnel.ud_url;
-        const udLbl = udHome ? (lang === "vi" ? "Xem 3 khóa video" : "Browse all 3 courses")
-          : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production");
+        const udLink = udHome ? hubUdemyUrl() : courseUrl(r.funnel.ud_url);
+        const udLbl = udHome ? (lang === "vi" ? "Xem {len(COURSES)} khóa video" : "Browse all {len(COURSES)} courses")
+          : r.funnel.ud_url === "{UD_URLS['PAY'][1]}" ? label("Payment System · Xem giáo trình", "Payment System · English")
+          : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
@@ -2533,7 +2543,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         el("sb-core-repos").innerHTML = CORE_REPOS.map(cr => `<li><a href="${{esc(cr.url)}}" target="_blank" rel="noopener noreferrer">${{ICO_REPO}}<span>${{esc(cr.name)}}</span></a></li>`).join("");
 
         el("sb-ud-links").innerHTML = SB_UD_LINKS.map(u =>
-          `<a class="sb-ud-link" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span><span>↗</span></a>`
+          `<a class="sb-ud-link" href="${{esc(courseUrl(u.url))}}" target="_blank" rel="noopener noreferrer"><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span><span>↗</span></a>`
         ).join("");
       }}
 
@@ -3069,7 +3079,10 @@ def build_guides(payload, page, hub=None):
             if r["funnel"]["di_key"] != "HOME":
                 links.append(f'<a href="{esc(r["funnel"]["di_url"])}">Dev Insider</a>')
                 if not r["funnel"]["ud_url"].endswith("#udemy"):
-                    links.append(f'<a href="{esc(r["funnel"]["ud_url"])}">Udemy</a>')
+                    course_name = "Udemy"
+                    if r["funnel"]["ud_url"] == UD_URLS["PAY"][1]:
+                        course_name = "Udemy · Payment System" if vi else "Udemy · Payment System (English)"
+                    links.append(f'<a href="{esc(course_url(r["funnel"]["ud_url"], lang))}">{course_name}</a>')
             schema = learning_metadata(r["title_"+lang],r["summary_"+lang],url,image,lang,"exercise")
             if "preview" in r:
                 q, a = r["preview"][lang]

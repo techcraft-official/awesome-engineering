@@ -150,7 +150,7 @@
       <a class="gh-tab gh-tab-ud" id="tab-udemy" href="https://techcraft-official.github.io/en/#udemy">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
         <span id="tab-udemy-lbl">Udemy</span>
-        <span class="counter">3</span>
+        <span class="counter">4</span>
       </a>
     </div>
   </nav>
@@ -173,8 +173,8 @@
         <div class="sb-cta-box">
           <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
           <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
-          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">3 courses</span></div>
-          <div class="sb-ud-list" id="sb-ud-links"><a class="sb-ud-link" href="https://dub.sh/backend-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Backend Engineering</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/database-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Database Internals</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/db-design-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Production DB Design</span><span>↗</span></a></div>
+          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">4 courses</span></div>
+          <div class="sb-ud-list" id="sb-ud-links"><a class="sb-ud-link" href="https://dub.sh/backend-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Backend Engineering (VI)</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/database-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Database Internals (VI)</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/db-design-udemy" target="_blank" rel="noopener noreferrer"><span>Udemy: Production DB Design (VI)</span><span>↗</span></a><a class="sb-ud-link" href="https://dub.sh/payment-udemy-en" target="_blank" rel="noopener noreferrer"><span>Udemy: Payment System (EN)</span><span>↗</span></a></div>
           <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/en/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
         </div>
       </div>
@@ -301,7 +301,10 @@ function trackClick(a) {
     const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
     const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
     fields.click_target = browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
-      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
+      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
+    if (kind === "udemy" && fields.click_target === "payment" && a.hostname === "dub.sh") {
+      fields.course_lang = a.pathname.endsWith("-en") ? "en" : "vi";
+    }
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
   }
 }
