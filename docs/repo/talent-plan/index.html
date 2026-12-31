@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Hands-on labs bridging single-node storage to distributed databases", "description": "Structured engineering courses covering Raft consensus, distributed transactions, and KV storage engines — grounded in real distributed SQL internals.", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/talent-plan/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/talent-plan-en.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Hands-on labs bridging single-node storage to distributed databases | pingcap/talent-plan · TechCraft</title>
   <meta name="description" content="Structured engineering courses covering Raft consensus, distributed transactions, and KV storage engines — grounded in real distributed SQL internals.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/talent-plan/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Hands-on labs bridging single-node storage to distributed databases</h1>
     <p><a href="https://github.com/pingcap/talent-plan">pingcap/talent-plan</a></p>
     <p><a href="https://github.com/pingcap/talent-plan#our-courses">README.md -&gt; Series 3: Distributed Databases</a></p>
-    <p>Structured engineering courses covering Raft consensus, distributed transactions, and KV storage engines — grounded in real distributed SQL internals.</p><p>Draw three replicas with one two updates behind. Identify where a writer could read stale data and which reads require a fresh source.</p><details><summary>See a suggested approach</summary><p>Compare the write version with replica progress.</p></details><details><summary>Common pitfall</summary><p>Assuming replicas are caught up.</p></details><details><summary>When does this break down?</summary><p>Read from the leader if waiting is impractical.</p></details>
+    <p>Structured engineering courses covering Raft consensus, distributed transactions, and KV storage engines — grounded in real distributed SQL internals.</p><p>Draw three replicas with one two updates behind. Identify where a writer could read stale data and which reads require a fresh source.</p><details><summary>See a suggested approach</summary><p>Compare the write version with replica progress.</p></details><details><summary>Common pitfall</summary><p>Assuming replicas are caught up.</p></details><details><summary>When does this break down?</summary><p>Read from the leader if waiting is impractical.</p></details><details><summary>Dev Insider · The old name reappears after a successful edit. Where should the next read go?</summary><p>Keep a write position in the session. If the replica has not applied it, wait within a small budget and fall back to the primary. Monitor how often that happens as replication lag rises.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/distributed-architecture/">Distributed architecture</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/system-design/">system-design</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/modular-monolith-with-ddd/">modular-monolith-with-ddd</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/microservices-demo/">microservices-demo</a></nav>
     <p><a href="https://www.patreon.com/posts/167988808?collection=2351128">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

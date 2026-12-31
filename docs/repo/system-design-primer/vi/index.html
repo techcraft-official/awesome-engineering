@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Thêm Redis vào sơ đồ thì dễ. Bỏ nó đi thì sao?", "description": "Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.", "inLanguage": "vi", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/vi/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/system-design-primer-vi.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Thêm Redis vào sơ đồ thì dễ. Bỏ nó đi thì sao? | donnemartin/system-design-primer · TechCraft</title>
   <meta name="description" content="Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/vi/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Thêm Redis vào sơ đồ thì dễ. Bỏ nó đi thì sao?</h1>
     <p><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a></p>
     <p><a href="https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md">Bài thiết kế Pastebin và Bit.ly</a></p>
-    <p>Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.</p><p>Một link được cache trong một giờ. Chủ link khóa nó lúc 09:00:00. Đến 09:00:10, mọi máy chủ phải dừng chuyển hướng, kể cả khi mất sự kiện xóa cache. Bạn kiểm tra điều gì ở mỗi lượt đọc?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Tách URL khỏi quyền chuyển hướng. Chỉ dùng xác nhận còn hiệu lực từ nguồn nhất quán trong một khoảng ngắn, chẳng hạn 8 giây tính từ lúc bắt đầu kiểm tra. Khi khóa, phát sự kiện xóa cache để rút ngắn độ trễ.</p></details><details><summary>Lỗi dễ mắc</summary><p>Nếu mỗi cache hit lại gia hạn quyền thêm 8 giây, một link phổ biến có thể tồn tại mãi. Thử gửi request mỗi giây và bỏ qua sự kiện khóa.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Khi hết hạn mà nguồn xác nhận chưa trả lời, phải tạm dừng chuyển hướng. Kiểm tra độ trễ và sai số thời gian có nằm trong 2 giây dự phòng không.</p></details>
+    <p>Biến các khái niệm scalability trừu tượng thành bài toán tính toán tải, bảng trade-off và lời giải thiết kế từng bước — nên tự vẽ bản đơn giản nhất trước khi mở đáp án.</p><p>Một link được cache trong một giờ. Chủ link khóa nó lúc 09:00:00. Đến 09:00:10, mọi máy chủ phải dừng chuyển hướng, kể cả khi mất sự kiện xóa cache. Bạn kiểm tra điều gì ở mỗi lượt đọc?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Tách URL khỏi quyền chuyển hướng. Chỉ dùng xác nhận còn hiệu lực từ nguồn nhất quán trong một khoảng ngắn, chẳng hạn 8 giây tính từ lúc bắt đầu kiểm tra. Khi khóa, phát sự kiện xóa cache để rút ngắn độ trễ.</p></details><details><summary>Lỗi dễ mắc</summary><p>Nếu mỗi cache hit lại gia hạn quyền thêm 8 giây, một link phổ biến có thể tồn tại mãi. Thử gửi request mỗi giây và bỏ qua sự kiện khóa.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Khi hết hạn mà nguồn xác nhận chưa trả lời, phải tạm dừng chuyển hướng. Kiểm tra độ trễ và sai số thời gian có nằm trong 2 giây dự phòng không.</p></details><details><summary>Dev Insider · Khóa link lúc 09:00, cache còn 59 phút. Lúc 09:00:11 có được chuyển hướng?</summary><p>Tách địa chỉ đích khỏi quyền chuyển hướng. Chỉ dùng bằng chứng quyền còn hiệu lực trong ngân sách 10 giây, kể cả sai số đồng hồ. Nếu hết hạn mà nguồn quyền gặp lỗi, dừng chuyển hướng. Đổi lại, link hợp lệ cũng có thể tạm ngừng.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/vi/">Thiết kế dịch vụ</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/vi/">awesome-redis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/vi/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/vi/">awesome-system-design-resources</a></nav>
     <p><a href="https://www.patreon.com/posts/155840766?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

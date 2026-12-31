@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Dùng PostgreSQL mỗi ngày: Bản đồ công cụ HA, Backup & Monitor đáng lưu", "description": "Lúc mới chạy app thì 1 con PostgreSQL mặc định là đủ. Đến khi dữ liệu lớn dần và cần backup tự động, failover không mất đơn hay soi query chậm, ai cũng bắt đầu lúng túng giữa hàng chục tool.", "inLanguage": "vi", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/vi/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-postgres-vi.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Dùng PostgreSQL mỗi ngày: Bản đồ công cụ HA, Backup &amp; Monitor đáng lưu | dhamaniasad/awesome-postgres · TechCraft</title>
   <meta name="description" content="Lúc mới chạy app thì 1 con PostgreSQL mặc định là đủ. Đến khi dữ liệu lớn dần và cần backup tự động, failover không mất đơn hay soi query chậm, ai cũng bắt đầu lúng túng giữa hàng chục tool.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/vi/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -107,7 +108,7 @@
     <p><a href="https://github.com/dhamaniasad/awesome-postgres#high-availability">Contents → High-Availability / Backups / Monitoring</a></p>
     <p>Lúc mới chạy app thì 1 con PostgreSQL mặc định là đủ. Đến khi dữ liệu lớn dần và cần backup tự động, failover không mất đơn hay soi query chậm, ai cũng bắt đầu lúng túng giữa hàng chục tool.</p><p>Job backup PostgreSQL báo thành công mỗi đêm. Đội vận hành cần khôi phục đến 14:32 trong 30 phút. Bạn sẽ chứng minh điều đó thế nào?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Trên môi trường cô lập, khôi phục bản nền trước 14:32 và phát lại WAL đến thời điểm mục tiêu. Đo từ lúc bắt đầu lấy dữ liệu tới khi ứng dụng đọc được bản ghi kiểm chứng.</p></details><details><summary>Lỗi dễ mắc</summary><p>Chỉ đo thời gian giải nén sẽ bỏ sót tải dữ liệu và replay. Đặt hai bản ghi thử ở hai phía mốc 14:32 và kiểm tra bản nào xuất hiện.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu thiếu một đoạn WAL cần thiết, bản nền có thể vẫn dùng được nhưng không tới được mốc yêu cầu. Cảnh báo ngay khi chuỗi lưu trữ bị gián đoạn.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/">Bên trong database</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/vi/">awesome-mysql</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/vi/">awesome-db-tools</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/vi/">build-your-own-x</a></nav>
-    <p><a href="https://www.patreon.com/posts/155839122?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
+    <p><a href="https://www.patreon.com/posts/155839360?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

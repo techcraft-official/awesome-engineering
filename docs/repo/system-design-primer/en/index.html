@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Adding Redis to a diagram is easy — what breaks when you remove it?", "description": "Turns abstract scalability buzzwords into step-by-step capacity math, trade-off tables, and concrete architecture walkthroughs. Best read actively by sketching your own baseline before opening the reference answer.", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/system-design-primer-en.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Adding Redis to a diagram is easy — what breaks when you remove it? | donnemartin/system-design-primer · TechCraft</title>
   <meta name="description" content="Turns abstract scalability buzzwords into step-by-step capacity math, trade-off tables, and concrete architecture walkthroughs. Best read actively by sketching your own baseline before opening the reference answer.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Adding Redis to a diagram is easy — what breaks when you remove it?</h1>
     <p><a href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a></p>
     <p><a href="https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md">Pastebin &amp; URL Shortener Design (solutions/system_design/pastebin/README.md)</a></p>
-    <p>Turns abstract scalability buzzwords into step-by-step capacity math, trade-off tables, and concrete architecture walkthroughs. Best read actively by sketching your own baseline before opening the reference answer.</p><p>A link is cached for an hour and revoked at 09:00:00. Every server must stop redirecting by 09:00:10 even if it misses the invalidation. What must each read check?</p><details><summary>See a suggested approach</summary><p>Cache the URL separately from permission to redirect. Reuse a positive check from a consistent source for at most eight seconds from the start of the check. Publish an invalidation on revocation to shorten the delay.</p></details><details><summary>Common pitfall</summary><p>Refreshing permission on every hit could keep a popular link active forever. Test one request per second while dropping the invalidation.</p></details><details><summary>When does this break down?</summary><p>If the check expires while its source is unavailable, stop redirecting. Verify delays and timing errors fit the two-second margin.</p></details>
+    <p>Turns abstract scalability buzzwords into step-by-step capacity math, trade-off tables, and concrete architecture walkthroughs. Best read actively by sketching your own baseline before opening the reference answer.</p><p>A link is cached for an hour and revoked at 09:00:00. Every server must stop redirecting by 09:00:10 even if it misses the invalidation. What must each read check?</p><details><summary>See a suggested approach</summary><p>Cache the URL separately from permission to redirect. Reuse a positive check from a consistent source for at most eight seconds from the start of the check. Publish an invalidation on revocation to shorten the delay.</p></details><details><summary>Common pitfall</summary><p>Refreshing permission on every hit could keep a popular link active forever. Test one request per second while dropping the invalidation.</p></details><details><summary>When does this break down?</summary><p>If the check expires while its source is unavailable, stop redirecting. Verify delays and timing errors fit the two-second margin.</p></details><details><summary>Dev Insider · A link is blocked at 09:00 with 59 minutes of cache left. Can it redirect at 09:00:11?</summary><p>Cache the destination separately from permission. Accept proof of permission only within ten seconds, including clock uncertainty. If proof expires and the authority is down, stop redirecting. Some valid links may also pause.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/service-design/">Service design</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-redis/">awesome-redis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-scalability/">awesome-scalability</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-system-design-resources/">awesome-system-design-resources</a></nav>
     <p><a href="https://www.patreon.com/posts/155840766?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

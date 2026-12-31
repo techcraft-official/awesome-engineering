@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A curated map of PostgreSQL extensions, HA, backups, and tuning", "description": "Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-postgres-en.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>A curated map of PostgreSQL extensions, HA, backups, and tuning | dhamaniasad/awesome-postgres · TechCraft</title>
   <meta name="description" content="Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -107,7 +108,7 @@
     <p><a href="https://github.com/dhamaniasad/awesome-postgres#high-availability">Contents -&gt; High-Availability / Backups / Monitoring</a></p>
     <p>Indexes high-trust Postgres tooling for replication, pooling, observability, benchmarking, and extensions so you solve operational gaps with proven components.</p><p>Nightly PostgreSQL backups succeed. Operations needs recovery to 14:32 in under 30 minutes. How would you prove it?</p><details><summary>See a suggested approach</summary><p>In isolation, restore an earlier base backup and replay WAL to the target time. Measure from the first download until the application can read a known record.</p></details><details><summary>Common pitfall</summary><p>Timing decompression misses transfer and replay. Insert test records on either side of 14:32 and check which one survives.</p></details><details><summary>When does this break down?</summary><p>A missing required WAL segment can leave a usable base backup unable to reach the target. Alert on gaps in the archive.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/">Database internals</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/">awesome-mysql</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/">awesome-db-tools</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/">build-your-own-x</a></nav>
-    <p><a href="https://www.patreon.com/posts/155839122?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
+    <p><a href="https://www.patreon.com/posts/155839360?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

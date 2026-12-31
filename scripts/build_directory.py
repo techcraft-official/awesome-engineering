@@ -312,9 +312,13 @@ def apply_routes(payload):
     routes = json.loads((DATA_PATH.parent / "guide_routes.json").read_text(encoding="utf8"))
     curriculum = json.loads((DATA_PATH.parent / "lessons.json").read_text(encoding="utf8"))
     payload["paths"] = curriculum["paths"]
+    previews = json.loads((DATA_PATH.parent / "previews.json").read_text(encoding="utf8"))
     worked = json.loads((DATA_PATH.parent / "cases.json").read_text(encoding="utf8"))
     for repo in payload["repos"]:
         route = routes.get(repo["slug"], {})
+        if repo["slug"] in previews:
+            assert route.get("follow_up")
+            repo["preview"] = previews[repo["slug"]]
         if route.get("reading_url"):
             repo["reading_url"] = route["reading_url"]
         if "discussion" in route:
@@ -1371,6 +1375,15 @@ def build_html(payload: dict, locale: str = "") -> str:
     .toast.show {{ opacity: 1; }}
 
     .spot-answer summary {{ min-height:40px; line-height:1.5; padding:9px 0; }}
+    details.insight-preview {{ border:1px solid var(--border-default); border-radius:9px; padding:4px 14px; margin:14px 0; background:var(--canvas-subtle); line-height:1.55 }}
+    details.insight-preview summary {{ color:var(--fg-default); min-height:52px; padding:10px 0; font-size:15px }}
+    details.insight-preview summary small {{ color:var(--accent-fg); font-size:13px }}
+    details.insight-preview a {{ display:flex; align-items:center; min-height:44px; padding-bottom:6px }}
+    .lab-community summary {{ padding:12px 0; color:var(--fg-muted); cursor:pointer; min-height:44px; font-size:14px }}
+    .lab-community a {{ display:inline-flex; padding:12px 0 }}
+    #lab-next {{ overflow-wrap:anywhere; white-space:normal; line-height:1.4 }}
+    #lab-success .lesson-tools {{ margin:10px 0 }}
+    #lab-success textarea {{ width:100%; padding:8px; background:var(--canvas-default); color:var(--fg-default) }}
     .spot-answer + .spot-answer {{ margin-top:1px; padding-top:0; }}
     .spot-answer[open] p {{ padding-bottom:10px; }}
     .lesson-path {{ margin-top:14px; font-size:14px; }}
@@ -2411,6 +2424,11 @@ def build_html(payload: dict, locale: str = "") -> str:
               <p>${{esc(summary)}}</p>
             </div>
             ${{scenarioHtml}}
+            ${{r.preview ? `<details class="spot-answer insight-preview" data-part="insider_preview">
+              <summary><small>Dev Insider · ${{label("Đọc thử miễn phí","Free preview")}}</small><br>${{esc(r.preview[lang][0])}}</summary>
+              <p>${{esc(r.preview[lang][1])}}</p>
+              <a href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">${{label("Đọc tiếp","Continue in Vietnamese")}} · ${{esc(diLbl)}} ↗</a>
+            </details>` : ""}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
               <details class="lesson-options"><summary>${{label("Lưu, chia sẻ và đánh dấu đã học","Save, share and track progress")}}</summary>
@@ -2984,6 +3002,15 @@ def build_404_html(payload: dict) -> str:
 """
 
 
+def learning_metadata(title, description, url, image, lang, kind):
+    resource = {"@context":"https://schema.org", "@type":"LearningResource",
+                "name": title, "description": description, "inLanguage": lang,
+                "learningResourceType": kind, "url": url, "image": image,
+                "publisher": {"@type":"Organization", "name":"TechCraft",
+                              "url":"https://techcraft-official.github.io/"}}
+    return '<script type="application/ld+json">' + json.dumps(resource, ensure_ascii=False).replace("<", r"\u003c") + '</script>'
+
+
 def build_guides(payload, page, hub=None):
     """Publish bilingual HTML with a usable first read even without JavaScript."""
     assets = DOCS_DIR / "assets"
@@ -3043,6 +3070,10 @@ def build_guides(payload, page, hub=None):
                 links.append(f'<a href="{esc(r["funnel"]["di_url"])}">Dev Insider</a>')
                 if not r["funnel"]["ud_url"].endswith("#udemy"):
                     links.append(f'<a href="{esc(r["funnel"]["ud_url"])}">Udemy</a>')
+            schema = learning_metadata(r["title_"+lang],r["summary_"+lang],url,image,lang,"exercise")
+            if "preview" in r:
+                q, a = r["preview"][lang]
+                detail += f'<details><summary>Dev Insider · {esc(q)}</summary><p>{esc(a)}</p></details>'
             article = f"""<section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>{title}</h1>
     <p><a href="{esc(r['url'])}">{repo}</a></p>
@@ -3058,6 +3089,7 @@ def build_guides(payload, page, hub=None):
   <meta charset="utf-8">
   {GTM_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {schema}
   <title>{title} | {repo} · TechCraft</title>
   <meta name="description" content="{summary}">
   <link rel="canonical" href="{url}">
@@ -3097,6 +3129,7 @@ def build_guides(payload, page, hub=None):
                             f'<a href="{url}">{"Xem bài nền" if vi else "Background guide"}</a></div></section>')
                 page_html = (folder / "index.html").read_text(encoding="utf8").replace(article, fallback)
                 meta, rest = page_html.split("</head>", 1)
+                meta = meta.replace(schema, learning_metadata(lab["title_"+lang],lab["summary_"+lang],target,poster,lang,"simulation"))
                 meta = (meta.replace(f"{title} | {repo}", heading).replace(summary, desc)
                         .replace(f"{title} · TechCraft", f"{heading} · TechCraft").replace(image, poster)
                         .replace(f'href="{base}vi/"', f'href="{lab_base}vi/"')
@@ -3147,7 +3180,7 @@ def build_comment_links_md(payload: dict) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--extract", action="store_true", help="Re-extract data/repos.json from local TechCraft toolbox")
-    parser.add_argument("--hub", type=Path, help="Export the six playground landing pages to the Hub checkout")
+    parser.add_argument("--hub", type=Path, help="Export the bilingual playground landing pages to the Hub checkout")
     args = parser.parse_args()
     if args.hub and not (args.hub / "scripts/build_hub.py").is_file():
         parser.error("Expected a TechCraft Hub checkout")
@@ -3159,6 +3192,11 @@ def main():
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 
     apply_routes(payload)
+    if args.hub:
+        learning = {"paths": payload["paths"],
+                    "labs": [{"id": lab["id"], **{k:lab["title_"+k] for k in ("vi","en")}} for lab in PLAYGROUNDS],
+                    "titles": {r["slug"]:{k:r["title_"+k] for k in ("vi","en")} for r in payload["repos"]}}
+        (args.hub / "scripts/learning.json").write_text(json.dumps(learning, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
     README_PATH.write_text(build_readme(payload), encoding="utf-8", newline="\n")
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     HTML_PATH.write_text(build_html(payload), encoding="utf-8", newline="\n")

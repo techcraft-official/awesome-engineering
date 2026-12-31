@@ -131,10 +131,29 @@ for item in live["repos"]:
             assert len(lesson) == 8 and all(lesson.values()) and lesson["correct"] != lesson["incorrect"]
 
 labs = json.loads((ROOT / "data/playgrounds.json").read_text(encoding="utf8"))
-assert {item["id"] for item in labs} == {"cache", "connection-pool", "retry"}
+assert {item["id"] for item in labs} == {'connection-pool', 'cache', 'queue', 'load-balancer', 'replica-lag', 'rate-limit', 'idempotency', 'index-scan', 'retry', 'stampede'}
 for item in labs:
     repo = next(r for r in live["repos"] if r["slug"] == item["slug"])
     assert repo["follow_up"] and not repo["funnel"]["ud_url"].endswith("#udemy")
     for lang in ("vi", "en"):
         assert item["title_"+lang] and item["summary_"+lang]
         assert (DOCS / "assets/social" / f"lab-{item['id']}-{lang}.jpg").is_file()
+
+previews = json.loads((ROOT / "data/previews.json").read_text(encoding="utf8"))
+assert len(previews) == 15
+for slug, preview in previews.items():
+    item = next(r for r in live["repos"] if r["slug"] == slug)
+    assert preview == item["preview"]
+    assert item["follow_up"]["url"] == item["funnel"]["di_url"]
+    for lang in ("vi", "en"):
+        question, explanation = preview[lang]
+        assert question and explanation
+        html = (DOCS / "repo" / slug / lang / "index.html").read_text(encoding="utf8")
+        assert escape(question) in html and escape(explanation) in html
+assert len(labs) == len({lab["slug"] for lab in labs}) == 10
+for lab in labs:
+    if "range" in lab:
+        lo, hi, step, initial = lab["range"]
+        assert all(lo <= n <= hi and (n-lo) % step == 0 for n in (initial, lab["sample"]))
+        assert initial != lab["sample"]
+print("Verified 15 bilingual previews and 10 playground definitions")

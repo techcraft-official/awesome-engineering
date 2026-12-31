@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Keeping REST APIs predictable as teams and versions multiply", "description": "Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/api-guidelines/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/api-guidelines-en.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Keeping REST APIs predictable as teams and versions multiply | microsoft/api-guidelines · TechCraft</title>
   <meta name="description" content="Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/api-guidelines/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Keeping REST APIs predictable as teams and versions multiply</h1>
     <p><a href="https://github.com/microsoft/api-guidelines">microsoft/api-guidelines</a></p>
     <p><a href="https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md">Azure REST API Guidelines (Errors, Pagination, Long-Running Operations)</a></p>
-    <p>Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.</p><p>Three endpoints reject the same email with a string, an array and an error code. How can the client highlight the field without parsing prose?</p><details><summary>See a suggested approach</summary><p>Agree on a stable error code and field path such as invalid_format and contact.email. Run the same invalid input through all three endpoints as a contract test.</p></details><details><summary>Common pitfall</summary><p>Branching on message text breaks on translation. Repeat the test with a different locale.</p></details><details><summary>When does this break down?</summary><p>Older clients may expect a string. Introduce fields gradually or version the API if the change breaks compatibility.</p></details>
+    <p>Battle-tested conventions for error payloads, pagination, filtering, versioning, and idempotency headers so clients do not break whenever backend teams iterate.</p><p>Three endpoints reject the same email with a string, an array and an error code. How can the client highlight the field without parsing prose?</p><details><summary>See a suggested approach</summary><p>Agree on a stable error code and field path such as invalid_format and contact.email. Run the same invalid input through all three endpoints as a contract test.</p></details><details><summary>Common pitfall</summary><p>Branching on message text breaks on translation. Repeat the test with a different locale.</p></details><details><summary>When does this break down?</summary><p>Older clients may expect a string. Introduce fields gradually or version the API if the change breaks compatibility.</p></details><details><summary>Dev Insider · A required number becomes a string. Is a documentation update enough?</summary><p>Run an old client against the new response. If decoding fails, add a separate field and preserve the old one until consumers migrate. Keep a contract test for both versions.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/api-operations/">API operations</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/public-apis/">public-apis</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/nodebestpractices/">nodebestpractices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/">fastapi-best-practices</a></nav>
     <p><a href="https://www.patreon.com/posts/165075659?collection=2291707">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

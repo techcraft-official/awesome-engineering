@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Lưu 10 lộ trình học rồi vẫn không biết tuần này mở tab nào?", "description": "Lưu cả chục sơ đồ lộ trình Backend, DevOps, System Design. Đến tối thứ Hai mở ra, thấy cả trăm ô vuông xanh vàng… rồi đóng lại đi xem video giải trí", "inLanguage": "vi", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/developer-roadmap/vi/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/developer-roadmap-vi.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Lưu 10 lộ trình học rồi vẫn không biết tuần này mở tab nào? | nilbuild/developer-roadmap · TechCraft</title>
   <meta name="description" content="Lưu cả chục sơ đồ lộ trình Backend, DevOps, System Design. Đến tối thứ Hai mở ra, thấy cả trăm ô vuông xanh vàng… rồi đóng lại đi xem video giải trí">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/developer-roadmap/vi/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Lưu 10 lộ trình học rồi vẫn không biết tuần này mở tab nào?</h1>
     <p><a href="https://github.com/nilbuild/developer-roadmap">nilbuild/developer-roadmap</a></p>
     <p><a href="https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps">roadmaps/ + Best Practices + Questions</a></p>
-    <p>Lưu cả chục sơ đồ lộ trình Backend, DevOps, System Design. Đến tối thứ Hai mở ra, thấy cả trăm ô vuông xanh vàng… rồi đóng lại đi xem video giải trí</p><p>Bạn chỉ có hai buổi để tìm hiểu vì sao API timeout dù CPU thấp. Trên roadmap, bạn mở ô nào trước?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Vẽ đường đi của một request. Đo riêng thời gian chờ lấy kết nối và thời gian thực thi truy vấn. Nếu chờ 900 ms để chạy SQL trong 20 ms, hãy học cách quản lý pool trước.</p></details><details><summary>Lỗi dễ mắc</summary><p>Đo từ lúc gửi SQL sẽ bỏ qua cả 900 ms. Hãy đặt mốc thời gian trước khi xin kết nối.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu thời gian chờ gần bằng 0, chuyển sang đo lời gọi dịch vụ khác. Kết thúc buổi học bằng một trace giải thích được cho đồng đội.</p></details>
+    <p>Lưu cả chục sơ đồ lộ trình Backend, DevOps, System Design. Đến tối thứ Hai mở ra, thấy cả trăm ô vuông xanh vàng… rồi đóng lại đi xem video giải trí</p><p>Bạn chỉ có hai buổi để tìm hiểu vì sao API timeout dù CPU thấp. Trên roadmap, bạn mở ô nào trước?</p><details><summary>Xem gợi ý của TechCraft</summary><p>Vẽ đường đi của một request. Đo riêng thời gian chờ lấy kết nối và thời gian thực thi truy vấn. Nếu chờ 900 ms để chạy SQL trong 20 ms, hãy học cách quản lý pool trước.</p></details><details><summary>Lỗi dễ mắc</summary><p>Đo từ lúc gửi SQL sẽ bỏ qua cả 900 ms. Hãy đặt mốc thời gian trước khi xin kết nối.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nếu thời gian chờ gần bằng 0, chuyển sang đo lời gọi dịch vụ khác. Kết thúc buổi học bằng một trace giải thích được cho đồng đội.</p></details><details><summary>Dev Insider · Có 4 tiến trình, mỗi pool cho phép 30 kết nối. Database cấp 100 chỗ. Có an toàn?</summary><p>Bốn pool có thể đòi 120 kết nối. Nếu giữ lại 20 chỗ cho việc khác, mỗi tiến trình chỉ còn 20 khi chia đều. Đo thời gian chờ lấy kết nối và nhớ tính cả tiến trình mới lúc deploy.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/vi/">Lộ trình kỹ sư</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/computer-science/vi/">computer-science</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/free-programming-books/vi/">free-programming-books</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/coding-interview-university/vi/">coding-interview-university</a></nav>
     <p><a href="https://www.patreon.com/posts/155840301?collection=2114789">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

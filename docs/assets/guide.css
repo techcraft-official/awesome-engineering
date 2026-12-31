@@ -648,6 +648,15 @@
     .toast.show { opacity: 1; }
 
     .spot-answer summary { min-height:40px; line-height:1.5; padding:9px 0; }
+    details.insight-preview { border:1px solid var(--border-default); border-radius:9px; padding:4px 14px; margin:14px 0; background:var(--canvas-subtle); line-height:1.55 }
+    details.insight-preview summary { color:var(--fg-default); min-height:52px; padding:10px 0; font-size:15px }
+    details.insight-preview summary small { color:var(--accent-fg); font-size:13px }
+    details.insight-preview a { display:flex; align-items:center; min-height:44px; padding-bottom:6px }
+    .lab-community summary { padding:12px 0; color:var(--fg-muted); cursor:pointer; min-height:44px; font-size:14px }
+    .lab-community a { display:inline-flex; padding:12px 0 }
+    #lab-next { overflow-wrap:anywhere; white-space:normal; line-height:1.4 }
+    #lab-success .lesson-tools { margin:10px 0 }
+    #lab-success textarea { width:100%; padding:8px; background:var(--canvas-default); color:var(--fg-default) }
     .spot-answer + .spot-answer { margin-top:1px; padding-top:0; }
     .spot-answer[open] p { padding-bottom:10px; }
     .lesson-path { margin-top:14px; font-size:14px; }

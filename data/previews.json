@@ -1,0 +1,152 @@
+{
+  "system-design-primer": {
+    "vi": [
+      "Khóa link lúc 09:00, cache còn 59 phút. Lúc 09:00:11 có được chuyển hướng?",
+      "Tách địa chỉ đích khỏi quyền chuyển hướng. Chỉ dùng bằng chứng quyền còn hiệu lực trong ngân sách 10 giây, kể cả sai số đồng hồ. Nếu hết hạn mà nguồn quyền gặp lỗi, dừng chuyển hướng. Đổi lại, link hợp lệ cũng có thể tạm ngừng."
+    ],
+    "en": [
+      "A link is blocked at 09:00 with 59 minutes of cache left. Can it redirect at 09:00:11?",
+      "Cache the destination separately from permission. Accept proof of permission only within ten seconds, including clock uncertainty. If proof expires and the authority is down, stop redirecting. Some valid links may also pause."
+    ]
+  },
+  "system-design-101": {
+    "vi": [
+      "Đã thu tiền nhưng mất phản hồi. Người mua bấm lại thì sao?",
+      "Đặt khóa cho lần thanh toán trước khi gửi. Khi thử lại, giữ nguyên khóa và nội dung. Nếu nhà cung cấp chưa xác nhận kết quả, hiển thị trạng thái đang đối soát và tra giao dịch cũ trước khi thu tiếp."
+    ],
+    "en": [
+      "Payment succeeded but the reply was lost. What if the buyer taps again?",
+      "Assign a key to the payment before sending it. Retry with the same key and payload. If the provider has not confirmed the outcome, show a pending state and reconcile the original transaction before charging again."
+    ]
+  },
+  "build-your-own-x": {
+    "vi": [
+      "Đã ghi log nhưng chưa ghi trang dữ liệu. Khởi động lại có thấy đơn hàng?",
+      "Giả sử hệ thống dùng WAL với commit đồng bộ. Kiểm tra cả bản ghi thay đổi và mốc commit đã bền vững. Khi phục hồi, phát lại thay đổi cần thiết. Chỉ nhìn thấy một dòng log chưa đủ để kết luận đơn đã được xác nhận."
+    ],
+    "en": [
+      "The log is ahead of the data page. Will the order survive restart?",
+      "Assume synchronous WAL commits. Check that the change and its commit record reached durable storage. Recovery replays changes that the page still needs. Seeing a log entry alone does not prove the order committed."
+    ]
+  },
+  "nodebestpractices": {
+    "vi": [
+      "Tiến trình có 20 giây để dừng. Một request cần 25 giây. Đâu là điểm vỡ?",
+      "Ngừng nhận việc mới, chờ các request đang chạy và ghi lại kết quả theo mã giao dịch. Nếu còn 25 giây xử lý, 20 giây không đủ. Chuyển việc dài sang hàng đợi bền vững hoặc tăng thời gian chờ sau khi đo."
+    ],
+    "en": [
+      "The process gets 20 seconds to exit. One request has 25 seconds left. What breaks?",
+      "Stop admitting work, drain active requests and record outcomes by operation ID. A 20-second grace period cannot cover 25 seconds of remaining work. Move long jobs to a durable queue or measure before extending the deadline."
+    ]
+  },
+  "devops-exercises": {
+    "vi": [
+      "99 lượt mất 100 ms, một lượt mất 5 giây. p99 có báo động?",
+      "Theo nearest rank, p99 là lượt thứ 99 sau khi sắp xếp, vẫn chỉ 100 ms. Đặt thêm bộ đếm lượt vượt 1 giây. Trong mẫu này có 1/100 lượt. Dùng trace của lượt đó để tách thời gian chờ khỏi thời gian chạy."
+    ],
+    "en": [
+      "99 requests take 100 ms and one takes 5 seconds. Does p99 catch it?",
+      "Nearest-rank p99 selects the 99th sorted request, still 100 ms. Count requests over one second too. Here that is 1 in 100. Trace that request to separate waiting from execution."
+    ]
+  },
+  "developer-roadmap": {
+    "vi": [
+      "Có 4 tiến trình, mỗi pool cho phép 30 kết nối. Database cấp 100 chỗ. Có an toàn?",
+      "Bốn pool có thể đòi 120 kết nối. Nếu giữ lại 20 chỗ cho việc khác, mỗi tiến trình chỉ còn 20 khi chia đều. Đo thời gian chờ lấy kết nối và nhớ tính cả tiến trình mới lúc deploy."
+    ],
+    "en": [
+      "Four workers each allow 30 connections. Is a budget of 100 enough?",
+      "The pools can request 120 connections. Reserving 20 for other work leaves 20 per worker with an even split. Measure acquisition wait and include overlapping workers during a rollout."
+    ]
+  },
+  "api-guidelines": {
+    "vi": [
+      "Đổi thuộc tính bắt buộc từ số sang chuỗi. Chỉ cần cập nhật tài liệu?",
+      "Chạy lại client cũ với phản hồi mới. Nếu bộ giải mã từ chối chuỗi, thêm trường mới, duy trì trường cũ rồi đo mức sử dụng trước khi gỡ. Viết ca kiểm thử cho cả hai phiên bản."
+    ],
+    "en": [
+      "A required number becomes a string. Is a documentation update enough?",
+      "Run an old client against the new response. If decoding fails, add a separate field and preserve the old one until consumers migrate. Keep a contract test for both versions."
+    ]
+  },
+  "microservices-demo": {
+    "vi": [
+      "Worker đã cộng điểm nhưng chết trước khi xác nhận message. Lần sau cộng nữa?",
+      "Ghi mã sự kiện vào bảng có ràng buộc duy nhất trong cùng giao dịch cộng điểm. Khi nhận lại, chỉ bỏ qua sự kiện có kết quả đã commit. Nếu gửi thêm email, theo dõi riêng tác vụ gửi qua outbox."
+    ],
+    "en": [
+      "A worker adds loyalty points and dies before acknowledging the message. Add them again?",
+      "Insert a unique event ID in the same transaction as the balance update. On redelivery, skip an event only after its result has committed. Track external email delivery separately through an outbox."
+    ]
+  },
+  "bustub": {
+    "vi": [
+      "Trang 8 KiB có chứa được đúng 64 dòng dài 128 byte?",
+      "64 dòng chiếm hết 8.192 byte. Chỉ cần thêm 24 byte tiêu đề và 4 byte cho mỗi vị trí, giới hạn trong mô hình này là 61 dòng. Đo cả phần quản lý trước khi ước lượng số trang."
+    ],
+    "en": [
+      "Can an 8 KiB page hold exactly 64 rows of 128 bytes?",
+      "The rows alone fill 8,192 bytes. With a 24-byte header and four bytes per slot, this model fits only 61 rows. Include bookkeeping before estimating page count."
+    ]
+  },
+  "talent-plan": {
+    "vi": [
+      "Vừa đổi tên xong, tải lại lại thấy tên cũ. Cần đọc ở đâu?",
+      "Giữ mốc ghi thành công trong phiên. Nếu replica chưa áp dụng tới mốc đó, chờ có giới hạn rồi đọc từ primary. Theo dõi tỷ lệ phải quay về primary khi độ trễ nhân bản tăng."
+    ],
+    "en": [
+      "The old name reappears after a successful edit. Where should the next read go?",
+      "Keep a write position in the session. If the replica has not applied it, wait within a small budget and fall back to the primary. Monitor how often that happens as replication lag rises."
+    ]
+  },
+  "public-apis": {
+    "vi": [
+      "Còn 350 ms. Có nên đợi 150 ms rồi thử lại với timeout 300 ms?",
+      "Lịch này cần tối đa 450 ms. Sau khi chờ, chỉ còn 200 ms kể cả thời gian trả lời. Đặt deadline chung và chỉ thử lại khi thao tác an toàn, còn đủ thời gian và lỗi có khả năng tự hết."
+    ],
+    "en": [
+      "350 ms remain. Can you wait 150 ms and retry with a 300 ms timeout?",
+      "That plan can take 450 ms. After waiting, only 200 ms remain including reply overhead. Use one deadline and retry only safe operations when the error looks transient and time remains."
+    ]
+  },
+  "awesome-redis": {
+    "vi": [
+      "10.000 lượt cùng trượt cache cho một khóa trên 8 máy. Gộp trong từng máy giảm còn bao nhiêu?",
+      "Nếu mọi lượt chồng nhau và mỗi máy chỉ chạy một lần nạp, tối đa 8 lần đọc nguồn trong đợt này. Khi nguồn lỗi, cần giới hạn thời gian chờ để các lượt thử lại không đồng loạt quay về."
+    ],
+    "en": [
+      "10,000 overlapping misses for one key hit eight hosts. What does local coalescing buy?",
+      "If each host runs at most one fill and all requests overlap, the burst triggers at most eight origin reads. Bound waiter time and spread retries if the origin fails."
+    ]
+  },
+  "awesome-database-learning": {
+    "vi": [
+      "Có index nhưng truy vấn lấy 90% bảng. Ép dùng index có nhanh hơn?",
+      "So sánh số dòng ước lượng và thực tế trên bản dữ liệu thử. Khi cần lấy nhiều cột ngoài index, đọc tuần tự có thể rẻ hơn hàng loạt lần tìm lại dòng. Đo số trang đọc ở cả hai kế hoạch."
+    ],
+    "en": [
+      "A query returns 90% of the table. Would forcing an index help?",
+      "Compare estimated and actual row counts on test data. When many columns live outside the index, a sequential scan can cost less than repeated row lookups. Compare page reads for both plans."
+    ]
+  },
+  "awesome-scalability": {
+    "vi": [
+      "Mỗi giây đến 120 việc, xử lý được 100. Nghỉ nhận việc sau một phút thì mất bao lâu để dọn hết?",
+      "Bắt đầu từ hàng rỗng, sau một phút tồn 1.200 việc. Khi ngừng nhận, cần thêm 12 giây ở tốc độ cũ. Nếu vẫn nhận 100 việc mỗi giây thì hàng chờ không giảm."
+    ],
+    "en": [
+      "120 jobs arrive per second and 100 finish. After a minute, how long to drain if arrivals stop?",
+      "Starting empty, the backlog grows to 1,200 jobs. At the same service rate, draining takes 12 more seconds with no arrivals. If 100 jobs still arrive each second, the backlog stays flat."
+    ]
+  },
+  "awesome-kubernetes": {
+    "vi": [
+      "Database chậm trong 30 giây. Có nên khởi động lại mọi Pod?",
+      "Nếu tiến trình vẫn hoạt động, kiểm tra liveness dựa vào database có thể gây khởi động lại hàng loạt. Đo sức khỏe tiến trình riêng. Chỉ rút Pod khỏi lưu lượng khi nó thực sự không phục vụ được, và thử cả trường hợp mọi Pod cùng mất phụ thuộc."
+    ],
+    "en": [
+      "The database slows for 30 seconds. Should all pods restart?",
+      "If the processes are healthy, database-dependent liveness checks can trigger mass restarts. Check process health separately. Withdraw traffic only when a pod cannot serve it and test the case where all pods lose the same dependency."
+    ]
+  }
+}

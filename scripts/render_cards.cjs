@@ -49,7 +49,7 @@ const drawings = [
      p.slugs.length+' bài tập · Lộ trình kỹ thuật',p.slugs.length+' exercises · Learning path',String(i+1).padStart(2,'0')+' / 18',i))
  ];
  const labs=JSON.parse(fs.readFileSync(path.join(root,'data/playgrounds.json'),'utf8')).map((l,i)=>
-   section('lab-'+l.id,l.title_vi,l.title_en,'Thử thách 5 phút','5-minute challenge','0'+(i+1)+' / 03',[0,1,3][i]));
+   section('lab-'+l.id,l.title_vi,l.title_en,'Thử thách 5 phút','5-minute challenge',String(i+1).padStart(2,'0')+' / 10',[0,1,3][i]??i));
  const batch=process.argv.includes('--labs')?labs:process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
  for(const r of batch)for(const lang of ['vi','en']){
    const slug=r.slug;

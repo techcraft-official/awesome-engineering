@@ -43,7 +43,7 @@
       const repos = payload.repos || [];
       const cats = payload.categories || [];
       const catIds = new Set(cats.map(c => c.id));
-      const labs = [{"id": "cache", "slug": "system-design-primer", "title_vi": "Cache 1 giờ, khóa link trong 10 giây?", "title_en": "Cached for an hour. Revoked in 10 seconds?", "summary_vi": "Điều chỉnh TTL để khóa link ngay cả khi mất sự kiện xóa cache.", "summary_en": "Tune the permission TTL to revoke a link even when invalidation is lost.", "terms": ["ttl cache", "cache ttl", "cache invalidation", "khóa link", "thu hồi quyền"]}, {"id": "connection-pool", "slug": "developer-roadmap", "title_vi": "100 request cần bao nhiêu kết nối?", "title_en": "How many connections for 100 requests?", "summary_vi": "Tìm số kết nối ít nhất để 95 request hoàn tất trong 500 ms.", "summary_en": "Find the smallest pool that completes 95 of 100 requests within 500 ms.", "terms": ["connection pool", "pool size", "api timeout", "timeout api", "kết nối database", "số kết nối", "db pool"]}, {"id": "retry", "slug": "public-apis", "title_vi": "Retry 2 lần có kịp trong 2 giây?", "title_en": "Can two retries fit in two seconds?", "summary_vi": "Thử thay đổi timeout và thời gian nghỉ để ba lần gọi vừa trong 2 giây.", "summary_en": "Fit three attempts into two seconds by adjusting timeout and backoff.", "terms": ["retry", "retries", "retry budget", "backoff", "thử lại"]}];
+      const labs = [{"id": "cache", "slug": "system-design-primer", "title_vi": "Cache 1 giờ, khóa link trong 10 giây?", "title_en": "Cached for an hour. Revoked in 10 seconds?", "summary_vi": "Điều chỉnh TTL để khóa link ngay cả khi mất sự kiện xóa cache.", "summary_en": "Tune the permission TTL to revoke a link even when invalidation is lost.", "terms": ["ttl cache", "cache ttl", "cache invalidation", "khóa link", "thu hồi quyền"]}, {"id": "connection-pool", "slug": "developer-roadmap", "title_vi": "100 request cần bao nhiêu kết nối?", "title_en": "How many connections for 100 requests?", "summary_vi": "Tìm số kết nối ít nhất để 95 request hoàn tất trong 500 ms.", "summary_en": "Find the smallest pool that completes 95 of 100 requests within 500 ms.", "terms": ["connection pool", "pool size", "api timeout", "timeout api", "kết nối database", "số kết nối", "db pool"]}, {"id": "retry", "slug": "public-apis", "title_vi": "Retry 2 lần có kịp trong 2 giây?", "title_en": "Can two retries fit in two seconds?", "summary_vi": "Thử thay đổi timeout và thời gian nghỉ để ba lần gọi vừa trong 2 giây.", "summary_en": "Fit three attempts into two seconds by adjusting timeout and backoff.", "terms": ["retry", "retries", "retry budget", "backoff", "thử lại"]}, {"id": "stampede", "slug": "awesome-redis", "title_vi": "10.000 lượt cùng trượt cache", "title_en": "10,000 simultaneous cache misses", "summary_vi": "Gộp các lượt đọc cùng khóa để nguồn nhận tối đa 10 truy vấn.", "summary_en": "Coalesce same-key misses to keep origin reads at 10 or fewer.", "terms": ["cache stampede", "stampede"], "range": [100, 2000, 100, 200], "sample": 1000, "target": 10, "control": ["Lượt đọc mỗi nhóm", "Reads per batch"], "metric": ["Lượt đọc nguồn", "Origin reads"], "hint": ["Mỗi nhóm cùng chờ một lần nạp.", "Each batch waits for one fill."], "answer": ["Chia 10.000 cho 10. Cần ít nhất 1.000 lượt mỗi nhóm.", "Divide 10,000 by 10. Each batch needs at least 1,000 readers."], "assumption": ["Giả sử mọi lượt đều đến cùng lúc và không có lỗi nạp. Nhóm là mô hình lý tưởng cho việc gộp request.", "All misses overlap and fills succeed. Batches model ideal request coalescing."]}, {"id": "index-scan", "slug": "awesome-database-learning", "title_vi": "Khi nào đọc index tốn hơn quét bảng?", "title_en": "When does an index cost more than a scan?", "summary_vi": "Giảm số trang dữ liệu cần tìm để tổng chi phí không vượt 100 đơn vị.", "summary_en": "Reduce heap pages fetched to stay within a scan cost of 100 units.", "terms": ["index scan", "index scan"], "range": [1, 50, 1, 40], "sample": 24, "target": 100, "control": ["Trang dữ liệu cần tìm", "Heap pages fetched"], "metric": ["Chi phí đọc", "Read cost"], "hint": ["Đi qua index tốn 4 đơn vị. Mỗi trang tìm thêm tốn 4.", "Index traversal costs 4 units. Each additional page costs 4."], "answer": ["4 + 4 × 24 = 100. Trang thứ 25 khiến kế hoạch index đắt hơn.", "4 + 4 × 24 = 100. A 25th page makes the index plan more expensive."], "assumption": ["Chi phí giả định, không tính cache. Thay đổi số trang tương ứng với thay đổi độ chọn lọc của truy vấn.", "Illustrative costs without caching. Page count models changing query selectivity."]}, {"id": "replica-lag", "slug": "talent-plan", "title_vi": "Vừa ghi xong đã đọc thấy dữ liệu cũ", "title_en": "A stale read after a write", "summary_vi": "Replica chậm 800 ms. Đợi đủ lâu để không còn đọc phiên bản cũ.", "summary_en": "The replica lags by 800 ms. Wait until the new version is visible.", "terms": ["replication lag", "replica lag"], "range": [0, 1200, 50, 150], "sample": 800, "target": 0, "control": ["Chờ trước khi đọc (ms)", "Read delay (ms)"], "metric": ["Thời gian còn thiếu", "Remaining lag"], "hint": ["So sánh lúc đọc với lúc áp dụng bản ghi.", "Compare read time with the apply time."], "answer": ["Đọc từ mốc 800 ms trở đi. Với độ trễ thay đổi, hãy kiểm tra mốc ghi hoặc dùng primary.", "Read at or after 800 ms. With variable lag, check the write position or use the primary."], "assumption": ["Độ trễ cố định chỉ dùng cho bài tập. Chờ một khoảng cố định không bảo đảm nhất quán ngoài thực tế.", "This exercise fixes replication lag. A fixed sleep cannot guarantee consistency in production."]}, {"id": "rate-limit", "slug": "api-guidelines", "title_vi": "Giới hạn tốc độ mà vẫn đủ chỗ cho khách", "title_en": "Rate limits without blocking regular users", "summary_vi": "100 khách, mỗi người cần 2 lượt mỗi giây. Server chịu được 300. Chọn hạn mức lớn nhất an toàn cho mỗi người.", "summary_en": "100 clients need 2 calls each per second. Capacity is 300. Pick the highest safe per-client limit.", "terms": ["rate limiting", "rate limit"], "range": [1, 10, 1, 6], "sample": 3, "target": 300, "control": ["Lượt/giây mỗi khách", "Calls/s per client"], "metric": ["Tổng hạn mức mỗi giây", "Total allowed per second"], "hint": ["Phân đều ngân sách cho 100 khách.", "Split the budget across 100 clients."], "answer": ["300 chia 100 bằng 3. Hạn mức 2 vẫn đủ nhưng chưa tận dụng hết ngân sách.", "300 divided by 100 is 3. A cap of 2 meets demand but leaves capacity unused."], "assumption": ["Cửa sổ một giây cố định. Chưa tính burst giữa hai cửa sổ hoặc thay đổi số khách.", "Fixed one-second windows, ignoring boundary bursts and changes in client count."]}, {"id": "queue", "slug": "awesome-scalability", "title_vi": "Hàng đợi có dọn kịp trong một phút?", "title_en": "Can the queue drain in one minute?", "summary_vi": "Tồn 600 việc, mỗi giây đến thêm 90. Tìm số worker ít nhất để dọn hết sau 60 giây.", "summary_en": "Start with 600 jobs and 90 new jobs/s. Find the fewest workers that clear the backlog in 60 seconds.", "terms": ["message queue", "queue"], "range": [1, 10, 1, 3], "sample": 5, "target": 0, "control": ["Số worker", "Workers"], "metric": ["Việc tồn sau 60 giây", "Backlog at 60 seconds"], "hint": ["Mỗi worker làm 20 việc mỗi giây. Tính cả việc mới đến.", "Each worker handles 20 jobs/s. Include new arrivals."], "answer": ["Cần xử lý 90 + 600/60 = 100 việc mỗi giây. Năm worker vừa đủ.", "90 + 600/60 = 100 jobs per second. Five workers suffice."], "assumption": ["Giả sử dòng việc đều và worker độc lập. Nếu cùng chờ database, hiệu năng có thể không tăng tuyến tính.", "Constant arrivals and independent workers. A shared database can limit scaling."]}, {"id": "load-balancer", "slug": "system-design", "title_vi": "Mất một máy, còn đủ tải không?", "title_en": "Can you lose one server?", "summary_vi": "Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.", "summary_en": "Find the smallest fleet serving 900 requests/s after losing one host.", "terms": ["load balancing", "load balancer"], "range": [1, 12, 1, 4], "sample": 7, "target": 0, "control": ["Máy trước sự cố", "Hosts before failure"], "metric": ["Lượt mỗi giây bị thiếu", "Requests/s short"], "hint": ["Mỗi máy còn sống phục vụ 150 lượt mỗi giây.", "Each surviving host serves 150 requests/s."], "answer": ["Cần 6 máy hoạt động và 1 dự phòng. Thực tế còn phải tính thời gian chuyển tải.", "Six serving hosts plus one spare. Account for failover time in a real deployment."], "assumption": ["Cân bằng tải hoàn hảo, bỏ qua giới hạn dịch vụ phía sau và thời gian làm nóng.", "Ideal load balancing, ignoring downstream bottlenecks and warm-up time."]}, {"id": "idempotency", "slug": "system-design-101", "title_vi": "Một đơn hàng, hai lần bấm thanh toán", "title_en": "One order, two payment attempts", "summary_vi": "Client gửi lại sau 45 giây với cùng khóa. Tìm thời hạn lưu khóa ngắn nhất để chỉ trừ tiền một lần.", "summary_en": "The client retries after 45 seconds with the same key. Find the shortest retention that prevents a second debit.", "terms": ["idempotency key", "idempotency"], "range": [5, 120, 5, 20], "sample": 50, "target": 1, "control": ["Thời hạn lưu khóa (giây)", "Retention in seconds"], "metric": ["Số lần trừ tiền", "Debits"], "hint": ["Ở đúng thời điểm hết hạn, khóa đã bị xóa.", "At expiry the key is already gone."], "answer": ["Khóa phải còn sau 45 giây. Với bước 5 giây, chọn 50 giây.", "Retention must exceed 45 seconds. With five-second steps the answer is 50 seconds."], "assumption": ["Giả sử đã ghi khóa và kết quả cùng giao dịch. Hệ thật cần bao phủ cả cửa sổ phát lại và đối soát bên ngoài.", "Atomic key and result storage. Cover the entire replay window and reconcile external transactions in production."]}];
       const bySlug = new Map(repos.map(r => [r.slug, r]));
 
       const CAT_COLORS = {
@@ -859,7 +859,17 @@ const labKeys = {
   "system-design-primer":"cache", "developer-roadmap":"pool", "public-apis":"retry",
   "awesome-microservices":"retry", "eng-practices":"retry"
 };
-const challenges=["system-design-primer","developer-roadmap","public-apis"];
+const challenges=labs.map(l=>l.slug);
+for(const item of labs)if(item.range)labKeys[item.slug]=item.id;
+const modelValue={
+  stampede:n=>Math.ceil(10000/n),
+  "index-scan":n=>4+n*4,
+  "replica-lag":n=>Math.max(0,800-n),
+  "rate-limit":n=>100*n,
+  queue:n=>Math.max(0,600+(90-20*n)*60),
+  "load-balancer":n=>Math.max(0,900-(n-1)*150),
+  idempotency:n=>n>45?1:2
+};
 function labUrl(slug) {
   const spec=labs.find(item=>item.slug===slug);
   return spec ? "/playgrounds/"+spec.id+"/"+lang+"/" : guideUrl(slug)+"#lab";
@@ -887,7 +897,26 @@ function mountLab(r, box) {
   const key = labKeys[r.slug];
   if (!key) return;
   const L=label, sec=" s", ms=" ms";
-  const spec={
+  const extra=labs.find(l=>l.id===key && l.range);
+  const spec=extra?{
+    title:extra["title_"+lang],fields:[[L(...extra.control),...extra.range,""]],
+    note:L(...extra.assumption),preset:[extra.sample],
+    calc:([n])=>{
+      const value=modelValue[key](n);
+      const exact=["queue","load-balancer","idempotency","rate-limit"].includes(key);
+      const ok=exact?n===extra.sample:value<=extra.target;
+      const details={
+        stampede:()=>L("Số nhóm","Batches")+" = ⌈10000 / "+n+"⌉",
+        "index-scan":()=>"4 + 4 × "+n,
+        "replica-lag":()=>"max(0, 800 − "+n+") ms",
+        "rate-limit":()=>"100 × "+n,
+        queue:()=>"max(0, 600 + (90 − 20 × "+n+") × 60)",
+        "load-balancer":()=>"max(0, 900 − 150 × ("+n+" − 1))",
+        idempotency:()=>n+" s "+(n>45?">":"≤")+" 45 s"
+      };
+      return [ok,[[L(...extra.metric),value,Math.max(1,value,extra.target),""]],details[key]()+" → "+value];
+    }
+  }:{
     cache:{
       title:L("Khóa link trong 10 giây","Revoke a link in 10 seconds"),
       fields:[[L("TTL xác nhận quyền","Permission TTL"),1,60,1,30,sec],
@@ -934,10 +963,10 @@ function mountLab(r, box) {
       }
     }
   }[key];
-  const index=["cache","pool","retry"].indexOf(key);
-  const next=challenges[(index+1)%3];
-  const name=[L("Cache","Cache"),L("Connection pool","Connection pool"),L("Retry","Retry")];
-  const prompt=[
+  const index=extra?labs.indexOf(extra):["cache","pool","retry"].indexOf(key);
+  const next=challenges[(index+1)%challenges.length];
+  const name=[L("Cache","Cache"),L("Connection pool","Connection pool"),L("Retry","Retry"),...labs.slice(3).map(l=>l["title_"+lang])];
+  const prompt=extra?extra["summary_"+lang]:[
     L("URL được lưu 1 giờ. Hãy kéo TTL xác nhận quyền để khóa link trong 10 giây, kể cả khi mất sự kiện xóa cache.",
       "The URL is cached for an hour. Adjust the permission TTL to revoke it within 10 seconds even if invalidation is lost."),
     L("100 request đến cùng lúc, mỗi lượt giữ kết nối 50 ms. Tìm số kết nối ít nhất để 95 request xong trong 500 ms.",
@@ -950,7 +979,7 @@ function mountLab(r, box) {
     L("Trong 500 ms, mỗi kết nối phục vụ được bao nhiêu lượt 50 ms?","How many 50 ms requests can one connection handle in 500 ms?"),
     L("Trừ thời gian nghỉ khỏi 2.000 ms rồi chia cho tổng số lần gọi.","Subtract the pauses from 2,000 ms before dividing by the total number of attempts.")
   ];
-  const answer=[
+  const answer=extra?L(...extra.answer):[
     L("Giữ nguyên TTL của URL. Đặt TTL xác nhận quyền tối đa 10 giây, chẳng hạn 8 giây để chừa biên an toàn. Thời hạn càng ngắn càng phải kiểm tra quyền thường xuyên.",
       "Keep the URL TTL. Limit the permission TTL to 10 seconds or less. Eight seconds leaves a margin at the cost of more checks."),
     "", // The pool solution depends on the selected load and hold time.
@@ -990,30 +1019,34 @@ function mountLab(r, box) {
   };
   lab.innerHTML=`
     <div class="lab-bar"><a id="lab-back" href="${guideUrl(r.slug)}">← ${L("Xem bài nền","Background guide")}</a>
-      <span>${name[index]} · 0${index+1} / 03</span></div>
+      <span>${L("Thử thách","Challenge")} · ${index+1} / ${labs.length}</span></div>
     <h1 tabindex="-1">${spec.title}</h1><p class="lab-task">${prompt}</p>
     <div class="lab-grid">
       <div class="lab-inputs">
         <div class="lab-row"><strong>${L("Kéo để thử","Drag to try")}</strong><button type="button" id="lab-reset">↺ ${L("Đặt lại","Reset")}</button></div>
-        ${key==="cache"?field(0)+'<label class="lab-check"><input type="checkbox" checked> '+spec.toggle+'</label><div id="delivery" hidden>'+field(1)+'</div>':
+        ${extra?field(0):key==="cache"?field(0)+'<label class="lab-check"><input type="checkbox" checked> '+spec.toggle+'</label><div id="delivery" hidden>'+field(1)+'</div>':
           key==="pool"?field(1)+'<details class="pool-extra"><summary>'+L("Đổi tải và thời gian giữ","Change load and hold time")+'</summary>'+field(0)+field(2)+'</details>':
           field(0)+'<details class="pool-extra"><summary>'+L("Đổi số lần thử và khoảng nghỉ","Change retries and backoff")+'</summary>'+field(1)+field(2)+'</details>'}
       </div>
       <div class="lab-result" role="status" aria-atomic="true"></div>
     </div>
     <div id="lab-success" hidden></div>
-    <details class="lab-hint"><summary>${L("Xem gợi ý","Show hint")}</summary><p>${hints[index]}</p></details>
+    <details class="lab-hint"><summary>${L("Xem gợi ý","Show hint")}</summary><p>${extra?L(...extra.hint):hints[index]}</p></details>
     <details class="lab-answer"><summary>${L("Xem lời giải của TechCraft","TechCraft’s solution")}</summary>
       <p>${answer}</p><p class="lab-why"></p><p class="lab-note">${spec.note}</p>
       <button type="button" id="lab-example" class="btn">${L("Dùng cấu hình mẫu","Load sample settings")}</button>
     </details>
-    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%3]} →</a>`;
+    <details class="lab-community"><summary>${L("Góp ý hoặc gửi cách giải khác","Share feedback or another solution")}</summary>
+      <p>${L("Nêu cấu hình, kết quả và giả định bạn muốn thay đổi. Chỉ dùng dữ liệu giả lập.","Describe the settings, result and the assumption you would change. Use synthetic data only.")}</p>
+      <a href="https://github.com/techcraft-official/awesome-engineering/issues/new?title=${encodeURIComponent('[Playground] '+spec.title)}" target="_blank" rel="noopener noreferrer">${L("Mở bản nháp trên GitHub","Draft a GitHub issue")} ↗</a>
+    </details>
+    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%challenges.length]} →</a>`;
   const cta=box.querySelector(".spot-next-step");
   if(cta){
     const success=lab.querySelector("#lab-success");
     const deep=cta.querySelector(".btn-insider-solid");
     if(deep){
-      const question=[
+      const question=extra?L("Thử thay đổi giả định rồi tính lại.","Change an assumption and recalculate."):[
         L("TTL ngắn hơn làm tăng tải đọc ra sao?","What read load does a shorter TTL add?"),
         L("Khi nào tăng pool lại làm database chậm hơn?","When does a larger pool slow the database down?"),
         L("Ba tầng cùng retry có thể tạo tới 27 lần gọi. Vì sao?","How can three retry layers trigger up to 27 calls?")
@@ -1027,7 +1060,7 @@ function mountLab(r, box) {
       const video=cta.querySelector(".btn-udemy-hl");
       if(video){
         video.className="lab-video";
-        video.textContent=L("Xem giáo trình Backend trên Udemy ↗","Backend syllabus on Udemy (VI) ↗");
+        video.textContent="Udemy · "+(video.querySelector("small")?.textContent || L("Xem giáo trình","View syllabus (VI)"))+" ↗";
         success.append(video);
       }
     }
@@ -1036,7 +1069,27 @@ function mountLab(r, box) {
   const ranges=spec.fields.map((_,i)=>lab.querySelector('[data-slot="'+i+'"]'));
   const lost=lab.querySelector("input[type=checkbox]");
   const result=lab.querySelector(".lab-result");
+  const panel=document.createElement("div");
+  panel.className="lesson-tools";
+  panel.innerHTML='<button class="btn" type="button">'+L("Chia sẻ kết quả","Share result")+'</button><textarea hidden readonly rows="4" aria-label="'+L("Kết quả","Result")+'"></textarea><span role="status"></span>';
+  const status=panel.querySelector("span"), fallback=panel.querySelector("textarea");
+  el("lab-success").prepend(panel);
+  panel.querySelector("button").onclick=async()=>{
+    const config=ranges.map((input,i)=>spec.fields[i][0]+" "+input.value+spec.fields[i][5]).join(", ");
+    const method={self:L("Tự giải","Unaided"),hint:L("Có gợi ý","With a hint"),solution:L("Đã xem lời giải","Solution viewed"),sample:L("Dùng mẫu","Sample used")};
+    const url=new URL(labUrl(r.slug),location.origin).href;
+    const text=[L("Mô phỏng TechCraft","TechCraft simulation")+" · "+spec.title,method[attempt.method]+" · "+config+(lost&&lost.checked?" · "+spec.toggle:""),result.querySelector(".lab-reading").textContent+" · "+result.querySelector("p").textContent,L("Bạn thử xem!","Your turn!")].join("\n");
+    try{
+      if(navigator.share)await navigator.share({title:spec.title,text,url});
+      else {await navigator.clipboard.writeText(text+"\n"+url);status.textContent=L("Đã sao chép","Copied");}
+      report("tc_lab_share",r.slug);
+    }catch(e){
+      if(e.name==="AbortError")return;
+      fallback.hidden=false;fallback.value=text+"\n"+url;fallback.select();
+    }
+  };
   function draw(interacted=false){
+    fallback.hidden=true;status.textContent="";
     const values=ranges.map((input,i)=>{
       const display=input.value+spec.fields[i][5];
       input.parentNode.querySelector("b").textContent=display;
@@ -1046,17 +1099,20 @@ function mountLab(r, box) {
     if(lost){values.push(lost.checked);el("delivery").hidden=lost.checked;}
     const [within,measures,why]=spec.calc(values);
     const minimum=key==="pool"?Math.ceil(Math.ceil(.95*values[0])/Math.floor(500/values[2])):0;
-    const ok=within && (key==="pool" ? values[1]===minimum : key==="cache" ? values[0]<=10 : values[1]===2 && values[2]===200);
+    const ok=extra?within:within && (key==="pool" ? values[1]===minimum : key==="cache" ? values[0]<=10 : values[1]===2 && values[2]===200);
     const impossible=key==="pool" && minimum>Number(ranges[1].max);
-    const feedback=impossible ? L("Cần ít nhất "+minimum+" kết nối","At least "+minimum+" connections needed") : !within ? L("Vượt giới hạn","Over budget") :
+    const feedback=extra?(key==="rate-limit" && values[0]<2 ? L("Chưa đủ cho khách","Below client demand"):
+      key==="rate-limit" && values[0]===2 ? L("Còn dư năng lực","Capacity left"):
+      !within && measures[0][1]===extra.target ? L("Thử giảm thêm","Try a lower setting"):
+      L("Chưa đạt · Thử lại","Not yet · Try again")):impossible ? L("Cần ít nhất "+minimum+" kết nối","At least "+minimum+" connections needed") : !within ? L("Vượt giới hạn","Over budget") :
       key==="pool" ? L("Thử giảm số kết nối","Try fewer connections") :
       key==="cache" ? L("Thử khi mất sự kiện","Test a lost event") :
       L("Đặt 2 lần retry, nghỉ 200 ms","Use 2 retries and 200 ms pauses");
-    const current=measures[key==="pool"?1:0][1],limit=[10,500,2000][index],unit=index===0?sec:ms;
+    const current=measures[key==="pool"?1:0][1],limit=extra?extra.target:[10,500,2000][index],unit=extra?"":index===0?sec:ms;
     result.dataset.pass=String(ok);
     result.innerHTML='<strong>'+(ok?L("✓ Đạt mục tiêu","✓ Within target"):feedback)+'</strong>'+
-      '<div class="lab-reading"><b>'+current+unit+'</b> / '+limit+unit+'</div>'+
-      '<div class="lab-track" aria-hidden="true"><i style="width:'+Math.min(100,100*current/limit)+'%"></i></div>'+
+      '<div class="lab-reading"><b>'+current+unit+'</b>'+ (extra? ' · '+L('Mục tiêu ','Target ')+limit : ' / '+limit+unit)+'</div>'+
+      '<div class="lab-track" aria-hidden="true"><i style="width:'+(extra?(ok?100:Math.max(0,100-100*Math.abs(values[0]-extra.sample)/(extra.range[1]-extra.range[0]))):Math.min(100,100*current/limit))+'%"></i></div>'+
       '<p>'+measures[key==="pool"?1:0][0]+(key==="pool"?' · '+L("Chờ ","Wait ")+measures[0][1]+ms:"")+'</p>';
     let explanation=why;
     if(key==="pool"){
@@ -1076,17 +1132,24 @@ function mountLab(r, box) {
         result.append(tip);
       }
     }
-    lab.querySelector(".lab-why").textContent=explanation;
+    lab.querySelector(".lab-why").textContent=extra&&ok?"":explanation;
     const proof=lab.querySelector(".lab-proof");
     if(ok && proof){
-      proof.textContent=key==="pool" ? L(
+      proof.textContent=extra?why:key==="pool" ? L(
         "Mỗi kết nối xử lý được "+Math.floor(500/values[2])+" lượt. Bớt một kết nối chỉ xong "+((minimum-1)*Math.floor(500/values[2]))+" request trong 500 ms.",
         "Each connection handles "+Math.floor(500/values[2])+" requests. One fewer completes only "+((minimum-1)*Math.floor(500/values[2]))+" in 500 ms.") :
         key==="cache" ? L("Dù mất sự kiện, quyền cũ chỉ còn hiệu lực tối đa "+values[0]+" giây.","Even if the event is lost, stale access lasts at most "+values[0]+" seconds.") :
         L("3 lần gọi và 2 khoảng nghỉ","3 attempts and 2 pauses")+" · 3 × "+values[0]+" + 2 × "+values[2]+" = "+current+" ms.";
     }
     el("lab-success").hidden=!ok;
-    if(ok && interacted)once("complete");
+    if(ok && interacted){
+      once("complete");
+      try{
+        const prior=JSON.parse(localStorage.getItem("tc_lab_done")||"[]");
+        const list=Array.isArray(prior)?prior.filter(id=>labs.some(l=>l.id===id)):[];
+        localStorage.setItem("tc_lab_done",JSON.stringify([...new Set([...list,lab.dataset.labId])]));
+      }catch{}
+    }
     attempt.values=ranges.map(e=>e.value);
     attempt.lost=lost?.checked;
   }
@@ -1221,6 +1284,11 @@ function mountLab(r, box) {
               <p>${esc(summary)}</p>
             </div>
             ${scenarioHtml}
+            ${r.preview ? `<details class="spot-answer insight-preview" data-part="insider_preview">
+              <summary><small>Dev Insider · ${label("Đọc thử miễn phí","Free preview")}</small><br>${esc(r.preview[lang][0])}</summary>
+              <p>${esc(r.preview[lang][1])}</p>
+              <a href="${esc(r.funnel.di_url)}" target="_blank" rel="noopener noreferrer">${label("Đọc tiếp","Continue in Vietnamese")} · ${esc(diLbl)} ↗</a>
+            </details>` : ""}
             <div class="spot-next-meta">
               <span class="spot-related">${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)} ↗</a></span>
               <details class="lesson-options"><summary>${label("Lưu, chia sẻ và đánh dấu đã học","Save, share and track progress")}</summary>

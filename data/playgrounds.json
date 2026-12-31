@@ -45,5 +45,285 @@
       "backoff",
       "thử lại"
     ]
+  },
+  {
+    "id": "stampede",
+    "slug": "awesome-redis",
+    "title_vi": "10.000 lượt cùng trượt cache",
+    "title_en": "10,000 simultaneous cache misses",
+    "summary_vi": "Gộp các lượt đọc cùng khóa để nguồn nhận tối đa 10 truy vấn.",
+    "summary_en": "Coalesce same-key misses to keep origin reads at 10 or fewer.",
+    "terms": [
+      "cache stampede",
+      "stampede"
+    ],
+    "range": [
+      100,
+      2000,
+      100,
+      200
+    ],
+    "sample": 1000,
+    "target": 10,
+    "control": [
+      "Lượt đọc mỗi nhóm",
+      "Reads per batch"
+    ],
+    "metric": [
+      "Lượt đọc nguồn",
+      "Origin reads"
+    ],
+    "hint": [
+      "Mỗi nhóm cùng chờ một lần nạp.",
+      "Each batch waits for one fill."
+    ],
+    "answer": [
+      "Chia 10.000 cho 10. Cần ít nhất 1.000 lượt mỗi nhóm.",
+      "Divide 10,000 by 10. Each batch needs at least 1,000 readers."
+    ],
+    "assumption": [
+      "Giả sử mọi lượt đều đến cùng lúc và không có lỗi nạp. Nhóm là mô hình lý tưởng cho việc gộp request.",
+      "All misses overlap and fills succeed. Batches model ideal request coalescing."
+    ]
+  },
+  {
+    "id": "index-scan",
+    "slug": "awesome-database-learning",
+    "title_vi": "Khi nào đọc index tốn hơn quét bảng?",
+    "title_en": "When does an index cost more than a scan?",
+    "summary_vi": "Giảm số trang dữ liệu cần tìm để tổng chi phí không vượt 100 đơn vị.",
+    "summary_en": "Reduce heap pages fetched to stay within a scan cost of 100 units.",
+    "terms": [
+      "index scan",
+      "index scan"
+    ],
+    "range": [
+      1,
+      50,
+      1,
+      40
+    ],
+    "sample": 24,
+    "target": 100,
+    "control": [
+      "Trang dữ liệu cần tìm",
+      "Heap pages fetched"
+    ],
+    "metric": [
+      "Chi phí đọc",
+      "Read cost"
+    ],
+    "hint": [
+      "Đi qua index tốn 4 đơn vị. Mỗi trang tìm thêm tốn 4.",
+      "Index traversal costs 4 units. Each additional page costs 4."
+    ],
+    "answer": [
+      "4 + 4 × 24 = 100. Trang thứ 25 khiến kế hoạch index đắt hơn.",
+      "4 + 4 × 24 = 100. A 25th page makes the index plan more expensive."
+    ],
+    "assumption": [
+      "Chi phí giả định, không tính cache. Thay đổi số trang tương ứng với thay đổi độ chọn lọc của truy vấn.",
+      "Illustrative costs without caching. Page count models changing query selectivity."
+    ]
+  },
+  {
+    "id": "replica-lag",
+    "slug": "talent-plan",
+    "title_vi": "Vừa ghi xong đã đọc thấy dữ liệu cũ",
+    "title_en": "A stale read after a write",
+    "summary_vi": "Replica chậm 800 ms. Đợi đủ lâu để không còn đọc phiên bản cũ.",
+    "summary_en": "The replica lags by 800 ms. Wait until the new version is visible.",
+    "terms": [
+      "replication lag",
+      "replica lag"
+    ],
+    "range": [
+      0,
+      1200,
+      50,
+      150
+    ],
+    "sample": 800,
+    "target": 0,
+    "control": [
+      "Chờ trước khi đọc (ms)",
+      "Read delay (ms)"
+    ],
+    "metric": [
+      "Thời gian còn thiếu",
+      "Remaining lag"
+    ],
+    "hint": [
+      "So sánh lúc đọc với lúc áp dụng bản ghi.",
+      "Compare read time with the apply time."
+    ],
+    "answer": [
+      "Đọc từ mốc 800 ms trở đi. Với độ trễ thay đổi, hãy kiểm tra mốc ghi hoặc dùng primary.",
+      "Read at or after 800 ms. With variable lag, check the write position or use the primary."
+    ],
+    "assumption": [
+      "Độ trễ cố định chỉ dùng cho bài tập. Chờ một khoảng cố định không bảo đảm nhất quán ngoài thực tế.",
+      "This exercise fixes replication lag. A fixed sleep cannot guarantee consistency in production."
+    ]
+  },
+  {
+    "id": "rate-limit",
+    "slug": "api-guidelines",
+    "title_vi": "Giới hạn tốc độ mà vẫn đủ chỗ cho khách",
+    "title_en": "Rate limits without blocking regular users",
+    "summary_vi": "100 khách, mỗi người cần 2 lượt mỗi giây. Server chịu được 300. Chọn hạn mức lớn nhất an toàn cho mỗi người.",
+    "summary_en": "100 clients need 2 calls each per second. Capacity is 300. Pick the highest safe per-client limit.",
+    "terms": [
+      "rate limiting",
+      "rate limit"
+    ],
+    "range": [
+      1,
+      10,
+      1,
+      6
+    ],
+    "sample": 3,
+    "target": 300,
+    "control": [
+      "Lượt/giây mỗi khách",
+      "Calls/s per client"
+    ],
+    "metric": [
+      "Tổng hạn mức mỗi giây",
+      "Total allowed per second"
+    ],
+    "hint": [
+      "Phân đều ngân sách cho 100 khách.",
+      "Split the budget across 100 clients."
+    ],
+    "answer": [
+      "300 chia 100 bằng 3. Hạn mức 2 vẫn đủ nhưng chưa tận dụng hết ngân sách.",
+      "300 divided by 100 is 3. A cap of 2 meets demand but leaves capacity unused."
+    ],
+    "assumption": [
+      "Cửa sổ một giây cố định. Chưa tính burst giữa hai cửa sổ hoặc thay đổi số khách.",
+      "Fixed one-second windows, ignoring boundary bursts and changes in client count."
+    ]
+  },
+  {
+    "id": "queue",
+    "slug": "awesome-scalability",
+    "title_vi": "Hàng đợi có dọn kịp trong một phút?",
+    "title_en": "Can the queue drain in one minute?",
+    "summary_vi": "Tồn 600 việc, mỗi giây đến thêm 90. Tìm số worker ít nhất để dọn hết sau 60 giây.",
+    "summary_en": "Start with 600 jobs and 90 new jobs/s. Find the fewest workers that clear the backlog in 60 seconds.",
+    "terms": [
+      "message queue",
+      "queue"
+    ],
+    "range": [
+      1,
+      10,
+      1,
+      3
+    ],
+    "sample": 5,
+    "target": 0,
+    "control": [
+      "Số worker",
+      "Workers"
+    ],
+    "metric": [
+      "Việc tồn sau 60 giây",
+      "Backlog at 60 seconds"
+    ],
+    "hint": [
+      "Mỗi worker làm 20 việc mỗi giây. Tính cả việc mới đến.",
+      "Each worker handles 20 jobs/s. Include new arrivals."
+    ],
+    "answer": [
+      "Cần xử lý 90 + 600/60 = 100 việc mỗi giây. Năm worker vừa đủ.",
+      "90 + 600/60 = 100 jobs per second. Five workers suffice."
+    ],
+    "assumption": [
+      "Giả sử dòng việc đều và worker độc lập. Nếu cùng chờ database, hiệu năng có thể không tăng tuyến tính.",
+      "Constant arrivals and independent workers. A shared database can limit scaling."
+    ]
+  },
+  {
+    "id": "load-balancer",
+    "slug": "system-design",
+    "title_vi": "Mất một máy, còn đủ tải không?",
+    "title_en": "Can you lose one server?",
+    "summary_vi": "Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.",
+    "summary_en": "Find the smallest fleet serving 900 requests/s after losing one host.",
+    "terms": [
+      "load balancing",
+      "load balancer"
+    ],
+    "range": [
+      1,
+      12,
+      1,
+      4
+    ],
+    "sample": 7,
+    "target": 0,
+    "control": [
+      "Máy trước sự cố",
+      "Hosts before failure"
+    ],
+    "metric": [
+      "Lượt mỗi giây bị thiếu",
+      "Requests/s short"
+    ],
+    "hint": [
+      "Mỗi máy còn sống phục vụ 150 lượt mỗi giây.",
+      "Each surviving host serves 150 requests/s."
+    ],
+    "answer": [
+      "Cần 6 máy hoạt động và 1 dự phòng. Thực tế còn phải tính thời gian chuyển tải.",
+      "Six serving hosts plus one spare. Account for failover time in a real deployment."
+    ],
+    "assumption": [
+      "Cân bằng tải hoàn hảo, bỏ qua giới hạn dịch vụ phía sau và thời gian làm nóng.",
+      "Ideal load balancing, ignoring downstream bottlenecks and warm-up time."
+    ]
+  },
+  {
+    "id": "idempotency",
+    "slug": "system-design-101",
+    "title_vi": "Một đơn hàng, hai lần bấm thanh toán",
+    "title_en": "One order, two payment attempts",
+    "summary_vi": "Client gửi lại sau 45 giây với cùng khóa. Tìm thời hạn lưu khóa ngắn nhất để chỉ trừ tiền một lần.",
+    "summary_en": "The client retries after 45 seconds with the same key. Find the shortest retention that prevents a second debit.",
+    "terms": [
+      "idempotency key",
+      "idempotency"
+    ],
+    "range": [
+      5,
+      120,
+      5,
+      20
+    ],
+    "sample": 50,
+    "target": 1,
+    "control": [
+      "Thời hạn lưu khóa (giây)",
+      "Retention in seconds"
+    ],
+    "metric": [
+      "Số lần trừ tiền",
+      "Debits"
+    ],
+    "hint": [
+      "Ở đúng thời điểm hết hạn, khóa đã bị xóa.",
+      "At expiry the key is already gone."
+    ],
+    "answer": [
+      "Khóa phải còn sau 45 giây. Với bước 5 giây, chọn 50 giây.",
+      "Retention must exceed 45 seconds. With five-second steps the answer is 50 seconds."
+    ],
+    "assumption": [
+      "Giả sử đã ghi khóa và kết quả cùng giao dịch. Hệ thật cần bao phủ cả cửa sổ phát lại và đối soát bên ngoài.",
+      "Atomic key and result storage. Cover the entire replay window and reconcile external transactions in production."
+    ]
   }
 ]

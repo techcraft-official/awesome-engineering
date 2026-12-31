@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Real external APIs for prototyping webhooks, auth, and rate limits", "description": "Well-indexed directory of free and freemium APIs categorized by domain, auth scheme, and HTTPS support — handy for building realistic integration sandboxes.", "inLanguage": "en", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/public-apis/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/public-apis-en.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Real external APIs for prototyping webhooks, auth, and rate limits | public-apis/public-apis · TechCraft</title>
   <meta name="description" content="Well-indexed directory of free and freemium APIs categorized by domain, auth scheme, and HTTPS support — handy for building realistic integration sandboxes.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/public-apis/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Real external APIs for prototyping webhooks, auth, and rate limits</h1>
     <p><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a></p>
     <p><a href="https://github.com/public-apis/public-apis/blob/master/README.md">README.md -&gt; Index (Authentication, Currency, Weather)</a></p>
-    <p>Well-indexed directory of free and freemium APIs categorized by domain, auth scheme, and HTTPS support — handy for building realistic integration sandboxes.</p><p>Mock a 429 response with Retry-After followed by success. Verify the delay, attempt cap and overall deadline.</p><details><summary>See a suggested approach</summary><p>Retry only if waiting and sending fit the deadline.</p></details><details><summary>Common pitfall</summary><p>Resetting the budget after each attempt.</p></details><details><summary>When does this break down?</summary><p>Writes need duplicate protection.</p></details>
+    <p>Well-indexed directory of free and freemium APIs categorized by domain, auth scheme, and HTTPS support — handy for building realistic integration sandboxes.</p><p>Mock a 429 response with Retry-After followed by success. Verify the delay, attempt cap and overall deadline.</p><details><summary>See a suggested approach</summary><p>Retry only if waiting and sending fit the deadline.</p></details><details><summary>Common pitfall</summary><p>Resetting the budget after each attempt.</p></details><details><summary>When does this break down?</summary><p>Writes need duplicate protection.</p></details><details><summary>Dev Insider · 350 ms remain. Can you wait 150 ms and retry with a 300 ms timeout?</summary><p>That plan can take 450 ms. After waiting, only 200 ms remain including reply overhead. Use one deadline and retry only safe operations when the error looks transient and time remains.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/api-operations/">API operations</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/nodebestpractices/">nodebestpractices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/fastapi-best-practices/">fastapi-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/12factor/">12factor</a></nav>
     <p><a href="https://www.patreon.com/posts/166395339?collection=2318606">Dev Insider</a> · <a href="https://dub.sh/backend-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

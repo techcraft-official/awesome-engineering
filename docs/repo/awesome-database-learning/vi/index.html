@@ -14,6 +14,7 @@
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Muốn hiểu Database từ trong ruột (Query Optimizer, Planner)? Mở repo PingCAP", "description": "Biết viết JOIN và tạo Index giúp chạy ổn lúc đầu, nhưng khi câu query bỗng đổi Execution Plan chậm gấp 20 lần thì hiểu cách Query Optimizer suy nghĩ mới cứu được tình hình.", "inLanguage": "vi", "learningResourceType": "exercise", "url": "https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/vi/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/awesome-database-learning-vi.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
   <title>Muốn hiểu Database từ trong ruột (Query Optimizer, Planner)? Mở repo PingCAP | pingcap/awesome-database-learning · TechCraft</title>
   <meta name="description" content="Biết viết JOIN và tạo Index giúp chạy ổn lúc đầu, nhưng khi câu query bỗng đổi Execution Plan chậm gấp 20 lần thì hiểu cách Query Optimizer suy nghĩ mới cứu được tình hình.">
   <link rel="canonical" href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-database-learning/vi/">
@@ -35,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=222703e94969">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,7 +106,7 @@
   <div class="spot-body"><h1>Muốn hiểu Database từ trong ruột (Query Optimizer, Planner)? Mở repo PingCAP</h1>
     <p><a href="https://github.com/pingcap/awesome-database-learning">pingcap/awesome-database-learning</a></p>
     <p><a href="https://github.com/pingcap/awesome-database-learning#recommended-courses-books-and-talks">Recommended Courses → SQL &amp; Relation Algebra → Query Optimizer</a></p>
-    <p>Biết viết JOIN và tạo Index giúp chạy ổn lúc đầu, nhưng khi câu query bỗng đổi Execution Plan chậm gấp 20 lần thì hiểu cách Query Optimizer suy nghĩ mới cứu được tình hình.</p><p>Dự đoán kế hoạch truy vấn khi điều kiện lọc khớp 1% rồi 90% bảng mẫu. Đối chiếu với EXPLAIN và giải thích khi nào quét tuần tự hợp lý.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Khi khớp 90%, quét tuần tự có thể giảm đọc ngẫu nhiên.</p></details><details><summary>Lỗi dễ mắc</summary><p>Mặc định index luôn nhanh hơn.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Xét thêm độ rộng hàng và index bao phủ.</p></details>
+    <p>Biết viết JOIN và tạo Index giúp chạy ổn lúc đầu, nhưng khi câu query bỗng đổi Execution Plan chậm gấp 20 lần thì hiểu cách Query Optimizer suy nghĩ mới cứu được tình hình.</p><p>Dự đoán kế hoạch truy vấn khi điều kiện lọc khớp 1% rồi 90% bảng mẫu. Đối chiếu với EXPLAIN và giải thích khi nào quét tuần tự hợp lý.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Khi khớp 90%, quét tuần tự có thể giảm đọc ngẫu nhiên.</p></details><details><summary>Lỗi dễ mắc</summary><p>Mặc định index luôn nhanh hơn.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Xét thêm độ rộng hàng và index bao phủ.</p></details><details><summary>Dev Insider · Có index nhưng truy vấn lấy 90% bảng. Ép dùng index có nhanh hơn?</summary><p>So sánh số dòng ước lượng và thực tế trên bản dữ liệu thử. Khi cần lấy nhiều cột ngoài index, đọc tuần tự có thể rẻ hơn hàng loạt lần tìm lại dòng. Đo số trang đọc ở cả hai kế hoạch.</p></details>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/database-internals/vi/">Bên trong database</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-postgres/vi/">awesome-postgres</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-mysql/vi/">awesome-mysql</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-db-tools/vi/">awesome-db-tools</a></nav>
     <p><a href="https://www.patreon.com/posts/155838491?collection=2115129">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a></p>
   </div></section>
@@ -241,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=222703e94969"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=222703e94969"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
 </body></html>

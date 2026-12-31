@@ -30,10 +30,10 @@
   "build-your-own-x": {
     "series": "DBI",
     "follow_up": {
-      "url": "https://www.patreon.com/posts/155839122?collection=2115129",
+      "url": "https://www.patreon.com/posts/155839360?collection=2115129",
       "vi": "Phục hồi với WAL",
       "en": "Recovery with WAL",
-      "part": 8
+      "part": 10
     }
   },
   "prompt-engineering-guide": {
@@ -76,8 +76,8 @@
     },
     "follow_up": {
       "url": "https://www.patreon.com/posts/155840301?collection=2114789",
-      "vi": "Quản lý connection pool",
-      "en": "Connection pools",
+      "vi": "Xử lý hàng nghìn kết nối",
+      "en": "Handling thousands of connections",
       "part": 8
     }
   },
@@ -328,10 +328,10 @@
     "reading_url": "https://github.com/dhamaniasad/awesome-postgres#high-availability",
     "series": "DBO",
     "follow_up": {
-      "url": "https://www.patreon.com/posts/155839122?collection=2115129",
+      "url": "https://www.patreon.com/posts/155839360?collection=2115129",
       "vi": "Phục hồi với WAL",
       "en": "Recovery with WAL",
-      "part": 8
+      "part": 10
     }
   },
   "awesome-db-tools": {
