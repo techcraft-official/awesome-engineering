@@ -208,5 +208,17 @@
     "collection": "2291707",
     "part": 12,
     "title": "🌐 P12 — Rate Limiting — bảo vệ hệ thống, client và chi phí production"
+  },
+  "spec-kit": {
+    "post": "160402749",
+    "collection": null,
+    "part": 5,
+    "title": "💳 P05 — Đừng Để Webhook Làm \"Bay Màu\" Tiền Của Khách!"
+  },
+  "papers-we-love": {
+    "post": "155838491",
+    "collection": "2115129",
+    "part": 4,
+    "title": "🗄️ P04 — Vì Sao Query Không Dùng Index Dù Bạn Đã Tạo?"
   }
 }

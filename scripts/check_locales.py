@@ -46,8 +46,8 @@ def check(hub, profile):
     assert set(learning["recommendations"]) <= learning["titles"].keys()
     assert set(learning["recommendations"].values()) <= ids
     assert all(slug in learning["titles"] for slug, aliases in topics.values())
-    assert all(learning["recommendations"].get(slug) == 2160616
-               for slug in ["papers-we-love", "spec-kit", "prompt-engineering-guide"])
+    for slug, expected in {"spec-kit":2186651, "papers-we-love":2115129, "prompt-engineering-guide":2160616}.items():
+        assert learning["recommendations"][slug] == expected
     assert learning["recommendations"]["system-design-101"] == 2186651
     assert learning["labs"] == [
         {"id": row["id"], "vi": row["title_vi"], "en": row["title_en"]} for row in labs
@@ -67,6 +67,25 @@ def check(hub, profile):
         for slug, titles in learning["titles"].items():
             html = read(DOCS / "repo" / slug / lang / "index.html")
             assert titles[lang] in unescape(html), slug
+    cases = json.loads(read(hub / "scripts/incidents.json"))
+    assert set(cases) == {"pending","pool","vacuum"}
+    sitemap = read(hub / "hub-sitemap.xml")
+    for key, case in cases.items():
+        for lang in ("vi", "en"):
+            slug = case["slug"]
+            url = f"https://techcraft-official.github.io/cases/{slug}/{lang}/"
+            page = read(hub / "cases" / slug / lang / "index.html")
+            assert f'<link rel="canonical" href="{url}"' in page and url in sitemap
+            assert f'property="og:url" content="{url}"' in page
+            assert case[lang][0] in unescape(page) and case["source"] in page
+            image = f"assets/social/{slug}-{lang}.jpg"
+            assert image in page and (hub / image).is_file()
+            assert page.count('class="btn btn-primary case-origin"') == 1
+            assert 'class="case-model"' in page and f'id="case-{key}"' in page
+            if key == "pending":
+                assert all(f"/posts/{post}" in page for post in ("160402749","161106747"))
+                payment = "payment-udemy-en" if lang == "en" else "payment-udemy"
+                assert f'href="https://dub.sh/{payment}"' in page
     for page in (DOCS / "404.html", hub / "404.html"):
         assert 'data-vi=' in read(page) and 'data-en=' in read(page), page
 

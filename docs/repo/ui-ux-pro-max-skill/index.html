@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=459a7e85db5b">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,7 +106,7 @@
   <div class="spot-body"><h1>Why does one long name break an AI-built checkout?</h1>
     <p><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a></p>
     <p>Test an 80-character product name, a large price and a missing image at 320 px. Check that the price and buy button remain usable without horizontal scrolling.</p><details><summary>See a suggested approach</summary><p>Wrap the name and reserve image space.</p></details><details><summary>Common pitfall</summary><p>Clipping the price with the title.</p></details><details><summary>When does this break down?</summary><p>Retest at 200% text size.</p></details><details><summary>Test a product card</summary><p>Try an 80-character name, a price of ₫12,990,000 and a missing image. A single-line name can push Buy outside the viewport.</p><p>Use min-width: 0 on the name column and overflow-wrap: anywhere for long tokens. Reserve space with aspect-ratio. Give the price and Buy button their own wrapping row.</p><p>Test a broken image and a slow image, then enlarge text to 200%. Allow extra lines. Keep the full price readable, keep Buy stable when the image arrives and check for horizontal scrolling.</p></details>
-    <p>A late image can move the Buy button under a shopper’s finger. Use the checklist to catch layout shifts as well as clipped text.</p><p><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md#pre-delivery-checklist-canonical--the-only-one">Pre-Delivery Checklist</a></p><p>Try a long product name and larger text. Check the buy button at 320 px. <a href="https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.en.md">Open the free mobile UI checklist</a></p>
+    <p>A late image can move the Buy button under a shopper’s finger. Use the checklist to catch layout shifts as well as clipped text.</p><p><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md#pre-delivery-checklist-canonical--the-only-one">Pre-Delivery Checklist</a></p><p>At 320 px a long name pushes Buy off screen. Wrap the name, reserve room for the button and retest with larger text. <a href="https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.en.md">Open the free mobile UI checklist</a></p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/ai-integration/">AI integration</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/ai-agents-for-beginners/">ai-agents-for-beginners</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/awesome-llm-apps/">awesome-llm-apps</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/claude-cookbooks/">claude-cookbooks</a></nav>
     <p></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=459a7e85db5b"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=459a7e85db5b"></script>
 </body></html>

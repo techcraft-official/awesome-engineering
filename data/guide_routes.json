@@ -16,12 +16,12 @@
     "series": "HOME",
     "practice": {
       "vi": [
-        "Thử tên sản phẩm dài, tăng cỡ chữ rồi kiểm tra nút mua trên màn hình 320 px.",
+        "Ở 320 px, tên dài đẩy nút Mua ra ngoài khung. Cho tên xuống dòng, giữ nút đủ rộng rồi thử lại với chữ lớn.",
         "Mở checklist kiểm thử giao diện miễn phí",
         "https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.md"
       ],
       "en": [
-        "Try a long product name and larger text. Check the buy button at 320 px.",
+        "At 320 px a long name pushes Buy off screen. Wrap the name, reserve room for the button and retest with larger text.",
         "Open the free mobile UI checklist",
         "https://github.com/techcraft-official/engineering-cheatsheets/blob/main/cheatsheets/mobile-ui.en.md"
       ]
@@ -76,11 +76,11 @@
     "next_step": {
       "vi": [
         "Nếu người phỏng vấn hỏi về chi phí?",
-        "Luyện bảo vệ quyết định dùng batch khi dữ liệu tăng. Đọc thử 5 bài đầu rồi xem các bài còn lại có phù hợp với mục tiêu luyện thiết kế của bạn không."
+        "Từ 10 lên 10.000 ID mỗi lượt, bạn còn gom vào một batch không? Nêu giới hạn bộ nhớ, độ trễ và cách chọn kích thước batch."
       ],
       "en": [
-        "What if the interviewer challenges your costs?",
-        "Defend the batch lookup as data grows. Try the first five lessons in Vietnamese before choosing whether to continue."
+        "What if the interviewer asks about cost?",
+        "Would you still batch 10,000 IDs in one call instead of 10? Explain the memory limit, latency and how you would choose a batch size."
       ]
     },
     "perspective": {
@@ -123,11 +123,10 @@
     "perspective": {
       "vi": "Nếu mọi ví dụ có chữ “hoàn” đều được gắn nhãn hoàn tiền, hãy thử câu “Đơn đã hoàn thành chưa?”. Chỉ một chữ trùng cũng có thể làm lộ quy tắc sai.",
       "en": "If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier."
-    },
-    "udemy": "PAY"
+    }
   },
   "papers-we-love": {
-    "series": "AI",
+    "series": "DBI",
     "social": {
       "vi": [
         "AI bảo nhanh gấp 10 lần. Nhanh hơn cái gì?",
@@ -140,19 +139,25 @@
     },
     "next_step": {
       "vi": [
-        "Bạn có tin con số nhanh gấp 10 lần?",
-        "Trước khi dùng kết quả AI tóm tắt để chọn công nghệ, hãy thử đổi kích thước dữ liệu và kiểm tra xem lợi thế còn giữ được không."
+        "Nhanh gấp 10 lần ở kích thước bảng nào?",
+        "Giữ nguyên truy vấn, thay đổi số trang cần đọc. Khi nào quét cả bảng lại rẻ hơn dùng index?"
       ],
       "en": [
-        "Would you trust a 10× speedup?",
-        "Before choosing a tool based on an AI summary, change the dataset size and see whether the advantage holds."
+        "10× faster at what table size?",
+        "Keep the query fixed and change the number of pages it needs. When is a full scan cheaper than an index?"
       ]
     },
     "perspective": {
       "vi": "Một phép đo với dữ liệu nằm gọn trong RAM có thể cho kết quả rất khác khi phải đọc đĩa. Tìm giới hạn đó trước khi áp dụng kết luận cho hệ thống của bạn.",
       "en": "A benchmark that fits in memory can change dramatically once it needs disk reads. Look for that boundary before applying the paper’s result to your workload."
     },
-    "udemy": "DBI"
+    "udemy": "DBI",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/155838491?collection=2115129",
+      "vi": "Vì sao truy vấn bỏ qua index?",
+      "en": "Why skip an index?",
+      "part": 4
+    }
   },
   "nodebestpractices": {
     "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
@@ -168,12 +173,12 @@
     "series": "HOME",
     "practice": {
       "vi": [
-        "Tuần này bạn có hai giờ? Chọn một bài, tự giải rồi đối chiếu với gợi ý.",
+        "Nếu nhận 12 việc mỗi giây nhưng chỉ xử lý 10, sau một phút hàng đợi có bao nhiêu việc? Giả sử ban đầu hàng đợi rỗng.",
         "Học miễn phí theo lộ trình kỹ sư",
         "https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/vi/"
       ],
       "en": [
-        "Two hours this week? Try one exercise and compare your reasoning with the hint.",
+        "An empty queue receives 12 jobs per second and processes 10. How many jobs are waiting after a minute?",
         "Explore the free engineering path",
         "https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/"
       ]
@@ -203,7 +208,7 @@
     }
   },
   "spec-kit": {
-    "series": "AI",
+    "series": "API",
     "social": {
       "vi": [
         "AI viết xong rồi. Đơn đã đóng gói có được hủy?",
@@ -216,19 +221,25 @@
     },
     "next_step": {
       "vi": [
-        "Lệnh hoàn tiền mất phản hồi, có gửi lại không?",
-        "Viết tiêu chí cho lần thử lại trước khi nhờ AI sinh mã. Thử trên mô phỏng rồi đối chiếu với quy tắc của hệ thống thanh toán."
+        "Lệnh hoàn tiền mất phản hồi. Gửi lại được chưa?",
+        "Viết tiêu chí để cùng một giao dịch chỉ được xử lý một lần. Thử webhook đến trễ hoặc được gửi lại trên đơn thanh toán."
       ],
       "en": [
-        "A refund timed out. Should you retry?",
-        "Specify retry behavior before asking AI for code. Try the simulation and compare it with the payment system’s rules."
+        "The refund timed out. Is a retry safe?",
+        "Specify how to process one transaction only once. Test a delayed or repeated payment webhook."
       ]
     },
     "perspective": {
       "vi": "Câu “cho phép hủy trước khi giao” vẫn mơ hồ. Kho bàn giao cho hãng vận chuyển hay khách nhận được hàng mới là mốc chốt?",
       "en": "“Allow cancellation before delivery” leaves a decision open. Is the cutoff the carrier handoff or the moment the customer receives the package?"
     },
-    "udemy": "PAY"
+    "udemy": "PAY",
+    "follow_up": {
+      "url": "https://www.patreon.com/posts/160402749",
+      "part": 5,
+      "vi": "Xử lý webhook",
+      "en": "Handling webhooks"
+    }
   },
   "developer-roadmap": {
     "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",

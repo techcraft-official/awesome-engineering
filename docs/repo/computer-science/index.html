@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=459a7e85db5b">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,7 +106,7 @@
   <div class="spot-body"><h1>One hour a night. How do you get back into CS?</h1>
     <p><a href="https://github.com/ossu/computer-science">ossu/computer-science</a></p>
     <p>Pick one operating systems topic for two sessions. Predict how two tasks will be scheduled, then measure and explain where the prediction fails.</p><details><summary>See a suggested approach</summary><p>Trace running, waiting and ready states.</p></details><details><summary>Common pitfall</summary><p>Generalizing from one run.</p></details><details><summary>When does this break down?</summary><p>Repeat with a different core count.</p></details><details><summary>Two tasks on one core</summary><p>Session 1, model one core. A runs for 2 ms, waits 3 ms for I/O, then runs for 1 ms. B is ready from the start and needs 3 ms of CPU. A starts first. Ignore switching costs.</p><p>0–2 ms · A runs while B waits for CPU. 2–5 ms · A waits for I/O while B finishes. 5–6 ms · A finishes. Elapsed time is 6 ms even though the two task durations add up to 9 ms.</p><p>Session 2, trace when each task runs, blocks and wakes. Compare one core with two. Real scheduling and I/O times may differ from the model.</p></details>
-    <p>Separate time waiting for I/O from time spent on the CPU. The task that finishes last may have used less CPU time.</p><p><a href="https://github.com/ossu/computer-science#core-systems">Core systems track</a></p><p>Two hours this week? Try one exercise and compare your reasoning with the hint. <a href="https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/">Explore the free engineering path</a></p>
+    <p>Separate time waiting for I/O from time spent on the CPU. The task that finishes last may have used less CPU time.</p><p><a href="https://github.com/ossu/computer-science#core-systems">Core systems track</a></p><p>An empty queue receives 12 jobs per second and processes 10. How many jobs are waiting after a minute? <a href="https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/">Explore the free engineering path</a></p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/">Engineering foundations</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/free-programming-books/">free-programming-books</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/coding-interview-university/">coding-interview-university</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/project-based-learning/">project-based-learning</a></nav>
     <p></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=459a7e85db5b"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=459a7e85db5b"></script>
 </body></html>

@@ -191,22 +191,43 @@ try {
         [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
   }
 } catch {}
+if((tagged||params.has("utm_campaign")) && !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type))prior=null;
 const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : instagram ? "instagram" : "other");
 const sourceKind = prior?.source === source ? prior.kind : tagged ?
   (params.has("utm_source") ? "utm" : "alias") : (facebook || instagram) ? "referrer" : "other";
 const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
 const onHub = isHubPath(location.pathname);
 // Restrict attribution to campaign placements. Never forward raw query text.
-const placementTag = value => /^(page|group|broadcast)_[0-9]{1,3}$/.test(value||"") ? value : "none";
+const campaigns = new Set(["engineering-playgrounds","production-cases","awesome-engineering"]);
+const campaignValue = params.get("utm_campaign");
+const campaignName = campaigns.has(campaignValue) ? campaignValue : campaigns.has(prior?.campaign) ? prior.campaign : "none";
+const labCodes=["cache","pool","retry","stampede","index-scan","replica-lag","rate-limit","queue","load-balancer","idempotency"];
+function placementTag(value){
+  if(/^(page|group|broadcast)_[0-9]{1,3}$/.test(value||""))return value;
+  if(campaignName!=="engineering-playgrounds")return "none";
+  const match=/^(?:(group|broadcast|page)_)?([a-z-]+)$/.exec(value||"");
+  if(!match)return "none";
+  const i=labCodes.indexOf(match[2]);
+  return i<0 ? "none" : (match[1]||"page")+"_"+String(i+1).padStart(2,"0");
+}
 const campaignSlot = source==="facebook" ? placementTag(params.get("utm_content") || prior?.slot) : "none";
+const casePage=document.querySelector("article.case-route");
+const validCase = id => /^case-(pending|pool|vacuum|index-scan|stampede)$/.test(id||"")?id:"none";
+const carriedCase=validCase(casePage?.id || prior?.incident);
+function insiderUrl(id){
+  const tag=new Map([[2186651,"PaymentSystem"],[2116449,"Caching101"],[2116484,"Redis101"]]).get(Number(id));
+  if(tag)return "https://www.patreon.com/techcraft_official/posts?filters%5Btag%5D=%23"+tag;
+  if(Number(id)===2116574)return "https://www.patreon.com/posts/155821288";
+  return "https://www.patreon.com/collection/"+id;
+}
 let entryRepo = prior?.entry || null;
 function visitState(repo) {
-  return {tcVisit:{source,kind:sourceKind,slot:campaignSlot,repo:repo||null,entry:entryRepo}};
+  return {tcVisit:{source,kind:sourceKind,slot:campaignSlot,campaign:campaignName,incident:carriedCase,repo:repo||null,entry:entryRepo}};
 }
 function rememberVisit(repo) {
   try { history.replaceState({...history.state,...visitState(repo)},""); } catch {}
 }
-if(onHub) rememberVisit(prior?.repo);
+if(onHub||casePage) rememberVisit(casePage ? currentRepo() : prior?.repo);
 let lastView;
 const seen = new WeakSet();
 function report(name, repo, fields = {}) {
@@ -216,8 +237,8 @@ function report(name, repo, fields = {}) {
   if (typeof window.gtag !== "function") return;
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
-    tc_source: source, source_kind: sourceKind, campaign_slot: campaignSlot, repo_slug: repo || "none",
-    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
+    tc_source: source, source_kind: sourceKind, campaign_slot: campaignSlot, tc_campaign:campaignName, case_id:carriedCase, repo_slug: repo || "none",
+    entry_repo: entryRepo || "none", page_kind: casePage ? "case" : lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
     guide_lang: lang, ...context, ...fields
   });
 }
@@ -241,7 +262,7 @@ document.addEventListener("submit", e=>{
   if(dest.origin!==location.origin)return;
   try {
     sessionStorage.setItem(handoffKey,JSON.stringify({time:Date.now(),path:dest.pathname,
-      source,kind:sourceKind,slot:campaignSlot,entry:entryRepo,repo:null}));
+      source,kind:sourceKind,slot:campaignSlot,campaign:campaignName,incident:carriedCase,entry:entryRepo,repo:null}));
   } catch {}
 },true);
 document.addEventListener("click", e => {
@@ -252,7 +273,7 @@ document.addEventListener("click", e => {
   if (a.matches("[data-guide]")) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
-      source,kind:sourceKind,slot:campaignSlot,entry:entryRepo,repo:currentRepo(),
+      source,kind:sourceKind,slot:campaignSlot,campaign:campaignName,incident:validCase(a.closest('.case-route')?.id||carriedCase),entry:entryRepo,repo:currentRepo(),
       catalog:a.hash === "#udemy" ? placement(a) : null}));
   } catch {}
 }, true);
@@ -277,9 +298,11 @@ function offerFields(a, kind, browse) {
     const course = a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
     return {click_target:course, offer_kind:"course", course_lang:course==="payment" && a.pathname.endsWith("-en") ? "en":"vi"};
   }
+  const tag=new URL(a.href).searchParams.get("filters[tag]");
+  if(["#PaymentSystem","#Redis101","#Caching101"].includes(tag))return {click_target:"tag_"+tag.slice(1),offer_kind:"topic"};
   const series = a.pathname.match(/^\/collection\/(\d+)\/?$/);
   const post = a.pathname.match(/^\/posts\/(\d+)/);
-  if (post) return {click_target:"post_"+post[1],offer_kind:post[1]==="155821288" ? "free_sample":"article"};
+  if (post) return {click_target:"post_"+post[1],offer_kind:["155821288","160402749"].includes(post[1]) ? "free_sample":"article"};
   if (series) return {click_target:"series_"+series[1],offer_kind:"collection"};
   if (a.pathname.endsWith("/collections")) return {click_target:"collections",offer_kind:"catalog"};
   return {click_target:"membership",offer_kind:"membership"};
@@ -289,7 +312,7 @@ function trackOfferView(a) {
   if (kind!=="dev_insider" && kind!=="udemy") return;
   const browse = a.origin===location.origin && ["#udemy","#dev-insider"].includes(a.hash);
   report("tc_offer_view",currentRepo(),{
-    offer_product:kind, case_id:a.closest(".case-route")?.id || "none", cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
+    offer_product:kind, case_id:a.closest(".case-route")?.id || carriedCase, cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
   });
 }
 function trackClick(a) {
@@ -1160,6 +1183,18 @@ function mountLab(r, box) {
         ? L("Đọc trên Dev Insider · ","Read in Vietnamese · Dev Insider · ")+title+" ↗"
         : title+L(" · Dev Insider ↗"," · Dev Insider (VI) ↗");
       success.append(deep);
+      const more={
+        "stampede":[["https://github.com/techcraft-official/system-design-visualized/blob/main/diagrams/01-caching-strategies.md","Xem sơ đồ cache","Cache diagram · VI"],["https://github.com/techcraft-official/production-incident-handbook/tree/main/production-failure-labs","Chạy lab stampede · 8 → 1","Run the stampede lab · 8 → 1"]],
+        "idempotency":[["/cases/payment-pending/"+lang+"/","Thử phát lại webhook","Replay a webhook"]],
+        "connection-pool":[["/cases/connection-pool/"+lang+"/","Thử giảm thời gian giữ kết nối","Try a shorter connection hold"]]
+      }[current.id];
+      for (const [href,vi,en] of more||[]){
+        const a=document.createElement("a");
+        a.href=href;
+        if(href.startsWith("https:")){a.target="_blank";a.rel="noopener noreferrer"}
+        a.textContent=L(vi,en)+(a.target?" ↗":" →");
+        a.className="lab-video";success.append(a);
+      }
       const video=cta.querySelector(".btn-udemy-hl");
       if(video){
         video.className="lab-video";
@@ -1383,7 +1418,9 @@ function mountLab(r, box) {
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const nextStep = r.next_step?.[lang];
-        const access = r.funnel.di_url.endsWith("/2160616")
+        const access = r.slug==="spec-kit" ? label("P05 mở cho khách. P09 về đối soát cần mở khóa.","P05 is public. P09 on reconciliation requires unlocking. Both are in Vietnamese.")
+          : r.slug==="papers-we-love" ? label("Xem P04 trên Patreon và kiểm tra quyền đọc tại đó.","View P04 in Vietnamese on Patreon for access details.")
+          : r.funnel.di_url.endsWith("/2160616")
           ? label("Cả 16 bài dành cho hội viên miễn phí và trả phí.","All 16 lessons are open to free and paid members.")
           : r.funnel.di_url.endsWith("/2126081")
           ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
@@ -1393,12 +1430,12 @@ function mountLab(r, box) {
           "awesome-mcp-servers":["public-apis","Kiểm tra retry khi công cụ gọi API","Test retries when a tool calls an API"]
         }[r.slug];
         const labPractice = {
-          "spec-kit":["idempotency","Gửi lại lệnh thanh toán","Retry a payment"],
-          "prompt-engineering-guide":["idempotency","Hai lần gửi, mấy lần trừ tiền?","Two requests, how many debits?"],
+          "spec-kit":["payment-pending","Thử webhook trễ và trùng","Test delayed and duplicate webhooks"],
+          "prompt-engineering-guide":["payment-pending","Thử quy tắc xử lý thanh toán","Test payment rules"],
           "papers-we-love":["index-scan","Khi nào quét bảng nhanh hơn?","When does a table scan win?"],
           "computer-science":["queue","Thử tăng tốc độ nhận việc","Increase the arrival rate"]
         }[r.slug];
-        const tryNext = labPractice ? '<div class="bridge-next"><a href="/playgrounds/'+labPractice[0]+'/'+lang+'/">'+label("Thử miễn phí · ","Free lab · ")+label(labPractice[1],labPractice[2])+' →</a></div>' : bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
+        const tryNext = labPractice ? '<div class="bridge-next"><a href="/'+(labPractice[0]==="payment-pending"?"cases":"playgrounds")+'/'+labPractice[0]+'/'+lang+'/">'+label("Thử miễn phí · ","Free lab · ")+label(labPractice[1],labPractice[2])+' →</a></div>' : bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${label("Xem quyền lợi hội viên","View membership benefits")} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
@@ -1457,14 +1494,14 @@ function mountLab(r, box) {
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${esc(r.funnel.di_url)}" target="_blank" rel="noopener noreferrer">
                   ${nextStep
-                    ? `<strong>${label("Đọc thử","Preview")} ${esc(diLbl)} ↗</strong><small>Dev Insider · ${label("Bộ bài trên Patreon","In Vietnamese on Patreon")}</small>`
+                    ? `<strong>${label("Đọc thử","Preview")} ${esc(diLbl)} ↗</strong><small>Dev Insider · ${label(r.follow_up?"Bài trên Patreon":"Bộ bài trên Patreon","In Vietnamese on Patreon")}</small>`
                     : `<strong>Dev Insider · ${esc(destination)} ↗</strong><small>${esc(diLbl)}</small>`}
                 </a>
                 ${udHome ? "" : `<a class="btn btn-udemy-hl" href="${esc(udLink)}" target="_blank" rel="noopener noreferrer">
                   <strong>Udemy · ${label("Xem giáo trình","View syllabus")} ↗</strong><small>${esc(udLbl)}</small>
                 </a>`}
               </div>
-              ${nextStep ? memberLink : ""}
+              ${r.slug==="spec-kit" ? '<a class="membership-link" target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/posts/161106747">'+label("Xem trước P09 · Đối soát","Preview P09 · Reconciliation · VI")+' ↗</a>' : nextStep ? memberLink : ""}
             </section>`}
             <div class="spot-next-meta">
               <span class="spot-related">${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)} ↗</a></span>
@@ -1602,7 +1639,7 @@ function mountLab(r, box) {
         return labs.find(l=>l.terms.some(t=>searchable(t)===q)) ||
           (q==='cache stampede' ? {slug:'awesome-redis',title_vi:'50.000 khóa cache cùng hết hạn',title_en:'50,000 cache keys expire at once'} : null);
       }
-      const resources = [[2114789, "Backend Internals", "Request chờ ở đâu khi API chậm?", "Where does a slow request wait?", "developer-roadmap", ["backend", "backend engineering", "backend engineering for production"]], [2291707, "API Design Patterns", "Client gửi lại request, làm sao tránh tạo đơn trùng?", "Can a retry create a second order?", "api-guidelines", ["api design", "thiết kế api"]], [2116484, "Redis & In-Memory Caching", "Redis đầy bộ nhớ sẽ loại key nào trước?", "Which key goes first when Redis fills up?", "awesome-redis", ["redis", "redis cache", "cache redis", "redis caching"]], [2116449, "Caching Strategies & Patterns", "Dữ liệu vừa đổi, khi nào cần xóa cache?", "When should a write invalidate the cache?", "system-design-primer", ["cache", "caching", "bộ nhớ đệm"]], [2555584, "Database Optimization", "Có index rồi, vì sao truy vấn vẫn chậm?", "Why is the query still slow with an index?", "awesome-postgres", ["tối ưu database", "sql chậm", "slow query", "tối ưu truy vấn", "tối ưu sql", "sql optimization", "sql performance", "sql index", "slow sql"]], [2115129, "Database Internals", "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?", "Why is the disk still full after deleting half a table?", "bustub", ["database", "postgres", "postgresql", "cơ sở dữ liệu"]], [2489303, "Database Design", "Hai người đặt ghế cuối cùng, ai được giữ chỗ?", "Can two buyers book the last seat?", "awesome-database-learning", ["thiết kế database", "production database design", "thiết kế cơ sở dữ liệu"]], [2221997, "Data Modeling Patterns", "Giá thay đổi, đơn cũ lưu giá nào?", "What price belongs on an old order?", "awesome-database-learning", ["data modeling", "mô hình dữ liệu"]], [2451327, "Data Architecture", "Khi nào nên tách dữ liệu báo cáo khỏi hệ thống giao dịch?", "When should reporting run on a separate store?", "awesome-distributed-systems", ["kiến trúc dữ liệu"]], [2186651, "Payment System", "Thanh toán bị timeout, có nên thử lại?", "A payment timed out. Is it safe to retry?", "system-design-101", ["payment", "thanh toán", "webhook", "idempotency", "payment system design", "thanh toán trực tuyến", "payments", "thiet ke he thong thanh toan"]], [2256242, "Transaction & Consistency", "Hai giao dịch cùng trừ tiền, làm sao giữ đúng số dư?", "How do concurrent debits preserve the balance?", "bustub", ["transaction", "giao dịch", "consistency"]], [2351128, "Replication & Scaling", "Vừa lưu xong, vì sao đọc lại vẫn thấy bản cũ?", "Why can a read return stale data after a write?", "awesome-postgres", ["replication", "replica", "replica lag"]], [2318606, "Distributed Systems Explained", "Mạng bị chia cắt, dịch vụ nào còn nhận ghi?", "Who can accept writes during a partition?", "awesome-distributed-systems", ["distributed systems", "hệ phân tán", "kafka", "hàng đợi", "queue"]], [2388709, "Event Sourcing & CQRS", "Làm sao dựng lại trạng thái đơn từ sự kiện?", "How do you rebuild an order from its events?", "modular-monolith-with-ddd", ["event sourcing", "cqrs"]], [2116574, "Free Mini-Lessons & System Foundations", "Bắt đầu học System Design miễn phí từ đâu?", "Where can I start learning system design for free?", "computer-science", ["system foundations", "mini lessons"]], [2220113, "TechCraft Dev Insider", "Chọn lộ trình và lưu tiến độ học thế nào?", "How do I choose a path and save my progress?", "developer-roadmap", ["dev insider", "devinsider"]], [2126081, "System Design Interview", "Nên hỏi gì trước khi vẽ kiến trúc?", "What should I ask before sketching the design?", "tech-interview-handbook", ["interview", "phỏng vấn", "system design interview prep", "phỏng vấn system design"]], [2160616, "AI-Proof Engineer", "Khi AI viết code, kỹ sư cần rèn kỹ năng nào?", "Which skills matter when AI writes code?", "prompt-engineering-guide", ["AI proof", "AI-Proof Engineer", "spec kit", "prompt engineering", "prompt", "ai agent", "mcp", "rag", "ai agents"]]];
+      const resources = [[2114789, "Backend Internals", "Request chờ ở đâu khi API chậm?", "Where does a slow request wait?", "developer-roadmap", ["backend", "backend engineering", "backend engineering for production"]], [2291707, "API Design Patterns", "Client gửi lại request, làm sao tránh tạo đơn trùng?", "Can a retry create a second order?", "api-guidelines", ["api design", "thiết kế api"]], [2116484, "Redis & In-Memory Caching", "Redis đầy bộ nhớ sẽ loại key nào trước?", "Which key goes first when Redis fills up?", "awesome-redis", ["redis", "redis cache", "cache redis", "redis caching"]], [2116449, "Caching Strategies & Patterns", "Dữ liệu vừa đổi, khi nào cần xóa cache?", "When should a write invalidate the cache?", "system-design-primer", ["cache", "caching", "bộ nhớ đệm"]], [2555584, "Database Optimization", "Có index rồi, vì sao truy vấn vẫn chậm?", "Why is the query still slow with an index?", "awesome-postgres", ["tối ưu database", "sql chậm", "slow query", "tối ưu truy vấn", "tối ưu sql", "sql optimization", "sql performance", "sql index", "slow sql"]], [2115129, "Database Internals", "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?", "Why is the disk still full after deleting half a table?", "bustub", ["database", "postgres", "postgresql", "cơ sở dữ liệu"]], [2489303, "Database Design", "Hai người đặt ghế cuối cùng, ai được giữ chỗ?", "Can two buyers book the last seat?", "awesome-database-learning", ["thiết kế database", "production database design", "thiết kế cơ sở dữ liệu"]], [2221997, "Data Modeling Patterns", "Giá thay đổi, đơn cũ lưu giá nào?", "What price belongs on an old order?", "awesome-database-learning", ["data modeling", "mô hình dữ liệu"]], [2451327, "Data Architecture", "Khi nào nên tách dữ liệu báo cáo khỏi hệ thống giao dịch?", "When should reporting run on a separate store?", "awesome-distributed-systems", ["kiến trúc dữ liệu"]], [2186651, "Payment System", "Thanh toán bị timeout, có nên thử lại?", "A payment timed out. Is it safe to retry?", "system-design-101", ["payment", "thanh toán", "webhook", "idempotency", "payment system design", "thanh toán trực tuyến", "payments", "thiet ke he thong thanh toan"]], [2256242, "Transaction & Consistency", "Hai giao dịch cùng trừ tiền, làm sao giữ đúng số dư?", "How do concurrent debits preserve the balance?", "bustub", ["transaction", "giao dịch", "consistency"]], [2351128, "Replication & Scaling", "Vừa lưu xong, vì sao đọc lại vẫn thấy bản cũ?", "Why can a read return stale data after a write?", "awesome-postgres", ["replication", "replica", "replica lag"]], [2318606, "Distributed Systems Explained", "Mạng bị chia cắt, dịch vụ nào còn nhận ghi?", "Who can accept writes during a partition?", "awesome-distributed-systems", ["distributed systems", "hệ phân tán", "kafka", "hàng đợi", "queue"]], [2388709, "Event Sourcing & CQRS", "Làm sao dựng lại trạng thái đơn từ sự kiện?", "How do you rebuild an order from its events?", "modular-monolith-with-ddd", ["event sourcing", "cqrs"]], [2116574, "HTTP · Backend Internals P01", "Đọc miễn phí · Request đi qua server như thế nào?", "Free article · How does a request travel through a server?", "computer-science", ["system foundations", "mini lessons"]], [2220113, "TechCraft Dev Insider", "Chọn lộ trình và lưu tiến độ học thế nào?", "How do I choose a path and save my progress?", "developer-roadmap", ["dev insider", "devinsider"]], [2126081, "System Design Interview", "Nên hỏi gì trước khi vẽ kiến trúc?", "What should I ask before sketching the design?", "tech-interview-handbook", ["interview", "phỏng vấn", "system design interview prep", "phỏng vấn system design"]], [2160616, "AI-Proof Engineer", "Khi AI viết code, kỹ sư cần rèn kỹ năng nào?", "Which skills matter when AI writes code?", "prompt-engineering-guide", ["AI proof", "AI-Proof Engineer", "spec kit", "prompt engineering", "prompt", "ai agent", "mcp", "rag", "ai agents"]]];
       const courses = [["Backend Engineering", "https://dub.sh/backend-udemy", 2114789, "developer-roadmap"], ["Database Internals", "https://dub.sh/database-udemy", 2115129, "bustub"], ["Production Database Design", "https://dub.sh/db-design-udemy", 2489303, "awesome-database-learning"], ["Payment System", "https://dub.sh/payment-udemy", 2186651, "system-design-101"]];
       // Normalize course intent without keeping the visitor's search text.
 function rememberTopic(kind,value){
@@ -1625,7 +1662,7 @@ function findResources(){
   if(exactRepo(raw))return "";
   const topic=(href,title,tag)=>'<section class="resource-matches"><a class="resource-free" href="'+esc(href)+'"><small>'+esc(tag)+' →</small><strong>'+esc(title)+'</strong></a></section>';
   if(["dev insider","devinsider","patreon"].includes(raw))
-    return topic(hubUrl()+"#dev-insider",label("Chọn trong 18 bộ bài","Browse 18 collections in Vietnamese"),"Dev Insider");
+    return topic(hubUrl()+"#dev-insider",label("Chọn trong 18 chủ đề","Browse 18 topics in Vietnamese"),"Dev Insider");
   const docs=[
     [["mvcc","vacuum","autovacuum","delete","xoa du lieu"],"database-internals/02-mvcc-and-autovacuum/README.md","MVCC · Vì sao DELETE chưa trả dung lượng?","MVCC · Why disk space stays allocated after DELETE"],
     [["lock","locks","blocking","postgres lock","postgresql lock","khoa postgres"],"engineering-cheatsheets/cheatsheets/postgresql-production-queries.md","PostgreSQL · Tìm transaction giữ lock","PostgreSQL · Find the blocking transaction"],
@@ -1647,7 +1684,7 @@ function findResources(){
   const external=(url,tag,name,detail)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><small>'+esc(tag)+' ↗</small><strong>'+esc(name)+'</strong>'+esc(detail)+'</a>';
   const parts=[];
   if(!all && bySlug.has(sample))parts.push('<a class="resource-free" data-guide="'+sample+'" data-origin="search" href="'+guideUrl(sample)+'"><small>'+label("Bài thực hành miễn phí","Free exercise")+' →</small><strong>'+esc(bySlug.get(sample)["title_"+lang])+'</strong></a>');
-  if(group)parts.push(external("https://www.patreon.com/collection/"+group[0],label("Dev Insider","Dev Insider · VI"),group[1],label(group[2],group[3])));
+  if(group)parts.push(external(insiderUrl(group[0]),label("Dev Insider","Dev Insider · VI"),group[1],label(group[2],group[3])));
   for(const [title,url] of (all && lang==="en" ? [...selected].sort((a,b)=>Number(b[1].endsWith("/payment-udemy"))-Number(a[1].endsWith("/payment-udemy"))) : selected)){
     const link=courseUrl(url);
     parts.push(external(link,"Udemy · "+(link.endsWith("-en")?"EN":"VI"),title,label("Xem giáo trình và học phí","View syllabus and price")));

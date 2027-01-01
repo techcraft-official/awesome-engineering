@@ -19,7 +19,7 @@ function findResources(){
   if(exactRepo(raw))return "";
   const topic=(href,title,tag)=>'<section class="resource-matches"><a class="resource-free" href="'+esc(href)+'"><small>'+esc(tag)+' →</small><strong>'+esc(title)+'</strong></a></section>';
   if(["dev insider","devinsider","patreon"].includes(raw))
-    return topic(hubUrl()+"#dev-insider",label("Chọn trong 18 bộ bài","Browse 18 collections in Vietnamese"),"Dev Insider");
+    return topic(hubUrl()+"#dev-insider",label("Chọn trong 18 chủ đề","Browse 18 topics in Vietnamese"),"Dev Insider");
   const docs=[
     [["mvcc","vacuum","autovacuum","delete","xoa du lieu"],"database-internals/02-mvcc-and-autovacuum/README.md","MVCC · Vì sao DELETE chưa trả dung lượng?","MVCC · Why disk space stays allocated after DELETE"],
     [["lock","locks","blocking","postgres lock","postgresql lock","khoa postgres"],"engineering-cheatsheets/cheatsheets/postgresql-production-queries.md","PostgreSQL · Tìm transaction giữ lock","PostgreSQL · Find the blocking transaction"],
@@ -41,7 +41,7 @@ function findResources(){
   const external=(url,tag,name,detail)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><small>'+esc(tag)+' ↗</small><strong>'+esc(name)+'</strong>'+esc(detail)+'</a>';
   const parts=[];
   if(!all && bySlug.has(sample))parts.push('<a class="resource-free" data-guide="'+sample+'" data-origin="search" href="'+guideUrl(sample)+'"><small>'+label("Bài thực hành miễn phí","Free exercise")+' →</small><strong>'+esc(bySlug.get(sample)["title_"+lang])+'</strong></a>');
-  if(group)parts.push(external("https://www.patreon.com/collection/"+group[0],label("Dev Insider","Dev Insider · VI"),group[1],label(group[2],group[3])));
+  if(group)parts.push(external(insiderUrl(group[0]),label("Dev Insider","Dev Insider · VI"),group[1],label(group[2],group[3])));
   for(const [title,url] of (all && lang==="en" ? [...selected].sort((a,b)=>Number(b[1].endsWith("/payment-udemy"))-Number(a[1].endsWith("/payment-udemy"))) : selected)){
     const link=courseUrl(url);
     parts.push(external(link,"Udemy · "+(link.endsWith("-en")?"EN":"VI"),title,label("Xem giáo trình và học phí","View syllabus and price")));

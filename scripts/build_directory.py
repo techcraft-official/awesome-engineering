@@ -547,6 +547,10 @@ def build_readme(payload: dict) -> str:
         "",
         f"**Try a lesson** · [Cache invalidation]({SITE_URL}repo/system-design-primer/?utm_source=github) · [Buffer pool eviction]({SITE_URL}repo/bustub/?utm_source=github) · [Tracing]({SITE_URL}repo/opentelemetry-demo/?utm_source=github)",
         "",
+        "[Đơn Pending · Thử webhook](https://techcraft-official.github.io/cases/payment-pending/vi/?utm_source=github&utm_medium=referral&utm_campaign=production-cases) · [Replay a payment webhook](https://techcraft-official.github.io/cases/payment-pending/en/?utm_source=github&utm_medium=referral&utm_campaign=production-cases)",
+        "",
+        "[Chạy 6 lab bằng Python](https://github.com/techcraft-official/production-incident-handbook/tree/main/production-failure-labs) · [Run the six labs](https://github.com/techcraft-official/production-incident-handbook/blob/main/production-failure-labs/README.en.md) · Cache stampede · 8 → 1 lượt đọc nguồn trong mô hình thử nghiệm / origin reads in the simulation.",
+        "",
         "[Cách chọn repo và 7 mẫu miễn phí](./REVIEW.md) · [Review method and 7 free templates](./REVIEW.en.md)",
         "",
         "**Ví dụ · Worked example**",
@@ -2453,7 +2457,9 @@ def build_html(payload: dict, locale: str = "") -> str:
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const nextStep = r.next_step?.[lang];
-        const access = r.funnel.di_url.endsWith("/2160616")
+        const access = r.slug==="spec-kit" ? label("P05 mở cho khách. P09 về đối soát cần mở khóa.","P05 is public. P09 on reconciliation requires unlocking. Both are in Vietnamese.")
+          : r.slug==="papers-we-love" ? label("Xem P04 trên Patreon và kiểm tra quyền đọc tại đó.","View P04 in Vietnamese on Patreon for access details.")
+          : r.funnel.di_url.endsWith("/2160616")
           ? label("Cả 16 bài dành cho hội viên miễn phí và trả phí.","All 16 lessons are open to free and paid members.")
           : r.funnel.di_url.endsWith("/2126081")
           ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
@@ -2463,12 +2469,12 @@ def build_html(payload: dict, locale: str = "") -> str:
           "awesome-mcp-servers":["public-apis","Kiểm tra retry khi công cụ gọi API","Test retries when a tool calls an API"]
         }}[r.slug];
         const labPractice = {{
-          "spec-kit":["idempotency","Gửi lại lệnh thanh toán","Retry a payment"],
-          "prompt-engineering-guide":["idempotency","Hai lần gửi, mấy lần trừ tiền?","Two requests, how many debits?"],
+          "spec-kit":["payment-pending","Thử webhook trễ và trùng","Test delayed and duplicate webhooks"],
+          "prompt-engineering-guide":["payment-pending","Thử quy tắc xử lý thanh toán","Test payment rules"],
           "papers-we-love":["index-scan","Khi nào quét bảng nhanh hơn?","When does a table scan win?"],
           "computer-science":["queue","Thử tăng tốc độ nhận việc","Increase the arrival rate"]
         }}[r.slug];
-        const tryNext = labPractice ? '<div class="bridge-next"><a href="/playgrounds/'+labPractice[0]+'/'+lang+'/">'+label("Thử miễn phí · ","Free lab · ")+label(labPractice[1],labPractice[2])+' →</a></div>' : bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
+        const tryNext = labPractice ? '<div class="bridge-next"><a href="/'+(labPractice[0]==="payment-pending"?"cases":"playgrounds")+'/'+labPractice[0]+'/'+lang+'/">'+label("Thử miễn phí · ","Free lab · ")+label(labPractice[1],labPractice[2])+' →</a></div>' : bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
@@ -2527,14 +2533,14 @@ def build_html(payload: dict, locale: str = "") -> str:
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
                   ${{nextStep
-                    ? `<strong>${{label("Đọc thử","Preview")}} ${{esc(diLbl)}} ↗</strong><small>Dev Insider · ${{label("Bộ bài trên Patreon","In Vietnamese on Patreon")}}</small>`
+                    ? `<strong>${{label("Đọc thử","Preview")}} ${{esc(diLbl)}} ↗</strong><small>Dev Insider · ${{label(r.follow_up?"Bài trên Patreon":"Bộ bài trên Patreon","In Vietnamese on Patreon")}}</small>`
                     : `<strong>Dev Insider · ${{esc(destination)}} ↗</strong><small>${{esc(diLbl)}}</small>`}}
                 </a>
                 ${{udHome ? "" : `<a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
                   <strong>Udemy · ${{label("Xem giáo trình","View syllabus")}} ↗</strong><small>${{esc(udLbl)}}</small>
                 </a>`}}
               </div>
-              ${{nextStep ? memberLink : ""}}
+              ${{r.slug==="spec-kit" ? '<a class="membership-link" target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/posts/161106747">'+label("Xem trước P09 · Đối soát","Preview P09 · Reconciliation · VI")+' ↗</a>' : nextStep ? memberLink : ""}}
             </section>`}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
@@ -3378,11 +3384,11 @@ def main():
                     "titles": {r["slug"]:{k:r["title_"+k] for k in ("vi","en")} for r in payload["repos"]}}
         # Use explicit topic overrides where the guide links to a single post.
         targets = {
-            2160616: ["spec-kit","prompt-engineering-guide","papers-we-love","ai-agents-for-beginners","awesome-mcp-servers","claude-cookbooks"],
+            2160616: ["prompt-engineering-guide","ai-agents-for-beginners","awesome-mcp-servers","claude-cookbooks"],
             2126081: ["tech-interview-handbook","system-design-interview"],
             2555584: ["awesome-postgres","awesome-db-tools","awesome-mysql"],
-            2115129: ["bustub","build-your-own-x","awesome-database-learning"],
-            2186651: ["system-design-101"],
+            2115129: ["papers-we-love","bustub","build-your-own-x","awesome-database-learning"],
+            2186651: ["system-design-101","spec-kit"],
             2116449: ["system-design-primer","awesome-redis"],
             2291707: ["api-guidelines","public-apis"],
             2351128: ["awesome-scalability"],

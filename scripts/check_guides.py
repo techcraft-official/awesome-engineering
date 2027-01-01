@@ -41,7 +41,7 @@ assert len(paths) == 18 and len(slugs) == len(set(slugs)) == 101 and set(slugs) 
 assert all(len(p["slugs"]) >= 4 and p["vi"] and p["en"] for p in paths)
 assert sum("mistake" in r for r in live["repos"]) == 101
 assert sum("worked" in r for r in live["repos"]) == 20
-assert len({r["follow_up"]["url"] for r in live["repos"] if "follow_up" in r}) == 24
+assert len({r["follow_up"]["url"] for r in live["repos"] if "follow_up" in r}) == 25
 urls = set()
 for r in live["repos"]:
     slug = r["slug"]
@@ -52,7 +52,7 @@ for r in live["repos"]:
     assert r["funnel"]["di_key"] == routes[slug]["series"]
     if "follow_up" in r:
         assert r["funnel"]["di_url"] == routes[slug]["follow_up"]["url"]
-        assert re.fullmatch(r"https://www.patreon.com/posts/\d+\?collection=\d+", r["funnel"]["di_url"])
+        assert re.fullmatch(r"https://www.patreon.com/posts/\d+(?:\?collection=\d+)?", r["funnel"]["di_url"])
     elif r["funnel"]["di_key"] != "HOME":
         assert r["funnel"]["di_url"].startswith("https://www.patreon.com/collection/"), slug
     for lang in ("en", "vi"):
@@ -204,7 +204,7 @@ targets_by_slug = {**routes, **{"lab:" + l["id"]: l for l in labs}}
 assert set(verified) == {k for k, v in targets_by_slug.items() if "follow_up" in v}
 for slug, record in verified.items():
     ref = targets_by_slug[slug]["follow_up"]
-    assert ref["url"] == f'https://www.patreon.com/posts/{record["post"]}?collection={record["collection"]}', slug
+    assert ref["url"] == f'https://www.patreon.com/posts/{record["post"]}' + (f'?collection={record["collection"]}' if record["collection"] else ""), slug
     assert ref["part"] == record["part"] and f'P{ref["part"]:02d} ' in record["title"], slug
     for term in ("WAL", "Rate limiting"):
         if term.lower() in ref["en"].lower():

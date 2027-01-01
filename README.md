@@ -12,6 +12,10 @@
 
 **Try a lesson** · [Cache invalidation](https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/?utm_source=github) · [Buffer pool eviction](https://techcraft-official.github.io/awesome-engineering/repo/bustub/?utm_source=github) · [Tracing](https://techcraft-official.github.io/awesome-engineering/repo/opentelemetry-demo/?utm_source=github)
 
+[Đơn Pending · Thử webhook](https://techcraft-official.github.io/cases/payment-pending/vi/?utm_source=github&utm_medium=referral&utm_campaign=production-cases) · [Replay a payment webhook](https://techcraft-official.github.io/cases/payment-pending/en/?utm_source=github&utm_medium=referral&utm_campaign=production-cases)
+
+[Chạy 6 lab bằng Python](https://github.com/techcraft-official/production-incident-handbook/tree/main/production-failure-labs) · [Run the six labs](https://github.com/techcraft-official/production-incident-handbook/blob/main/production-failure-labs/README.en.md) · Cache stampede · 8 → 1 lượt đọc nguồn trong mô hình thử nghiệm / origin reads in the simulation.
+
 [Cách chọn repo và 7 mẫu miễn phí](./REVIEW.md) · [Review method and 7 free templates](./REVIEW.en.md)
 
 **Ví dụ · Worked example**

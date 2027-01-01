@@ -221,6 +221,18 @@ function mountLab(r, box) {
         ? L("Đọc trên Dev Insider · ","Read in Vietnamese · Dev Insider · ")+title+" ↗"
         : title+L(" · Dev Insider ↗"," · Dev Insider (VI) ↗");
       success.append(deep);
+      const more={
+        "stampede":[["https://github.com/techcraft-official/system-design-visualized/blob/main/diagrams/01-caching-strategies.md","Xem sơ đồ cache","Cache diagram · VI"],["https://github.com/techcraft-official/production-incident-handbook/tree/main/production-failure-labs","Chạy lab stampede · 8 → 1","Run the stampede lab · 8 → 1"]],
+        "idempotency":[["/cases/payment-pending/"+lang+"/","Thử phát lại webhook","Replay a webhook"]],
+        "connection-pool":[["/cases/connection-pool/"+lang+"/","Thử giảm thời gian giữ kết nối","Try a shorter connection hold"]]
+      }[current.id];
+      for (const [href,vi,en] of more||[]){
+        const a=document.createElement("a");
+        a.href=href;
+        if(href.startsWith("https:")){a.target="_blank";a.rel="noopener noreferrer"}
+        a.textContent=L(vi,en)+(a.target?" ↗":" →");
+        a.className="lab-video";success.append(a);
+      }
       const video=cta.querySelector(".btn-udemy-hl");
       if(video){
         video.className="lab-video";

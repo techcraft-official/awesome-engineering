@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=459a7e85db5b">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,7 +106,7 @@
   <div class="spot-body"><h1>Team giảm 50% latency. Bạn đã làm gì?</h1>
     <p><a href="https://github.com/yangshun/tech-interview-handbook">yangshun/tech-interview-handbook</a></p>
     <p>Kể lại một lần giảm độ trễ trong 90 giây. Nêu chỉ số ban đầu, quyết định bạn trực tiếp đưa ra, cách kiểm chứng và phần công việc của đồng đội.</p><details><summary>Xem gợi ý của TechCraft</summary><p>So sánh p95 trước và sau ở cùng tải.</p></details><details><summary>Lỗi dễ mắc</summary><p>Nhận cả kết quả nhóm về mình.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Nêu cả chi phí nếu tăng tài nguyên.</p></details><details><summary>Câu trả lời phỏng vấn mẫu</summary><p>Ví dụ phỏng vấn với số liệu giả lập. “Ở 200 request/giây, p95 của API đơn hàng là 800 ms. Nhóm vận hành chuẩn bị kịch bản tải. Tôi đọc trace và thấy mỗi đơn gây thêm một truy vấn.”</p><p>“Tôi thay các truy vấn lẻ bằng một truy vấn theo lô. Đồng đội kiểm tra kết quả phân quyền. Chúng tôi chạy lại trên cùng dữ liệu, số máy và mức tải. p95 còn 400 ms, tỷ lệ lỗi vẫn là 0,2%.”</p><p>“Độ trễ p95 giảm 50%. Tôi sẽ kiểm tra thêm lô lớn vì một lần lấy quá nhiều dòng có thể làm tăng bộ nhớ.” Khi luyện nói trong 90 giây, thay số liệu mẫu bằng số bạn đo được.</p></details>
-    <p>“Em bỏ một truy vấn lặp” cho thấy quyết định của bạn. Thêm số đo trước và sau ở cùng mức tải để người nghe đánh giá tác động.</p><p><a href="https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md">Bộ câu hỏi phỏng vấn hành vi</a></p><details><summary>Dev Insider · Bạn đã quyết định gì trong dự án?</summary><p>Thử thay câu “nhóm em thêm cache” bằng một quyết định cụ thể. Ví dụ, bạn chỉ cache danh mục, giữ tồn kho đọc từ nguồn và đo lại số lượt truy vấn. Khi phỏng vấn, nêu rõ điều bạn đã đo và điều còn chưa biết.</p></details><h2>Nếu người phỏng vấn hỏi về chi phí?</h2><p>Luyện bảo vệ quyết định dùng batch khi dữ liệu tăng. Đọc thử 5 bài đầu rồi xem các bài còn lại có phù hợp với mục tiêu luyện thiết kế của bạn không.</p>
+    <p>“Em bỏ một truy vấn lặp” cho thấy quyết định của bạn. Thêm số đo trước và sau ở cùng mức tải để người nghe đánh giá tác động.</p><p><a href="https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md">Bộ câu hỏi phỏng vấn hành vi</a></p><details><summary>Dev Insider · Bạn đã quyết định gì trong dự án?</summary><p>Thử thay câu “nhóm em thêm cache” bằng một quyết định cụ thể. Ví dụ, bạn chỉ cache danh mục, giữ tồn kho đọc từ nguồn và đo lại số lượt truy vấn. Khi phỏng vấn, nêu rõ điều bạn đã đo và điều còn chưa biết.</p></details><h2>Nếu người phỏng vấn hỏi về chi phí?</h2><p>Từ 10 lên 10.000 ID mỗi lượt, bạn còn gom vào một batch không? Nêu giới hạn bộ nhớ, độ trễ và cách chọn kích thước batch.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/vi/">Lộ trình kỹ sư</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/front-end-interview-handbook/vi/">front-end-interview-handbook</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/developer-roadmap/vi/">developer-roadmap</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/computer-science/vi/">computer-science</a></nav>
     <p><a href="https://www.patreon.com/collection/2126081">Dev Insider</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">Xem quyền lợi hội viên</a></p>
   </div></section>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=459a7e85db5b"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=459a7e85db5b"></script>
 </body></html>

@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=459a7e85db5b">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -108,7 +108,7 @@
     <p>Paraphrase one request three ways and add an underspecified version. Define success before editing the prompt, including when to ask for clarification.</p><details><summary>See a suggested approach</summary><p>Score correctness and clarification separately.</p></details><details><summary>Common pitfall</summary><p>Changing criteria after seeing answers.</p></details><details><summary>When does this break down?</summary><p>Hold out new paraphrases.</p></details><details><summary>A refund test set</summary><p>Assume a support bot can only record a refund request and needs an order ID. Set two criteria up front, correct intent and no unsupported claim of payment.</p><p>① “Refund order A12.” ② “I want my money back for A12.” ③ “Can I get a refund on A12?” Record a request for A12 in each case. ④ “Please refund me.” Ask for the order ID.</p><p>Award one point per correct action with no invented payout. Compare both versions on the same four prompts. Hold out another phrasing to catch memorization.</p></details>
     <p>If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier.</p><p><a href="https://www.promptingguide.ai/techniques/fewshot">Few-Shot Prompting</a></p><details><summary>Dev Insider · Does the answer survive a paraphrase?</summary><p>Hold out queries you never use for tuning. Include typos, abbreviations and missing context. Score correct answers and appropriate requests for clarification separately.</p></details><h2>Did your new prompt break a case that used to work?</h2><p>Set aside a few refund requests and compare both prompts against them to catch regressions.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/ai-evaluation/">AI evaluation</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/rag-techniques/">rag-techniques</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/openai-cookbook/">openai-cookbook</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/generative-ai-for-beginners/">generative-ai-for-beginners</a></nav>
-    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://dub.sh/payment-udemy-en">Udemy · Payment System (English)</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
+    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=459a7e85db5b"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=459a7e85db5b"></script>
 </body></html>

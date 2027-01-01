@@ -23,7 +23,7 @@ const drawings = [
   'M128 20Q139 111 230 128Q139 145 128 236Q117 145 26 128Q117 111 128 20ZM205 22V70M181 46H229'
 ];
 (async()=>{
- const browser=await chromium.launch(process.env.CHROME_CHANNEL?{channel:process.env.CHROME_CHANNEL}:{});
+ const browser=await chromium.launch(process.env.TC_SHELL?{executablePath:process.env.TC_SHELL}:process.env.CHROME_CHANNEL?{channel:process.env.CHROME_CHANNEL}:{});
  try {
  const page=await browser.newPage({viewport:{width:1200,height:630}});
  await page.setContent(`<!doctype html><meta charset="utf-8"><style>
@@ -42,7 +42,7 @@ const drawings = [
  // --sections generates two Hub assets for the matching Hub release too.
  const section=(slug,vi,en,viTag,enTag,stat,i)=>({
    slug,title_vi:vi,title_en:en,category_name_vi:viTag,category_name_en:enTag,
-   repository:slug==='hub'?'techcraft-official.github.io':'techcraft-official / awesome-engineering',
+   repository:slug==='hub'||process.argv.includes('--cases')?'techcraft-official.github.io':'techcraft-official / awesome-engineering',
    stat,category_id:categories[i%categories.length].id
  });
  const {paths}=JSON.parse(fs.readFileSync(path.join(root,'data/lessons.json'),'utf8'));
@@ -55,7 +55,10 @@ const drawings = [
  ];
  const labs=JSON.parse(fs.readFileSync(path.join(root,'data/playgrounds.json'),'utf8')).map((l,i,all)=>
    section('lab-'+l.id,l.title_vi,l.title_en,'Thử thách 5 phút','5-minute challenge',String(i+1).padStart(2,'0')+' / '+all.length,[0,1,3][i]??i));
- const batch=process.argv.includes('--labs')?labs:process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
+ const caseMode=process.argv.includes('--cases');
+ const caseRows=caseMode?Object.values(JSON.parse(fs.readFileSync(path.join(root,'..','techcraft-official.github.io','scripts','incidents.json'),'utf8'))).map((c,i)=>
+   section(c.slug,c.vi[0],c.en[0],'Phân tích sự cố','Production case study',String(i+1).padStart(2,'0')+' / 03',[0,1,3][i])):[];
+ const batch=caseMode?caseRows:process.argv.includes('--labs')?labs:process.argv.includes('--sections')?sections:process.argv.includes('--sample')?repos.slice(0,2):repos;
  const only=process.argv.find(a=>a.startsWith('--only='))?.slice(7).split(',');
  if(only?.some(slug=>!batch.some(r=>r.slug===slug))) throw Error('Unknown card slug');
  const selected=only?batch.filter(r=>only.includes(r.slug)):batch;
@@ -68,7 +71,7 @@ const drawings = [
     q('h1').textContent=r['title_'+lang];
     q('#topic').textContent=r['category_name_'+lang];
     q('footer').textContent=r.slug.startsWith('lab-')?'TechCraft · Engineering Playgrounds':r.repository;
-    q('aside b').textContent=r.slug.startsWith('lab-')?'LAB':'GITHUB';
+    q('aside b').textContent=r.slug.startsWith('lab-')?'LAB':r.stat?.endsWith('/ 03')?'CASE':'GITHUB';
     q('aside span').textContent=r.stat||String(r.order).padStart(3,'0')+' / '+total;
     q('path').setAttribute('d',icon);
     for(const [selector,max,size] of [['h1',288,64],['footer',40,26]]){
@@ -78,7 +81,7 @@ const drawings = [
       if(e.scrollWidth>768||e.offsetHeight>max||e.getBoundingClientRect().bottom>590)throw Error(r.slug+' overflow');
     }
    },{r,lang,total:repos.length,icon:drawings[categories.findIndex(c=>c.id===r.category_id)]});
-   const out=slug==='hub'?path.join(root,'..','techcraft-official.github.io','assets','social'):dir;
+   const out=caseMode||slug==='hub'?path.join(root,'..','techcraft-official.github.io','assets','social'):dir;
    fs.mkdirSync(out,{recursive:true});
    await page.screenshot({type:'jpeg',quality:90,path:path.join(out,slug+'-'+lang+'.jpg')});
  }

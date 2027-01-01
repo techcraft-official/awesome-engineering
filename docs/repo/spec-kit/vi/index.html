@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=459a7e85db5b">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -106,9 +106,9 @@
   <div class="spot-body"><h1>AI viết xong rồi. Đơn đã đóng gói có được hủy?</h1>
     <p><a href="https://github.com/github/spec-kit">github/spec-kit</a></p>
     <p>Chọn một yêu cầu như hủy đơn. Viết trước hai ví dụ được phép hủy và một ví dụ phải từ chối. Dùng ba ví dụ để kiểm tra đặc tả lẫn mã sinh ra.</p><details><summary>Xem gợi ý của TechCraft</summary><p>Viết rõ trạng thái trước và sau khi hủy.</p></details><details><summary>Lỗi dễ mắc</summary><p>Chỉ kiểm tra mã phản hồi.</p></details><details><summary>Khi nào cần đổi cách làm?</summary><p>Thêm ca giao hàng đồng thời với hủy.</p></details><details><summary>Ba ca kiểm thử hủy đơn</summary><p>Quy ước của cửa hàng này là được hủy trước khi bàn giao cho hãng vận chuyển. Đóng gói xong vẫn có thể hủy.</p><p>① Đã trả tiền, chưa đóng gói → hủy và yêu cầu hoàn tiền. ② Đã đóng gói, chưa bàn giao → chặn xuất kho, hủy và yêu cầu hoàn tiền. ③ Đã bàn giao → từ chối hủy, hướng dẫn trả hàng.</p><p>Cho lệnh bàn giao và lệnh hủy cùng đọc một phiên bản đơn. Chỉ cho phép một lệnh ghi thành công. Lệnh còn lại phải đọc lại trạng thái. Kiểm tra cả nhật ký kho và số yêu cầu hoàn tiền.</p></details>
-    <p>Câu “cho phép hủy trước khi giao” vẫn mơ hồ. Kho bàn giao cho hãng vận chuyển hay khách nhận được hàng mới là mốc chốt?</p><p><a href="https://github.com/github/spec-kit#idea-assessment">Idea assessment</a></p><details><summary>Dev Insider · Nếu bỏ tính năng này, ai gặp khó khăn?</summary><p>Trước khi nhờ AI viết code, mô tả một người dùng, thao tác đang bị cản trở và điều kiện để coi là đã giải quyết. Đưa thêm một trường hợp nằm ngoài phạm vi để cả nhóm thống nhất lúc nào nên dừng.</p></details><h2>Lệnh hoàn tiền mất phản hồi, có gửi lại không?</h2><p>Viết tiêu chí cho lần thử lại trước khi nhờ AI sinh mã. Thử trên mô phỏng rồi đối chiếu với quy tắc của hệ thống thanh toán.</p>
+    <p>Câu “cho phép hủy trước khi giao” vẫn mơ hồ. Kho bàn giao cho hãng vận chuyển hay khách nhận được hàng mới là mốc chốt?</p><p><a href="https://github.com/github/spec-kit#idea-assessment">Idea assessment</a></p><details><summary>Dev Insider · Nếu bỏ tính năng này, ai gặp khó khăn?</summary><p>Trước khi nhờ AI viết code, mô tả một người dùng, thao tác đang bị cản trở và điều kiện để coi là đã giải quyết. Đưa thêm một trường hợp nằm ngoài phạm vi để cả nhóm thống nhất lúc nào nên dừng.</p></details><h2>Lệnh hoàn tiền mất phản hồi. Gửi lại được chưa?</h2><p>Viết tiêu chí để cùng một giao dịch chỉ được xử lý một lần. Thử webhook đến trễ hoặc được gửi lại trên đơn thanh toán.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/testing-and-reviews/vi/">Kiểm thử và review</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/eng-practices/vi/">eng-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/javascript-testing-best-practices/vi/">javascript-testing-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/howtheytest/vi/">howtheytest</a></nav>
-    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://dub.sh/payment-udemy">Udemy · Payment System</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">Xem quyền lợi hội viên</a></p>
+    <p><a href="https://www.patreon.com/posts/160402749">Dev Insider</a> · <a href="https://dub.sh/payment-udemy">Udemy · Payment System</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">Xem quyền lợi hội viên</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=459a7e85db5b"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=459a7e85db5b"></script>
 </body></html>
