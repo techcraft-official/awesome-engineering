@@ -337,7 +337,14 @@
     "summary_en": "The client retries after 45 seconds with the same key. Find the shortest retention that prevents a second debit.",
     "terms": [
       "idempotency key",
-      "idempotency"
+      "idempotency",
+      "trừ tiền hai lần",
+      "bị trừ tiền hai lần",
+      "trừ tiền 2 lần",
+      "thanh toán hai lần",
+      "double charge",
+      "charged twice",
+      "duplicate payment"
     ],
     "range": [
       5,

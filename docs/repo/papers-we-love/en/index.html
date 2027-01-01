@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=b1272366e4bf">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,10 +105,10 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>AI says it’s 10× faster. Faster than what?</h1>
     <p><a href="https://github.com/papers-we-love/papers-we-love">papers-we-love/papers-we-love</a></p>
-    <p>Find the main results table. Record the dataset, hardware and baseline. Which claim needs fresh evidence if the input size changes?</p><details><summary>See a suggested approach</summary><p>Match datasets and compute budgets.</p></details><details><summary>Common pitfall</summary><p>Comparing speed across unlike hardware.</p></details><details><summary>When does this break down?</summary><p>Rerun once data exceeds RAM.</p></details>
+    <p>Find the main results table. Record the dataset, hardware and baseline. Which claim needs fresh evidence if the input size changes?</p><details><summary>See a suggested approach</summary><p>Match datasets and compute budgets.</p></details><details><summary>Common pitfall</summary><p>Comparing speed across unlike hardware.</p></details><details><summary>When does this break down?</summary><p>Rerun once data exceeds RAM.</p></details><details><summary>Read a benchmark table</summary><p>Simulated benchmark for A and B on the same 8 GB RAM host with matching inputs and outputs. Use the median of five runs with the same cache warm-up.</p><p>① 1 GB input · A takes 100 ms and B takes 10 ms. B is 10× faster. ② 12 GB input · A takes 4.8 s and B takes 4 s. The gain falls to 1.2×.</p><p>Measure disk reads and peak memory before explaining the gap. Record hardware and the baseline version when reviewing a paper.</p></details>
     <p>A benchmark that fits in memory can change dramatically once it needs disk reads. Look for that boundary before applying the paper’s result to your workload.</p><p><a href="https://github.com/papers-we-love/papers-we-love#how-to-read-a-paper">How To Read a Paper</a></p><details><summary>Dev Insider · Ten times faster under which workload?</summary><p>Match the dataset, hardware and concurrency. Record p95 latency and error rate. If the gain only holds when the data fits in RAM, say so in your recommendation.</p></details><h2>Would you trust a 10× speedup?</h2><p>Before choosing a tool based on an AI summary, change the dataset size and see whether the advantage holds.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/data-and-models/">Data and models</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/ml-for-beginners/">ml-for-beginners</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/llms-from-scratch/">llms-from-scratch</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/made-with-ml/">made-with-ml</a></nav>
-    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
+    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://dub.sh/database-udemy">Udemy</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -117,7 +117,7 @@
             <svg class="ico ico-sm" viewBox="0 0 16 16" style="margin-right:5px;color:var(--fg-muted);"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
             awesome-engineering/README.md
           </span>
-          <span class="meta" id="p4">Updated 2026-12-28</span>
+          <span class="meta" id="p4">Updated 2027-01-01</span>
         </div>
         <div class="intro-body">
           <h1 id="hero-title">101 repositories for production engineers</h1>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=b1272366e4bf"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=b1272366e4bf"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
 </body></html>

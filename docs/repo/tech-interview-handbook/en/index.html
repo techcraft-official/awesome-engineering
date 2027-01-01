@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=b1272366e4bf">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,8 +105,8 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>Your team halved API latency. What did you do?</h1>
     <p><a href="https://github.com/yangshun/tech-interview-handbook">yangshun/tech-interview-handbook</a></p>
-    <p>Describe a latency improvement in 90 seconds. Include the baseline, your decision, how it was verified and what teammates contributed.</p><details><summary>See a suggested approach</summary><p>Compare p95 at equal load.</p></details><details><summary>Common pitfall</summary><p>Claiming the whole team’s result.</p></details><details><summary>When does this break down?</summary><p>Include cost if capacity grew.</p></details>
-    <p>“I removed a redundant query” makes your decision concrete. Add before-and-after measurements at the same load so the interviewer can judge its impact.</p><p><a href="https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md">Behavioral interview questions</a></p><details><summary>Dev Insider · Which decision was yours?</summary><p>Replace “we added caching” with one decision. For example, cache the catalog, read stock from the source, and measure query volume again. Separate what you measured from what remains unknown.</p></details><h2>What if the budget stayed flat?</h2><p>Practice explaining how you cut latency, which alternative you ruled out and how you measured the result.</p>
+    <p>Describe a latency improvement in 90 seconds. Include the baseline, your decision, how it was verified and what teammates contributed.</p><details><summary>See a suggested approach</summary><p>Compare p95 at equal load.</p></details><details><summary>Common pitfall</summary><p>Claiming the whole team’s result.</p></details><details><summary>When does this break down?</summary><p>Include cost if capacity grew.</p></details><details><summary>A sample interview answer</summary><p>Illustrative interview answer with simulated data. “At 200 requests/s, our orders API had a p95 of 800 ms. Operations built the load test. I traced the requests and found an extra query per order.”</p><p>“I replaced those queries with a batch lookup. A teammate verified authorization. We repeated the test with the same data, hosts and load. The p95 fell to 400 ms and the error rate stayed at 0.2%.”</p><p>“That cut p95 by 50%. I would test large batches next because fetching too many rows at once can increase memory use.” Use your own measurements for a 90-second rehearsal.</p></details>
+    <p>“I removed a redundant query” makes your decision concrete. Add before-and-after measurements at the same load so the interviewer can judge its impact.</p><p><a href="https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md">Behavioral interview questions</a></p><details><summary>Dev Insider · Which decision was yours?</summary><p>Replace “we added caching” with one decision. For example, cache the catalog, read stock from the source, and measure query volume again. Separate what you measured from what remains unknown.</p></details><h2>What if the interviewer challenges your costs?</h2><p>Defend the batch lookup as data grows. Try the first five lessons in Vietnamese before choosing whether to continue.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/engineering-foundations/">Engineering foundations</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/front-end-interview-handbook/">front-end-interview-handbook</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/developer-roadmap/">developer-roadmap</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/computer-science/">computer-science</a></nav>
     <p><a href="https://www.patreon.com/collection/2126081">Dev Insider</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
   </div></section>
@@ -117,7 +117,7 @@
             <svg class="ico ico-sm" viewBox="0 0 16 16" style="margin-right:5px;color:var(--fg-muted);"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
             awesome-engineering/README.md
           </span>
-          <span class="meta" id="p4">Updated 2026-12-28</span>
+          <span class="meta" id="p4">Updated 2027-01-01</span>
         </div>
         <div class="intro-body">
           <h1 id="hero-title">101 repositories for production engineers</h1>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=b1272366e4bf"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=b1272366e4bf"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
 </body></html>

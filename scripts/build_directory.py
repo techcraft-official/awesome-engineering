@@ -549,6 +549,14 @@ def build_readme(payload: dict) -> str:
         "",
         "[Cách chọn repo và 7 mẫu miễn phí](./REVIEW.md) · [Review method and 7 free templates](./REVIEW.en.md)",
         "",
+        "**Ví dụ · Worked example**",
+        "",
+        "Đơn đã đóng gói có được hủy? Nếu mốc chốt là lúc bàn giao cho hãng vận chuyển, hãy kiểm tra cả trường hợp hai lệnh đến cùng lúc. "
+        f"[Thử 3 ca hủy đơn]({SITE_URL}repo/spec-kit/vi/?utm_source=github) · "
+        f"[Test three cancellations before and after carrier handoff]({SITE_URL}repo/spec-kit/en/?utm_source=github)",
+        "",
+        "Star là số liệu tại lần kiểm tra từng repo. · Star counts are snapshots from each repository review.",
+        "",
         "## Why another awesome list?",
         "",
         "- **Curated, not dumped:** Every entry earned its spot for practical engineering depth, not star-chasing noise.",
@@ -2307,7 +2315,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           ["limit", "Khi nào cần đổi cách làm?", "When does this break down?"],
           ["exercise", "Thử áp dụng", "Try it yourself"]
         ];
-        return '<details class="spot-answer" data-part="discussion"><summary>'+label("Xem bài giải","Show solution")+'</summary>'+blocks.filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
+        return '<details class="spot-answer" data-part="discussion"><summary>'+label("Xem bài giải","Show solution")+'</summary>'+(r.worked?.[lang]?.focus ? [] : blocks).filter(([k]) => r[k]?.[lang]).map(([k, vi, en]) =>
           '<h3>'+label(vi,en)+'</h3><p>'+esc(r[k][lang])+'</p>').join("")+'</details>';
       }}
       function guideLink(slug, origin, text) {{
@@ -2450,14 +2458,17 @@ def build_html(payload: dict, locale: str = "") -> str:
           : r.funnel.di_url.endsWith("/2126081")
           ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
         const bridge = {{
-          "spec-kit":["api-guidelines","AI viết API. Nếu client gửi lại yêu cầu thì sao?","AI wrote the API. What happens if the client retries?"],
-          "prompt-engineering-guide":["system-design-101","Từ yêu cầu hoàn tiền đến chống trừ tiền hai lần","From refund prompts to preventing double charges"],
-          "papers-we-love":["awesome-database-learning","Kiểm chứng tuyên bố tăng tốc bằng kế hoạch truy vấn","Check a speedup claim against a query plan"],
           "ai-agents-for-beginners":["awesome-distributed-systems","Kiểm tra thiết kế khi một dịch vụ ngừng phản hồi","Test the design when a service stops responding"],
           "claude-cookbooks":["tech-interview-handbook","Giải thích quyết định kỹ thuật khi phỏng vấn","Defend your technical decision in an interview"],
           "awesome-mcp-servers":["public-apis","Kiểm tra retry khi công cụ gọi API","Test retries when a tool calls an API"]
         }}[r.slug];
-        const tryNext = bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
+        const labPractice = {{
+          "spec-kit":["idempotency","Gửi lại lệnh thanh toán","Retry a payment"],
+          "prompt-engineering-guide":["idempotency","Hai lần gửi, mấy lần trừ tiền?","Two requests, how many debits?"],
+          "papers-we-love":["index-scan","Khi nào quét bảng nhanh hơn?","When does a table scan win?"],
+          "computer-science":["queue","Thử tăng tốc độ nhận việc","Increase the arrival rate"]
+        }}[r.slug];
+        const tryNext = labPractice ? '<div class="bridge-next"><a href="/playgrounds/'+labPractice[0]+'/'+lang+'/">'+label("Thử miễn phí · ","Free lab · ")+label(labPractice[1],labPractice[2])+' →</a></div>' : bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
@@ -2475,7 +2486,7 @@ def build_html(payload: dict, locale: str = "") -> str:
                 ${{ICO_REPO}}
                 <span class="spot-repo-name" title="${{esc(r.repository)}}"><span class="spot-owner">${{esc(r.repository.split("/")[0])}}/</span>${{esc(r.repository.split("/").pop())}}</span>
                 <span class="label-pill spot-public-pill">Public</span>
-                <span class="spot-star-tag">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
+                <span class="spot-star-tag" title="${{esc(r.checked)}}">${{ICO_STAR}}${{esc(r.stars_display || "—")}}</span>
                 <span class="label-pill"><span class="pdot-lg" style="width:8px;height:8px;background:${{catColor}};margin-right:5px;"></span>${{esc(catName)}}</span>
                 <span class="label-pill">${{esc(r.level.replace("->", "→"))}}</span>
               </div>
@@ -2500,6 +2511,7 @@ def build_html(payload: dict, locale: str = "") -> str:
               <div class="md-alert-title">${{ICO_TIP}}${{esc(t.spotStartH)}}</div>
               <p class="mono-path">${{esc(readFirst)}}</p>
             </div>
+            <p class="source-credit">TechCraft · ${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked)}} · <a class="review-method" target="_blank" rel="noopener noreferrer">${{label("Cách chọn bài","Review method")}} ↗</a></p>
             <p class="spot-source-info">${{esc(r.repository)}} · ${{esc(catName)}} · ${{esc(r.level.replace("->","→"))}}</p>
             ${{r.practice ? `<div class="practice"><p>${{esc(r.practice[lang][0])}}</p><a class="btn" href="${{esc(r.practice[lang][2])}}">${{esc(r.practice[lang][1])}} →</a></div>` : ""}}
             ${{r.preview ? `<details class="spot-answer insight-preview" data-part="insider_preview">
@@ -2510,11 +2522,12 @@ def build_html(payload: dict, locale: str = "") -> str:
             ${{general ? tryNext : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${{esc(nextStep ? nextStep[0] : t.nextH)}}</h2></div>
               ${{nextStep ? `<p class="step-reason">${{esc(nextStep[1])}}</p>` : ""}}
+              ${{tryNext}}
               ${{access ? '<p class="step-access">'+esc(access)+'</p>' : ""}}
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
                   ${{nextStep
-                    ? `<strong>${{label("Khám phá","Explore")}} ${{esc(diLbl)}} ↗</strong><small>Dev Insider · ${{label("Bộ bài trên Patreon","In Vietnamese on Patreon")}}</small>`
+                    ? `<strong>${{label("Đọc thử","Preview")}} ${{esc(diLbl)}} ↗</strong><small>Dev Insider · ${{label("Bộ bài trên Patreon","In Vietnamese on Patreon")}}</small>`
                     : `<strong>Dev Insider · ${{esc(destination)}} ↗</strong><small>${{esc(diLbl)}}</small>`}}
                 </a>
                 ${{udHome ? "" : `<a class="btn btn-udemy-hl" href="${{esc(udLink)}}" target="_blank" rel="noopener noreferrer">
@@ -2522,7 +2535,6 @@ def build_html(payload: dict, locale: str = "") -> str:
                 </a>`}}
               </div>
               ${{nextStep ? memberLink : ""}}
-              ${{tryNext}}
             </section>`}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
@@ -2534,7 +2546,7 @@ def build_html(payload: dict, locale: str = "") -> str:
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${{esc(t.spotCopy)}}" value="${{esc(shareUrl)}}">
               </details>
             </div>
-            <p class="lab-note"><a class="review-method" target="_blank" rel="noopener noreferrer">${{label("Cách TechCraft chọn và kiểm tra repo","How TechCraft reviews repos")}} ↗</a><br>${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked || payload.updated_at)}} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
+            <p class="lab-note"><a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
             ${{pathMarkup(r)}}
             <button type="button" class="back-link" id="back-end">← ${{label("Về danh bạ","Back to directory")}}</button>
           </div>
@@ -2665,11 +2677,13 @@ def build_html(payload: dict, locale: str = "") -> str:
       {(SCRIPT_DIR / "resources.js").read_text(encoding="utf8").strip()}
       function getFiltered() {{
         const qn = searchable(query), terms = qn.split(" ").filter(Boolean);
+        const exact = exactRepo(qn);
         const scores = new Map();
         let list = repos.filter(r => {{
           if (activeCat !== "all" && r.category_id !== activeCat) return false;
           if (activeLevel !== "all" && r.level !== activeLevel) return false;
           if (!qn) return true;
+          if (r===exact) {{ scores.set(r,10000); return true; }}
           const {{title,body,expanded}} = searchIndex.get(r.slug);
           const aliases = equivalents.find(pair=>pair.includes(qn));
           if (aliases && !aliases.some(t=>(" "+body+" ").includes(" "+t+" "))) return false;
@@ -2836,7 +2850,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         }}
 
         const match = featuredResult(searchable(query));
-        if (match && list[0]?.slug===match.slug) {{
+        if (match && !exactRepo(searchable(query)) && list[0]?.slug===match.slug) {{
           const url = match.id ? labUrl(match.slug) : guideUrl(match.slug);
           const action = match.id ? label("Thử ngay","Try now") : label("Xem bài giải","Explore case");
           html = '<a class="lab-start search-match" href="'+url+'"><span>'+esc(match["title_"+lang])+
@@ -3197,6 +3211,10 @@ def build_guides(payload, page, hub=None):
                                           ("exercise", "Thử áp dụng", "Try it yourself")):
                 if key in r:
                     detail += f"<details><summary>{vi_text if vi else en_text}</summary><p>{esc(r[key][lang])}</p></details>"
+            example = r.get("worked", {}).get(lang, {})
+            if example.get("focus"):
+                detail += "<details><summary>" + esc(example["focus"]) + "</summary>" + "".join(
+                    "<p>" + esc(example[k]) + "</p>" for k in ("baseline","change","cost")) + "</details>"
             path = next(p for p in payload["paths"] if slug in p["slugs"])
             order = path["slugs"]
             i = order.index(slug)

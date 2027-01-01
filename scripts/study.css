@@ -170,3 +170,11 @@ details[data-part]{scroll-margin-top:100px}
 .bridge-next{margin-top:12px;padding-top:10px;border-top:1px solid var(--border-muted)}
 .bridge-next small{color:var(--fg-muted)}
 .bridge-next a{display:flex;min-height:44px;align-items:center;font-size:14px;font-weight:600}
+
+.source-credit{font-size:12px;line-height:1.6;color:var(--fg-muted);margin:12px 0 0}
+.source-credit a,.spotlight .lab-note a{display:inline-flex;align-items:center;min-height:32px}
+.study-card fieldset{min-width:0;padding:10px;margin:6px 0 12px;border:1px solid var(--border-default);border-radius:8px}
+.study-card .btn{min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.study-card [aria-pressed=true]{border-color:var(--accent-fg);color:var(--accent-fg)}
+.study-card .study-body p{line-height:1.65}
+.spotlight .spot-related a{display:inline-flex;min-height:36px;align-items:center;overflow-wrap:anywhere;max-width:100%}

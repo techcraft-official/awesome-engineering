@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
   <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
-  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=b1272366e4bf">
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=643d4298a52a">
 </head><body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <header class="gh-header">
@@ -105,10 +105,10 @@
       <section id="spotlight" class="spotlight open" aria-live="polite">
   <div class="spot-body"><h1>AI wrote the code. Can a packed order be canceled?</h1>
     <p><a href="https://github.com/github/spec-kit">github/spec-kit</a></p>
-    <p>For order cancellation, write two allowed examples and one refusal before generating code. Test both the specification and implementation against all three.</p><details><summary>See a suggested approach</summary><p>Specify states before and after cancellation.</p></details><details><summary>Common pitfall</summary><p>Checking only the response code.</p></details><details><summary>When does this break down?</summary><p>Test dispatch racing cancellation.</p></details>
-    <p>“Allow cancellation before delivery” leaves a decision open. Is the cutoff the carrier handoff or the moment the customer receives the package?</p><p><a href="https://github.com/github/spec-kit#idea-assessment">Idea assessment &amp; specification workflow</a></p><details><summary>Dev Insider · Who would miss this feature?</summary><p>Before asking AI for code, name one user, the blocked action and a test for success. Include one out-of-scope case so the team knows when to stop.</p></details><h2>What if packing and cancellation happen at once?</h2><p>Define which action wins, then test whether the AI-generated code enforces that rule.</p>
+    <p>For order cancellation, write two allowed examples and one refusal before generating code. Test both the specification and implementation against all three.</p><details><summary>See a suggested approach</summary><p>Specify states before and after cancellation.</p></details><details><summary>Common pitfall</summary><p>Checking only the response code.</p></details><details><summary>When does this break down?</summary><p>Test dispatch racing cancellation.</p></details><details><summary>Three cancellation tests</summary><p>This shop allows cancellation until carrier handoff. Packing alone does not close that window.</p><p>① Paid, unpacked → cancel and request a refund. ② Packed, awaiting handoff → block dispatch, cancel and request a refund. ③ Handed off → decline cancellation and offer a return.</p><p>Have dispatch and cancellation read the same order version. Allow one update to win and require the loser to recheck the state. Inspect warehouse events and refund requests.</p></details>
+    <p>“Allow cancellation before delivery” leaves a decision open. Is the cutoff the carrier handoff or the moment the customer receives the package?</p><p><a href="https://github.com/github/spec-kit#idea-assessment">Idea assessment &amp; specification workflow</a></p><details><summary>Dev Insider · Who would miss this feature?</summary><p>Before asking AI for code, name one user, the blocked action and a test for success. Include one out-of-scope case so the team knows when to stop.</p></details><h2>A refund timed out. Should you retry?</h2><p>Specify retry behavior before asking AI for code. Try the simulation and compare it with the payment system’s rules.</p>
     <nav><strong><a href="https://techcraft-official.github.io/awesome-engineering/topics/testing-and-reviews/">Testing and reviews</a></strong> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/eng-practices/">eng-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/javascript-testing-best-practices/">javascript-testing-best-practices</a> · <a href="https://techcraft-official.github.io/awesome-engineering/repo/howtheytest/">howtheytest</a></nav>
-    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
+    <p><a href="https://www.patreon.com/collection/2160616">Dev Insider</a> · <a href="https://dub.sh/payment-udemy-en">Udemy · Payment System (English)</a> · <a href="https://www.patreon.com/cw/techcraft_official/membership">View membership benefits</a></p>
   </div></section>
 
       <section id="intro-box" style="display:none" class="intro-box">
@@ -117,7 +117,7 @@
             <svg class="ico ico-sm" viewBox="0 0 16 16" style="margin-right:5px;color:var(--fg-muted);"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
             awesome-engineering/README.md
           </span>
-          <span class="meta" id="p4">Updated 2026-12-28</span>
+          <span class="meta" id="p4">Updated 2027-01-01</span>
         </div>
         <div class="intro-body">
           <h1 id="hero-title">101 repositories for production engineers</h1>
@@ -242,6 +242,6 @@
   <div id="toast" class="toast" role="status">Copied link!</div>
 
 
-  <script src="/awesome-engineering/assets/directory.js?v=b1272366e4bf"></script>
-  <script src="/awesome-engineering/assets/guide.js?v=b1272366e4bf"></script>
+  <script src="/awesome-engineering/assets/directory.js?v=643d4298a52a"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=643d4298a52a"></script>
 </body></html>

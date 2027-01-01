@@ -119,15 +119,16 @@ function bindStudy(r,box){
   if(r.order%2===0)choices.reverse();
   const card=document.createElement("div");
   card.className="study-card";
-  card.innerHTML='<h3>'+L("Ví dụ từng bước","Worked example")+'</h3>'+
+  card.innerHTML='<h3>'+esc(c.focus || L("Ví dụ từng bước","Worked example"))+'</h3>'+
     '<div class="study-body"><div class="tc-flow">'+c.flow.split(" → ").map(x=>'<span>'+esc(x)+'</span>').join('<i aria-hidden="true">→</i>')+'</div>'+
-    [L("Cách làm ban đầu","First approach"),L("Điều chỉnh","Revised approach"),L("Đánh đổi và kiểm chứng","Trade-offs and checks")].map((title,i)=>
-    '<h3>'+title+'</h3><p>'+esc([c.baseline,c.change,c.cost][i])+'</p>').join("")+
+    (c.focus ? [L("Giả định","Assumptions"),L("Lời giải mẫu","Worked solution"),L("Cách kiểm tra","How to verify")] : [L("Cách làm ban đầu","First approach"),L("Điều chỉnh","Revised approach"),L("Đánh đổi và kiểm chứng","Trade-offs and checks")]).map((title,i)=>
+    '<h3>'+title+'</h3><p>'+esc([c.baseline,c.change,c.cost][i]).replace(/ ([②③④])/g,'</p><p>$1')+'</p>').join("")+
     '<fieldset><legend>'+esc(c.question)+'</legend>'+choices.map(x=>'<button class="btn" type="button">'+esc(x)+'</button>').join("")+
     '<p role="status"></p></fieldset></div>';
-  box.querySelector(".spot-answer").append(card);
+  share.before(card);
   card.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{
     const correct=choices[i]===c.correct;
+    report("tc_case_answer",r.slug,{answer_correct:correct ? 1 : 0});
     card.querySelector('[role="status"]').textContent=(correct?L("Đúng. ","Correct. "):L("Thử lại. ","Try again. "))+c.reason;
     card.querySelectorAll("button").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));
   });

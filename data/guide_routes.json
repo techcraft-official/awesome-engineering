@@ -75,12 +75,12 @@
     },
     "next_step": {
       "vi": [
-        "Nếu giữ nguyên chi phí thì sao?",
-        "Thử giải thích vì sao bạn chọn cách giảm độ trễ đó, phương án nào bị loại và bạn đã đo kết quả ra sao."
+        "Nếu người phỏng vấn hỏi về chi phí?",
+        "Luyện bảo vệ quyết định dùng batch khi dữ liệu tăng. Đọc thử 5 bài đầu rồi xem các bài còn lại có phù hợp với mục tiêu luyện thiết kế của bạn không."
       ],
       "en": [
-        "What if the budget stayed flat?",
-        "Practice explaining how you cut latency, which alternative you ruled out and how you measured the result."
+        "What if the interviewer challenges your costs?",
+        "Defend the batch lookup as data grows. Try the first five lessons in Vietnamese before choosing whether to continue."
       ]
     },
     "perspective": {
@@ -123,7 +123,8 @@
     "perspective": {
       "vi": "Nếu mọi ví dụ có chữ “hoàn” đều được gắn nhãn hoàn tiền, hãy thử câu “Đơn đã hoàn thành chưa?”. Chỉ một chữ trùng cũng có thể làm lộ quy tắc sai.",
       "en": "If every refund example contains “money”, try “Can I pay by money order?” A shared keyword can expose a shortcut in the classifier."
-    }
+    },
+    "udemy": "PAY"
   },
   "papers-we-love": {
     "series": "AI",
@@ -150,7 +151,8 @@
     "perspective": {
       "vi": "Một phép đo với dữ liệu nằm gọn trong RAM có thể cho kết quả rất khác khi phải đọc đĩa. Tìm giới hạn đó trước khi áp dụng kết luận cho hệ thống của bạn.",
       "en": "A benchmark that fits in memory can change dramatically once it needs disk reads. Look for that boundary before applying the paper’s result to your workload."
-    }
+    },
+    "udemy": "DBI"
   },
   "nodebestpractices": {
     "reading_url": "https://github.com/goldbergyoni/nodebestpractices#-86-shutdown-smartly-and-gracefully",
@@ -214,18 +216,19 @@
     },
     "next_step": {
       "vi": [
-        "Nếu kho đóng gói đúng lúc khách bấm hủy?",
-        "Thử viết tiêu chí chấp nhận cho hai thao tác xảy ra cùng lúc, rồi kiểm tra mã AI tạo ra có giữ đúng quy tắc không."
+        "Lệnh hoàn tiền mất phản hồi, có gửi lại không?",
+        "Viết tiêu chí cho lần thử lại trước khi nhờ AI sinh mã. Thử trên mô phỏng rồi đối chiếu với quy tắc của hệ thống thanh toán."
       ],
       "en": [
-        "What if packing and cancellation happen at once?",
-        "Define which action wins, then test whether the AI-generated code enforces that rule."
+        "A refund timed out. Should you retry?",
+        "Specify retry behavior before asking AI for code. Try the simulation and compare it with the payment system’s rules."
       ]
     },
     "perspective": {
       "vi": "Câu “cho phép hủy trước khi giao” vẫn mơ hồ. Kho bàn giao cho hãng vận chuyển hay khách nhận được hàng mới là mốc chốt?",
       "en": "“Allow cancellation before delivery” leaves a decision open. Is the cutoff the carrier handoff or the moment the customer receives the package?"
-    }
+    },
+    "udemy": "PAY"
   },
   "developer-roadmap": {
     "reading_url": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps",

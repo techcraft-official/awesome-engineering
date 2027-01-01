@@ -14,6 +14,12 @@
 
 [Cách chọn repo và 7 mẫu miễn phí](./REVIEW.md) · [Review method and 7 free templates](./REVIEW.en.md)
 
+**Ví dụ · Worked example**
+
+Đơn đã đóng gói có được hủy? Nếu mốc chốt là lúc bàn giao cho hãng vận chuyển, hãy kiểm tra cả trường hợp hai lệnh đến cùng lúc. [Thử 3 ca hủy đơn](https://techcraft-official.github.io/awesome-engineering/repo/spec-kit/vi/?utm_source=github) · [Test three cancellations before and after carrier handoff](https://techcraft-official.github.io/awesome-engineering/repo/spec-kit/en/?utm_source=github)
+
+Star là số liệu tại lần kiểm tra từng repo. · Star counts are snapshots from each repository review.
+
 ## Why another awesome list?
 
 - **Curated, not dumped:** Every entry earned its spot for practical engineering depth, not star-chasing noise.
@@ -140,7 +146,7 @@
 
 | Repository | Stars | Start Here | Production Lens |
 |---|---:|---|---|
-| [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `172.0k` | [Pre-Delivery Checklist](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md#pre-delivery-checklist-canonical--the-only-one) | Why does one long name break an AI-built checkout? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/ui-ux-pro-max-skill/) |
+| [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `177.4k` | [Pre-Delivery Checklist](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md#pre-delivery-checklist-canonical--the-only-one) | Why does one long name break an AI-built checkout? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/ui-ux-pro-max-skill/) |
 | [`google/eng-practices`](https://github.com/google/eng-practices) | `23.3k` | [review/ directory + Terminology](https://github.com/google/eng-practices/tree/master/review) | Code review standards focused on clarity, velocity, and respect — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/eng-practices/) |
 | [`charlax/professional-programming`](https://github.com/charlax/professional-programming) | `51.7k` | [README.md -> Principles & antipatterns/](https://github.com/charlax/professional-programming#principles) | Distilled engineering judgment beyond framework syntax — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/professional-programming/) |
 | [`ryanmcdermott/clean-code-javascript`](https://github.com/ryanmcdermott/clean-code-javascript) | `94.6k` | [README.md -> Functions (Avoid flag arguments)](https://github.com/ryanmcdermott/clean-code-javascript#functions) | Practical readability rules adapted for real JavaScript codebases — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/clean-code-javascript/) |
@@ -169,10 +175,10 @@
 
 | Repository | Stars | Start Here | Production Lens |
 |---|---:|---|---|
-| [`yangshun/tech-interview-handbook`](https://github.com/yangshun/tech-interview-handbook) | `144.1k` | [Behavioral interview questions](https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md) | Your team halved API latency. What did you do? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/tech-interview-handbook/) |
+| [`yangshun/tech-interview-handbook`](https://github.com/yangshun/tech-interview-handbook) | `144.3k` | [Behavioral interview questions](https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview-questions.md) | Your team halved API latency. What did you do? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/tech-interview-handbook/) |
 | [`codecrafters-io/build-your-own-x`](https://github.com/codecrafters-io/build-your-own-x) | `571.1k` | [Database -> Let's Build a Simple Database](https://cstack.github.io/db_tutorial/) | Stop treating databases and runtimes like opaque black boxes — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/build-your-own-x/) |
-| [`papers-we-love/papers-we-love`](https://github.com/papers-we-love/papers-we-love) | `112.7k` | [How To Read a Paper](https://github.com/papers-we-love/papers-we-love#how-to-read-a-paper) | AI says it’s 10× faster. Faster than what? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/papers-we-love/) |
-| [`ossu/computer-science`](https://github.com/ossu/computer-science) | `214.0k` | [Core systems track](https://github.com/ossu/computer-science#core-systems) | One hour a night. How do you get back into CS? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/computer-science/) |
+| [`papers-we-love/papers-we-love`](https://github.com/papers-we-love/papers-we-love) | `112.9k` | [How To Read a Paper](https://github.com/papers-we-love/papers-we-love#how-to-read-a-paper) | AI says it’s 10× faster. Faster than what? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/papers-we-love/) |
+| [`ossu/computer-science`](https://github.com/ossu/computer-science) | `214.2k` | [Core systems track](https://github.com/ossu/computer-science#core-systems) | One hour a night. How do you get back into CS? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/computer-science/) |
 | [`nilbuild/developer-roadmap`](https://github.com/nilbuild/developer-roadmap) | `374.6k` | [roadmaps/ + Best Practices + Questions](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps) | Using roadmaps as a compass instead of a guilt checklist — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/developer-roadmap/) |
 | [`mtdvio/every-programmer-should-know`](https://github.com/mtdvio/every-programmer-should-know) | `100.7k` | [README.md -> Falsehoods & Latency sections](https://github.com/mtdvio/every-programmer-should-know#falsehoods) | Essential reality checks on time, latency, strings, and distributed truth — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/every-programmer-should-know/) |
 | [`trekhleb/javascript-algorithms`](https://github.com/trekhleb/javascript-algorithms) | `196.8k` | [README.md -> Big O Notation & Data Structures](https://github.com/trekhleb/javascript-algorithms#big-o-notation) | Building Big-O and data-structure intuition with readable JS examples — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/javascript-algorithms/) |
@@ -190,8 +196,8 @@
 
 | Repository | Stars | Start Here | Production Lens |
 |---|---:|---|---|
-| [`dair-ai/Prompt-Engineering-Guide`](https://github.com/dair-ai/Prompt-Engineering-Guide) | `81.0k` | [Few-Shot Prompting](https://www.promptingguide.ai/techniques/fewshot) | The AI demo worked. Why did a paraphrase break it? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/) |
-| [`github/spec-kit`](https://github.com/github/spec-kit) | `157.0k` | [Idea assessment & specification workflow](https://github.com/github/spec-kit#idea-assessment) | AI wrote the code. Can a packed order be canceled? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/spec-kit/) |
+| [`dair-ai/Prompt-Engineering-Guide`](https://github.com/dair-ai/Prompt-Engineering-Guide) | `81.1k` | [Few-Shot Prompting](https://www.promptingguide.ai/techniques/fewshot) | The AI demo worked. Why did a paraphrase break it? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/prompt-engineering-guide/) |
+| [`github/spec-kit`](https://github.com/github/spec-kit) | `157.8k` | [Idea assessment & specification workflow](https://github.com/github/spec-kit#idea-assessment) | AI wrote the code. Can a packed order be canceled? — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/spec-kit/) |
 | [`microsoft/ai-agents-for-beginners`](https://github.com/microsoft/ai-agents-for-beginners) | `84.2k` | [04-tool-use/ -> 06-building-trustworthy-agents/](https://github.com/microsoft/ai-agents-for-beginners#️-lessons) | Engineering reliable AI agents beyond happy-path chat demos — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/ai-agents-for-beginners/) |
 | [`NirDiamant/RAG_Techniques`](https://github.com/NirDiamant/RAG_Techniques) | `30.9k` | [all_rag_techniques/ + evaluation notebooks](https://github.com/NirDiamant/RAG_Techniques#advanced-techniques) | Systematic RAG patterns paired with evaluation discipline — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/rag-techniques/) |
 | [`rasbt/LLMs-from-scratch`](https://github.com/rasbt/LLMs-from-scratch) | `110.6k` | [ch01 -> ch04 + Prerequisites & Hardware notes](https://github.com/rasbt/LLMs-from-scratch#table-of-contents) | Demystifying transformers by implementing an LLM step by step — [Guide](https://techcraft-official.github.io/awesome-engineering/repo/llms-from-scratch/) |

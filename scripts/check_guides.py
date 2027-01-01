@@ -40,7 +40,7 @@ slugs = [s for p in paths for s in p["slugs"]]
 assert len(paths) == 18 and len(slugs) == len(set(slugs)) == 101 and set(slugs) == set(routes)
 assert all(len(p["slugs"]) >= 4 and p["vi"] and p["en"] for p in paths)
 assert sum("mistake" in r for r in live["repos"]) == 101
-assert sum("worked" in r for r in live["repos"]) == 14
+assert sum("worked" in r for r in live["repos"]) == 20
 assert len({r["follow_up"]["url"] for r in live["repos"] if "follow_up" in r}) == 24
 urls = set()
 for r in live["repos"]:
@@ -80,6 +80,10 @@ for r in live["repos"]:
         assert 'id="sb-eco-h"' in html and 'id="sb-ud-links"' in html
         for field in (["discussion", "mistake", "limit"] if "mistake" in r else ["exercise"]):
             assert r[field][lang] and escape(r[field][lang]) in html
+        example = r.get("worked", {}).get(lang, {})
+        if example.get("focus"):
+            for field in ("focus","baseline","change","cost"):
+                assert escape(example[field]) in html, (slug, lang, field)
         article = html.split('id="spotlight"', 1)[1].split("</section>", 1)[0]
         related = re.findall(r'/repo/([a-z0-9-]+)/(?:vi/)?"', article)
         assert len(set(related)) == 3 and slug not in related and set(related) <= set(routes)
@@ -148,7 +152,8 @@ for route in topics:
 for item in live["repos"]:
     if "worked" in item:
         for lesson in item["worked"].values():
-            assert len(lesson) == 8 and all(lesson.values()) and lesson["correct"] != lesson["incorrect"]
+            assert set(lesson) - {"focus"} == {"flow","baseline","change","cost","question","correct","incorrect","reason"}
+            assert all(lesson.values()) and lesson["correct"] != lesson["incorrect"]
 
 labs = json.loads((ROOT / "data/playgrounds.json").read_text(encoding="utf8"))
 assert {item["id"] for item in labs} >= {'connection-pool', 'cache', 'queue', 'load-balancer', 'replica-lag', 'rate-limit', 'idempotency', 'index-scan', 'retry', 'stampede'}

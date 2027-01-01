@@ -214,7 +214,8 @@ function mountLab(r, box) {
       const follow=current.follow_up || r.follow_up;
       if(current.follow_up)deep.href=follow.url;
       const title = "P"+String(follow.part).padStart(2,"0")+" · "+follow[lang];
-      success.innerHTML='<p class="lab-proof"></p><p class="lab-question"></p>';
+      success.innerHTML='<p class="lab-proof"></p><p class="lab-boundary lab-note"></p><p class="lab-question"></p>';
+      success.querySelector(".lab-boundary").textContent=spec.note;
       success.querySelector(".lab-question").textContent=question;
       deep.textContent=attempt.variant==="action"
         ? L("Đọc trên Dev Insider · ","Read in Vietnamese · Dev Insider · ")+title+" ↗"
@@ -236,7 +237,7 @@ function mountLab(r, box) {
   panel.className="lesson-tools";
   panel.innerHTML='<button class="btn" type="button">'+L("Chia sẻ kết quả","Share result")+'</button><textarea hidden readonly rows="4" aria-label="'+L("Kết quả","Result")+'"></textarea><span role="status"></span>';
   const status=panel.querySelector("span"), fallback=panel.querySelector("textarea");
-  el("lab-success").prepend(panel);
+  el("lab-success").append(panel);
   const nextLink=el("lab-next"), nextHome=document.createComment("next challenge");
   nextLink.before(nextHome);
   panel.querySelector("button").onclick=async()=>{
@@ -308,7 +309,8 @@ function mountLab(r, box) {
         L("3 lần gọi và 2 khoảng nghỉ","3 attempts and 2 pauses")+" · 3 × "+values[0]+" + 2 × "+values[2]+" = "+current+" ms.";
     }
     el("lab-success").hidden=!ok;
-    if(ok && nextLink.parentElement!==el("lab-success")) el("lab-success").prepend(nextLink);
+    lab.querySelector(".lab-answer .lab-note").hidden=!!(ok && proof);
+    if(ok && nextLink.parentElement!==el("lab-success")) el("lab-success").append(nextLink);
     if(!ok && nextLink.parentElement===el("lab-success")) nextHome.after(nextLink);
     if(interacted)rememberTopic("lab",lab.dataset.labId);
     if(ok && interacted && !demo){
