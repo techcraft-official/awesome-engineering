@@ -1023,6 +1023,9 @@
 details[data-part]{scroll-margin-top:100px}
 #lab-success #lab-next{display:flex;padding:8px 0;margin:0;border-bottom:1px solid var(--border-muted)}
 .step-access{font-size:13px;line-height:1.45;color:var(--fg-muted);margin:4px 0 10px}
+.bridge-next{margin-top:12px;padding-top:10px;border-top:1px solid var(--border-muted)}
+.bridge-next small{color:var(--fg-muted)}
+.bridge-next a{display:flex;min-height:44px;align-items:center;font-size:14px;font-weight:600}
   </style>
 </head>
 <body>
@@ -2153,7 +2156,7 @@ function inviteStar(parent, milestone){
         };
         if(el("clear-history")) el("clear-history").onclick=()=>{
           putList("recent",[]);
-          try {localStorage.removeItem("tc_read_part")} catch {}
+          try {localStorage.removeItem("tc_focus_v2");localStorage.removeItem("tc_read_part")} catch {}
           renderShelf();el("shelf-recent").querySelector("summary").focus();
         };
       }
@@ -2315,7 +2318,21 @@ function mountLab(r, box) {
     attempt.seen.add(action);
     report("tc_lab_"+action,r.slug);
   }
+  function noteProgress(method){
+    const rank={viewed:1,hint:2,self:3};
+    try{
+      const id=lab.dataset.labId;
+      const previous=JSON.parse(localStorage.getItem("tc_lab_results_v2")||"{}");
+      const results=previous && typeof previous==="object" && !Array.isArray(previous)?previous:{};
+      if((rank[results[id]]||0)<rank[method]){
+        results[id]=method;
+        localStorage.setItem("tc_lab_results_v2",JSON.stringify(results));
+      }
+    }catch{}
+  }
   function assist(method){
+    rememberTopic("lab",lab.dataset.labId);
+    if(method==="solution"||method==="sample")noteProgress("viewed");
     const order=["self","hint","solution","sample"];
     if(order.indexOf(method)>order.indexOf(attempt.method))attempt.method=method;
     lab.dataset.method=attempt.method;
@@ -2418,9 +2435,10 @@ function mountLab(r, box) {
       key==="pool" ? L("Thử giảm số kết nối","Try fewer connections") :
       key==="cache" ? L("Thử khi mất sự kiện","Test a lost event") :
       L("Đặt 2 lần retry, nghỉ 200 ms","Use 2 retries and 200 ms pauses");
+    const demo=attempt.method==="solution" || attempt.method==="sample";
     const current=measures[key==="pool"?1:0][1],limit=extra?extra.target:[10,500,2000][index],unit=extra?"":index===0?sec:ms;
     result.dataset.pass=String(ok);
-    result.innerHTML='<strong>'+(ok?L("✓ Đạt mục tiêu","✓ Within target"):feedback)+'</strong>'+
+    result.innerHTML='<strong>'+(ok ? demo ? L("Đã xem lời giải · Đặt lại để tự thử","Solution viewed · Reset to try yourself") : attempt.method==="hint" ? L("✓ Đạt với gợi ý","✓ Solved with a hint") : L("✓ Tự giải","✓ Solved independently") : feedback)+'</strong>'+
       '<div class="lab-reading"><b>'+current+unit+'</b>'+ (extra? ' · '+L('Mục tiêu ','Target ')+limit : ' / '+limit+unit)+'</div>'+
       '<div class="lab-track" aria-hidden="true"><i style="width:'+(extra?(ok?100:Math.max(0,100-100*Math.abs(values[0]-extra.sample)/(extra.range[1]-extra.range[0]))):Math.min(100,100*current/limit))+'%"></i></div>'+
       '<p>'+measures[key==="pool"?1:0][0]+(key==="pool"?' · '+L("Chờ ","Wait ")+measures[0][1]+ms:"")+'</p>';
@@ -2454,14 +2472,11 @@ function mountLab(r, box) {
     el("lab-success").hidden=!ok;
     if(ok && nextLink.parentElement!==el("lab-success")) el("lab-success").prepend(nextLink);
     if(!ok && nextLink.parentElement===el("lab-success")) nextHome.after(nextLink);
-    if(ok && interacted){
+    if(interacted)rememberTopic("lab",lab.dataset.labId);
+    if(ok && interacted && !demo){
+      noteProgress(attempt.method);
       once("complete");
-      if(attempt.method!=="sample") inviteStar(el("lab-success"),"playground");
-      try{
-        const prior=JSON.parse(localStorage.getItem("tc_lab_done")||"[]");
-        const list=Array.isArray(prior)?prior.filter(id=>labs.some(l=>l.id===id)):[];
-        localStorage.setItem("tc_lab_done",JSON.stringify([...new Set([...list,lab.dataset.labId])]));
-      }catch{}
+      inviteStar(el("lab-success"),"playground");
     }
     attempt.values=ranges.map(e=>e.value);
     attempt.lost=lost?.checked;
@@ -2479,6 +2494,11 @@ function mountLab(r, box) {
     ranges.forEach((input,i)=>input.value=reset?input.defaultValue:spec.preset[i]);
     if(lost)lost.checked=true;
     if(!reset)assist("sample");
+    else {
+      for(const d of lab.querySelectorAll("details[open]"))d.open=false;
+      attempt.method=lab.dataset.method="self";
+      attempt.seen.clear();
+    }
     draw(!reset);
     if(!reset)lab.querySelector(".lab-grid").scrollIntoView({block:"nearest"});
   }
@@ -2513,6 +2533,7 @@ function mountLab(r, box) {
         box.querySelectorAll(".spot-answer").forEach(d=>d.ontoggle=()=>{
           if(d.dataset.restored) {delete d.dataset.restored;return;}
           if(!d.isConnected)return;
+          if(d.open) rememberTopic("answer",r.slug);
           if(d.open) emit("lesson_expand",{repo:r.slug,part:d.dataset.part});
           const reading = d.open ? d : box.querySelector("details[data-part][open]");
           try {
@@ -2587,6 +2608,15 @@ function mountLab(r, box) {
           ? label("Cả 16 bài dành cho hội viên miễn phí và trả phí.","All 16 lessons are open to free and paid members.")
           : r.funnel.di_url.endsWith("/2126081")
           ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
+        const bridge = {
+          "spec-kit":["api-guidelines","AI viết API. Nếu client gửi lại yêu cầu thì sao?","AI wrote the API. What happens if the client retries?"],
+          "prompt-engineering-guide":["system-design-101","Từ yêu cầu hoàn tiền đến chống trừ tiền hai lần","From refund prompts to preventing double charges"],
+          "papers-we-love":["awesome-database-learning","Kiểm chứng tuyên bố tăng tốc bằng kế hoạch truy vấn","Check a speedup claim against a query plan"],
+          "ai-agents-for-beginners":["awesome-distributed-systems","Kiểm tra thiết kế khi một dịch vụ ngừng phản hồi","Test the design when a service stops responding"],
+          "claude-cookbooks":["tech-interview-handbook","Giải thích quyết định kỹ thuật khi phỏng vấn","Defend your technical decision in an interview"],
+          "awesome-mcp-servers":["public-apis","Kiểm tra retry khi công cụ gọi API","Test retries when a tool calls an API"]
+        }[r.slug];
+        const tryNext = bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${label("Xem quyền lợi hội viên","View membership benefits")} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
@@ -2636,7 +2666,7 @@ function mountLab(r, box) {
               <p>${esc(r.preview[lang][1])}</p>
               ${nextStep ? "" : memberLink}
             </details>` : ""}
-            ${general ? "" : `<section class="spot-next-step">
+            ${general ? tryNext : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${esc(nextStep ? nextStep[0] : t.nextH)}</h2></div>
               ${nextStep ? `<p class="step-reason">${esc(nextStep[1])}</p>` : ""}
               ${access ? '<p class="step-access">'+esc(access)+'</p>' : ""}
@@ -2651,6 +2681,7 @@ function mountLab(r, box) {
                 </a>`}
               </div>
               ${nextStep ? memberLink : ""}
+              ${tryNext}
             </section>`}
             <div class="spot-next-meta">
               <span class="spot-related">${esc(t.nextCompanion)} <a href="${esc(r.related_tc_repo.url)}" target="_blank" rel="noopener noreferrer">${esc(r.related_tc_repo.name)} ↗</a></span>
@@ -2788,18 +2819,31 @@ function mountLab(r, box) {
         return labs.find(l=>l.terms.some(t=>searchable(t)===q)) ||
           (q==='cache stampede' ? {slug:'awesome-redis',title_vi:'50.000 khóa cache cùng hết hạn',title_en:'50,000 cache keys expire at once'} : null);
       }
-      const resources = [[2114789, "Backend Internals", "Request chờ ở đâu khi API chậm?", "Where does a slow request wait?", "developer-roadmap", ["backend", "backend engineering", "backend engineering for production"]], [2291707, "API Design Patterns", "Client gửi lại request, làm sao tránh tạo đơn trùng?", "Can a retry create a second order?", "api-guidelines", ["api design", "thiết kế api"]], [2116484, "Redis & In-Memory Caching", "Redis đầy bộ nhớ sẽ loại key nào trước?", "Which key goes first when Redis fills up?", "awesome-redis", ["redis"]], [2116449, "Caching Strategies & Patterns", "Dữ liệu vừa đổi, khi nào cần xóa cache?", "When should a write invalidate the cache?", "system-design-primer", ["cache", "caching", "bộ nhớ đệm"]], [2555584, "Database Optimization", "Có index rồi, vì sao truy vấn vẫn chậm?", "Why is the query still slow with an index?", "awesome-postgres", ["tối ưu database", "sql chậm", "slow query", "tối ưu truy vấn"]], [2115129, "Database Internals", "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?", "Why is the disk still full after deleting half a table?", "bustub", ["database", "postgres", "postgresql", "cơ sở dữ liệu"]], [2489303, "Database Design", "Hai người đặt ghế cuối cùng, ai được giữ chỗ?", "Can two buyers book the last seat?", "awesome-database-learning", ["thiết kế database", "production database design", "thiết kế cơ sở dữ liệu"]], [2221997, "Data Modeling Patterns", "Giá thay đổi, đơn cũ lưu giá nào?", "What price belongs on an old order?", "awesome-database-learning", ["data modeling", "mô hình dữ liệu"]], [2451327, "Data Architecture", "Khi nào nên tách dữ liệu báo cáo khỏi hệ thống giao dịch?", "When should reporting run on a separate store?", "awesome-distributed-systems", ["kiến trúc dữ liệu"]], [2186651, "Payment System", "Thanh toán bị timeout, có nên thử lại?", "A payment timed out. Is it safe to retry?", "system-design-101", ["payment", "thanh toán", "webhook", "idempotency"]], [2256242, "Transaction & Consistency", "Hai giao dịch cùng trừ tiền, làm sao giữ đúng số dư?", "How do concurrent debits preserve the balance?", "bustub", ["transaction", "giao dịch", "consistency"]], [2351128, "Replication & Scaling", "Vừa lưu xong, vì sao đọc lại vẫn thấy bản cũ?", "Why can a read return stale data after a write?", "awesome-postgres", ["replication", "replica", "replica lag"]], [2318606, "Distributed Systems Explained", "Mạng bị chia cắt, dịch vụ nào còn nhận ghi?", "Who can accept writes during a partition?", "awesome-distributed-systems", ["distributed systems", "hệ phân tán", "kafka", "hàng đợi", "queue"]], [2388709, "Event Sourcing & CQRS", "Làm sao dựng lại trạng thái đơn từ sự kiện?", "How do you rebuild an order from its events?", "modular-monolith-with-ddd", ["event sourcing", "cqrs"]], [2116574, "Free Mini-Lessons & System Foundations", "Bắt đầu học System Design miễn phí từ đâu?", "Where can I start learning system design for free?", "computer-science", ["system foundations", "mini lessons"]], [2220113, "TechCraft Dev Insider", "Chọn lộ trình và lưu tiến độ học thế nào?", "How do I choose a path and save my progress?", "developer-roadmap", ["dev insider", "devinsider"]], [2126081, "System Design Interview", "Nên hỏi gì trước khi vẽ kiến trúc?", "What should I ask before sketching the design?", "tech-interview-handbook", ["interview", "phỏng vấn", "system design interview prep"]], [2160616, "AI-Proof Engineer", "Khi AI viết code, kỹ sư cần rèn kỹ năng nào?", "Which skills matter when AI writes code?", "prompt-engineering-guide", ["AI proof", "AI-Proof Engineer", "spec kit", "prompt engineering"]]];
+      const resources = [[2114789, "Backend Internals", "Request chờ ở đâu khi API chậm?", "Where does a slow request wait?", "developer-roadmap", ["backend", "backend engineering", "backend engineering for production"]], [2291707, "API Design Patterns", "Client gửi lại request, làm sao tránh tạo đơn trùng?", "Can a retry create a second order?", "api-guidelines", ["api design", "thiết kế api"]], [2116484, "Redis & In-Memory Caching", "Redis đầy bộ nhớ sẽ loại key nào trước?", "Which key goes first when Redis fills up?", "awesome-redis", ["redis", "redis cache", "cache redis", "redis caching"]], [2116449, "Caching Strategies & Patterns", "Dữ liệu vừa đổi, khi nào cần xóa cache?", "When should a write invalidate the cache?", "system-design-primer", ["cache", "caching", "bộ nhớ đệm"]], [2555584, "Database Optimization", "Có index rồi, vì sao truy vấn vẫn chậm?", "Why is the query still slow with an index?", "awesome-postgres", ["tối ưu database", "sql chậm", "slow query", "tối ưu truy vấn", "tối ưu sql", "sql optimization", "sql performance", "sql index", "slow sql"]], [2115129, "Database Internals", "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?", "Why is the disk still full after deleting half a table?", "bustub", ["database", "postgres", "postgresql", "cơ sở dữ liệu"]], [2489303, "Database Design", "Hai người đặt ghế cuối cùng, ai được giữ chỗ?", "Can two buyers book the last seat?", "awesome-database-learning", ["thiết kế database", "production database design", "thiết kế cơ sở dữ liệu"]], [2221997, "Data Modeling Patterns", "Giá thay đổi, đơn cũ lưu giá nào?", "What price belongs on an old order?", "awesome-database-learning", ["data modeling", "mô hình dữ liệu"]], [2451327, "Data Architecture", "Khi nào nên tách dữ liệu báo cáo khỏi hệ thống giao dịch?", "When should reporting run on a separate store?", "awesome-distributed-systems", ["kiến trúc dữ liệu"]], [2186651, "Payment System", "Thanh toán bị timeout, có nên thử lại?", "A payment timed out. Is it safe to retry?", "system-design-101", ["payment", "thanh toán", "webhook", "idempotency", "payment system design", "thanh toán trực tuyến", "payments", "thiet ke he thong thanh toan"]], [2256242, "Transaction & Consistency", "Hai giao dịch cùng trừ tiền, làm sao giữ đúng số dư?", "How do concurrent debits preserve the balance?", "bustub", ["transaction", "giao dịch", "consistency"]], [2351128, "Replication & Scaling", "Vừa lưu xong, vì sao đọc lại vẫn thấy bản cũ?", "Why can a read return stale data after a write?", "awesome-postgres", ["replication", "replica", "replica lag"]], [2318606, "Distributed Systems Explained", "Mạng bị chia cắt, dịch vụ nào còn nhận ghi?", "Who can accept writes during a partition?", "awesome-distributed-systems", ["distributed systems", "hệ phân tán", "kafka", "hàng đợi", "queue"]], [2388709, "Event Sourcing & CQRS", "Làm sao dựng lại trạng thái đơn từ sự kiện?", "How do you rebuild an order from its events?", "modular-monolith-with-ddd", ["event sourcing", "cqrs"]], [2116574, "Free Mini-Lessons & System Foundations", "Bắt đầu học System Design miễn phí từ đâu?", "Where can I start learning system design for free?", "computer-science", ["system foundations", "mini lessons"]], [2220113, "TechCraft Dev Insider", "Chọn lộ trình và lưu tiến độ học thế nào?", "How do I choose a path and save my progress?", "developer-roadmap", ["dev insider", "devinsider"]], [2126081, "System Design Interview", "Nên hỏi gì trước khi vẽ kiến trúc?", "What should I ask before sketching the design?", "tech-interview-handbook", ["interview", "phỏng vấn", "system design interview prep", "phỏng vấn system design"]], [2160616, "AI-Proof Engineer", "Khi AI viết code, kỹ sư cần rèn kỹ năng nào?", "Which skills matter when AI writes code?", "prompt-engineering-guide", ["AI proof", "AI-Proof Engineer", "spec kit", "prompt engineering", "prompt", "ai agent", "mcp", "rag", "ai agents"]]];
       const courses = [["Backend Engineering", "https://dub.sh/backend-udemy", 2114789, "developer-roadmap"], ["Database Internals", "https://dub.sh/database-udemy", 2115129, "bustub"], ["Production Database Design", "https://dub.sh/db-design-udemy", 2489303, "awesome-database-learning"], ["Payment System", "https://dub.sh/payment-udemy", 2186651, "system-design-101"]];
-      // Resolve only explicit topics. Keep broad searches focused on the free directory.
+      // Normalize course intent without keeping the visitor's search text.
+function rememberTopic(kind,value){
+  try{
+    const key="tc_focus_v2";
+    const records=JSON.parse(localStorage.getItem(key)||"{}")||{};
+    if(records[kind]?.value===value && Date.now()-records[kind].at<15000 &&
+       Object.values(records).every(item=>item.at<=records[kind].at))return;
+    records[kind]={value,at:Date.now()};
+    localStorage.setItem(key,JSON.stringify(records));
+  }catch{}
+}
 function findResources(){
-  const q=searchable(query);
-  if(!q || activeCat!=="all" || activeLevel!=="all")return "";
-  const group=resources.find(row=>[row[1],...row[5]].some(key=>searchable(key)===q));
-  const courseMatch=courses.filter(c=>[c[0],"Udemy "+c[0]].some(key=>searchable(key)===q));
-  const all=q==="udemy";
+  const raw=searchable(query);
+  if(!raw||activeCat!=="all"||activeLevel!=="all")return "";
+  const q=raw.replace(/\b(udemy|khoa hoc|khoa|online|video|course|courses|hoc|dev insider)\b/g," ").replace(/ +/g," ").trim()||raw;
+  const exact=text=>resources.find(row=>[row[1],...row[5]].some(k=>searchable(k)===text));
+  const group=exact(raw)||exact(q);
+  const courseMatch=courses.filter(c=>searchable(c[0])===q);
+  const all=raw==="udemy";
   if(!group&&!all&&!courseMatch.length)return "";
-  const selected=all?courses:courseMatch.length?courseMatch:courses.filter(c=>c[2]===group?.[0]);
+  const selected=all?courses:courseMatch.length?courseMatch:courses.filter(c=>c[2]===group?.[0]||group?.[0]===2555584&&c[2]===2115129);
   const sample=group?.[4] || selected[0]?.[3];
+  if(group)rememberTopic("search",group[0]);
   const external=(url,tag,name,detail)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><small>'+esc(tag)+' ↗</small><strong>'+esc(name)+'</strong>'+esc(detail)+'</a>';
   const parts=[];
   if(bySlug.has(sample))parts.push('<a class="resource-free" data-guide="'+sample+'" data-origin="search" href="'+guideUrl(sample)+'"><small>'+label("Bài thực hành miễn phí","Free exercise")+' →</small><strong>'+esc(bySlug.get(sample)["title_"+lang])+'</strong></a>');

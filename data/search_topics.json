@@ -17,7 +17,10 @@
   "2116484": [
     "awesome-redis",
     [
-      "redis"
+      "redis",
+      "redis cache",
+      "cache redis",
+      "redis caching"
     ]
   ],
   "2116449": [
@@ -34,7 +37,12 @@
       "tối ưu database",
       "sql chậm",
       "slow query",
-      "tối ưu truy vấn"
+      "tối ưu truy vấn",
+      "tối ưu sql",
+      "sql optimization",
+      "sql performance",
+      "sql index",
+      "slow sql"
     ]
   ],
   "2115129": [
@@ -73,7 +81,11 @@
       "payment",
       "thanh toán",
       "webhook",
-      "idempotency"
+      "idempotency",
+      "payment system design",
+      "thanh toán trực tuyến",
+      "payments",
+      "thiet ke he thong thanh toan"
     ]
   ],
   "2256242": [
@@ -128,7 +140,8 @@
     [
       "interview",
       "phỏng vấn",
-      "system design interview prep"
+      "system design interview prep",
+      "phỏng vấn system design"
     ]
   ],
   "2160616": [
@@ -137,7 +150,12 @@
       "AI proof",
       "AI-Proof Engineer",
       "spec kit",
-      "prompt engineering"
+      "prompt engineering",
+      "prompt",
+      "ai agent",
+      "mcp",
+      "rag",
+      "ai agents"
     ]
   ]
 }

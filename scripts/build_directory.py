@@ -2352,7 +2352,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         }};
         if(el("clear-history")) el("clear-history").onclick=()=>{{
           putList("recent",[]);
-          try {{localStorage.removeItem("tc_read_part")}} catch {{}}
+          try {{localStorage.removeItem("tc_focus_v2");localStorage.removeItem("tc_read_part")}} catch {{}}
           renderShelf();el("shelf-recent").querySelector("summary").focus();
         }};
       }}
@@ -2374,6 +2374,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         box.querySelectorAll(".spot-answer").forEach(d=>d.ontoggle=()=>{{
           if(d.dataset.restored) {{delete d.dataset.restored;return;}}
           if(!d.isConnected)return;
+          if(d.open) rememberTopic("answer",r.slug);
           if(d.open) emit("lesson_expand",{{repo:r.slug,part:d.dataset.part}});
           const reading = d.open ? d : box.querySelector("details[data-part][open]");
           try {{
@@ -2448,6 +2449,15 @@ def build_html(payload: dict, locale: str = "") -> str:
           ? label("Cả 16 bài dành cho hội viên miễn phí và trả phí.","All 16 lessons are open to free and paid members.")
           : r.funnel.di_url.endsWith("/2126081")
           ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
+        const bridge = {{
+          "spec-kit":["api-guidelines","AI viết API. Nếu client gửi lại yêu cầu thì sao?","AI wrote the API. What happens if the client retries?"],
+          "prompt-engineering-guide":["system-design-101","Từ yêu cầu hoàn tiền đến chống trừ tiền hai lần","From refund prompts to preventing double charges"],
+          "papers-we-love":["awesome-database-learning","Kiểm chứng tuyên bố tăng tốc bằng kế hoạch truy vấn","Check a speedup claim against a query plan"],
+          "ai-agents-for-beginners":["awesome-distributed-systems","Kiểm tra thiết kế khi một dịch vụ ngừng phản hồi","Test the design when a service stops responding"],
+          "claude-cookbooks":["tech-interview-handbook","Giải thích quyết định kỹ thuật khi phỏng vấn","Defend your technical decision in an interview"],
+          "awesome-mcp-servers":["public-apis","Kiểm tra retry khi công cụ gọi API","Test retries when a tool calls an API"]
+        }}[r.slug];
+        const tryNext = bridge ? '<div class="bridge-next"><small>'+label("Thử áp dụng miễn phí","Free practice")+'</small>'+guideLink(bridge[0],"ai_practice",label(bridge[1],bridge[2])+" →")+'</div>' : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
@@ -2497,7 +2507,7 @@ def build_html(payload: dict, locale: str = "") -> str:
               <p>${{esc(r.preview[lang][1])}}</p>
               ${{nextStep ? "" : memberLink}}
             </details>` : ""}}
-            ${{general ? "" : `<section class="spot-next-step">
+            ${{general ? tryNext : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${{esc(nextStep ? nextStep[0] : t.nextH)}}</h2></div>
               ${{nextStep ? `<p class="step-reason">${{esc(nextStep[1])}}</p>` : ""}}
               ${{access ? '<p class="step-access">'+esc(access)+'</p>' : ""}}
@@ -2512,6 +2522,7 @@ def build_html(payload: dict, locale: str = "") -> str:
                 </a>`}}
               </div>
               ${{nextStep ? memberLink : ""}}
+              ${{tryNext}}
             </section>`}}
             <div class="spot-next-meta">
               <span class="spot-related">${{esc(t.nextCompanion)}} <a href="${{esc(r.related_tc_repo.url)}}" target="_blank" rel="noopener noreferrer">${{esc(r.related_tc_repo.name)}} ↗</a></span>
@@ -3365,7 +3376,22 @@ def main():
             if match:
                 recommendations[row["slug"]] = int(match[1])
         recommendations.update({slug: key for key, items in targets.items() for slug in items})
+        # Validated series for topic-aware recommendations on the Hub.
+        for r in payload["repos"]:
+            if r["slug"] not in recommendations and r.get("follow_up"):
+                cid=re.search(r"collection=(\d+)",r["follow_up"]["url"])
+                if cid: recommendations[r["slug"]]=int(cid[1])
+        for slug in ["llm-course","rag-techniques","llms-from-scratch","awesome-llm-apps","ml-for-beginners"]:
+            if slug in learning["titles"]:recommendations[slug]=2160616
         learning["recommendations"] = recommendations
+        # The Hub reuses only examples already published in free guides.
+        topics = json.loads((DATA_PATH.parent / "search_topics.json").read_text(encoding="utf8"))
+        learning["topicGuide"] = {cid: row[0] for cid, row in topics.items()}
+        learning["labGuide"] = {item["id"]: item["slug"] for item in PLAYGROUNDS}
+        sample_slugs = set(learning["labGuide"].values()) | set(learning["topicGuide"].values())
+        sample_slugs.update(["spec-kit", "papers-we-love"])
+        learning["samples"] = {row["slug"]: row["preview"] for row in payload["repos"]
+                               if row["slug"] in sample_slugs and row.get("preview")}
         (args.hub / "scripts/learning.json").write_text(json.dumps(learning, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
     README_PATH.write_text(build_readme(payload), encoding="utf-8", newline="\n")
     DOCS_DIR.mkdir(parents=True, exist_ok=True)

@@ -987,3 +987,6 @@
 details[data-part]{scroll-margin-top:100px}
 #lab-success #lab-next{display:flex;padding:8px 0;margin:0;border-bottom:1px solid var(--border-muted)}
 .step-access{font-size:13px;line-height:1.45;color:var(--fg-muted);margin:4px 0 10px}
+.bridge-next{margin-top:12px;padding-top:10px;border-top:1px solid var(--border-muted)}
+.bridge-next small{color:var(--fg-muted)}
+.bridge-next a{display:flex;min-height:44px;align-items:center;font-size:14px;font-weight:600}

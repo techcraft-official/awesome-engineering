@@ -156,7 +156,21 @@ function mountLab(r, box) {
     attempt.seen.add(action);
     report("tc_lab_"+action,r.slug);
   }
+  function noteProgress(method){
+    const rank={viewed:1,hint:2,self:3};
+    try{
+      const id=lab.dataset.labId;
+      const previous=JSON.parse(localStorage.getItem("tc_lab_results_v2")||"{}");
+      const results=previous && typeof previous==="object" && !Array.isArray(previous)?previous:{};
+      if((rank[results[id]]||0)<rank[method]){
+        results[id]=method;
+        localStorage.setItem("tc_lab_results_v2",JSON.stringify(results));
+      }
+    }catch{}
+  }
   function assist(method){
+    rememberTopic("lab",lab.dataset.labId);
+    if(method==="solution"||method==="sample")noteProgress("viewed");
     const order=["self","hint","solution","sample"];
     if(order.indexOf(method)>order.indexOf(attempt.method))attempt.method=method;
     lab.dataset.method=attempt.method;
@@ -259,9 +273,10 @@ function mountLab(r, box) {
       key==="pool" ? L("Thử giảm số kết nối","Try fewer connections") :
       key==="cache" ? L("Thử khi mất sự kiện","Test a lost event") :
       L("Đặt 2 lần retry, nghỉ 200 ms","Use 2 retries and 200 ms pauses");
+    const demo=attempt.method==="solution" || attempt.method==="sample";
     const current=measures[key==="pool"?1:0][1],limit=extra?extra.target:[10,500,2000][index],unit=extra?"":index===0?sec:ms;
     result.dataset.pass=String(ok);
-    result.innerHTML='<strong>'+(ok?L("✓ Đạt mục tiêu","✓ Within target"):feedback)+'</strong>'+
+    result.innerHTML='<strong>'+(ok ? demo ? L("Đã xem lời giải · Đặt lại để tự thử","Solution viewed · Reset to try yourself") : attempt.method==="hint" ? L("✓ Đạt với gợi ý","✓ Solved with a hint") : L("✓ Tự giải","✓ Solved independently") : feedback)+'</strong>'+
       '<div class="lab-reading"><b>'+current+unit+'</b>'+ (extra? ' · '+L('Mục tiêu ','Target ')+limit : ' / '+limit+unit)+'</div>'+
       '<div class="lab-track" aria-hidden="true"><i style="width:'+(extra?(ok?100:Math.max(0,100-100*Math.abs(values[0]-extra.sample)/(extra.range[1]-extra.range[0]))):Math.min(100,100*current/limit))+'%"></i></div>'+
       '<p>'+measures[key==="pool"?1:0][0]+(key==="pool"?' · '+L("Chờ ","Wait ")+measures[0][1]+ms:"")+'</p>';
@@ -295,14 +310,11 @@ function mountLab(r, box) {
     el("lab-success").hidden=!ok;
     if(ok && nextLink.parentElement!==el("lab-success")) el("lab-success").prepend(nextLink);
     if(!ok && nextLink.parentElement===el("lab-success")) nextHome.after(nextLink);
-    if(ok && interacted){
+    if(interacted)rememberTopic("lab",lab.dataset.labId);
+    if(ok && interacted && !demo){
+      noteProgress(attempt.method);
       once("complete");
-      if(attempt.method!=="sample") inviteStar(el("lab-success"),"playground");
-      try{
-        const prior=JSON.parse(localStorage.getItem("tc_lab_done")||"[]");
-        const list=Array.isArray(prior)?prior.filter(id=>labs.some(l=>l.id===id)):[];
-        localStorage.setItem("tc_lab_done",JSON.stringify([...new Set([...list,lab.dataset.labId])]));
-      }catch{}
+      inviteStar(el("lab-success"),"playground");
     }
     attempt.values=ranges.map(e=>e.value);
     attempt.lost=lost?.checked;
@@ -320,6 +332,11 @@ function mountLab(r, box) {
     ranges.forEach((input,i)=>input.value=reset?input.defaultValue:spec.preset[i]);
     if(lost)lost.checked=true;
     if(!reset)assist("sample");
+    else {
+      for(const d of lab.querySelectorAll("details[open]"))d.open=false;
+      attempt.method=lab.dataset.method="self";
+      attempt.seen.clear();
+    }
     draw(!reset);
     if(!reset)lab.querySelector(".lab-grid").scrollIntoView({block:"nearest"});
   }
