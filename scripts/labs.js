@@ -20,7 +20,7 @@ function labUrl(slug) {
 }
 function openLessonMode(slug,lab){
   activeSlug=slug;
-  history.pushState(null,"",lab ? labUrl(slug) : buildUrlString());
+  history.pushState(visitState(slug),"",lab ? labUrl(slug) : buildUrlString());
   renderSpotlight();
   updateDocTitle();
   window.scrollTo({top:0,behavior:"instant"});
@@ -108,7 +108,12 @@ function mountLab(r, box) {
     }
   }[key];
   const index=extra?labs.indexOf(extra):["cache","pool","retry"].indexOf(key);
-  const next=challenges[(index+1)%challenges.length];
+  const related = ["cache","stampede","connection-pool","index-scan","replica-lag",
+    "load-balancer","rate-limit","queue","retry","idempotency"];
+  const pos=related.indexOf(labs[index].id);
+  const nextId=related[(pos+1)%related.length];
+  const nextIndex=pos<0 ? (index+1)%labs.length : labs.findIndex(l=>l.id===nextId);
+  const next=challenges[nextIndex];
   const name=[L("Cache","Cache"),L("Connection pool","Connection pool"),L("Retry","Retry"),...labs.slice(3).map(l=>l["title_"+lang])];
   const prompt=extra?extra["summary_"+lang]:[
     L("URL được lưu 1 giờ. Hãy kéo TTL xác nhận quyền để khóa link trong 10 giây, kể cả khi mất sự kiện xóa cache.",
@@ -184,7 +189,7 @@ function mountLab(r, box) {
       <p>${L("Nêu cấu hình, kết quả và giả định bạn muốn thay đổi. Chỉ dùng dữ liệu giả lập.","Describe the settings, result and the assumption you would change. Use synthetic data only.")}</p>
       <a href="https://github.com/techcraft-official/awesome-engineering/issues/new?title=${encodeURIComponent('[Playground] '+spec.title)}" target="_blank" rel="noopener noreferrer">${L("Mở bản nháp trên GitHub","Draft a GitHub issue")} ↗</a>
     </details>
-    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%challenges.length]} →</a>`;
+    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[nextIndex]} →</a>`;
   const cta=box.querySelector(".spot-next-step");
   if(cta){
     const success=lab.querySelector("#lab-success");
@@ -218,6 +223,8 @@ function mountLab(r, box) {
   panel.innerHTML='<button class="btn" type="button">'+L("Chia sẻ kết quả","Share result")+'</button><textarea hidden readonly rows="4" aria-label="'+L("Kết quả","Result")+'"></textarea><span role="status"></span>';
   const status=panel.querySelector("span"), fallback=panel.querySelector("textarea");
   el("lab-success").prepend(panel);
+  const nextLink=el("lab-next"), nextHome=document.createComment("next challenge");
+  nextLink.before(nextHome);
   panel.querySelector("button").onclick=async()=>{
     const config=ranges.map((input,i)=>spec.fields[i][0]+" "+input.value+spec.fields[i][5]).join(", ");
     const method={self:L("Tự giải","Unaided"),hint:L("Có gợi ý","With a hint"),solution:L("Đã xem lời giải","Solution viewed"),sample:L("Dùng mẫu","Sample used")};
@@ -286,6 +293,8 @@ function mountLab(r, box) {
         L("3 lần gọi và 2 khoảng nghỉ","3 attempts and 2 pauses")+" · 3 × "+values[0]+" + 2 × "+values[2]+" = "+current+" ms.";
     }
     el("lab-success").hidden=!ok;
+    if(ok && nextLink.parentElement!==el("lab-success")) el("lab-success").prepend(nextLink);
+    if(!ok && nextLink.parentElement===el("lab-success")) nextHome.after(nextLink);
     if(ok && interacted){
       once("complete");
       if(attempt.method!=="sample") inviteStar(el("lab-success"),"playground");

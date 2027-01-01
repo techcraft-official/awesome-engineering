@@ -37,6 +37,18 @@ def check(hub, profile):
         return
     check_index(hub / "README.md", count)
     learning = json.loads(read(hub / "scripts/learning.json"))
+    assert read(ROOT / "scripts/analytics.js") == read(hub / "scripts/analytics.js")
+    groups = json.loads(read(hub / "scripts/insider_collections.json"))
+    assert json.loads(read(ROOT / "data/insider_collections.json")) == groups
+    ids = {row[0] for group in groups for row in group[2]}
+    topics = json.loads(read(ROOT / "data/search_topics.json"))
+    assert set(topics) == {str(key) for key in ids}
+    assert set(learning["recommendations"]) <= learning["titles"].keys()
+    assert set(learning["recommendations"].values()) <= ids
+    assert all(slug in learning["titles"] for slug, aliases in topics.values())
+    assert all(learning["recommendations"].get(slug) == 2160616
+               for slug in ["papers-we-love", "spec-kit", "prompt-engineering-guide"])
+    assert learning["recommendations"]["system-design-101"] == 2186651
     assert learning["labs"] == [
         {"id": row["id"], "vi": row["title_vi"], "en": row["title_en"]} for row in labs
     ]

@@ -1008,6 +1008,21 @@
 }
 .spot-next-step .step-reason{font-size:14px;line-height:1.55;margin:0 0 12px;overflow-wrap:anywhere}
 .spot-next-step .membership-link{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 -8px;font-size:14px}
+
+.resource-matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;padding:12px;border-bottom:1px solid var(--border-default)}
+.resource-matches h3{grid-column:1/-1;font-size:14px;margin:0}
+.resource-matches a{display:flex;flex-direction:column;gap:3px;min-height:48px;padding:10px 12px;border-radius:8px;background:var(--canvas-subtle);border:1px solid var(--border-default);font-size:13px;line-height:1.45;color:var(--fg-muted);overflow-wrap:anywhere}
+.resource-matches small{color:var(--accent-fg);font-weight:600;font-size:12px}
+.resource-matches strong{color:var(--fg-default);font-size:15px}
+.resource-matches a:hover,.resource-matches a:focus-visible{border-color:var(--accent-fg)}
+.resource-matches .resource-free small{color:var(--success-fg)}
+.resource-matches [href*="dub.sh"] small{color:var(--attention-fg)}
+
+.scenario-share,.review-method{display:inline-flex;min-height:44px;align-items:center;white-space:normal}
+.scenario-manual{display:block;width:100%;color:inherit;background:transparent;margin:8px 0;border:1px solid var(--border-default);padding:8px}
+details[data-part]{scroll-margin-top:100px}
+#lab-success #lab-next{display:flex;padding:8px 0;margin:0;border-bottom:1px solid var(--border-muted)}
+.step-access{font-size:13px;line-height:1.45;color:var(--fg-muted);margin:4px 0 10px}
   </style>
 </head>
 <body>
@@ -1374,7 +1389,7 @@
       let activeSlug = "";
       const currentRepo = () => activeSlug || null;
       // Inline at build time so that blocked tags never block navigation.
-// Only hand off a short-lived, non-identifying context on internal navigation.
+// Keep attribution on this history entry only. A fresh visit starts a new journey.
 const params = new URLSearchParams(location.search);
 const sources = new Map([
   ["fb","facebook"], ["facebook","facebook"], ["youtube","youtube"], ["ytb","youtube"],
@@ -1393,9 +1408,10 @@ let prior;
 try {
   const item = sessionStorage.getItem(handoffKey);
   sessionStorage.removeItem(handoffKey);
-  if (internal && item) {
-    const v = JSON.parse(item);
-    if (v.path === location.pathname && Date.now() - v.time < 120000 &&
+  const revisit = ["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  const v = revisit ? history.state?.tcVisit : internal && item ? JSON.parse(item) : null;
+  if (v) {
+    if ((revisit || (v.path === location.pathname && Date.now() - v.time < 120000)) &&
         (v.source === "other" || sources.get(v.source) === v.source) &&
         ["utm","alias","referrer","other"].includes(v.kind) &&
         [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
@@ -1407,6 +1423,13 @@ const sourceKind = prior?.source === source ? prior.kind : tagged ?
 const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
 const onHub = isHubPath(location.pathname);
 let entryRepo = prior?.entry || null;
+function visitState(repo) {
+  return {tcVisit:{source,kind:sourceKind,repo:repo||null,entry:entryRepo}};
+}
+function rememberVisit(repo) {
+  try { history.replaceState({...history.state,...visitState(repo)},""); } catch {}
+}
+if(onHub) rememberVisit(prior?.repo);
 let lastView;
 const seen = new WeakSet();
 function report(name, repo, fields = {}) {
@@ -1429,8 +1452,9 @@ function trackView() {
   const landing = lastView === undefined && !internal && !prior &&
     !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
   lastView = view;
+  if (landing && repo) entryRepo = repo;
+  rememberVisit(repo);
   if (!repo) return;
-  if (landing) entryRepo = repo;
   report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
   if(lab) report("tc_lab_view",repo);
 }
@@ -1447,9 +1471,8 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
-  const toHub = isHubPath(a.pathname);
-  const topicBase = "/awesome-engineering/topics/";
-  if (toHub === onHub && !a.closest(".search-match") && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  if (a.pathname === location.pathname && a.search === location.search) return;
+  if (a.matches("[data-guide]")) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
@@ -1464,7 +1487,11 @@ const emit = (event, fields = {}) => {
   if (window.dataLayer) window.dataLayer.push(record);
   window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
   if(event==="directory_search") report("tc_search_results",null,{result_count:fields.results});
-  if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+  if (event === "lesson_expand") {
+    report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+    if(fields.part==="insider_preview")report("tc_preview_open",fields.repo,{cta_position:"guide"});
+  }
+  if(event==="lesson_share" && fields.method==="copy")report("tc_guide_copy",fields.repo);
   if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
 };
 function offerFields(a, kind, browse) {
@@ -1503,6 +1530,8 @@ function trackClick(a) {
   } else if (kind === "dev_insider" || kind === "udemy") {
     Object.assign(fields, offerFields(a, kind, browse));
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
+    if (fields.offer_kind==="membership") report("tc_membership_click",repo,fields);
+    if (fields.offer_kind==="free_sample") report("tc_sample_click",repo,fields);
   }
 }
 document.addEventListener("click", e => {
@@ -1514,6 +1543,7 @@ document.addEventListener("auxclick", e => {
   if (a && e.button === 1) trackClick(a);
 },true);
       function product(a) {
+        if (a.matches(".review-method")) return "";
         if (a.matches(".spot-related a")) return "companion";
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
@@ -1524,6 +1554,7 @@ document.addEventListener("auxclick", e => {
         return "";
       }
       function placement(a) {
+        if (a.closest(".resource-matches")) return "catalog_search";
         if (a.closest(".insight-preview")) return "preview";
         if (a.closest(".spot-next-step")) return "guide_end";
         if (a.closest("#di-items")) return "collection_list";
@@ -1799,9 +1830,9 @@ document.addEventListener("auxclick", e => {
         const target = lab ? labUrl(activeSlug) : buildUrlString();
         const current = window.location.pathname + window.location.search + location.hash;
         if (push && target !== current) {
-          history.pushState(null, "", target);
+          history.pushState(visitState(activeSlug), "", target);
         } else if (target !== current) {
-          history.replaceState(null, "", target);
+          history.replaceState(visitState(activeSlug), "", target);
         }
       }
 
@@ -1867,6 +1898,7 @@ document.addEventListener("auxclick", e => {
       }
 
       function switchTab(tab, push = true, opts = {}) {
+        if (!opts.preserveSlug) listOrigin = null;
         activeTab = tab;
         if (tab === "pillars") {
           activeSlug = "";
@@ -2012,15 +2044,27 @@ function bindStudy(r,box){
   };
   const share=document.createElement("button");
   share.type="button";share.className="btn";share.textContent=L("Chia sẻ tình huống","Share scenario");
-  tools.append(share);
+  const solution=box.querySelector('details[data-part="discussion"]');
+  (solution || tools).append(share);
+  share.classList.add("scenario-share");
   share.onclick=async()=>{
     const text=r["scenario_"+lang], url=guideUrl(r.slug);
     try{
       if(navigator.share)await navigator.share({title:r["title_"+lang],text,url});
       else {await navigator.clipboard.writeText(text+"\n"+url);showToast(L("Đã sao chép tình huống và link","Scenario and link copied"))}
+      report("tc_scenario_share",r.slug,{share_method:navigator.share?"native":"clipboard"});
     }catch(e){
       if(e.name==="AbortError")return;
-      const manual=el("manual-link");manual.value=text+" "+url;manual.hidden=false;manual.focus();manual.select();
+      let manual=box.querySelector(".scenario-manual");
+      if(!manual){
+        manual=document.createElement("textarea");
+        manual.className="scenario-manual";
+        manual.readOnly=true;manual.rows=4;
+        manual.setAttribute("aria-label",L("Sao chép tình huống","Copy scenario"));
+        share.after(manual);
+      }
+      manual.value=text+"\n"+url;manual.focus();manual.select();
+      showToast(L("Sao chép nội dung đã chọn","Copy the selected text"));
     }
   };
   if(!r.worked)return;
@@ -2108,7 +2152,9 @@ function inviteStar(parent, milestone){
           openRepoSpotlight(slug);
         };
         if(el("clear-history")) el("clear-history").onclick=()=>{
-          putList("recent",[]);renderShelf();el("shelf-recent").querySelector("summary").focus();
+          putList("recent",[]);
+          try {localStorage.removeItem("tc_read_part")} catch {}
+          renderShelf();el("shelf-recent").querySelector("summary").focus();
         };
       }
       // Deterministic teaching models. No network requests or real workload.
@@ -2133,7 +2179,7 @@ function labUrl(slug) {
 }
 function openLessonMode(slug,lab){
   activeSlug=slug;
-  history.pushState(null,"",lab ? labUrl(slug) : buildUrlString());
+  history.pushState(visitState(slug),"",lab ? labUrl(slug) : buildUrlString());
   renderSpotlight();
   updateDocTitle();
   window.scrollTo({top:0,behavior:"instant"});
@@ -2221,7 +2267,12 @@ function mountLab(r, box) {
     }
   }[key];
   const index=extra?labs.indexOf(extra):["cache","pool","retry"].indexOf(key);
-  const next=challenges[(index+1)%challenges.length];
+  const related = ["cache","stampede","connection-pool","index-scan","replica-lag",
+    "load-balancer","rate-limit","queue","retry","idempotency"];
+  const pos=related.indexOf(labs[index].id);
+  const nextId=related[(pos+1)%related.length];
+  const nextIndex=pos<0 ? (index+1)%labs.length : labs.findIndex(l=>l.id===nextId);
+  const next=challenges[nextIndex];
   const name=[L("Cache","Cache"),L("Connection pool","Connection pool"),L("Retry","Retry"),...labs.slice(3).map(l=>l["title_"+lang])];
   const prompt=extra?extra["summary_"+lang]:[
     L("URL được lưu 1 giờ. Hãy kéo TTL xác nhận quyền để khóa link trong 10 giây, kể cả khi mất sự kiện xóa cache.",
@@ -2297,7 +2348,7 @@ function mountLab(r, box) {
       <p>${L("Nêu cấu hình, kết quả và giả định bạn muốn thay đổi. Chỉ dùng dữ liệu giả lập.","Describe the settings, result and the assumption you would change. Use synthetic data only.")}</p>
       <a href="https://github.com/techcraft-official/awesome-engineering/issues/new?title=${encodeURIComponent('[Playground] '+spec.title)}" target="_blank" rel="noopener noreferrer">${L("Mở bản nháp trên GitHub","Draft a GitHub issue")} ↗</a>
     </details>
-    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[(index+1)%challenges.length]} →</a>`;
+    <a id="lab-next" href="${labUrl(next)}">${L("Thử thách tiếp theo","Next challenge")} · ${name[nextIndex]} →</a>`;
   const cta=box.querySelector(".spot-next-step");
   if(cta){
     const success=lab.querySelector("#lab-success");
@@ -2331,6 +2382,8 @@ function mountLab(r, box) {
   panel.innerHTML='<button class="btn" type="button">'+L("Chia sẻ kết quả","Share result")+'</button><textarea hidden readonly rows="4" aria-label="'+L("Kết quả","Result")+'"></textarea><span role="status"></span>';
   const status=panel.querySelector("span"), fallback=panel.querySelector("textarea");
   el("lab-success").prepend(panel);
+  const nextLink=el("lab-next"), nextHome=document.createComment("next challenge");
+  nextLink.before(nextHome);
   panel.querySelector("button").onclick=async()=>{
     const config=ranges.map((input,i)=>spec.fields[i][0]+" "+input.value+spec.fields[i][5]).join(", ");
     const method={self:L("Tự giải","Unaided"),hint:L("Có gợi ý","With a hint"),solution:L("Đã xem lời giải","Solution viewed"),sample:L("Dùng mẫu","Sample used")};
@@ -2399,6 +2452,8 @@ function mountLab(r, box) {
         L("3 lần gọi và 2 khoảng nghỉ","3 attempts and 2 pauses")+" · 3 × "+values[0]+" + 2 × "+values[2]+" = "+current+" ms.";
     }
     el("lab-success").hidden=!ok;
+    if(ok && nextLink.parentElement!==el("lab-success")) el("lab-success").prepend(nextLink);
+    if(!ok && nextLink.parentElement===el("lab-success")) nextHome.after(nextLink);
     if(ok && interacted){
       once("complete");
       if(attempt.method!=="sample") inviteStar(el("lab-success"),"playground");
@@ -2456,7 +2511,27 @@ function mountLab(r, box) {
           renderShelf();
         };
         box.querySelectorAll(".spot-answer").forEach(d=>d.ontoggle=()=>{
+          if(d.dataset.restored) {delete d.dataset.restored;return;}
+          if(!d.isConnected)return;
           if(d.open) emit("lesson_expand",{repo:r.slug,part:d.dataset.part});
+          const reading = d.open ? d : box.querySelector("details[data-part][open]");
+          try {
+            if(reading) localStorage.setItem("tc_read_part",r.slug+"/"+reading.dataset.part);
+            else localStorage.removeItem("tc_read_part");
+          } catch {}
+        });
+        if (location.hash==="#continue") {
+          let saved="";
+          try {saved=localStorage.getItem("tc_read_part")} catch {}
+          const section=[...box.querySelectorAll("details[data-part]")].find(d=>saved===r.slug+"/"+d.dataset.part);
+          if(section) {
+            section.open=true;
+            requestAnimationFrame(()=>section.scrollIntoView({block:"start",behavior:"instant"}));
+          }
+          history.replaceState(history.state,"",location.pathname+location.search);
+        }
+        box.querySelectorAll(".review-method").forEach(a=>{
+          a.href="https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW"+(lang==="en"?".en":"")+".md";
         });
       }
       document.addEventListener("click", e=>{
@@ -2508,6 +2583,10 @@ function mountLab(r, box) {
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const nextStep = r.next_step?.[lang];
+        const access = r.funnel.di_url.endsWith("/2160616")
+          ? label("Cả 16 bài dành cho hội viên miễn phí và trả phí.","All 16 lessons are open to free and paid members.")
+          : r.funnel.di_url.endsWith("/2126081")
+          ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${label("Xem quyền lợi hội viên","View membership benefits")} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${esc(r.reading_url)}" target="_blank" rel="noopener noreferrer">${esc(t.spotOpenRead)}</a>`
@@ -2560,6 +2639,7 @@ function mountLab(r, box) {
             ${general ? "" : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${esc(nextStep ? nextStep[0] : t.nextH)}</h2></div>
               ${nextStep ? `<p class="step-reason">${esc(nextStep[1])}</p>` : ""}
+              ${access ? '<p class="step-access">'+esc(access)+'</p>' : ""}
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${esc(r.funnel.di_url)}" target="_blank" rel="noopener noreferrer">
                   ${nextStep
@@ -2582,7 +2662,7 @@ function mountLab(r, box) {
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${esc(t.spotCopy)}" value="${esc(shareUrl)}">
               </details>
             </div>
-            <p class="lab-note">${label("Kiểm tra nguồn","Source checked")} ${esc(r.checked || payload.updated_at)} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${label("Góp ý bài học","Suggest a correction")} ↗</a></p>
+            <p class="lab-note"><a class="review-method" target="_blank" rel="noopener noreferrer">${label("Cách TechCraft chọn và kiểm tra repo","How TechCraft reviews repos")} ↗</a><br>${label("Kiểm tra nguồn","Source checked")} ${esc(r.checked || payload.updated_at)} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${label("Góp ý bài học","Suggest a correction")} ↗</a></p>
             ${pathMarkup(r)}
             <button type="button" class="back-link" id="back-end">← ${label("Về danh bạ","Back to directory")}</button>
           </div>
@@ -2595,12 +2675,14 @@ function mountLab(r, box) {
         requestAnimationFrame(observeLinks);
         if (document.body.classList.contains("lab-mode")) return;
         el("spot-close").addEventListener("click", () => {
-          const previous = activeSlug;
           activeSlug = "";
           invalidSlug = "";
           syncTabUI();
-          window.scrollTo(0,0);
-          (document.querySelector('[data-open="' + previous + '"]') || el("search")).focus();
+          const origin = listOrigin;
+          listOrigin = null;
+          const trigger = origin && document.querySelector('#repo-container [data-open="' + origin.slug + '"]');
+          (trigger || el("tab-dir")).focus({preventScroll:true});
+          window.scrollTo({top:trigger ? origin.top : 0, behavior:"instant"});
           updateDocTitle();
           syncUrl(true);
         });
@@ -2706,6 +2788,28 @@ function mountLab(r, box) {
         return labs.find(l=>l.terms.some(t=>searchable(t)===q)) ||
           (q==='cache stampede' ? {slug:'awesome-redis',title_vi:'50.000 khóa cache cùng hết hạn',title_en:'50,000 cache keys expire at once'} : null);
       }
+      const resources = [[2114789, "Backend Internals", "Request chờ ở đâu khi API chậm?", "Where does a slow request wait?", "developer-roadmap", ["backend", "backend engineering", "backend engineering for production"]], [2291707, "API Design Patterns", "Client gửi lại request, làm sao tránh tạo đơn trùng?", "Can a retry create a second order?", "api-guidelines", ["api design", "thiết kế api"]], [2116484, "Redis & In-Memory Caching", "Redis đầy bộ nhớ sẽ loại key nào trước?", "Which key goes first when Redis fills up?", "awesome-redis", ["redis"]], [2116449, "Caching Strategies & Patterns", "Dữ liệu vừa đổi, khi nào cần xóa cache?", "When should a write invalidate the cache?", "system-design-primer", ["cache", "caching", "bộ nhớ đệm"]], [2555584, "Database Optimization", "Có index rồi, vì sao truy vấn vẫn chậm?", "Why is the query still slow with an index?", "awesome-postgres", ["tối ưu database", "sql chậm", "slow query", "tối ưu truy vấn"]], [2115129, "Database Internals", "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?", "Why is the disk still full after deleting half a table?", "bustub", ["database", "postgres", "postgresql", "cơ sở dữ liệu"]], [2489303, "Database Design", "Hai người đặt ghế cuối cùng, ai được giữ chỗ?", "Can two buyers book the last seat?", "awesome-database-learning", ["thiết kế database", "production database design", "thiết kế cơ sở dữ liệu"]], [2221997, "Data Modeling Patterns", "Giá thay đổi, đơn cũ lưu giá nào?", "What price belongs on an old order?", "awesome-database-learning", ["data modeling", "mô hình dữ liệu"]], [2451327, "Data Architecture", "Khi nào nên tách dữ liệu báo cáo khỏi hệ thống giao dịch?", "When should reporting run on a separate store?", "awesome-distributed-systems", ["kiến trúc dữ liệu"]], [2186651, "Payment System", "Thanh toán bị timeout, có nên thử lại?", "A payment timed out. Is it safe to retry?", "system-design-101", ["payment", "thanh toán", "webhook", "idempotency"]], [2256242, "Transaction & Consistency", "Hai giao dịch cùng trừ tiền, làm sao giữ đúng số dư?", "How do concurrent debits preserve the balance?", "bustub", ["transaction", "giao dịch", "consistency"]], [2351128, "Replication & Scaling", "Vừa lưu xong, vì sao đọc lại vẫn thấy bản cũ?", "Why can a read return stale data after a write?", "awesome-postgres", ["replication", "replica", "replica lag"]], [2318606, "Distributed Systems Explained", "Mạng bị chia cắt, dịch vụ nào còn nhận ghi?", "Who can accept writes during a partition?", "awesome-distributed-systems", ["distributed systems", "hệ phân tán", "kafka", "hàng đợi", "queue"]], [2388709, "Event Sourcing & CQRS", "Làm sao dựng lại trạng thái đơn từ sự kiện?", "How do you rebuild an order from its events?", "modular-monolith-with-ddd", ["event sourcing", "cqrs"]], [2116574, "Free Mini-Lessons & System Foundations", "Bắt đầu học System Design miễn phí từ đâu?", "Where can I start learning system design for free?", "computer-science", ["system foundations", "mini lessons"]], [2220113, "TechCraft Dev Insider", "Chọn lộ trình và lưu tiến độ học thế nào?", "How do I choose a path and save my progress?", "developer-roadmap", ["dev insider", "devinsider"]], [2126081, "System Design Interview", "Nên hỏi gì trước khi vẽ kiến trúc?", "What should I ask before sketching the design?", "tech-interview-handbook", ["interview", "phỏng vấn", "system design interview prep"]], [2160616, "AI-Proof Engineer", "Khi AI viết code, kỹ sư cần rèn kỹ năng nào?", "Which skills matter when AI writes code?", "prompt-engineering-guide", ["AI proof", "AI-Proof Engineer", "spec kit", "prompt engineering"]]];
+      const courses = [["Backend Engineering", "https://dub.sh/backend-udemy", 2114789, "developer-roadmap"], ["Database Internals", "https://dub.sh/database-udemy", 2115129, "bustub"], ["Production Database Design", "https://dub.sh/db-design-udemy", 2489303, "awesome-database-learning"], ["Payment System", "https://dub.sh/payment-udemy", 2186651, "system-design-101"]];
+      // Resolve only explicit topics. Keep broad searches focused on the free directory.
+function findResources(){
+  const q=searchable(query);
+  if(!q || activeCat!=="all" || activeLevel!=="all")return "";
+  const group=resources.find(row=>[row[1],...row[5]].some(key=>searchable(key)===q));
+  const courseMatch=courses.filter(c=>[c[0],"Udemy "+c[0]].some(key=>searchable(key)===q));
+  const all=q==="udemy";
+  if(!group&&!all&&!courseMatch.length)return "";
+  const selected=all?courses:courseMatch.length?courseMatch:courses.filter(c=>c[2]===group?.[0]);
+  const sample=group?.[4] || selected[0]?.[3];
+  const external=(url,tag,name,detail)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><small>'+esc(tag)+' ↗</small><strong>'+esc(name)+'</strong>'+esc(detail)+'</a>';
+  const parts=[];
+  if(bySlug.has(sample))parts.push('<a class="resource-free" data-guide="'+sample+'" data-origin="search" href="'+guideUrl(sample)+'"><small>'+label("Bài thực hành miễn phí","Free exercise")+' →</small><strong>'+esc(bySlug.get(sample)["title_"+lang])+'</strong></a>');
+  if(group)parts.push(external("https://www.patreon.com/collection/"+group[0],label("Dev Insider","Dev Insider · VI"),group[1],label(group[2],group[3])));
+  for(const [title,url] of selected){
+    const link=courseUrl(url);
+    parts.push(external(link,"Udemy · "+(link.endsWith("-en")?"EN":"VI"),title,label("Xem giáo trình và học phí","View syllabus and price")));
+  }
+  return '<section class="resource-matches"><h3>'+label("Gợi ý theo chủ đề","Related resources")+'</h3>'+parts.join("")+'</section>';
+}
       function getFiltered() {
         const qn = searchable(query), terms = qn.split(" ").filter(Boolean);
         const scores = new Map();
@@ -2726,7 +2830,9 @@ function mountLab(r, box) {
         return list;
       }
 
+      let listOrigin;
       function openRepoSpotlight(slug) {
+        if (!activeSlug && activeTab==="directory") listOrigin = {slug,top:window.scrollY};
         activeSlug = slug;
         invalidSlug = "";
         if (activeTab !== "directory") {
@@ -2812,8 +2918,12 @@ function mountLab(r, box) {
           clearBtn.classList.toggle("show", activeCat !== "all" || activeLevel !== "all" || query.trim() !== "");
         }
         const container = el("repo-container");
+        const suggestions = findResources();
         if (!list.length) {
-          container.innerHTML = `<div class="empty">${esc(t.empty)}</div>`;
+          el("query-tips").hidden = !!suggestions;
+          if (suggestions) el("result-count").textContent = label("Có tài liệu liên quan","Related resources found");
+          requestAnimationFrame(observeLinks);
+          container.innerHTML = suggestions || `<div class="empty">${esc(t.empty)}</div>`;
           return;
         }
         let html = "";
@@ -2890,7 +3000,7 @@ function mountLab(r, box) {
           `;
         }
 
-        container.innerHTML = html;
+        container.innerHTML = suggestions + html;
         requestAnimationFrame(observeLinks);
         container.querySelectorAll("button[data-open]").forEach(btn => {
           btn.addEventListener("click", () => openRepoSpotlight(btn.dataset.open));
@@ -2954,10 +3064,24 @@ function mountLab(r, box) {
       }
 
       function setLang(next) {
+        if(next===lang)return;
+        const sections = [...document.querySelectorAll("#spotlight details[data-part][open]")];
+        const parts = sections.map(d=>d.dataset.part);
+        const anchor = sections.filter(d=>d.getBoundingClientRect().top<=innerHeight).pop() || sections.at(-1);
+        const y = anchor?.getBoundingClientRect().top;
         lang = next;
         try { localStorage.setItem("tc_lang", lang); } catch (_) {}
         applyLang();
         syncUrl(true, document.body.classList.contains("lab-mode"));
+        for (const d of document.querySelectorAll("#spotlight details[data-part]")) {
+          if (!parts.includes(d.dataset.part)) continue;
+          d.dataset.restored="1";
+          d.open=true;
+          if (d.dataset.part===anchor?.dataset.part) {
+            const offset=y<innerHeight ? y : 120;
+            window.scrollBy({top:d.getBoundingClientRect().top-offset,behavior:"instant"});
+          }
+        }
       }
 
       el("btn-theme").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("tc_theme", theme); } catch (_) {} applyTheme(); });

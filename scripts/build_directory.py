@@ -720,6 +720,16 @@ PLAYGROUNDS = json.loads((DATA_PATH.parent / "playgrounds.json").read_text(encod
 
 
 def build_html(payload: dict, locale: str = "") -> str:
+    topics = json.loads((REPO_ROOT / "data/search_topics.json").read_text(encoding="utf8"))
+    groups = json.loads((REPO_ROOT / "data/insider_collections.json").read_text(encoding="utf8"))
+    resources = [item + topics[str(item[0])] for group in groups for item in group[2]]
+    slugs = {row["slug"] for row in payload["repos"]}
+    if any(row[4] not in slugs for row in resources):
+        raise ValueError("Unknown practice guide in search_topics")
+    courses = [[name, UD_URLS[key][1], collection, topics[str(collection)][0]]
+               for key, name, collection in [("BE","Backend Engineering",2114789),
+                   ("DBI","Database Internals",2115129),("PDD","Production Database Design",2489303),
+                   ("PAY","Payment System",2186651)]]
     course_rows = "\n".join(
         '        { url: "%s", en: "%s", vi: "%s" },' % course for course in COURSES
     )
@@ -1881,6 +1891,7 @@ def build_html(payload: dict, locale: str = "") -> str:
       const currentRepo = () => activeSlug || null;
       {ANALYTICS}
       function product(a) {{
+        if (a.matches(".review-method")) return "";
         if (a.matches(".spot-related a")) return "companion";
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
@@ -1891,6 +1902,7 @@ def build_html(payload: dict, locale: str = "") -> str:
         return "";
       }}
       function placement(a) {{
+        if (a.closest(".resource-matches")) return "catalog_search";
         if (a.closest(".insight-preview")) return "preview";
         if (a.closest(".spot-next-step")) return "guide_end";
         if (a.closest("#di-items")) return "collection_list";
@@ -2166,9 +2178,9 @@ def build_html(payload: dict, locale: str = "") -> str:
         const target = lab ? labUrl(activeSlug) : buildUrlString();
         const current = window.location.pathname + window.location.search + location.hash;
         if (push && target !== current) {{
-          history.pushState(null, "", target);
+          history.pushState(visitState(activeSlug), "", target);
         }} else if (target !== current) {{
-          history.replaceState(null, "", target);
+          history.replaceState(visitState(activeSlug), "", target);
         }}
       }}
 
@@ -2234,6 +2246,7 @@ def build_html(payload: dict, locale: str = "") -> str:
       }}
 
       function switchTab(tab, push = true, opts = {{}}) {{
+        if (!opts.preserveSlug) listOrigin = null;
         activeTab = tab;
         if (tab === "pillars") {{
           activeSlug = "";
@@ -2338,7 +2351,9 @@ def build_html(payload: dict, locale: str = "") -> str:
           openRepoSpotlight(slug);
         }};
         if(el("clear-history")) el("clear-history").onclick=()=>{{
-          putList("recent",[]);renderShelf();el("shelf-recent").querySelector("summary").focus();
+          putList("recent",[]);
+          try {{localStorage.removeItem("tc_read_part")}} catch {{}}
+          renderShelf();el("shelf-recent").querySelector("summary").focus();
         }};
       }}
       {(SCRIPT_DIR / "labs.js").read_text(encoding="utf8").strip()}
@@ -2357,7 +2372,27 @@ def build_html(payload: dict, locale: str = "") -> str:
           renderShelf();
         }};
         box.querySelectorAll(".spot-answer").forEach(d=>d.ontoggle=()=>{{
+          if(d.dataset.restored) {{delete d.dataset.restored;return;}}
+          if(!d.isConnected)return;
           if(d.open) emit("lesson_expand",{{repo:r.slug,part:d.dataset.part}});
+          const reading = d.open ? d : box.querySelector("details[data-part][open]");
+          try {{
+            if(reading) localStorage.setItem("tc_read_part",r.slug+"/"+reading.dataset.part);
+            else localStorage.removeItem("tc_read_part");
+          }} catch {{}}
+        }});
+        if (location.hash==="#continue") {{
+          let saved="";
+          try {{saved=localStorage.getItem("tc_read_part")}} catch {{}}
+          const section=[...box.querySelectorAll("details[data-part]")].find(d=>saved===r.slug+"/"+d.dataset.part);
+          if(section) {{
+            section.open=true;
+            requestAnimationFrame(()=>section.scrollIntoView({{block:"start",behavior:"instant"}}));
+          }}
+          history.replaceState(history.state,"",location.pathname+location.search);
+        }}
+        box.querySelectorAll(".review-method").forEach(a=>{{
+          a.href="https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW"+(lang==="en"?".en":"")+".md";
         }});
       }}
       document.addEventListener("click", e=>{{
@@ -2409,6 +2444,10 @@ def build_html(payload: dict, locale: str = "") -> str:
           : r.funnel.ud_label.split(" (")[0].replace(" for Production", lang === "vi" ? " thực chiến" : " for Production") + (lang === "en" ? " (VI)" : "");
 
         const nextStep = r.next_step?.[lang];
+        const access = r.funnel.di_url.endsWith("/2160616")
+          ? label("Cả 16 bài dành cho hội viên miễn phí và trả phí.","All 16 lessons are open to free and paid members.")
+          : r.funnel.di_url.endsWith("/2126081")
+          ? label("Bài 1–5 miễn phí. Bài 6–15 dành cho hội viên trả phí.","Lessons 1–5 are free. Lessons 6–15 require paid membership.") : "";
         const memberLink = `<a class="membership-link" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">${{label("Xem quyền lợi hội viên","View membership benefits")}} ↗</a>`;
         const readingBtn = r.reading_url
           ? `<a class="btn" href="${{esc(r.reading_url)}}" target="_blank" rel="noopener noreferrer">${{esc(t.spotOpenRead)}}</a>`
@@ -2461,6 +2500,7 @@ def build_html(payload: dict, locale: str = "") -> str:
             ${{general ? "" : `<section class="spot-next-step">
               <div class="spot-next-head"><h2 class="spot-next-h">${{esc(nextStep ? nextStep[0] : t.nextH)}}</h2></div>
               ${{nextStep ? `<p class="step-reason">${{esc(nextStep[1])}}</p>` : ""}}
+              ${{access ? '<p class="step-access">'+esc(access)+'</p>' : ""}}
               <div class="spot-next-btns">
                 <a class="btn btn-insider-solid" href="${{esc(r.funnel.di_url)}}" target="_blank" rel="noopener noreferrer">
                   ${{nextStep
@@ -2483,7 +2523,7 @@ def build_html(payload: dict, locale: str = "") -> str:
               <input class="share-manual" id="manual-link" readonly hidden aria-label="${{esc(t.spotCopy)}}" value="${{esc(shareUrl)}}">
               </details>
             </div>
-            <p class="lab-note">${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked || payload.updated_at)}} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
+            <p class="lab-note"><a class="review-method" target="_blank" rel="noopener noreferrer">${{label("Cách TechCraft chọn và kiểm tra repo","How TechCraft reviews repos")}} ↗</a><br>${{label("Kiểm tra nguồn","Source checked")}} ${{esc(r.checked || payload.updated_at)}} · <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${{label("Góp ý bài học","Suggest a correction")}} ↗</a></p>
             ${{pathMarkup(r)}}
             <button type="button" class="back-link" id="back-end">← ${{label("Về danh bạ","Back to directory")}}</button>
           </div>
@@ -2496,12 +2536,14 @@ def build_html(payload: dict, locale: str = "") -> str:
         requestAnimationFrame(observeLinks);
         if (document.body.classList.contains("lab-mode")) return;
         el("spot-close").addEventListener("click", () => {{
-          const previous = activeSlug;
           activeSlug = "";
           invalidSlug = "";
           syncTabUI();
-          window.scrollTo(0,0);
-          (document.querySelector('[data-open="' + previous + '"]') || el("search")).focus();
+          const origin = listOrigin;
+          listOrigin = null;
+          const trigger = origin && document.querySelector('#repo-container [data-open="' + origin.slug + '"]');
+          (trigger || el("tab-dir")).focus({{preventScroll:true}});
+          window.scrollTo({{top:trigger ? origin.top : 0, behavior:"instant"}});
           updateDocTitle();
           syncUrl(true);
         }});
@@ -2607,6 +2649,9 @@ def build_html(payload: dict, locale: str = "") -> str:
         return labs.find(l=>l.terms.some(t=>searchable(t)===q)) ||
           (q==='cache stampede' ? {{slug:'awesome-redis',title_vi:'50.000 khóa cache cùng hết hạn',title_en:'50,000 cache keys expire at once'}} : null);
       }}
+      const resources = {json.dumps(resources,ensure_ascii=False)};
+      const courses = {json.dumps(courses,ensure_ascii=False)};
+      {(SCRIPT_DIR / "resources.js").read_text(encoding="utf8").strip()}
       function getFiltered() {{
         const qn = searchable(query), terms = qn.split(" ").filter(Boolean);
         const scores = new Map();
@@ -2627,7 +2672,9 @@ def build_html(payload: dict, locale: str = "") -> str:
         return list;
       }}
 
+      let listOrigin;
       function openRepoSpotlight(slug) {{
+        if (!activeSlug && activeTab==="directory") listOrigin = {{slug,top:window.scrollY}};
         activeSlug = slug;
         invalidSlug = "";
         if (activeTab !== "directory") {{
@@ -2713,8 +2760,12 @@ def build_html(payload: dict, locale: str = "") -> str:
           clearBtn.classList.toggle("show", activeCat !== "all" || activeLevel !== "all" || query.trim() !== "");
         }}
         const container = el("repo-container");
+        const suggestions = findResources();
         if (!list.length) {{
-          container.innerHTML = `<div class="empty">${{esc(t.empty)}}</div>`;
+          el("query-tips").hidden = !!suggestions;
+          if (suggestions) el("result-count").textContent = label("Có tài liệu liên quan","Related resources found");
+          requestAnimationFrame(observeLinks);
+          container.innerHTML = suggestions || `<div class="empty">${{esc(t.empty)}}</div>`;
           return;
         }}
         let html = "";
@@ -2791,7 +2842,7 @@ def build_html(payload: dict, locale: str = "") -> str:
           `;
         }}
 
-        container.innerHTML = html;
+        container.innerHTML = suggestions + html;
         requestAnimationFrame(observeLinks);
         container.querySelectorAll("button[data-open]").forEach(btn => {{
           btn.addEventListener("click", () => openRepoSpotlight(btn.dataset.open));
@@ -2855,10 +2906,24 @@ def build_html(payload: dict, locale: str = "") -> str:
       }}
 
       function setLang(next) {{
+        if(next===lang)return;
+        const sections = [...document.querySelectorAll("#spotlight details[data-part][open]")];
+        const parts = sections.map(d=>d.dataset.part);
+        const anchor = sections.filter(d=>d.getBoundingClientRect().top<=innerHeight).pop() || sections.at(-1);
+        const y = anchor?.getBoundingClientRect().top;
         lang = next;
         try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
         applyLang();
         syncUrl(true, document.body.classList.contains("lab-mode"));
+        for (const d of document.querySelectorAll("#spotlight details[data-part]")) {{
+          if (!parts.includes(d.dataset.part)) continue;
+          d.dataset.restored="1";
+          d.open=true;
+          if (d.dataset.part===anchor?.dataset.part) {{
+            const offset=y<innerHeight ? y : 120;
+            window.scrollBy({{top:d.getBoundingClientRect().top-offset,behavior:"instant"}});
+          }}
+        }}
       }}
 
       el("btn-theme").addEventListener("click", () => {{ theme = theme === "dark" ? "light" : "dark"; try {{ localStorage.setItem("tc_theme", theme); }} catch (_) {{}} applyTheme(); }});
@@ -3265,6 +3330,9 @@ def main():
     else:
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 
+    if args.hub:
+        catalog = (args.hub / "scripts/insider_collections.json").read_text(encoding="utf8")
+        (REPO_ROOT / "data/insider_collections.json").write_text(catalog, encoding="utf8", newline="\n")
     apply_routes(payload)
     for checkout in (args.hub, args.profile):
         if checkout:
@@ -3279,6 +3347,25 @@ def main():
         learning = {"paths": payload["paths"],
                     "labs": [{"id": lab["id"], **{k:lab["title_"+k] for k in ("vi","en")}} for lab in PLAYGROUNDS],
                     "titles": {r["slug"]:{k:r["title_"+k] for k in ("vi","en")} for r in payload["repos"]}}
+        # Use explicit topic overrides where the guide links to a single post.
+        targets = {
+            2160616: ["spec-kit","prompt-engineering-guide","papers-we-love","ai-agents-for-beginners","awesome-mcp-servers","claude-cookbooks"],
+            2126081: ["tech-interview-handbook","system-design-interview"],
+            2555584: ["awesome-postgres","awesome-db-tools","awesome-mysql"],
+            2115129: ["bustub","build-your-own-x","awesome-database-learning"],
+            2186651: ["system-design-101"],
+            2116449: ["system-design-primer","awesome-redis"],
+            2291707: ["api-guidelines","public-apis"],
+            2351128: ["awesome-scalability"],
+            2318606: ["awesome-distributed-systems","awesome-microservices"],
+        }
+        recommendations = {}
+        for row in payload["repos"]:
+            match = re.fullmatch(r"https://www.patreon.com/collection/([0-9]+)/?", row["funnel"]["di_url"])
+            if match:
+                recommendations[row["slug"]] = int(match[1])
+        recommendations.update({slug: key for key, items in targets.items() for slug in items})
+        learning["recommendations"] = recommendations
         (args.hub / "scripts/learning.json").write_text(json.dumps(learning, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
     README_PATH.write_text(build_readme(payload), encoding="utf-8", newline="\n")
     DOCS_DIR.mkdir(parents=True, exist_ok=True)

@@ -91,15 +91,27 @@ function bindStudy(r,box){
   };
   const share=document.createElement("button");
   share.type="button";share.className="btn";share.textContent=L("Chia sẻ tình huống","Share scenario");
-  tools.append(share);
+  const solution=box.querySelector('details[data-part="discussion"]');
+  (solution || tools).append(share);
+  share.classList.add("scenario-share");
   share.onclick=async()=>{
     const text=r["scenario_"+lang], url=guideUrl(r.slug);
     try{
       if(navigator.share)await navigator.share({title:r["title_"+lang],text,url});
       else {await navigator.clipboard.writeText(text+"\n"+url);showToast(L("Đã sao chép tình huống và link","Scenario and link copied"))}
+      report("tc_scenario_share",r.slug,{share_method:navigator.share?"native":"clipboard"});
     }catch(e){
       if(e.name==="AbortError")return;
-      const manual=el("manual-link");manual.value=text+" "+url;manual.hidden=false;manual.focus();manual.select();
+      let manual=box.querySelector(".scenario-manual");
+      if(!manual){
+        manual=document.createElement("textarea");
+        manual.className="scenario-manual";
+        manual.readOnly=true;manual.rows=4;
+        manual.setAttribute("aria-label",L("Sao chép tình huống","Copy scenario"));
+        share.after(manual);
+      }
+      manual.value=text+"\n"+url;manual.focus();manual.select();
+      showToast(L("Sao chép nội dung đã chọn","Copy the selected text"));
     }
   };
   if(!r.worked)return;

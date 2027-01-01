@@ -1,0 +1,143 @@
+{
+  "2114789": [
+    "developer-roadmap",
+    [
+      "backend",
+      "backend engineering",
+      "backend engineering for production"
+    ]
+  ],
+  "2291707": [
+    "api-guidelines",
+    [
+      "api design",
+      "thiết kế api"
+    ]
+  ],
+  "2116484": [
+    "awesome-redis",
+    [
+      "redis"
+    ]
+  ],
+  "2116449": [
+    "system-design-primer",
+    [
+      "cache",
+      "caching",
+      "bộ nhớ đệm"
+    ]
+  ],
+  "2555584": [
+    "awesome-postgres",
+    [
+      "tối ưu database",
+      "sql chậm",
+      "slow query",
+      "tối ưu truy vấn"
+    ]
+  ],
+  "2115129": [
+    "bustub",
+    [
+      "database",
+      "postgres",
+      "postgresql",
+      "cơ sở dữ liệu"
+    ]
+  ],
+  "2489303": [
+    "awesome-database-learning",
+    [
+      "thiết kế database",
+      "production database design",
+      "thiết kế cơ sở dữ liệu"
+    ]
+  ],
+  "2221997": [
+    "awesome-database-learning",
+    [
+      "data modeling",
+      "mô hình dữ liệu"
+    ]
+  ],
+  "2451327": [
+    "awesome-distributed-systems",
+    [
+      "kiến trúc dữ liệu"
+    ]
+  ],
+  "2186651": [
+    "system-design-101",
+    [
+      "payment",
+      "thanh toán",
+      "webhook",
+      "idempotency"
+    ]
+  ],
+  "2256242": [
+    "bustub",
+    [
+      "transaction",
+      "giao dịch",
+      "consistency"
+    ]
+  ],
+  "2351128": [
+    "awesome-postgres",
+    [
+      "replication",
+      "replica",
+      "replica lag"
+    ]
+  ],
+  "2318606": [
+    "awesome-distributed-systems",
+    [
+      "distributed systems",
+      "hệ phân tán",
+      "kafka",
+      "hàng đợi",
+      "queue"
+    ]
+  ],
+  "2388709": [
+    "modular-monolith-with-ddd",
+    [
+      "event sourcing",
+      "cqrs"
+    ]
+  ],
+  "2116574": [
+    "computer-science",
+    [
+      "system foundations",
+      "mini lessons"
+    ]
+  ],
+  "2220113": [
+    "developer-roadmap",
+    [
+      "dev insider",
+      "devinsider"
+    ]
+  ],
+  "2126081": [
+    "tech-interview-handbook",
+    [
+      "interview",
+      "phỏng vấn",
+      "system design interview prep"
+    ]
+  ],
+  "2160616": [
+    "prompt-engineering-guide",
+    [
+      "AI proof",
+      "AI-Proof Engineer",
+      "spec kit",
+      "prompt engineering"
+    ]
+  ]
+}
